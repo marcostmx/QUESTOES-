@@ -52,6 +52,10 @@ O aluno pode cancelar na própria página Premium.
 
 As salas ficam em Firestore `salas/{codigo}` (expiram em 4 horas) e só o servidor lê e escreve nelas. Exige login dos dois participantes; estações Premium só podem ser escolhidas por assinante.
 
+## Médias anônimas do OSCE
+
+Cada estação concluída por aluno logado soma as notas por competência em Firestore `agregados/osce` (só somas e contagens por sistema; nada identifica o aluno). A média só aparece com 20 tentativas ou mais.
+
 ## Antes de vender
 
 - Termos de uso e política de privacidade (LGPD): estão no roteiro, item P3.

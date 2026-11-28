@@ -41,7 +41,7 @@ Os itens desta seção vêm antes dos sistemas do jogo abaixo. Configuração de
 - [ ] O2 · OSCE abdome agudo: completar as lacunas (antigo 3E).
 - [ ] O3 · Neurológico: revisar e polir as 79 estações (antigo 4E).
 - [x] O6 · Treino em dupla (#/dupla): sala com código de 5 letras no Firestore (salas/{codigo}, só o servidor acessa), dois celulares sincronizados a cada segundo; avaliador escolhe a estação, controla leitura (1 min) e estação (5 min), revela achados e marca o checklist (feito/parcial/não feito); examinando vê enunciado, cronômetro e achados revelados, e no fim a nota e a correção item a item (entra no histórico e na trilha). Troca de papéis entre estações.
-- [x] O5 · Relatório por competência no Simulador OSCE: exame físico, comunicação, raciocínio e técnica (cada item da correção classificado), média por sistema, variação das últimas 5 tentativas e foco sugerido. Pendente: comparar com a média dos outros alunos (decisão do dono).
+- [x] O5 · Relatório por competência no Simulador OSCE: exame físico, comunicação, raciocínio e técnica (cada item da correção classificado), média por sistema, variação das últimas 5 tentativas e foco sugerido. Comparação com a média anônima dos alunos (só somas por sistema e competência, exibida com ≥ 20 tentativas).
 - [ ] O4 · Estações de comunicação e anamnese com roteiro de paciente-ator e correção por item.
 
 ### M. Matérias do 4º período
@@ -166,7 +166,7 @@ Legenda: `[ ]` a fazer · `[~]` em andamento · `[x]` pronto.
 - 2026-11-28 · 3B: interpretação de exames do abdome (laboratório e radiografia).
 - 2026-11-28 · 3C: procedimentos de sondagem nasogástrica e paracentese.
 - 2026-11-28 · Jogo 3D: os casos vivos passam a acontecer numa sala de emergência 3D interativa.
-- 2026-11-28 · Relatório do OSCE por competência.
+- 2026-11-28 · Relatório do OSCE por competência, com média anônima dos alunos.
 - 2026-11-28 · Treino em dupla com dois celulares e código de sala.
 - 2026-11-28 · Flashcards gerados dos erros (questões e OSCE) com repetição espaçada.
 - 2026-11-28 · Painel do administrador com assinantes, receita, cancelamentos e conversão.

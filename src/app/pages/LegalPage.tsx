@@ -41,6 +41,7 @@ function Privacidade() {
         <li><b>Conta:</b> nome, e-mail e foto da sua conta Google, quando você entra.</li>
         <li><b>Estudo:</b> respostas, progresso, revisões, estações e casos realizados, para sincronizar entre aparelhos e montar a trilha.</li>
         <li><b>Assinatura:</b> status, data da próxima cobrança e identificador da assinatura no Mercado Pago. <b>Não recebemos nem guardamos dados do cartão</b>: o pagamento é processado pelo Mercado Pago.</li>
+        <li><b>Médias anônimas:</b> ao concluir uma estação de OSCE logado, somamos sua nota por competência a um total geral (só somas e contagens por sistema, sem identificar você nem a estação), para mostrar a média dos alunos.</li>
         <li><b>Neste aparelho:</b> preferências e cópia local do progresso (armazenamento do navegador), para o app funcionar offline.</li>
       </ul>
       <H>2. Para que usamos</H>

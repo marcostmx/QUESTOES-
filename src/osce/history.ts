@@ -18,6 +18,8 @@ export const osceHistory = {
     list = [r, ...list.filter(x => x.key !== r.key)].slice(0, 300);
     storage.write(KEY, list);
     listeners.forEach(l => l());
+    // contribui para a média anônima dos alunos (só quem está logado; uma vez por tentativa)
+    if (r.comp) void import('./medias').then(m => m.enviarNotaAnonima(r));
   },
 };
 
