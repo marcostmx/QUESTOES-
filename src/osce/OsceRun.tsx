@@ -14,6 +14,7 @@ import {
 } from './engine';
 import { xpOsce } from '../app/core/career';
 import { osceHistory, useOsceHistory } from './history';
+import { porCompetencia } from './competencias';
 import { COLAS } from './colas';
 import { doSistema, POSTURAS, REGIOES, type Manobra, type Postura, type Regiao } from './maneuvers';
 import { World, webglOk, type Alvo, type Proximidade } from './scene';
@@ -215,7 +216,7 @@ function Run({ e, modo, circuito }: { e: Estacao; modo: Modo; circuito: Circuito
       // prova completa: guarda a tentativa e segue para a troca de estação, sem correção
       const tt = tRef.current;
       const r = corrigir(e, tt, sug);
-      osceHistory.save({ key: attemptKey.current, id: e.id, date: Date.now(), nota: r.nota, pendentes: r.pendentes, modo, circuito: circuito.inicio, falhas: falhas(e, tt, r.itens) });
+      osceHistory.save({ key: attemptKey.current, id: e.id, date: Date.now(), nota: r.nota, pendentes: r.pendentes, modo, circuito: circuito.inicio, falhas: falhas(e, tt, r.itens), comp: porCompetencia(r.itens) });
       const k = PROVA_KEY + circuito.inicio;
       const lista = storage.read<ProvaEntrada[]>(k) ?? [];
       storage.write(k, [...lista.filter(x => x.key !== attemptKey.current), { key: attemptKey.current, id: e.id, t: tt, log: logRef.current, notas: sug }]);
@@ -436,7 +437,7 @@ function Run({ e, modo, circuito }: { e: Estacao; modo: Modo; circuito: Circuito
   const res = useMemo(() => (fase === 'resultado' ? corrigir(e, t, notas) : null), [fase, e, t, notas]);
   useEffect(() => {
     if (!res) return;
-    osceHistory.save({ key: attemptKey.current, id: e.id, date: Date.now(), nota: res.nota, pendentes: res.pendentes, modo, circuito: circuito?.inicio || undefined, falhas: falhas(e, t, res.itens) });
+    osceHistory.save({ key: attemptKey.current, id: e.id, date: Date.now(), nota: res.nota, pendentes: res.pendentes, modo, circuito: circuito?.inicio || undefined, falhas: falhas(e, t, res.itens), comp: porCompetencia(res.itens) });
   }, [res, e.id, modo, circuito]);
 
   const refazer = () => {
@@ -1085,7 +1086,7 @@ function Relatorio({ chave, mapa }: { chave: string; mapa: Map<string, Estacao> 
     const x = nova.find(y => y.key === key)!;
     const e = mapa.get(x.id)!;
     const r = corrigir(e, x.t, x.notas);
-    osceHistory.save({ key, id: e.id, date: Date.now(), nota: r.nota, pendentes: r.pendentes, modo: 'prova', circuito: chave, falhas: falhas(e, x.t, r.itens) });
+    osceHistory.save({ key, id: e.id, date: Date.now(), nota: r.nota, pendentes: r.pendentes, modo: 'prova', circuito: chave, falhas: falhas(e, x.t, r.itens), comp: porCompetencia(r.itens) });
   };
   const linhas = lista.filter(x => mapa.has(x.id)).map(x => {
     const e = mapa.get(x.id)!;
