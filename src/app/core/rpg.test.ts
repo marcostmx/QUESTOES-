@@ -69,3 +69,19 @@ describe('Jornada sincronizada', () => {
     expect('gastos' in e).toBe(false);
   });
 });
+
+import { GUARDA_ROUPA } from './rpg';
+describe('guarda-roupa', () => {
+  it('itens liberados por conquistas', () => {
+    const livres = (e: Parameters<(typeof GUARDA_ROUPA)[number]['libera']>[0]) => GUARDA_ROUPA.filter(i => i.libera(e)).map(i => i.id);
+    const base = { ...vazioRpg() };
+    expect(livres({ e: base, maxMaestria: 1 })).toEqual(['jaleco-branco', 'esteto-preto', 'extra-nenhum']);
+    const comChoque = { ...vazioRpg(), vitorias: [{ materia: 'bases-cirurgicas' as const, nivel: 3, data: 1, acertos: 11, total: 13, tipo: 'chefe' as const }] };
+    expect(livres({ e: comChoque, maxMaestria: 10 })).toEqual(expect.arrayContaining(['jaleco-azul', 'jaleco-verde', 'extra-touca', 'esteto-dourado']));
+  });
+  it('mescla do visual: o mais recente vence', () => {
+    const a = { ...vazioRpg(), visual: { jaleco: 'jaleco-azul', esteto: 'esteto-preto', extra: 'extra-nenhum', data: 5 } };
+    const b = { ...vazioRpg(), visual: { jaleco: 'jaleco-verde', esteto: 'esteto-preto', extra: 'extra-nenhum', data: 9 } };
+    expect(mesclarRpg(a, b).visual?.jaleco).toBe('jaleco-verde');
+  });
+});

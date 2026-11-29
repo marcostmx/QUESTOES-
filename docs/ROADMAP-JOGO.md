@@ -50,7 +50,10 @@ Os itens desta seção vêm antes dos sistemas do jogo abaixo. Configuração de
 - [x] R2 · Jornada sincronizada entre aparelhos no mesmo documento do progresso (users/{uid}/sync/study-v2, campo rpg); estado em listas com data (ganhos, compras, usos, vitórias) que se mesclam sem conflito.
 - [x] R3 · Masmorras por tema (#/ala/:materia → #/masmorra/:materia/:tema; 8 questões, 6 acertos, tema conquistado) e chefe da semana "O Plantão de 36 Horas" (#/chefe/semana; 15 questões de todas as matérias, 4 corações, 200 créditos na primeira vitória da semana).
 - [x] R4 · Efeitos de jogo: chefe treme e o dano flutua (crítico destacado), clarão vermelho e corações tremendo no contra-ataque, sons sintetizados desligáveis, aviso de subida de maestria; respeita movimento reduzido.
-- [ ] R5 · Equipamentos cosméticos do avatar liberados por troféus (jaleco, estetoscópio, crachá).
+- [x] R5 · Guarda-roupa do avatar: jalecos, estetoscópios e acessórios (óculos, touca, coroa) liberados por vitórias, masmorras e maestria; visual sincronizado.
+- [ ] R6 · Escudo de sequência (item que protege a sequência de estudo num dia perdido) e baú semanal de recompensas pela sequência.
+- [ ] R7 · Ranking semanal opcional entre colegas (XP da semana, apelido escolhido pelo aluno, sem e-mail), com ligas.
+- [ ] R8 · Chefes de OSCE: batalha com estações (nota da estação vira dano) e com casos clínicos vivos.
 
 ### M. Matérias do 4º período
 - [ ] M1 · Cobertura: mapear os temas de cada matéria × questões existentes e completar lacunas (mínimo de 150 por matéria; SOP3 e GIS2 estão baixas).
@@ -174,6 +177,7 @@ Legenda: `[ ]` a fazer · `[~]` em andamento · `[x]` pronto.
 - 2026-11-28 · 3B: interpretação de exames do abdome (laboratório e radiografia).
 - 2026-11-28 · 3C: procedimentos de sondagem nasogástrica e paracentese.
 - 2026-11-28 · Jogo 3D: os casos vivos passam a acontecer numa sala de emergência 3D interativa.
+- 2026-11-29 · Guarda-roupa do avatar com itens liberados por conquistas.
 - 2026-11-29 · Efeitos de batalha, sons e aviso de maestria.
 - 2026-11-29 · Masmorras por tema e chefe da semana.
 - 2026-11-29 · Jornada sincronizada entre aparelhos.

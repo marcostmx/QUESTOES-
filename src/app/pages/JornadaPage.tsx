@@ -1,7 +1,7 @@
 /* Jornada do Residente: ficha, missões do dia, atributos (maestria), mapa dos chefes, loja e troféus. */
 import { useEffect, useMemo } from 'react';
 import { CalendarClock, Coffee, Coins, Crown, DoorOpen, Gift, Lightbulb, Lock, Shield, Star, Swords, Trophy } from 'lucide-react';
-import { CHEFE_SEMANA, CHEFES, creditos, inventario, NIVEL_SEMANA, semanaVencida, temasConquistados, LOJA, maestria, melhorNivel, missoesDoDia, nivelLiberado, NIVEIS, progressoMissao, rpg, useRpg, type Item } from '../core/rpg';
+import { CHEFE_SEMANA, CHEFES, creditos, GUARDA_ROUPA, inventario, VISUAL_PADRAO, type Slot, NIVEL_SEMANA, semanaVencida, temasConquistados, LOJA, maestria, melhorNivel, missoesDoDia, nivelLiberado, NIVEIS, progressoMissao, rpg, useRpg, type Item } from '../core/rpg';
 import { useBank } from '../core/bank';
 import { today, useStudy } from '../core/store';
 import { useSync } from '../core/sync';
@@ -45,7 +45,7 @@ export default function JornadaPage() {
 
       {/* ficha */}
       <Card className="mb-6 flex flex-col gap-5 p-5 sm:flex-row sm:items-center">
-        <Avatar indice={indice} size={96} />
+        <Avatar indice={indice} size={96} visual={r.visual} />
         <div className="min-w-0 flex-1">
           <p className="text-[12px] font-semibold tracking-wide text-accent uppercase">{atual.nome}</p>
           <p className="font-display text-[26px] font-semibold">{user?.name?.split(' ')[0] ?? 'Residente'}</p>
@@ -157,6 +157,34 @@ export default function JornadaPage() {
             </Card>
           ))}
         </div>
+      </Section>
+
+      {/* guarda-roupa */}
+      <Section title="Guarda-roupa">
+        <Card className="mb-6 p-4">
+          {(['jaleco', 'esteto', 'extra'] as Slot[]).map(slot => {
+            const vestido = (r.visual ?? VISUAL_PADRAO)[slot];
+            const maxMaestria = Math.max(1, ...materias.map(mt => maestria(bank.bySubject[mt.id], data.questions).nivel));
+            return (
+              <div key={slot} className="mb-3 last:mb-0">
+                <p className="mb-1.5 text-[12px] font-semibold text-ink-3 uppercase">{slot === 'jaleco' ? 'Jaleco' : slot === 'esteto' ? 'Estetoscópio' : 'Acessório'}</p>
+                <div className="flex flex-wrap gap-1.5">
+                  {GUARDA_ROUPA.filter(i => i.slot === slot).map(i => {
+                    const livre = i.libera({ e: r, maxMaestria });
+                    const ativo = vestido === i.id;
+                    return (
+                      <button key={i.id} type="button" disabled={!livre} onClick={() => rpg.vestir(slot, i.id)} title={livre ? i.nome : `Bloqueado: ${i.como}`}
+                        className={cx('flex items-center gap-2 rounded-xl border px-3 py-2 text-left text-[12.5px] transition', ativo ? 'border-accent bg-accent-soft font-semibold text-accent' : livre ? 'border-line hover:border-line-strong' : 'border-dashed border-line text-ink-3')}>
+                        {livre ? <span className="size-4 shrink-0 rounded-full border border-line-strong" style={{ background: i.cor }} /> : <Lock className="size-3.5 shrink-0" />}
+                        <span><span className="block">{i.nome}</span>{!livre && <span className="block text-[11px]">{i.como}</span>}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
+        </Card>
       </Section>
 
       {/* troféus */}
