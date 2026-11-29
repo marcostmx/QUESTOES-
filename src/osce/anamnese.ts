@@ -46,6 +46,7 @@ export const BANCO: PerguntaBanco[] = [
   { id: 's-apetite', cat: 'Sintomas associados', texto: 'Como está o apetite?', padrao: 'Normal.' },
   { id: 's-gineco', cat: 'Sintomas associados', texto: 'Data da última menstruação? Corrimento ou sangramento?', padrao: 'Não se aplica.' },
   { id: 's-neuro', cat: 'Sintomas associados', texto: 'Fraqueza, formigamento, dificuldade para falar ou alteração na visão?', padrao: 'Não.' },
+  { id: 's-sela', cat: 'Sintomas associados', texto: 'Sente dormência entre as pernas, na região onde se senta?', padrao: 'Não.' },
   { id: 's-meningeo', cat: 'Sintomas associados', texto: 'O pescoço está duro? A luz incomoda?', padrao: 'Não.' },
   { id: 's-tosse', cat: 'Sintomas associados', texto: 'Tosse ou catarro?', padrao: 'Não.' },
   { id: 's-dorso', cat: 'Sintomas associados', texto: 'A dor passa para as costas, como se rasgasse?', padrao: 'Não.' },
@@ -188,6 +189,7 @@ const FALAS: Record<string, RegExp> = {
   's-apetite': /\b(apetite|fome|conseguiu comer)/,
   's-gineco': /\b(menstrua|corrimento|sangramento vaginal|gravid)/,
   's-neuro': /\b(fraqueza|formigamento|dormencia|dificuldade (para|de) falar|visao|enxerg)/,
+  's-sela': /\b(sela|entre as pernas|regiao (do |da )?(bumbum|virilha|perineo)|perineo|dormencia (na |no )?(bumbum|virilha|nadega))/,
   's-meningeo': /\b(pescoco (esta )?(duro|rigido)|rigidez|luz incomoda|claridade)/,
   's-tosse': /\b(tosse|catarro|escarro)/,
   's-dorso': /\b(costas|rasga|rasgando)/,
@@ -218,5 +220,6 @@ export function perguntasDaFala(texto: string, jaFeitas: string[] = []): string[
   if (ids.has('h-melhora') && ids.has('a-meds') && /para (a )?(dor|isso)/.test(n)) achou.splice(achou.findIndex(a => a.id === 'a-meds'), 1);
   if (ids.has('h-sinc-circ') && ids.has('h-modo')) achou.splice(achou.findIndex(a => a.id === 'h-modo'), 1);
   if (ids.has('s-sincope') && achou.some(a => a.id.startsWith('h-sinc'))) achou.splice(achou.findIndex(a => a.id === 's-sincope'), 1);
+  if (ids.has('s-sela') && ids.has('s-neuro') && !/fraqueza|formig|falar|visao|enxerg/.test(n)) achou.splice(achou.findIndex(a => a.id === 's-neuro'), 1);
   return achou.sort((a, b) => a.i - b.i).map(a => a.id).filter(id => !jaFeitas.includes(id)).slice(0, 3);
 }

@@ -1323,5 +1323,499 @@
    "explicacao": "Síncope com sinais de alto risco (esforço, ausência de pródromo, dor torácica, cardiopatia ou sopro, idade avançada) exige ECG, monitorização e ecocardiograma antes de qualquer alta."
   },
   "pontoChave": "Na síncope, a anamnese separa reflexa, ortostática e cardíaca. Sinais de alto risco: desmaio durante esforço ou deitado, sem pródromo, com palpitação ou dor torácica, cardiopatia conhecida e história familiar de morte súbita. Confusão prolongada, mordedura lateral de língua e abalos prolongados sugerem crise epiléptica."
+ },
+ {
+  "id": "ANAM-FE",
+  "titulo": "Febre",
+  "sistema": "urinario",
+  "minutos": 7,
+  "porta": "Pronto-socorro. Luana, 28 anos, procura atendimento por febre. Faça a anamnese dirigida em até 7 minutos. Ao final, informe a hipótese principal, os diferenciais e a conduta inicial.",
+  "paciente": {
+   "nome": "Luana",
+   "idade": 28,
+   "sexo": "F"
+  },
+  "respostas": {
+   "c-nome": "Luana, 28 anos.",
+   "c-aberta": "Estou com febre alta desde anteontem e uma dor nas costas do lado direito. Estou me sentindo muito mal.",
+   "c-ideias": "Acho que é infecção de urina, já tive outras vezes, mas nunca com febre assim.",
+   "h-inicio": "A febre começou há dois dias. Antes, há uns quatro dias, comecei com ardor para urinar.",
+   "h-modo": "Primeiro foi o ardor para urinar, depois veio a febre e a dor nas costas.",
+   "h-local": "Aqui atrás, do lado direito, embaixo das costelas. (Aponta o flanco e a região lombar direita.)",
+   "h-irradia": "Às vezes vai um pouco para a barriga, do lado direito.",
+   "h-carater": "É uma dor contínua, pesada.",
+   "h-intensidade": "Uns 7.",
+   "h-piora": "Piora quando bato ou aperto ali.",
+   "h-melhora": "Tomei dipirona, a febre baixa um pouco e volta.",
+   "h-evolucao": "Está piorando.",
+   "h-previos": "Tive cistite umas três vezes no último ano, tratei com remédio de farmácia.",
+   "s-febre": "Medi 39,2 °C, com calafrios, tremendo.",
+   "s-urina": "Ardor para urinar, vou ao banheiro toda hora e sai pouquinho. A urina está com cheiro forte.",
+   "s-nausea": "Enjoo e vomitei uma vez hoje, mas consigo tomar água.",
+   "s-gineco": "A última menstruação foi há duas semanas, normal. Não tenho corrimento.",
+   "a-sexual": "Tenho namorado. Uso anticoncepcional direitinho.",
+   "s-sincope": "Fiquei um pouco tonta quando levantei, mas não desmaiei.",
+   "s-intestino": "Normal.",
+   "s-tosse": "Não tenho tosse.",
+   "s-dorso": "Dói nas costas do lado direito, mas não é como rasgar.",
+   "a-doencas": "Sou saudável. Não tenho diabetes nem pedra no rim.",
+   "a-meds": "Só o anticoncepcional e a dipirona.",
+   "a-alergias": "Sou alérgica a sulfa: tive manchas no corpo.",
+   "a-cirurgias": "Nunca operei.",
+   "a-tabaco": "Não fumo.",
+   "a-alcool": "Pouco.",
+   "a-trabalho": "Sou vendedora e moro sozinha."
+  },
+  "itens": [
+   {
+    "texto": "Apresentou-se antes de começar a entrevista",
+    "bloco": "comunicacao",
+    "qualquer": [
+     "c-apresentar"
+    ],
+    "pts": 1,
+    "antesDe": "c-aberta"
+   },
+   {
+    "texto": "Começou com pergunta aberta, antes das perguntas fechadas",
+    "bloco": "comunicacao",
+    "qualquer": [
+     "c-aberta"
+    ],
+    "pts": 1,
+    "antesDe": "h-inicio"
+   },
+   {
+    "texto": "Acolheu a preocupação do paciente (empatia)",
+    "bloco": "comunicacao",
+    "qualquer": [
+     "c-empatia"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Explorou ideias e preocupações do paciente",
+    "bloco": "comunicacao",
+    "qualquer": [
+     "c-ideias"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Resumiu a história e confirmou com o paciente",
+    "bloco": "comunicacao",
+    "qualquer": [
+     "c-resumo"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Explicou os próximos passos",
+    "bloco": "comunicacao",
+    "qualquer": [
+     "c-proximos"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Início e sequência dos sintomas",
+    "bloco": "historia",
+    "qualquer": [
+     "h-inicio",
+     "h-modo"
+    ],
+    "pts": 1
+   },
+   {
+    "texto": "Localização da dor",
+    "bloco": "historia",
+    "qualquer": [
+     "h-local"
+    ],
+    "pts": 1
+   },
+   {
+    "texto": "Caráter, intensidade ou irradiação da dor",
+    "bloco": "historia",
+    "qualquer": [
+     "h-carater",
+     "h-intensidade",
+     "h-irradia"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Febre e calafrios",
+    "bloco": "historia",
+    "qualquer": [
+     "s-febre"
+    ],
+    "pts": 1
+   },
+   {
+    "texto": "Episódios prévios de infecção urinária",
+    "bloco": "historia",
+    "qualquer": [
+     "h-previos"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Sintomas urinários (disúria, polaciúria)",
+    "bloco": "alarme",
+    "qualquer": [
+     "s-urina"
+    ],
+    "pts": 1.5
+   },
+   {
+    "texto": "Data da última menstruação e corrimento (afastar gestação e DIP)",
+    "bloco": "alarme",
+    "qualquer": [
+     "s-gineco"
+    ],
+    "pts": 1
+   },
+   {
+    "texto": "Vida sexual e contracepção",
+    "bloco": "alarme",
+    "qualquer": [
+     "a-sexual"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Vômitos (tolera medicação oral?)",
+    "bloco": "alarme",
+    "qualquer": [
+     "s-nausea"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Tontura ou mal-estar sugerindo sepse",
+    "bloco": "alarme",
+    "qualquer": [
+     "s-sincope"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Doenças prévias (diabetes, litíase)",
+    "bloco": "antecedentes",
+    "qualquer": [
+     "a-doencas"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Medicações em uso",
+    "bloco": "antecedentes",
+    "qualquer": [
+     "a-meds"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Alergias (antes de prescrever antibiótico)",
+    "bloco": "antecedentes",
+    "qualquer": [
+     "a-alergias"
+    ],
+    "pts": 1
+   }
+  ],
+  "hipotese": {
+   "pergunta": "Qual a hipótese principal?",
+   "opcoes": [
+    "Pielonefrite aguda",
+    "Cistite simples",
+    "Apendicite aguda",
+    "Gripe (influenza)",
+    "Cólica renal sem infecção"
+   ],
+   "certas": [
+    0
+   ],
+   "explicacao": "Febre alta com calafrios e dor lombar unilateral, precedidas de disúria e polaciúria: infecção urinária alta (pielonefrite aguda). Cistite não dá febre alta nem dor lombar."
+  },
+  "diferenciais": {
+   "pergunta": "Quais diferenciais precisam ser considerados? (marque todos)",
+   "opcoes": [
+    "Pielonefrite obstrutiva por cálculo",
+    "Doença inflamatória pélvica",
+    "Apendicite aguda",
+    "Gestação ectópica",
+    "Enxaqueca",
+    "Infarto agudo do miocárdio"
+   ],
+   "certas": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "explicacao": "Na mulher em idade fértil com febre e dor lombar ou abdominal: pielonefrite obstrutiva (cálculo, que exige desobstrução), doença inflamatória pélvica, apendicite (sobretudo retrocecal) e gestação ectópica."
+  },
+  "conduta": {
+   "pergunta": "Qual a conduta inicial?",
+   "opcoes": [
+    "EAS e urocultura antes do antibiótico, beta-hCG, antibiótico eficaz para pielonefrite conforme a resistência local e as alergias, analgesia e antitérmico; ultrassom se não melhorar em 48–72 h ou suspeita de obstrução",
+    "Nitrofurantoína por 5 dias",
+    "Somente sintomáticos e alta",
+    "TC de abdome antes de qualquer exame de urina"
+   ],
+   "certas": [
+    0
+   ],
+   "explicacao": "A urocultura deve ser colhida antes do antibiótico. Nitrofurantoína não atinge concentração adequada no rim e não serve para pielonefrite. Alergia a sulfa contraindica sulfametoxazol-trimetoprima. Vômitos persistentes, sinais de sepse ou gestação indicam internação."
+  },
+  "pontoChave": "Na febre, procure o foco. Sintomas urinários seguidos de febre e dor lombar = pielonefrite. Pergunte sempre alergias antes do antibiótico e, na mulher em idade fértil, data da última menstruação e corrimento."
+ },
+ {
+  "id": "ANAM-LO",
+  "titulo": "Lombalgia",
+  "sistema": "neurologico",
+  "minutos": 7,
+  "porta": "Pronto-socorro. José, 45 anos, procura atendimento por dor nas costas. Faça a anamnese dirigida em até 7 minutos. Ao final, informe a hipótese principal, os diferenciais e a conduta inicial.",
+  "paciente": {
+   "nome": "José",
+   "idade": 45,
+   "sexo": "M"
+  },
+  "respostas": {
+   "c-nome": "José Carlos, 45 anos.",
+   "c-aberta": "Doutor(a), estou com uma dor nas costas que desce para as pernas, e desde ontem não consigo urinar direito.",
+   "c-ideias": "Achei que era só mau jeito, mas agora estou com medo de ficar sem andar.",
+   "h-inicio": "A dor começou há cinco dias. A dificuldade para urinar começou ontem.",
+   "h-modo": "Comecei a sentir depois de carregar sacos de cimento no trabalho.",
+   "h-local": "No fim das costas, no meio. (Aponta a região lombar baixa.)",
+   "h-irradia": "Desce pelas duas pernas, por trás, até os pés.",
+   "h-carater": "É como um choque que desce pelas pernas.",
+   "h-intensidade": "Uns 8.",
+   "h-piora": "Piora quando tusso ou faço força.",
+   "h-melhora": "Tomei anti-inflamatório e não adiantou.",
+   "h-evolucao": "Está piorando; agora as pernas estão fracas.",
+   "h-previos": "Já tive dor nas costas outras vezes, mas nunca descendo para as pernas.",
+   "s-neuro": "As pernas estão fracas, tropeço para andar, e os pés estão formigando.",
+   "s-sela": "Sim, estou dormente entre as pernas e no bumbum, como se estivesse anestesiado.",
+   "s-urina": "Desde ontem não consigo urinar direito: a bexiga parece cheia e sai pouco.",
+   "s-intestino": "Hoje sujei a roupa sem perceber.",
+   "s-febre": "Não tive febre.",
+   "s-peso": "Não perdi peso.",
+   "s-dorso": "A dor é no meio das costas, não é rasgando.",
+   "a-doencas": "Tenho pressão alta. Nunca tive câncer.",
+   "a-meds": "Losartana e o anti-inflamatório desses dias.",
+   "a-alergias": "Não tenho alergia.",
+   "a-drogas": "Nunca usei droga, nem injetável.",
+   "a-tabaco": "Fumo dez cigarros por dia.",
+   "a-alcool": "Cerveja no fim de semana.",
+   "a-trabalho": "Sou pedreiro e moro com minha esposa.",
+   "a-cirurgias": "Nunca operei."
+  },
+  "itens": [
+   {
+    "texto": "Apresentou-se antes de começar a entrevista",
+    "bloco": "comunicacao",
+    "qualquer": [
+     "c-apresentar"
+    ],
+    "pts": 1,
+    "antesDe": "c-aberta"
+   },
+   {
+    "texto": "Começou com pergunta aberta, antes das perguntas fechadas",
+    "bloco": "comunicacao",
+    "qualquer": [
+     "c-aberta"
+    ],
+    "pts": 1,
+    "antesDe": "h-inicio"
+   },
+   {
+    "texto": "Acolheu a preocupação do paciente (empatia)",
+    "bloco": "comunicacao",
+    "qualquer": [
+     "c-empatia"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Explorou ideias e preocupações do paciente",
+    "bloco": "comunicacao",
+    "qualquer": [
+     "c-ideias"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Resumiu a história e confirmou com o paciente",
+    "bloco": "comunicacao",
+    "qualquer": [
+     "c-resumo"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Explicou os próximos passos",
+    "bloco": "comunicacao",
+    "qualquer": [
+     "c-proximos"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Início e fator desencadeante (esforço, trauma)",
+    "bloco": "historia",
+    "qualquer": [
+     "h-inicio",
+     "h-modo"
+    ],
+    "pts": 1
+   },
+   {
+    "texto": "Irradiação (ciática uni ou bilateral)",
+    "bloco": "historia",
+    "qualquer": [
+     "h-irradia"
+    ],
+    "pts": 1
+   },
+   {
+    "texto": "Caráter da dor",
+    "bloco": "historia",
+    "qualquer": [
+     "h-carater"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Fatores de piora",
+    "bloco": "historia",
+    "qualquer": [
+     "h-piora"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Fraqueza ou formigamento nas pernas",
+    "bloco": "alarme",
+    "qualquer": [
+     "s-neuro"
+    ],
+    "pts": 1.5
+   },
+   {
+    "texto": "Anestesia em sela",
+    "bloco": "alarme",
+    "qualquer": [
+     "s-sela"
+    ],
+    "pts": 1.5
+   },
+   {
+    "texto": "Retenção ou incontinência urinária",
+    "bloco": "alarme",
+    "qualquer": [
+     "s-urina"
+    ],
+    "pts": 1.5
+   },
+   {
+    "texto": "Incontinência fecal",
+    "bloco": "alarme",
+    "qualquer": [
+     "s-intestino"
+    ],
+    "pts": 1
+   },
+   {
+    "texto": "Febre (afastar infecção)",
+    "bloco": "alarme",
+    "qualquer": [
+     "s-febre"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Perda de peso (afastar neoplasia)",
+    "bloco": "alarme",
+    "qualquer": [
+     "s-peso"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Câncer e doenças prévias",
+    "bloco": "antecedentes",
+    "qualquer": [
+     "a-doencas"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Uso de drogas injetáveis",
+    "bloco": "antecedentes",
+    "qualquer": [
+     "a-drogas"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Medicações e alergias",
+    "bloco": "antecedentes",
+    "qualquer": [
+     "a-meds",
+     "a-alergias"
+    ],
+    "pts": 0.5
+   }
+  ],
+  "hipotese": {
+   "pergunta": "Qual a hipótese principal?",
+   "opcoes": [
+    "Síndrome da cauda equina",
+    "Lombalgia mecânica inespecífica",
+    "Hérnia de disco com radiculopatia simples",
+    "Pielonefrite aguda",
+    "Distensão muscular lombar"
+   ],
+   "certas": [
+    0
+   ],
+   "explicacao": "Lombalgia com ciática bilateral, fraqueza nas pernas, anestesia em sela, retenção urinária e incontinência fecal: síndrome da cauda equina, provavelmente por hérnia discal central volumosa. É emergência."
+  },
+  "diferenciais": {
+   "pergunta": "Quais causas graves de lombalgia precisam ser lembradas? (marque todos)",
+   "opcoes": [
+    "Abscesso epidural ou espondilodiscite",
+    "Metástase vertebral",
+    "Fratura vertebral",
+    "Aneurisma de aorta abdominal",
+    "Enxaqueca",
+    "Apendicite aguda"
+   ],
+   "certas": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "explicacao": "Bandeiras vermelhas da lombalgia: déficit neurológico, anestesia em sela e alteração esfincteriana (cauda equina), febre ou uso de drogas injetáveis (infecção), câncer ou perda de peso (metástase), trauma ou osteoporose (fratura) e dor pulsátil em idoso (aneurisma)."
+  },
+  "conduta": {
+   "pergunta": "Qual a conduta inicial?",
+   "opcoes": [
+    "Ressonância magnética da coluna lombossacra com urgência e avaliação neurocirúrgica para descompressão",
+    "Anti-inflamatório, repouso e retorno em 2 semanas",
+    "Fisioterapia ambulatorial",
+    "Radiografia de coluna e alta"
+   ],
+   "certas": [
+    0
+   ],
+   "explicacao": "Suspeita de cauda equina pede ressonância magnética de urgência e descompressão cirúrgica precoce; a demora piora o prognóstico de bexiga, intestino e marcha. Sondagem vesical para a retenção."
+  },
+  "pontoChave": "Em toda lombalgia, pergunte as bandeiras vermelhas: fraqueza nas pernas, anestesia em sela, retenção ou incontinência urinária e fecal, febre, uso de drogas injetáveis, câncer, perda de peso e trauma. Sem elas, a maioria é mecânica e melhora em semanas."
  }
 ]
