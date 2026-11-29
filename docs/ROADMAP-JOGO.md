@@ -130,7 +130,7 @@ Legenda: `[ ]` a fazer · `[~]` em andamento · `[x]` pronto.
 - [~] Novos cenários 3D (sala de emergência, enfermaria) e o caso vivo dentro da sala 3D.
   - Feito: sala de emergência 3D (`src/casos/Emergencia3D.ts`) para todos os casos vivos: paciente reage aos vitais (respiração, cianose, palidez, parada), monitor com o ritmo real, bipes e alarmes, estações clicáveis (paciente, monitor, exames, medicações, carrinho de parada, telefone) com marcadores e barra de estações, compressões na RCP e clarão/tranco no choque. Modo 2D continua disponível. Refeito: personagens humanos (tronco contínuo, articulações, rosto com olhos, sobrancelhas, nariz, orelhas e boca) no OSCE e na emergência; enfermeira que caminha até a estação em que o estudante age, contorna a maca e assume as compressões na parada; oclusão de ambiente (desktop); enquadramento próprio no celular. Falta: enfermaria, animações de procedimentos (acesso, IOT) e plantão dentro do 3D.
 - [ ] Personagens, narrativa, som ambiente.
-- [ ] Ranking, modos desafio, qualidade gráfica ajustável, acessibilidade.
+- [~] Ranking, modos desafio, qualidade gráfica ajustável, acessibilidade. Feito: qualidade gráfica automática (alta/média/leve) com ajuste em tempo real e escolha manual no Simulador OSCE.
 
 ## Histórico
 
@@ -166,6 +166,7 @@ Legenda: `[ ]` a fazer · `[~]` em andamento · `[x]` pronto.
 - 2026-11-28 · 3B: interpretação de exames do abdome (laboratório e radiografia).
 - 2026-11-28 · 3C: procedimentos de sondagem nasogástrica e paracentese.
 - 2026-11-28 · Jogo 3D: os casos vivos passam a acontecer numa sala de emergência 3D interativa.
+- 2026-11-29 · App mais leve: compressão gzip no servidor (banco PR2 de 2,7 MB para 0,7 MB), Firebase só para quem tem conta, gráfico de estatísticas sem biblioteca (−365 KB), pacote principal 87 KB comprimido, download das outras provas só em ociosidade e fora do modo economia, qualidade gráfica automática no 3D.
 - 2026-11-29 · Abdome agudo: 4 estações novas (apendicite, colecistite, obstrução, pancreatite); total de 234 estações.
 - 2026-11-29 · Estações de anamnese dirigida: dor torácica, dor abdominal e cefaleia.
 - 2026-11-28 · Relatório do OSCE por competência, com média anônima dos alunos.

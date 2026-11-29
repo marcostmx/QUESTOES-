@@ -15,6 +15,7 @@ import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { construirSala, LUMINARIAS, SALA } from '../osce/salaOsce';
 import { boneco, type Boneco } from '../osce/scene';
 import { audioCtx } from '../osce/sfx';
+import { abaixo, config, Medidor, nivelInicial, type Nivel } from '../osce/qualidade';
 import { amostra } from './ecg';
 import type { Grupo, Vitais } from './motor';
 
@@ -114,6 +115,9 @@ export class Emergencia3D {
   private enfFase = 0;
   private enfAndando = 0;
   private composer: EffectComposer | null = null;
+  private nivel: Nivel = nivelInicial();
+  private medidor = new Medidor();
+  private semComposer = !config(this.nivel).posProcesso;
   private pele: THREE.MeshStandardMaterial[] = [];
   private corPele: THREE.Color;
   private monitorTela = telaCanvas(512, 320);
@@ -145,9 +149,10 @@ export class Emergencia3D {
   private disposed = false;
 
   constructor(private canvas: HTMLCanvasElement, private o: Opts) {
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    const q = config(this.nivel);
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: q.antialias, powerPreference: 'high-performance' });
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    this.renderer.setPixelRatio(q.pixelRatio);
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -169,7 +174,7 @@ export class Emergencia3D {
     const luz = new THREE.DirectionalLight(0xfff4e6, 1.1);
     luz.position.set(0.8, 7, 1.4);
     luz.castShadow = true;
-    luz.shadow.mapSize.set(2048, 2048);
+    luz.shadow.mapSize.set(q.sombra, q.sombra);
     Object.assign(luz.shadow.camera, { left: -5.2, right: 5.2, top: 5.2, bottom: -5.2, near: 2, far: 10 });
     luz.shadow.bias = -0.0004;
     luz.shadow.normalBias = 0.02;
@@ -598,6 +603,7 @@ export class Emergencia3D {
     this.raf = requestAnimationFrame(this.loop);
     if (document.hidden) return;
     const dt = Math.min(0.1, this.clock.getDelta());
+    this.ajustarQualidade(dt);
     const t = this.clock.elapsedTime;
     const v = this.v;
 
@@ -729,10 +735,25 @@ export class Emergencia3D {
   };
 
   /** oclusão de ambiente (GTAO): assenta móveis, maca e pessoas no piso. Só em WebGL 2. */
+
+  /** baixa a qualidade em tempo real quando o aparelho não acompanha */
+  private ajustarQualidade(dt: number) {
+    if (!this.medidor.quadro(dt)) return;
+    const n = abaixo(this.nivel);
+    if (!n) return;
+    this.nivel = n;
+    const c = config(n);
+    this.renderer.setPixelRatio(c.pixelRatio);
+    if (!c.posProcesso && this.composer) {
+      this.composer.dispose();
+      this.composer = null;
+    }
+    this.semComposer = !c.posProcesso;
+    this.resize();
+  }
+
   private montaComposer(w: number, h: number) {
-    if (!this.renderer.capabilities.isWebGL2) return;
-    // em telas de toque (celular/tablet) dispensa o pós-processamento: poupa bateria e mantém 60 fps
-    if (matchMedia('(pointer: coarse)').matches) return;
+    if (this.semComposer || !this.renderer.capabilities.isWebGL2) return;
     try {
       const rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: 4 });
       const c = new EffectComposer(this.renderer, rt);
