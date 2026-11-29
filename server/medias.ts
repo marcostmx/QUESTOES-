@@ -7,7 +7,7 @@
 import express, { type Request, type Response } from 'express';
 import { admin, usuario } from './assinatura';
 
-export const COMPS = ['exame', 'comunicacao', 'raciocinio', 'tecnica'] as const;
+export const COMPS = ['exame', 'anamnese', 'comunicacao', 'raciocinio', 'tecnica'] as const;
 export const MIN_N = 20;
 const SISTEMAS = /^[a-z-]{3,20}$/;
 const LIMITE_DIA = 80;
