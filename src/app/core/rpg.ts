@@ -25,6 +25,18 @@ export const CHEFES: Record<SubjectId, Chefe> = {
 };
 
 export interface NivelChefe { questoes: number; acertosParaVencer: number; coracoes: number; creditos: number; xp: number }
+/** masmorra de um tema (8 questões) e chefe da semana (15 questões de todas as matérias) */
+export const NIVEL_MASMORRA: NivelChefe = { questoes: 8, acertosParaVencer: 6, coracoes: 3, creditos: 25, xp: 60 };
+export const NIVEL_SEMANA: NivelChefe = { questoes: 15, acertosParaVencer: 10, coracoes: 4, creditos: 200, xp: 220 };
+export const CHEFE_SEMANA: Chefe = { nome: 'O Plantão de 36 Horas', titulo: 'Chefe da semana: todas as alas', fala: 'Sem dormir, sem comer, sem fim. Vamos ver quanto você aguenta.', derrota: 'Plantão passado. Pode ir descansar, residente.' };
+/** chave da semana (segunda-feira da semana, AAAA-MM-DD) */
+export function semanaDe(t: number) {
+  const d = new Date(t);
+  d.setHours(12, 0, 0, 0);
+  d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+  return d.toISOString().slice(0, 10);
+}
+
 export const NIVEIS: NivelChefe[] = [
   { questoes: 10, acertosParaVencer: 6, coracoes: 3, creditos: 40, xp: 60 },
   { questoes: 12, acertosParaVencer: 8, coracoes: 3, creditos: 80, xp: 120 },
@@ -116,7 +128,7 @@ export const LOJA: Record<Item, { nome: string; desc: string; preco: number }> =
   dica: { nome: 'Dica do preceptor', desc: 'Elimina duas alternativas erradas da questão.', preco: 30 },
   cafe: { nome: 'Café da madrugada', desc: 'Recupera um coração durante a batalha.', preco: 40 },
 };
-export interface Vitoria { materia: SubjectId; nivel: number; data: number; acertos: number; total: number }
+export interface Vitoria { materia: SubjectId | 'todas'; nivel: number; data: number; acertos: number; total: number; tipo?: 'chefe' | 'masmorra' | 'semana'; tema?: string }
 /** listas com data: mesclam entre aparelhos sem conflito (união por chave) */
 export interface RpgEstado {
   ganhos: { motivo: string; v: number; data: number }[];
@@ -161,8 +173,11 @@ export const inventario = (e: RpgEstado): Record<Item, number> => {
   const conta = (it: Item) => INICIAL[it] + e.compras.filter(c => c.item === it).length - e.usos.filter(u => u.item === it).length;
   return { dica: conta('dica'), cafe: conta('cafe') };
 };
-export const nivelLiberado = (e: RpgEstado, materia: SubjectId, nivel: number) => nivel === 1 || e.vitorias.some(v => v.materia === materia && v.nivel === nivel - 1);
-export const melhorNivel = (e: RpgEstado, materia: SubjectId) => Math.max(0, ...e.vitorias.filter(v => v.materia === materia).map(v => v.nivel));
+const ehChefe = (v: Vitoria) => (v.tipo ?? 'chefe') === 'chefe';
+export const nivelLiberado = (e: RpgEstado, materia: SubjectId, nivel: number) => nivel === 1 || e.vitorias.some(v => ehChefe(v) && v.materia === materia && v.nivel === nivel - 1);
+export const melhorNivel = (e: RpgEstado, materia: SubjectId) => Math.max(0, ...e.vitorias.filter(v => ehChefe(v) && v.materia === materia).map(v => v.nivel));
+export const temasConquistados = (e: RpgEstado, materia: SubjectId) => new Set(e.vitorias.filter(v => v.tipo === 'masmorra' && v.materia === materia && v.tema).map(v => v.tema!));
+export const semanaVencida = (e: RpgEstado, agora = Date.now()) => e.vitorias.some(v => v.tipo === 'semana' && semanaDe(v.data) === semanaDe(agora));
 
 let est: RpgEstado = normalizarRpg(storage.read<RpgEstado>(KEY));
 const ouvintes = new Set<() => void>();
@@ -212,7 +227,8 @@ export const rpg = {
   },
   vencer(v: Vitoria, n: NivelChefe, primeira: boolean) {
     const bonus = primeira ? n.creditos : Math.round(n.creditos / 4);
-    salvar({ ...est, vitorias: [...est.vitorias, v].slice(-400), ganhos: [...est.ganhos, { motivo: `Vitória: ${CHEFES[v.materia].nome} (nível ${v.nivel})`, v: bonus, data: Date.now() }] });
+    const motivo = v.tipo === 'masmorra' ? `Masmorra: ${v.tema}` : v.tipo === 'semana' ? `Chefe da semana: ${CHEFE_SEMANA.nome}` : `Vitória: ${CHEFES[v.materia as SubjectId].nome} (nível ${v.nivel})`;
+    salvar({ ...est, vitorias: [...est.vitorias, v].slice(-400), ganhos: [...est.ganhos, { motivo, v: bonus, data: Date.now() }] });
     return bonus;
   },
 };

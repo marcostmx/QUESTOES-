@@ -24,6 +24,7 @@ const FlashcardsPage = lazy(() => import('./pages/FlashcardsPage'));
 const DuplaPage = lazy(() => import('./pages/DuplaPage'));
 const JornadaPage = lazy(() => import('./pages/JornadaPage'));
 const BatalhaPage = lazy(() => import('./pages/BatalhaPage'));
+const AlaPage = lazy(() => import('./pages/AlaPage'));
 const AnamneseRun = lazy(() => import('../osce/AnamneseRun'));
 const PracticePage = lazy(() => import('./pages/PracticePage'));
 const SessionPage = lazy(() => import('./pages/SessionPage'));
@@ -334,6 +335,7 @@ function page(parts: string[]): ReactNode {
     case 'flashcards': return <FlashcardsPage />;
     case 'dupla': return <DuplaPage codigo={arg} />;
     case 'jornada': return <JornadaPage />;
+    case 'ala': return <AlaPage materia={arg as SubjectId} />;
     case 'termos': return <LegalPage tipo="termos" />;
     case 'privacidade': return <LegalPage tipo="privacidade" />;
     case 'osce': return <OscePage />;
@@ -419,7 +421,14 @@ export default function App() {
   if (route.parts[0] === 'chefe' && route.parts[1]) {
     return (
       <Suspense fallback={<Loading label="O chefe está chegando…" />}>
-        <BatalhaPage key={route.path} materia={route.parts[1] as SubjectId} nivel={Math.min(3, Math.max(1, Number(route.parts[2] ?? 1)))} />
+        <BatalhaPage key={route.path} modo={route.parts[1] === 'semana' ? { tipo: 'semana' } : { tipo: 'chefe', materia: route.parts[1] as SubjectId, nivel: Math.min(3, Math.max(1, Number(route.parts[2] ?? 1))) }} />
+      </Suspense>
+    );
+  }
+  if (route.parts[0] === 'masmorra' && route.parts[1] && route.parts[2]) {
+    return (
+      <Suspense fallback={<Loading label="Abrindo a masmorra…" />}>
+        <BatalhaPage key={route.path} modo={{ tipo: 'masmorra', materia: route.parts[1] as SubjectId, tema: route.parts.slice(2).join('/') }} />
       </Suspense>
     );
   }

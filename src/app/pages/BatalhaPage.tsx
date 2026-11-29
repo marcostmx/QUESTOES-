@@ -5,7 +5,7 @@ import type { Question, SubjectId } from '../../data/schema';
 import { useBank } from '../core/bank';
 import { canConfirm, gradeAnswer, type SessionAnswer } from '../core/session';
 import { study, useStudy } from '../core/store';
-import { CHEFES, escolherQuestoes, inventario, golpe, nivelLiberado, NIVEIS, novaBatalha, rpg, useRpg, type Batalha } from '../core/rpg';
+import { CHEFE_SEMANA, CHEFES, escolherQuestoes, inventario, golpe, nivelLiberado, NIVEIS, NIVEL_MASMORRA, NIVEL_SEMANA, novaBatalha, rpg, semanaVencida, useRpg, type Batalha, type Chefe, type NivelChefe, type Vitoria } from '../core/rpg';
 import { subjectMeta } from '../subjects';
 import { href } from '../router';
 import { QuestionView } from '../question/QuestionView';
@@ -13,12 +13,17 @@ import { Bar, Button, cx, Loading, toast } from '../ui';
 
 const ROMANO = ['', 'I', 'II', 'III'];
 
-export default function BatalhaPage({ materia, nivel }: { materia: SubjectId; nivel: number }) {
+export type ModoBatalha = { tipo: 'chefe'; materia: SubjectId; nivel: number } | { tipo: 'masmorra'; materia: SubjectId; tema: string } | { tipo: 'semana' };
+
+export default function BatalhaPage({ modo }: { modo: ModoBatalha }) {
   const bank = useBank();
   const r = useRpg();
-  const meta = subjectMeta(materia);
-  const ch = CHEFES[materia];
-  const n = NIVEIS[nivel - 1];
+  const materia = modo.tipo === 'semana' ? null : modo.materia;
+  const nivel = modo.tipo === 'chefe' ? modo.nivel : modo.tipo === 'semana' ? 3 : 1;
+  const meta = materia ? subjectMeta(materia) : { name: 'Todas as alas' };
+  const ch: Chefe | undefined = modo.tipo === 'semana' ? CHEFE_SEMANA : modo.tipo === 'masmorra' ? { nome: `Sentinela de ${modo.tema}`, titulo: `Masmorra · ${subjectMeta(modo.materia)?.name ?? ''}`, fala: `Ninguém passa por ${modo.tema} sem saber o essencial.`, derrota: 'O tema é seu. Pode seguir.' } : CHEFES[modo.materia];
+  const n: NivelChefe | undefined = modo.tipo === 'semana' ? NIVEL_SEMANA : modo.tipo === 'masmorra' ? NIVEL_MASMORRA : NIVEIS[modo.nivel - 1];
+  const rotulo = modo.tipo === 'chefe' ? `nível ${ROMANO[modo.nivel]}` : modo.tipo === 'semana' ? 'chefe da semana' : 'masmorra';
   const [questoes, setQuestoes] = useState<Question[] | null>(null);
   const [b, setB] = useState<Batalha | null>(null);
   const [i, setI] = useState(0);
@@ -28,7 +33,8 @@ export default function BatalhaPage({ materia, nivel }: { materia: SubjectId; ni
 
   useEffect(() => {
     if (!bank.ready || questoes || !n) return;
-    const qs = escolherQuestoes(bank.bySubject[materia] ?? [], data.questions, n.questoes);
+    const pool = modo.tipo === 'semana' ? bank.all : modo.tipo === 'masmorra' ? (bank.bySubject[modo.materia] ?? []).filter(q => q.topic === modo.tema) : bank.bySubject[modo.materia] ?? [];
+    const qs = escolherQuestoes(pool, data.questions, n.questoes);
     setQuestoes(qs);
     setB(novaBatalha(n, qs.length));
     rpg.iniciarBatalha();
@@ -36,7 +42,7 @@ export default function BatalhaPage({ materia, nivel }: { materia: SubjectId; ni
   }, [bank.ready]);
 
   if (!ch || !n || !meta) return <div className="p-10 text-center">Chefe não encontrado. <a className="text-accent underline" href={href('jornada')}>Voltar</a></div>;
-  if (!nivelLiberado(r, materia, nivel)) return <div className="p-10 text-center">Vença o nível {ROMANO[nivel - 1]} primeiro. <a className="text-accent underline" href={href('jornada')}>Voltar</a></div>;
+  if (modo.tipo === 'chefe' && !nivelLiberado(r, modo.materia, modo.nivel)) return <div className="p-10 text-center">Vença o nível {ROMANO[nivel - 1]} primeiro. <a className="text-accent underline" href={href('jornada')}>Voltar</a></div>;
   if (!bank.ready || !questoes || !b) return <Loading label="O chefe está chegando…" />;
 
   const q = questoes[i];
@@ -51,8 +57,15 @@ export default function BatalhaPage({ materia, nivel }: { materia: SubjectId; ni
     const nb = golpe(b, result);
     setB(nb);
     if (nb.fim === 'vitoria') {
-      const primeira = !r.vitorias.some(v => v.materia === materia && v.nivel === nivel);
-      setPremio(rpg.vencer({ materia, nivel, data: Date.now(), acertos: nb.acertos, total: nb.respondidas }, n, primeira));
+      const v: Vitoria = modo.tipo === 'semana'
+        ? { tipo: 'semana', materia: 'todas', nivel: 3, data: Date.now(), acertos: nb.acertos, total: nb.respondidas }
+        : modo.tipo === 'masmorra'
+          ? { tipo: 'masmorra', materia: modo.materia, tema: modo.tema, nivel: 1, data: Date.now(), acertos: nb.acertos, total: nb.respondidas }
+          : { tipo: 'chefe', materia: modo.materia, nivel: modo.nivel, data: Date.now(), acertos: nb.acertos, total: nb.respondidas };
+      const primeira = modo.tipo === 'semana' ? !semanaVencida(r)
+        : modo.tipo === 'masmorra' ? !r.vitorias.some(x => x.tipo === 'masmorra' && x.materia === modo.materia && x.tema === modo.tema)
+          : !r.vitorias.some(x => (x.tipo ?? 'chefe') === 'chefe' && x.materia === modo.materia && x.nivel === modo.nivel);
+      setPremio(rpg.vencer(v, n, primeira));
     }
   };
   const proxima = () => {
@@ -87,7 +100,7 @@ export default function BatalhaPage({ materia, nivel }: { materia: SubjectId; ni
             <a href={href('jornada')} aria-label="Sair da batalha" className="rounded-lg p-1.5 text-ink-2 hover:bg-surface-2"><ArrowLeft className="size-5" /></a>
             <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-bad-soft text-bad"><Shield className="size-5" /></span>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-[15px] font-semibold">{ch.nome} <span className="text-[12px] font-normal text-ink-3">· nível {ROMANO[nivel]}</span></p>
+              <p className="truncate text-[15px] font-semibold">{ch.nome} <span className="text-[12px] font-normal text-ink-3">· {rotulo}</span></p>
               <p className="truncate text-[12px] text-ink-3">{meta.name} · questão {Math.min(i + 1, b.total)} de {b.total}</p>
             </div>
             <span className="tabular text-[13px] font-semibold text-bad">{b.vida}/{b.vidaMax}</span>
@@ -121,8 +134,8 @@ export default function BatalhaPage({ materia, nivel }: { materia: SubjectId; ni
                 {nivel === 3 ? <Crown className="mx-auto mb-2 size-12 text-warn" /> : <Trophy className="mx-auto mb-2 size-12 text-warn" />}
                 <h1 className="font-display text-[28px] font-semibold">Vitória!</h1>
                 <p className="mt-1 text-[14px] text-ink-2"><b>{ch.nome}:</b> “{ch.derrota}”</p>
-                <p className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-warn-soft px-3 py-2 text-[15px] font-semibold text-warn"><Coins className="size-4" /> +{premio ?? 0} créditos · +{nivel === 1 ? 60 : nivel === 2 ? 120 : 220} XP</p>
-                <p className="mt-2 text-[13px] text-ink-3">{b.acertos} acertos em {b.respondidas} questões.{nivel < 3 ? ` O nível ${ROMANO[nivel + 1]} foi liberado.` : ' Ala dominada!'}</p>
+                <p className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-warn-soft px-3 py-2 text-[15px] font-semibold text-warn"><Coins className="size-4" /> +{premio ?? 0} créditos · +{n.xp} XP</p>
+                <p className="mt-2 text-[13px] text-ink-3">{b.acertos} acertos em {b.respondidas} questões.{modo.tipo === 'chefe' ? (modo.nivel < 3 ? ` O nível ${ROMANO[modo.nivel + 1]} foi liberado.` : ' Ala dominada!') : modo.tipo === 'masmorra' ? ' Tema conquistado!' : ' Plantão da semana vencido!'}</p>
               </>
             ) : (
               <>
