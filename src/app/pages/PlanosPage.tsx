@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import indiceOsce from '../../data/osce/indice.json';
 import { Check, Crown, Minus } from 'lucide-react';
 import { cancelarAssinatura, carregarAssinatura, precoBRL, useAssinatura } from '../core/assinatura';
 import { LIMITE_QUESTOES_DIA } from '../core/acesso';
@@ -8,7 +9,8 @@ import { href } from '../router';
 import { Badge, Button, Card, PageHeader } from '../ui';
 
 const LINHAS: [string, string | boolean, string | boolean][] = [
-  ['Estações de OSCE em 3D', '2 por sistema', 'Todas (230)'],
+  ['Estações de OSCE em 3D', '2 por sistema', `Todas (${(indiceOsce as unknown[]).length})`],
+  ['Anamnese dirigida (dor torácica, abdominal, cefaleia)', 'Dor torácica', 'Todas'],
   ['Trilha OSCE com domínio e revisão', 'Parcial', 'Completa'],
   ['Prova OSCE completa e circuitos', false, true],
   ['Casos clínicos vivos', '2 casos', 'Todos'],
