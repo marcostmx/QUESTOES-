@@ -8,7 +8,7 @@ import fs from 'fs';
 import path from 'path';
 import express, { type Request, type Response } from 'express';
 import { questaoGratis } from '../src/data/amostra';
-import { osceGratis } from '../src/app/core/acesso';
+import { liberadoGratis, osceGratis } from '../src/app/core/acesso';
 import { acessoPremium } from './assinatura';
 
 interface Q { id: string; origin?: string }
@@ -16,6 +16,8 @@ const DIR = process.env.CONTEUDO_DIR || path.join(process.cwd(), 'src/data/quest
 const NOME = /^[a-z0-9-]+$/;
 const OSCE = process.env.CONTEUDO_OSCE || path.join(process.cwd(), 'src/data/osce/stations.json');
 let estacoes: Map<string, { id: string }> | null = null;
+const ANAMNESE = process.env.CONTEUDO_ANAMNESE || path.join(process.cwd(), 'src/data/osce/anamnese.json');
+let anamneses: Map<string, { id: string }> | null = null;
 const estacao = (id: string) => {
   estacoes ??= new Map((JSON.parse(fs.readFileSync(OSCE, 'utf8')) as { id: string }[]).map(e => [e.id, e]));
   return estacoes.get(id);
@@ -67,6 +69,18 @@ export function rotasConteudo() {
     res.setHeader('X-Plano', premium ? 'premium' : 'gratis');
     res.json(premium ? qs : qs.filter(questaoGratis));
   });
+  /** caso de anamnese dirigida: o primeiro é grátis, os demais só para assinantes */
+  r.get('/api/conteudo/anamnese/:id', async (req: Request, res: Response) => {
+    const id = req.params.id;
+    if (!/^[A-Z0-9-]{3,20}$/.test(id)) return res.status(400).end();
+    anamneses ??= new Map((JSON.parse(fs.readFileSync(ANAMNESE, 'utf8')) as { id: string }[]).map(c => [c.id, c]));
+    const c = anamneses.get(id);
+    if (!c) return res.status(404).json({ erro: 'Caso não encontrado.' });
+    if (!liberadoGratis({ tipo: 'anamnese', id }) && !(await acessoPremium(req))) return res.status(403).json({ erro: 'Caso Premium.' });
+    res.setHeader('Cache-Control', 'private, no-cache');
+    res.json(c);
+  });
+
   /** estação de OSCE completa: as grátis para todos, as demais só para assinantes */
   r.get('/api/conteudo/osce/:id', async (req: Request, res: Response) => {
     const id = req.params.id;

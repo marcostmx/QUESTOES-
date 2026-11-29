@@ -2,6 +2,7 @@
 import { Cadeado } from '../components/Premium';
 import { TrilhaOsce } from '../components/TrilhaOsce';
 import { CompetenciasOsce } from '../components/CompetenciasOsce';
+import { AnamneseLista } from '../components/AnamneseLista';
 import { useMemo, useState } from 'react';
 import { AlertTriangle, ArrowRight, ClipboardCheck, Gamepad2, Hand, ListChecks, MousePointerClick, RotateCcw, Route as RouteIcon, Shuffle, Timer, Users } from 'lucide-react';
 import data from '../../data/osce/indice.json';
@@ -111,6 +112,7 @@ export default function OscePage() {
 
       <TrilhaOsce />
       <CompetenciasOsce />
+      <AnamneseLista />
 
       <div className="mb-6 grid gap-3 lg:grid-cols-[1fr_1.2fr]">
         <Card className="p-5">

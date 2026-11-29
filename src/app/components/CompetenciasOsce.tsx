@@ -2,6 +2,8 @@
 import { useMemo, useState } from 'react';
 import { Minus, Target, TrendingDown, TrendingUp } from 'lucide-react';
 import indice from '../../data/osce/indice.json';
+import anamneseIndice from '../../data/osce/anamnese-indice.json';
+import type { IndiceAnamnese } from '../../osce/anamnese';
 import { relatorio } from '../../osce/competencias';
 import { nomeSistema } from '../../osce/engine';
 import { useOsceHistory } from '../../osce/history';
@@ -11,7 +13,10 @@ import type { Sistema } from '../../osce/maneuvers';
 import { href } from '../router';
 import { Card, Chip } from '../ui';
 
-const SIS = new Map((indice as unknown as EstacaoIndice[]).map(e => [e.id, e.sistema]));
+const SIS = new Map<string, Sistema>([
+  ...(indice as unknown as EstacaoIndice[]).map(e => [e.id, e.sistema] as [string, Sistema]),
+  ...(anamneseIndice as unknown as IndiceAnamnese[]).map(e => [e.id, e.sistema as Sistema] as [string, Sistema]),
+]);
 const FILTROS: (Sistema | 'todos')[] = ['todos', 'abdome', 'cardiovascular', 'respiratorio', 'neurologico', 'pressao'];
 
 export function CompetenciasOsce() {
@@ -44,7 +49,7 @@ export function CompetenciasOsce() {
           </p>
         )}
         <ul className="space-y-3.5" aria-label="Média por competência, de 0 a 100">
-          {r.linhas.map(l => {
+          {r.linhas.filter(l => l.media != null).map(l => {
             const d = l.recente != null && l.anterior != null ? l.recente - l.anterior : null;
             const I = d == null || d === 0 ? Minus : d > 0 ? TrendingUp : TrendingDown;
             const turma = daTurma[l.id]?.media;

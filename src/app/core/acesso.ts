@@ -9,6 +9,7 @@ import data from '../../data/osce/indice.json';
 export const LIMITE_QUESTOES_DIA = 20;
 export const CASOS_GRATIS = new Set(['iam-supra-anterior', 'asma-grave']);
 export const PROCEDIMENTOS_GRATIS = new Set(['oxigenio']);
+export const ANAMNESE_GRATIS = new Set(['ANAM-DT']);
 const OSCE_POR_SISTEMA = 2;
 
 const OSCE_GRATIS = (() => {
@@ -26,6 +27,7 @@ const OSCE_GRATIS = (() => {
 export type Recurso =
   | { tipo: 'osce'; id: string; circuito?: boolean }
   | { tipo: 'caso'; id: string }
+  | { tipo: 'anamnese'; id: string }
   | { tipo: 'procedimento'; id: string }
   | { tipo: 'plantao' }
   | { tipo: 'simulado' }
@@ -40,6 +42,7 @@ export function liberadoGratis(r: Recurso): boolean {
       // prova completa e circuito são Premium; estação avulsa grátis só nas selecionadas
       return !r.circuito && osceGratis(r.id);
     case 'caso': return CASOS_GRATIS.has(r.id);
+    case 'anamnese': return ANAMNESE_GRATIS.has(r.id);
     case 'procedimento': return PROCEDIMENTOS_GRATIS.has(r.id);
     case 'plantao': return false;
     case 'simulado': return false;

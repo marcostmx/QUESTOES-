@@ -1,0 +1,836 @@
+[
+ {
+  "id": "ANAM-DT",
+  "titulo": "Dor torácica",
+  "sistema": "dor-toracica",
+  "minutos": 7,
+  "porta": "Pronto-socorro. Carlos, 58 anos, procura atendimento por dor no peito. Faça a anamnese dirigida em até 7 minutos. Ao final, informe a hipótese principal, os diferenciais e a conduta inicial.",
+  "paciente": {
+   "nome": "Carlos",
+   "idade": 58,
+   "sexo": "M"
+  },
+  "respostas": {
+   "c-nome": "Carlos Alberto, 58 anos.",
+   "c-aberta": "Doutor(a), estou com uma dor forte no peito, parece um aperto. Estou com medo.",
+   "c-ideias": "Meu pai morreu do coração com 55 anos… tenho medo de ser infarto.",
+   "h-inicio": "Faz mais ou menos uma hora.",
+   "h-modo": "Começou enquanto eu subia a ladeira de casa e não passou quando parei.",
+   "h-local": "Aqui no meio do peito. (Mostra com a mão fechada sobre o esterno.)",
+   "h-irradia": "Vai para o braço esquerdo e sobe para o queixo.",
+   "h-carater": "É um aperto, como se tivesse um peso em cima.",
+   "h-intensidade": "Uns 8.",
+   "h-piora": "Piora se eu ando. Respirar fundo ou apertar o peito não muda.",
+   "h-melhora": "Parei e sentei, mas não melhorou. Não tomei nada.",
+   "h-evolucao": "Está igual desde que começou, não passa.",
+   "h-previos": "No último mês senti um aperto parecido subindo escada, mas passava em poucos minutos quando eu parava.",
+   "s-nausea": "Estou enjoado, mas não vomitei.",
+   "s-dispneia": "Um pouco de falta de ar, sim.",
+   "s-sudorese": "Suei frio, a camisa está molhada.",
+   "s-sincope": "Não desmaiei. Fiquei um pouco tonto.",
+   "s-dorso": "Não vai para as costas, e não é como rasgar.",
+   "s-perna": "Não. Não viajei nem operei.",
+   "a-doencas": "Tenho pressão alta e diabetes. O colesterol também é alto.",
+   "a-meds": "Losartana e metformina. O do colesterol eu parei faz meses.",
+   "a-alergias": "Não tenho alergia.",
+   "a-familia": "Meu pai teve infarto e morreu com 55 anos.",
+   "a-tabaco": "Fumo um maço por dia há 30 anos.",
+   "a-alcool": "Cerveja no fim de semana.",
+   "a-drogas": "Não, nunca usei.",
+   "a-sexual": "Sou casado. Nunca tomei remédio para ereção.",
+   "a-trabalho": "Sou motorista de ônibus. Moro com minha esposa.",
+   "a-cirurgias": "Nunca operei."
+  },
+  "itens": [
+   {
+    "texto": "Apresentou-se antes de começar a entrevista",
+    "bloco": "comunicacao",
+    "qualquer": [
+     "c-apresentar"
+    ],
+    "pts": 1,
+    "antesDe": "c-aberta"
+   },
+   {
+    "texto": "Começou com pergunta aberta, antes das perguntas fechadas",
+    "bloco": "comunicacao",
+    "qualquer": [
+     "c-aberta"
+    ],
+    "pts": 1,
+    "antesDe": "h-inicio"
+   },
+   {
+    "texto": "Acolheu a preocupação do paciente (empatia)",
+    "bloco": "comunicacao",
+    "qualquer": [
+     "c-empatia"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Explorou ideias e preocupações do paciente",
+    "bloco": "comunicacao",
+    "qualquer": [
+     "c-ideias"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Resumiu a história e confirmou com o paciente",
+    "bloco": "comunicacao",
+    "qualquer": [
+     "c-resumo"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Explicou os próximos passos",
+    "bloco": "comunicacao",
+    "qualquer": [
+     "c-proximos"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Início (há quanto tempo)",
+    "bloco": "historia",
+    "qualquer": [
+     "h-inicio"
+    ],
+    "pts": 1
+   },
+   {
+    "texto": "Circunstância do início (esforço ou repouso)",
+    "bloco": "historia",
+    "qualquer": [
+     "h-modo"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Localização",
+    "bloco": "historia",
+    "qualquer": [
+     "h-local"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Irradiação",
+    "bloco": "historia",
+    "qualquer": [
+     "h-irradia"
+    ],
+    "pts": 1
+   },
+   {
+    "texto": "Caráter da dor",
+    "bloco": "historia",
+    "qualquer": [
+     "h-carater"
+    ],
+    "pts": 1
+   },
+   {
+    "texto": "Intensidade",
+    "bloco": "historia",
+    "qualquer": [
+     "h-intensidade"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Fatores de piora ou melhora",
+    "bloco": "historia",
+    "qualquer": [
+     "h-piora",
+     "h-melhora"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Episódios prévios (angina aos esforços)",
+    "bloco": "historia",
+    "qualquer": [
+     "h-previos"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Sudorese, náuseas ou vômitos",
+    "bloco": "alarme",
+    "qualquer": [
+     "s-sudorese",
+     "s-nausea"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Dispneia",
+    "bloco": "alarme",
+    "qualquer": [
+     "s-dispneia"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Síncope, tontura ou palpitação",
+    "bloco": "alarme",
+    "qualquer": [
+     "s-sincope"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Dor rasgando para o dorso (afastar dissecção de aorta)",
+    "bloco": "alarme",
+    "qualquer": [
+     "s-dorso"
+    ],
+    "pts": 1
+   },
+   {
+    "texto": "Doenças prévias (HAS, diabetes, dislipidemia)",
+    "bloco": "antecedentes",
+    "qualquer": [
+     "a-doencas"
+    ],
+    "pts": 1
+   },
+   {
+    "texto": "Medicações em uso",
+    "bloco": "antecedentes",
+    "qualquer": [
+     "a-meds"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Alergias",
+    "bloco": "antecedentes",
+    "qualquer": [
+     "a-alergias"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Tabagismo",
+    "bloco": "antecedentes",
+    "qualquer": [
+     "a-tabaco"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "História familiar de doença coronariana",
+    "bloco": "antecedentes",
+    "qualquer": [
+     "a-familia"
+    ],
+    "pts": 0.5
+   }
+  ],
+  "hipotese": {
+   "pergunta": "Qual a hipótese principal?",
+   "opcoes": [
+    "Síndrome coronariana aguda (infarto agudo do miocárdio)",
+    "Dissecção aguda de aorta",
+    "Pericardite aguda",
+    "Doença do refluxo gastroesofágico",
+    "Crise de ansiedade"
+   ],
+   "certas": [
+    0
+   ],
+   "explicacao": "Dor retroesternal em aperto, em repouso há mais de 20 minutos, irradiada para o braço esquerdo e a mandíbula, com sudorese e náuseas, em homem com HAS, diabetes, tabagismo e história familiar precoce: síndrome coronariana aguda até prova em contrário. A angina aos esforços no último mês reforça doença coronariana."
+  },
+  "diferenciais": {
+   "pergunta": "Quais diferenciais precisam ser considerados na emergência? (marque todos)",
+   "opcoes": [
+    "Dissecção aguda de aorta",
+    "Tromboembolismo pulmonar",
+    "Pericardite aguda",
+    "Apendicite aguda",
+    "Enxaqueca",
+    "Pneumotórax"
+   ],
+   "certas": [
+    0,
+    1,
+    2,
+    5
+   ],
+   "explicacao": "Os diagnósticos de dor torácica que matam e precisam ser lembrados: síndrome coronariana aguda, dissecção de aorta, tromboembolismo pulmonar, pneumotórax hipertensivo, tamponamento/pericardite e ruptura esofágica."
+  },
+  "conduta": {
+   "pergunta": "Qual a conduta inicial?",
+   "opcoes": [
+    "ECG de 12 derivações em até 10 minutos, monitorização e acesso venoso",
+    "Prescrever omeprazol e reavaliar no ambulatório",
+    "Radiografia de tórax e alta se normal",
+    "Aguardar a troponina antes de qualquer outro exame"
+   ],
+   "certas": [
+    0
+   ],
+   "explicacao": "Na suspeita de síndrome coronariana aguda, o ECG deve ser feito e interpretado em até 10 minutos da chegada. A troponina não deve atrasar o ECG nem a reperfusão quando há supra de ST."
+  },
+  "pontoChave": "Caracterize a dor torácica (início, localização, irradiação, caráter, intensidade, fatores de piora e melhora, duração) e pergunte sinais de alarme e fatores de risco. Pergunte sobre dor rasgando para o dorso (dissecção) antes de antitrombóticos e sobre inibidores da fosfodiesterase (sildenafila) antes de nitrato."
+ },
+ {
+  "id": "ANAM-DA",
+  "titulo": "Dor abdominal",
+  "sistema": "abdome",
+  "minutos": 7,
+  "porta": "Pronto-socorro. Juliana, 24 anos, procura atendimento por dor abdominal. Faça a anamnese dirigida em até 7 minutos. Ao final, informe a hipótese principal, os diferenciais e a conduta inicial.",
+  "paciente": {
+   "nome": "Juliana",
+   "idade": 24,
+   "sexo": "F"
+  },
+  "respostas": {
+   "c-nome": "Juliana, 24 anos.",
+   "c-aberta": "Estou com uma dor na barriga desde ontem. Agora está mais do lado direito, aqui embaixo.",
+   "c-ideias": "Será que é apendicite? Minha prima operou disso. Tenho medo de cirurgia.",
+   "h-inicio": "Começou ontem à noite, umas 18 horas atrás.",
+   "h-modo": "Foi aos poucos. Começou como um incômodo em volta do umbigo.",
+   "h-local": "Agora é aqui embaixo, à direita. (Aponta a fossa ilíaca direita.) No começo era em volta do umbigo.",
+   "h-irradia": "Não vai para outro lugar, nem para as costas.",
+   "h-carater": "É uma dor contínua, não vai e volta.",
+   "h-intensidade": "Uns 7.",
+   "h-piora": "Piora para andar, para tossir e quando o carro passou num buraco vindo para cá.",
+   "h-melhora": "Tomei dipirona e melhorou pouco. Fico melhor parada, encolhida.",
+   "h-evolucao": "Está piorando, e ficou mais forte do lado direito.",
+   "h-previos": "Nunca tive uma dor assim.",
+   "s-febre": "Medi 37,8 °C hoje cedo.",
+   "s-nausea": "Enjoo. Vomitei uma vez hoje de manhã.",
+   "s-apetite": "Não consegui comer nada desde ontem.",
+   "s-intestino": "Normal, evacuei ontem. Sem diarreia e sem sangue.",
+   "s-urina": "Não, urino normal, sem ardor.",
+   "s-gineco": "A última menstruação foi há 3 semanas, normal. Sem corrimento nem sangramento.",
+   "a-sexual": "Tenho namorado. Tomo anticoncepcional, mas às vezes esqueço, e nem sempre usamos preservativo.",
+   "a-doencas": "Sou saudável.",
+   "a-meds": "Só o anticoncepcional e a dipirona de ontem.",
+   "a-alergias": "Não tenho alergia.",
+   "a-cirurgias": "Nunca operei.",
+   "a-tabaco": "Não fumo.",
+   "a-alcool": "Só em festa, pouco.",
+   "a-trabalho": "Sou estudante e moro com meus pais.",
+   "a-familia": "Minha mãe tem pressão alta."
+  },
+  "itens": [
+   {
+    "texto": "Apresentou-se antes de começar a entrevista",
+    "bloco": "comunicacao",
+    "qualquer": [
+     "c-apresentar"
+    ],
+    "pts": 1,
+    "antesDe": "c-aberta"
+   },
+   {
+    "texto": "Começou com pergunta aberta, antes das perguntas fechadas",
+    "bloco": "comunicacao",
+    "qualquer": [
+     "c-aberta"
+    ],
+    "pts": 1,
+    "antesDe": "h-inicio"
+   },
+   {
+    "texto": "Acolheu a preocupação do paciente (empatia)",
+    "bloco": "comunicacao",
+    "qualquer": [
+     "c-empatia"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Explorou ideias e preocupações do paciente",
+    "bloco": "comunicacao",
+    "qualquer": [
+     "c-ideias"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Resumiu a história e confirmou com o paciente",
+    "bloco": "comunicacao",
+    "qualquer": [
+     "c-resumo"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Explicou os próximos passos",
+    "bloco": "comunicacao",
+    "qualquer": [
+     "c-proximos"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Início (há quanto tempo)",
+    "bloco": "historia",
+    "qualquer": [
+     "h-inicio"
+    ],
+    "pts": 1
+   },
+   {
+    "texto": "Modo de início",
+    "bloco": "historia",
+    "qualquer": [
+     "h-modo"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Localização e migração da dor",
+    "bloco": "historia",
+    "qualquer": [
+     "h-local"
+    ],
+    "pts": 1
+   },
+   {
+    "texto": "Evolução",
+    "bloco": "historia",
+    "qualquer": [
+     "h-evolucao"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Caráter da dor",
+    "bloco": "historia",
+    "qualquer": [
+     "h-carater"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Intensidade",
+    "bloco": "historia",
+    "qualquer": [
+     "h-intensidade"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Fatores de piora (movimento, tosse)",
+    "bloco": "historia",
+    "qualquer": [
+     "h-piora"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Irradiação",
+    "bloco": "historia",
+    "qualquer": [
+     "h-irradia"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Febre",
+    "bloco": "alarme",
+    "qualquer": [
+     "s-febre"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Anorexia, náuseas ou vômitos",
+    "bloco": "alarme",
+    "qualquer": [
+     "s-nausea",
+     "s-apetite"
+    ],
+    "pts": 1
+   },
+   {
+    "texto": "Hábito intestinal",
+    "bloco": "alarme",
+    "qualquer": [
+     "s-intestino"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Sintomas urinários",
+    "bloco": "alarme",
+    "qualquer": [
+     "s-urina"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Data da última menstruação e sangramento (afastar gestação)",
+    "bloco": "alarme",
+    "qualquer": [
+     "s-gineco"
+    ],
+    "pts": 1
+   },
+   {
+    "texto": "Vida sexual e contracepção",
+    "bloco": "alarme",
+    "qualquer": [
+     "a-sexual"
+    ],
+    "pts": 1
+   },
+   {
+    "texto": "Doenças prévias ou cirurgias",
+    "bloco": "antecedentes",
+    "qualquer": [
+     "a-doencas",
+     "a-cirurgias"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Medicações em uso",
+    "bloco": "antecedentes",
+    "qualquer": [
+     "a-meds"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Alergias",
+    "bloco": "antecedentes",
+    "qualquer": [
+     "a-alergias"
+    ],
+    "pts": 0.5
+   }
+  ],
+  "hipotese": {
+   "pergunta": "Qual a hipótese principal?",
+   "opcoes": [
+    "Apendicite aguda",
+    "Gravidez ectópica rota",
+    "Pielonefrite aguda",
+    "Gastroenterite aguda",
+    "Cólica renal"
+   ],
+   "certas": [
+    0
+   ],
+   "explicacao": "Dor que começa em volta do umbigo e migra para a fossa ilíaca direita, com anorexia, náusea e vômito, febre baixa e piora com o movimento (irritação peritoneal): sequência clássica da apendicite aguda."
+  },
+  "diferenciais": {
+   "pergunta": "Quais diferenciais precisam ser considerados? (marque todos)",
+   "opcoes": [
+    "Gravidez ectópica",
+    "Doença inflamatória pélvica",
+    "Torção ou cisto de ovário",
+    "Infecção urinária ou pielonefrite",
+    "Infarto agudo do miocárdio",
+    "Enxaqueca"
+   ],
+   "certas": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "explicacao": "Em mulher em idade fértil com dor na fossa ilíaca direita: gestação ectópica, doença inflamatória pélvica, torção ou ruptura de cisto ovariano e infecção urinária, além de linfadenite mesentérica e doença de Crohn."
+  },
+  "conduta": {
+   "pergunta": "Qual a conduta inicial?",
+   "opcoes": [
+    "Beta-hCG, hemograma, exame de urina e avaliação cirúrgica, com analgesia e jejum",
+    "Alta com antiespasmódico e retorno se piorar",
+    "Antibiótico oral e reavaliação em 7 dias",
+    "Colonoscopia de urgência"
+   ],
+   "certas": [
+    0
+   ],
+   "explicacao": "Em mulher em idade fértil, sempre dosar beta-hCG para afastar gestação ectópica. Analgesia não mascara o diagnóstico e deve ser feita. A avaliação cirúrgica e a imagem (ultrassonografia ou tomografia) confirmam o quadro."
+  },
+  "pontoChave": "Na dor abdominal, a cronologia (início, migração e evolução) e os sintomas associados orientam o diagnóstico. Em mulher em idade fértil, pergunte a data da última menstruação, a vida sexual e a contracepção: a gestação ectópica precisa ser afastada."
+ },
+ {
+  "id": "ANAM-CE",
+  "titulo": "Cefaleia",
+  "sistema": "neurologico",
+  "minutos": 7,
+  "porta": "Pronto-socorro. Marta, 42 anos, procura atendimento por dor de cabeça. Faça a anamnese dirigida em até 7 minutos. Ao final, informe a hipótese principal, os diferenciais e a conduta inicial.",
+  "paciente": {
+   "nome": "Marta",
+   "idade": 42,
+   "sexo": "F"
+  },
+  "respostas": {
+   "c-nome": "Marta, 42 anos.",
+   "c-aberta": "Estou com a pior dor de cabeça da minha vida. Começou do nada.",
+   "c-ideias": "Minha mãe morreu de aneurisma no cérebro… estou com muito medo.",
+   "h-inicio": "Faz umas 2 horas.",
+   "h-modo": "Foi de repente, como uma pancada, quando eu levantava peso na academia. Em menos de um minuto já estava no máximo.",
+   "h-local": "A cabeça inteira, mais atrás, na nuca.",
+   "h-irradia": "Desce pelo pescoço.",
+   "h-carater": "Parece uma explosão. É latejante e muito forte.",
+   "h-intensidade": "10. Nunca senti nada assim.",
+   "h-piora": "A luz e o barulho pioram.",
+   "h-melhora": "Tomei paracetamol e não fez nada.",
+   "h-evolucao": "Continua fortíssima.",
+   "h-previos": "Às vezes tenho dor de cabeça de tensão, mas nada parecido. Esta é diferente.",
+   "s-nausea": "Vomitei duas vezes.",
+   "s-meningeo": "O pescoço está duro, dói para abaixar a cabeça. A luz incomoda muito.",
+   "s-febre": "Não tive febre.",
+   "s-neuro": "Não. Consigo mexer tudo e falo normal.",
+   "s-sincope": "Na hora fiquei zonza e quase desmaiei.",
+   "s-gineco": "Menstruação regular, a última foi há 2 semanas.",
+   "a-doencas": "Tenho pressão alta, mas não tomo o remédio direito.",
+   "a-meds": "Era para tomar anlodipino, mas parei há meses. Não uso anticoagulante.",
+   "a-alergias": "Não tenho alergia.",
+   "a-familia": "Minha mãe morreu de aneurisma cerebral com 50 anos.",
+   "a-tabaco": "Fumo meio maço por dia.",
+   "a-alcool": "Pouco, de vez em quando.",
+   "a-drogas": "Não uso nenhuma droga.",
+   "a-trabalho": "Sou professora. Moro com meu marido e dois filhos.",
+   "a-cirurgias": "Fiz uma cesárea há 10 anos."
+  },
+  "itens": [
+   {
+    "texto": "Apresentou-se antes de começar a entrevista",
+    "bloco": "comunicacao",
+    "qualquer": [
+     "c-apresentar"
+    ],
+    "pts": 1,
+    "antesDe": "c-aberta"
+   },
+   {
+    "texto": "Começou com pergunta aberta, antes das perguntas fechadas",
+    "bloco": "comunicacao",
+    "qualquer": [
+     "c-aberta"
+    ],
+    "pts": 1,
+    "antesDe": "h-inicio"
+   },
+   {
+    "texto": "Acolheu a preocupação do paciente (empatia)",
+    "bloco": "comunicacao",
+    "qualquer": [
+     "c-empatia"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Explorou ideias e preocupações do paciente",
+    "bloco": "comunicacao",
+    "qualquer": [
+     "c-ideias"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Resumiu a história e confirmou com o paciente",
+    "bloco": "comunicacao",
+    "qualquer": [
+     "c-resumo"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Explicou os próximos passos",
+    "bloco": "comunicacao",
+    "qualquer": [
+     "c-proximos"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Modo de início (súbito, máximo em menos de 1 minuto)",
+    "bloco": "historia",
+    "qualquer": [
+     "h-modo"
+    ],
+    "pts": 1.5
+   },
+   {
+    "texto": "Início (há quanto tempo)",
+    "bloco": "historia",
+    "qualquer": [
+     "h-inicio"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Intensidade",
+    "bloco": "historia",
+    "qualquer": [
+     "h-intensidade"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Localização",
+    "bloco": "historia",
+    "qualquer": [
+     "h-local"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Caráter da dor",
+    "bloco": "historia",
+    "qualquer": [
+     "h-carater"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Diferente das cefaleias prévias (primeira ou pior da vida)",
+    "bloco": "historia",
+    "qualquer": [
+     "h-previos"
+    ],
+    "pts": 1
+   },
+   {
+    "texto": "Fatores de piora ou melhora",
+    "bloco": "historia",
+    "qualquer": [
+     "h-piora",
+     "h-melhora"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Rigidez de nuca e fotofobia",
+    "bloco": "alarme",
+    "qualquer": [
+     "s-meningeo"
+    ],
+    "pts": 1
+   },
+   {
+    "texto": "Déficit neurológico focal",
+    "bloco": "alarme",
+    "qualquer": [
+     "s-neuro"
+    ],
+    "pts": 1
+   },
+   {
+    "texto": "Febre (afastar meningite)",
+    "bloco": "alarme",
+    "qualquer": [
+     "s-febre"
+    ],
+    "pts": 1
+   },
+   {
+    "texto": "Náuseas ou vômitos",
+    "bloco": "alarme",
+    "qualquer": [
+     "s-nausea"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Perda ou alteração da consciência",
+    "bloco": "alarme",
+    "qualquer": [
+     "s-sincope"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Doenças prévias (HAS)",
+    "bloco": "antecedentes",
+    "qualquer": [
+     "a-doencas"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Medicações (anticoagulante)",
+    "bloco": "antecedentes",
+    "qualquer": [
+     "a-meds"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "História familiar de aneurisma",
+    "bloco": "antecedentes",
+    "qualquer": [
+     "a-familia"
+    ],
+    "pts": 1
+   },
+   {
+    "texto": "Tabagismo",
+    "bloco": "antecedentes",
+    "qualquer": [
+     "a-tabaco"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Uso de drogas (cocaína)",
+    "bloco": "antecedentes",
+    "qualquer": [
+     "a-drogas"
+    ],
+    "pts": 0.5
+   }
+  ],
+  "hipotese": {
+   "pergunta": "Qual a hipótese principal?",
+   "opcoes": [
+    "Hemorragia subaracnóidea",
+    "Enxaqueca com aura",
+    "Cefaleia tensional",
+    "Sinusite aguda",
+    "Meningite bacteriana"
+   ],
+   "certas": [
+    0
+   ],
+   "explicacao": "Cefaleia súbita, que atinge o máximo em menos de 1 minuto (\"em trovoada\"), a pior da vida, desencadeada por esforço, com vômitos, rigidez de nuca e fotofobia, sem febre, em hipertensa tabagista com história familiar de aneurisma: hemorragia subaracnóidea até prova em contrário."
+  },
+  "diferenciais": {
+   "pergunta": "Quais diferenciais precisam ser considerados? (marque todos)",
+   "opcoes": [
+    "Meningite",
+    "Síndrome de vasoconstrição cerebral reversível",
+    "Dissecção arterial cervical",
+    "Trombose venosa cerebral",
+    "Cefaleia tensional",
+    "Sinusite"
+   ],
+   "certas": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "explicacao": "Na cefaleia em trovoada, além da hemorragia subaracnóidea: síndrome de vasoconstrição cerebral reversível, dissecção arterial cervical, trombose venosa cerebral, apoplexia hipofisária e, com febre, meningite."
+  },
+  "conduta": {
+   "pergunta": "Qual a conduta inicial?",
+   "opcoes": [
+    "TC de crânio sem contraste com urgência; se normal e a suspeita persistir, punção lombar",
+    "Analgesia e alta com orientação",
+    "Ressonância ambulatorial em 30 dias",
+    "Antibiótico empírico e alta"
+   ],
+   "certas": [
+    0
+   ],
+   "explicacao": "Na cefaleia em trovoada, a TC de crânio sem contraste nas primeiras horas tem alta sensibilidade para hemorragia subaracnóidea. Se for normal e a suspeita persistir, a punção lombar (xantocromia) está indicada. A angiotomografia identifica o aneurisma."
+  },
+  "pontoChave": "Na cefaleia, procure as bandeiras vermelhas: início súbito (em trovoada), primeira ou pior da vida ou mudança de padrão, déficit neurológico, febre e rigidez de nuca, idade acima de 50 anos, imunossupressão, gestação, uso de anticoagulante e relação com esforço."
+ }
+]

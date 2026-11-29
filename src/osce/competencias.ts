@@ -3,15 +3,17 @@
  *  - comunicação: abertura (higiene, apresentação, consentimento, privacidade, dor) e encerramento;
  *  - exame físico: execução das manobras pedidas nos comandos;
  *  - raciocínio: respostas faladas (interpretação, hipótese, conduta);
- *  - técnica: posição do paciente, lado do examinador, sequência e técnica da PA.
+ *  - técnica: posição do paciente, lado do examinador, sequência e técnica da PA;
+ *  - anamnese: coleta da história nas estações de anamnese dirigida.
  */
 import type { Item } from './engine';
 import type { OsceRecord } from './history';
 import type { Sistema } from './maneuvers';
 
-export type Competencia = 'exame' | 'comunicacao' | 'raciocinio' | 'tecnica';
+export type Competencia = 'exame' | 'anamnese' | 'comunicacao' | 'raciocinio' | 'tecnica';
 export const COMPETENCIAS: { id: Competencia; nome: string; dica: string }[] = [
   { id: 'exame', nome: 'Exame físico', dica: 'Faça todas as manobras que o comando pede, na ordem, e só então fale o achado.' },
+  { id: 'anamnese', nome: 'Anamnese', dica: 'Caracterize a queixa por completo (início, localização, irradiação, caráter, intensidade, piora e melhora, evolução) e pergunte os sinais de alarme do caso.' },
   { id: 'comunicacao', nome: 'Comunicação', dica: 'Abertura completa antes de tocar o paciente (mãos, nome, explicação, consentimento, privacidade, dor) e fechamento com agradecimento.' },
   { id: 'raciocinio', nome: 'Raciocínio', dica: 'Diga o achado em voz alta, com a limitação, e ligue-o à hipótese diagnóstica.' },
   { id: 'tecnica', nome: 'Técnica', dica: 'Posicione o paciente antes de cada manobra, examine pela direita e respeite a sequência do exame.' },

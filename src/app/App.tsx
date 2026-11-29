@@ -22,6 +22,7 @@ const LegalPage = lazy(() => import('./pages/LegalPage'));
 const AdminPage = lazy(() => import('./pages/AdminPage'));
 const FlashcardsPage = lazy(() => import('./pages/FlashcardsPage'));
 const DuplaPage = lazy(() => import('./pages/DuplaPage'));
+const AnamneseRun = lazy(() => import('../osce/AnamneseRun'));
 const PracticePage = lazy(() => import('./pages/PracticePage'));
 const SessionPage = lazy(() => import('./pages/SessionPage'));
 const ExamPage = lazy(() => import('./pages/ExamPage'));
@@ -408,6 +409,13 @@ export default function App() {
     return (
       <Suspense fallback={<Loading label="Carregando…" />}>
         <ConhecaPage />
+      </Suspense>
+    );
+  }
+  if (route.parts[0] === 'anamnese' && route.parts[1]) {
+    return (
+      <Suspense fallback={<Loading label="Chamando o paciente…" />}>
+        <Portao recurso={{ tipo: 'anamnese', id: route.parts[1] }} titulo="Este caso de anamnese é Premium"><AnamneseRun key={route.path} id={route.parts[1]} /></Portao>
       </Suspense>
     );
   }
