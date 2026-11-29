@@ -1,7 +1,7 @@
 /* Jornada do Residente: ficha, missões do dia, atributos (maestria), mapa dos chefes, loja e troféus. */
 import { useEffect, useMemo } from 'react';
 import { Coffee, Coins, Crown, Gift, Lightbulb, Lock, Shield, Star, Swords, Trophy } from 'lucide-react';
-import { CHEFES, creditos, LOJA, maestria, melhorNivel, missoesDoDia, nivelLiberado, NIVEIS, progressoMissao, rpg, useRpg, type Item } from '../core/rpg';
+import { CHEFES, creditos, inventario, LOJA, maestria, melhorNivel, missoesDoDia, nivelLiberado, NIVEIS, progressoMissao, rpg, useRpg, type Item } from '../core/rpg';
 import { useBank } from '../core/bank';
 import { today, useStudy } from '../core/store';
 import { useSync } from '../core/sync';
@@ -34,6 +34,7 @@ export default function JornadaPage() {
   const materiaDe = (id: string) => bank.byId.get(id)?.subject;
   const ctx = { dados: data, dia, inicioDia, materiaDe, osceHoje: osce.filter(o => o.date >= inicioDia).length, vitoriasHoje: r.vitorias.filter(v => v.data >= inicioDia).length };
   const saldo = creditos(r);
+  const inv = inventario(r);
   const { atual, prox, progresso, indice } = k.rank;
 
   return (
@@ -56,8 +57,8 @@ export default function JornadaPage() {
         <div className="flex gap-2 sm:flex-col">
           <span className="inline-flex items-center gap-1.5 rounded-xl bg-warn-soft px-3 py-2 text-[14px] font-semibold text-warn"><Coins className="size-4" /> {fmt(saldo)} créditos</span>
           <span className="inline-flex items-center gap-3 rounded-xl bg-surface-2 px-3 py-2 text-[13px] text-ink-2">
-            <span className="inline-flex items-center gap-1"><Lightbulb className="size-4" /> {r.inventario.dica}</span>
-            <span className="inline-flex items-center gap-1"><Coffee className="size-4" /> {r.inventario.cafe}</span>
+            <span className="inline-flex items-center gap-1"><Lightbulb className="size-4" /> {inv.dica}</span>
+            <span className="inline-flex items-center gap-1"><Coffee className="size-4" /> {inv.cafe}</span>
           </span>
         </div>
       </Card>
@@ -139,7 +140,7 @@ export default function JornadaPage() {
             <Card key={it} className="flex items-center gap-3 p-4">
               <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">{it === 'dica' ? <Lightbulb className="size-5" /> : <Coffee className="size-5" />}</span>
               <div className="min-w-0 flex-1">
-                <p className="text-[14.5px] font-semibold">{LOJA[it].nome} <span className="text-[12px] font-normal text-ink-3">· você tem {r.inventario[it]}</span></p>
+                <p className="text-[14.5px] font-semibold">{LOJA[it].nome} <span className="text-[12px] font-normal text-ink-3">· você tem {inv[it]}</span></p>
                 <p className="text-[12.5px] text-ink-2">{LOJA[it].desc}</p>
               </div>
               <Button size="sm" disabled={saldo < LOJA[it].preco} icon={<Coins className="size-3.5" />} onClick={() => toast(rpg.comprar(it) ? `${LOJA[it].nome} comprado` : 'Créditos insuficientes')}>{LOJA[it].preco}</Button>

@@ -110,26 +110,69 @@ export function progressoMissao(mi: Missao, ctx: { dados: StudyData; dia: string
   return Math.min(mi.alvo, n);
 }
 
-/* ---------- estado salvo ---------- */
+/* ---------- estado salvo (sincronizado com a conta) ---------- */
 export type Item = 'dica' | 'cafe';
 export const LOJA: Record<Item, { nome: string; desc: string; preco: number }> = {
   dica: { nome: 'Dica do preceptor', desc: 'Elimina duas alternativas erradas da questão.', preco: 30 },
   cafe: { nome: 'Café da madrugada', desc: 'Recupera um coração durante a batalha.', preco: 40 },
 };
 export interface Vitoria { materia: SubjectId; nivel: number; data: number; acertos: number; total: number }
-export interface RpgEstado { ganhos: { motivo: string; v: number; data: number }[]; gastos: number; inventario: Record<Item, number>; vitorias: Vitoria[]; resgatadas: string[]; batalhas: number }
+/** listas com data: mesclam entre aparelhos sem conflito (união por chave) */
+export interface RpgEstado {
+  ganhos: { motivo: string; v: number; data: number }[];
+  compras: { item: Item | 'legado'; v: number; data: number }[];
+  usos: { item: Item; data: number }[];
+  vitorias: Vitoria[];
+  resgatadas: string[];
+  batalhas: number;
+}
 const KEY = 'pr.v2.rpg';
-const vazio = (): RpgEstado => ({ ganhos: [], gastos: 0, inventario: { dica: 1, cafe: 1 }, vitorias: [], resgatadas: [], batalhas: 0 });
-let est: RpgEstado = { ...vazio(), ...(storage.read<RpgEstado>(KEY) ?? {}) };
+const INICIAL: Record<Item, number> = { dica: 1, cafe: 1 };
+export const vazioRpg = (): RpgEstado => ({ ganhos: [], compras: [], usos: [], vitorias: [], resgatadas: [], batalhas: 0 });
+
+/** aceita o formato antigo (saldo de gastos e inventário) */
+export function normalizarRpg(x: unknown): RpgEstado {
+  const o = (x ?? {}) as Partial<RpgEstado> & { gastos?: number };
+  const e: RpgEstado = { ...vazioRpg(), ...o, compras: [...(o.compras ?? [])], usos: [...(o.usos ?? [])] };
+  if (o.gastos && !o.compras?.length) e.compras.push({ item: 'legado', v: o.gastos, data: 0 });
+  delete (e as Partial<RpgEstado> & { gastos?: number; inventario?: unknown }).gastos;
+  delete (e as Partial<RpgEstado> & { inventario?: unknown }).inventario;
+  return e;
+}
+
+const unir = <T,>(a: T[], b: T[], chave: (x: T) => string, max: number) => {
+  const m = new Map<string, T>();
+  for (const x of [...a, ...b]) m.set(chave(x), x);
+  return [...m.values()].sort((x, y) => ((x as { data?: number }).data ?? 0) - ((y as { data?: number }).data ?? 0)).slice(-max);
+};
+export function mesclarRpg(a: RpgEstado, b: RpgEstado): RpgEstado {
+  return {
+    ganhos: unir(a.ganhos, b.ganhos, g => `${g.data}|${g.motivo}`, 800),
+    compras: unir(a.compras, b.compras, c => `${c.data}|${c.item}`, 800),
+    usos: unir(a.usos, b.usos, u => `${u.data}|${u.item}`, 800),
+    vitorias: unir(a.vitorias, b.vitorias, v => `${v.data}|${v.materia}|${v.nivel}`, 400),
+    resgatadas: [...new Set([...a.resgatadas, ...b.resgatadas])].slice(-90),
+    batalhas: Math.max(a.batalhas, b.batalhas),
+  };
+}
+
+export const creditos = (e: RpgEstado) => e.ganhos.reduce((a, g) => a + g.v, 0) - e.compras.reduce((a, c) => a + c.v, 0);
+export const inventario = (e: RpgEstado): Record<Item, number> => {
+  const conta = (it: Item) => INICIAL[it] + e.compras.filter(c => c.item === it).length - e.usos.filter(u => u.item === it).length;
+  return { dica: conta('dica'), cafe: conta('cafe') };
+};
+export const nivelLiberado = (e: RpgEstado, materia: SubjectId, nivel: number) => nivel === 1 || e.vitorias.some(v => v.materia === materia && v.nivel === nivel - 1);
+export const melhorNivel = (e: RpgEstado, materia: SubjectId) => Math.max(0, ...e.vitorias.filter(v => v.materia === materia).map(v => v.nivel));
+
+let est: RpgEstado = normalizarRpg(storage.read<RpgEstado>(KEY));
 const ouvintes = new Set<() => void>();
-const salvar = (n: RpgEstado) => {
+const ganchos = new Set<() => void>();
+const salvar = (n: RpgEstado, local = true) => {
   est = n;
   storage.write(KEY, est);
   ouvintes.forEach(l => l());
+  if (local) ganchos.forEach(h => h());
 };
-export const creditos = (e: RpgEstado) => e.ganhos.reduce((a, g) => a + g.v, 0) - e.gastos;
-export const nivelLiberado = (e: RpgEstado, materia: SubjectId, nivel: number) => nivel === 1 || e.vitorias.some(v => v.materia === materia && v.nivel === nivel - 1);
-export const melhorNivel = (e: RpgEstado, materia: SubjectId) => Math.max(0, ...e.vitorias.filter(v => v.materia === materia).map(v => v.nivel));
 
 export const rpg = {
   get: () => est,
@@ -137,21 +180,31 @@ export const rpg = {
     ouvintes.add(l);
     return () => ouvintes.delete(l);
   },
+  /** chamado a cada mudança local (sincronização) */
+  onLocalChange(h: () => void) {
+    ganchos.add(h);
+    return () => ganchos.delete(h);
+  },
+  /** dados vindos da nuvem */
+  mergeRemote(remoto: unknown) {
+    if (!remoto) return;
+    salvar(mesclarRpg(est, normalizarRpg(remoto)), false);
+  },
   ganhar(v: number, motivo: string) {
-    salvar({ ...est, ganhos: [...est.ganhos, { motivo, v, data: Date.now() }].slice(-500) });
+    salvar({ ...est, ganhos: [...est.ganhos, { motivo, v, data: Date.now() }].slice(-800) });
   },
   resgatar(mi: Missao) {
     if (est.resgatadas.includes(mi.id)) return;
-    salvar({ ...est, resgatadas: [...est.resgatadas, mi.id].slice(-60), ganhos: [...est.ganhos, { motivo: `Missão: ${mi.texto}`, v: mi.creditos, data: Date.now() }] });
+    salvar({ ...est, resgatadas: [...est.resgatadas, mi.id].slice(-90), ganhos: [...est.ganhos, { motivo: `Missão: ${mi.texto}`, v: mi.creditos, data: Date.now() }] });
   },
   comprar(item: Item): boolean {
     if (creditos(est) < LOJA[item].preco) return false;
-    salvar({ ...est, gastos: est.gastos + LOJA[item].preco, inventario: { ...est.inventario, [item]: est.inventario[item] + 1 } });
+    salvar({ ...est, compras: [...est.compras, { item, v: LOJA[item].preco, data: Date.now() }] });
     return true;
   },
   usar(item: Item): boolean {
-    if (est.inventario[item] <= 0) return false;
-    salvar({ ...est, inventario: { ...est.inventario, [item]: est.inventario[item] - 1 } });
+    if (inventario(est)[item] <= 0) return false;
+    salvar({ ...est, usos: [...est.usos, { item, data: Date.now() }] });
     return true;
   },
   iniciarBatalha() {
@@ -159,7 +212,7 @@ export const rpg = {
   },
   vencer(v: Vitoria, n: NivelChefe, primeira: boolean) {
     const bonus = primeira ? n.creditos : Math.round(n.creditos / 4);
-    salvar({ ...est, vitorias: [...est.vitorias, v].slice(-300), ganhos: [...est.ganhos, { motivo: `Vitória: ${CHEFES[v.materia].nome} (nível ${v.nivel})`, v: bonus, data: Date.now() }] });
+    salvar({ ...est, vitorias: [...est.vitorias, v].slice(-400), ganhos: [...est.ganhos, { motivo: `Vitória: ${CHEFES[v.materia].nome} (nível ${v.nivel})`, v: bonus, data: Date.now() }] });
     return bonus;
   },
 };

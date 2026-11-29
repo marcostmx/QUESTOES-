@@ -5,7 +5,7 @@ import type { Question, SubjectId } from '../../data/schema';
 import { useBank } from '../core/bank';
 import { canConfirm, gradeAnswer, type SessionAnswer } from '../core/session';
 import { study, useStudy } from '../core/store';
-import { CHEFES, escolherQuestoes, golpe, nivelLiberado, NIVEIS, novaBatalha, rpg, useRpg, type Batalha } from '../core/rpg';
+import { CHEFES, escolherQuestoes, inventario, golpe, nivelLiberado, NIVEIS, novaBatalha, rpg, useRpg, type Batalha } from '../core/rpg';
 import { subjectMeta } from '../subjects';
 import { href } from '../router';
 import { QuestionView } from '../question/QuestionView';
@@ -75,6 +75,7 @@ export default function BatalhaPage({ materia, nivel }: { materia: SubjectId; ni
   };
 
   const u = b.ultimo;
+  const inv = inventario(r);
   const fim = b.fim && a.result;
 
   return (
@@ -98,8 +99,8 @@ export default function BatalhaPage({ materia, nivel }: { materia: SubjectId; ni
             </span>
             {b.combo >= 2 && !b.fim && <span className="inline-flex items-center gap-1 rounded-full bg-warn-soft px-2 py-0.5 text-[12px] font-semibold text-warn"><Zap className="size-3.5" />Combo {b.combo}{b.combo % 3 === 2 ? ' · próximo é crítico!' : ''}</span>}
             <span className="ml-auto flex gap-1.5">
-              <button type="button" onClick={usarDica} disabled={!!a.result || q?.format !== 'mcq'} title="Dica do preceptor: elimina 2 alternativas" className="inline-flex h-8 items-center gap-1 rounded-lg border border-line px-2 text-[12.5px] font-semibold disabled:opacity-40"><Lightbulb className="size-4" />{r.inventario.dica}</button>
-              <button type="button" onClick={usarCafe} disabled={!!b.fim} title="Café: +1 coração" className="inline-flex h-8 items-center gap-1 rounded-lg border border-line px-2 text-[12.5px] font-semibold disabled:opacity-40"><Coffee className="size-4" />{r.inventario.cafe}</button>
+              <button type="button" onClick={usarDica} disabled={!!a.result || q?.format !== 'mcq'} title="Dica do preceptor: elimina 2 alternativas" className="inline-flex h-8 items-center gap-1 rounded-lg border border-line px-2 text-[12.5px] font-semibold disabled:opacity-40"><Lightbulb className="size-4" />{inv.dica}</button>
+              <button type="button" onClick={usarCafe} disabled={!!b.fim} title="Café: +1 coração" className="inline-flex h-8 items-center gap-1 rounded-lg border border-line px-2 text-[12.5px] font-semibold disabled:opacity-40"><Coffee className="size-4" />{inv.cafe}</button>
             </span>
           </div>
         </div>

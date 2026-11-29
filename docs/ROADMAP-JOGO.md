@@ -47,7 +47,7 @@ Os itens desta seção vêm antes dos sistemas do jogo abaixo. Configuração de
 
 ### R. RPG de estudo (Jornada do Residente)
 - [x] R1 · Jornada (#/jornada): ficha com avatar, posto e XP; maestria por matéria (nível 1–10 por questões distintas acertadas); missões diárias com créditos; chefes por matéria em 3 níveis (vida, corações, combo e golpe crítico, itens dica e café); loja; sala de troféus; vitórias dão XP e conquistas na Carreira; cartão na tela Hoje.
-- [ ] R2 · Sincronizar a Jornada entre aparelhos (créditos, itens, vitórias) junto com o progresso.
+- [x] R2 · Jornada sincronizada entre aparelhos no mesmo documento do progresso (users/{uid}/sync/study-v2, campo rpg); estado em listas com data (ganhos, compras, usos, vitórias) que se mesclam sem conflito.
 - [ ] R3 · Chefe da semana (questões misturadas das 7 matérias) e masmorras por tema (sequência de salas com as questões de um tema).
 - [ ] R4 · Efeitos de jogo: animação de golpe e de dano, subida de nível de maestria comemorada, sons opcionais.
 - [ ] R5 · Equipamentos cosméticos do avatar liberados por troféus (jaleco, estetoscópio, crachá).
@@ -174,6 +174,7 @@ Legenda: `[ ]` a fazer · `[~]` em andamento · `[x]` pronto.
 - 2026-11-28 · 3B: interpretação de exames do abdome (laboratório e radiografia).
 - 2026-11-28 · 3C: procedimentos de sondagem nasogástrica e paracentese.
 - 2026-11-28 · Jogo 3D: os casos vivos passam a acontecer numa sala de emergência 3D interativa.
+- 2026-11-29 · Jornada sincronizada entre aparelhos.
 - 2026-11-29 · Jornada do Residente (RPG de estudo): maestria por matéria, missões diárias, chefes em 3 níveis, créditos, loja e troféus.
 - 2026-11-29 · OSCE pela fala: estação e anamnese conduzidas falando, com legenda, confirmação das ações e exemplos; caminhada até o paciente não trava mais.
 - 2026-11-29 · OSCE legível no tema escuro: topo, cronômetro, cartão de leitura, balão de fala, barra de ações e dicas passam a usar as cores do tema (antes texto claro em fundo branco fixo); texto sobre a cena 3D com cor própria.
