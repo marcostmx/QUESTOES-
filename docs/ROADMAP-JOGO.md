@@ -39,7 +39,7 @@ Os itens desta seção vêm antes dos sistemas do jogo abaixo. Configuração de
 ### O. OSCE (núcleo do produto)
 - [x] O1 · Trilha OSCE do 4º período: 10 módulos do básico ao complexo, domínio (duas notas ≥ 70%), revisão espaçada após 14 dias, próxima estação recomendada, data da prova com ritmo diário, cartão na Home.
 - [x] O2 · OSCE abdome agudo: 4 estações novas com checklist (J11 apendicite: McBurney, Blumberg, Rovsing, psoas, obturador; J12 colecistite: Murphy, Tóquio, Charcot/Reynolds; J13 obstrução por bridas: inspeção, ausculta antes de palpar, percussão, estrangulamento; J14 pancreatite: Cullen/Grey-Turner, Atlanta, hidratação com metas) e 5 manobras novas no abdome agudo.
-- [ ] O3 · Neurológico: revisar e polir as 79 estações (antigo 4E).
+- [x] O3 · Neurológico: auditoria das 79 estações (comandos práticos sem manobra, achados que caíam no normal, gabaritos e pontos-chave). Corrigido: 7 pontos-chave que faltavam (parkinsonismos, PSP, AVC de ACM, Brown-Séquard, artéria espinal anterior) e a inspeção neurológica agora revela assimetria, distonia e membro alienígena quando o caso tem. As estações de discussão sem checklist e sem sinais vitais ficaram como estão (formato de caso descrito).
 - [x] O6 · Treino em dupla (#/dupla): sala com código de 5 letras no Firestore (salas/{codigo}, só o servidor acessa), dois celulares sincronizados a cada segundo; avaliador escolhe a estação, controla leitura (1 min) e estação (5 min), revela achados e marca o checklist (feito/parcial/não feito); examinando vê enunciado, cronômetro e achados revelados, e no fim a nota e a correção item a item (entra no histórico e na trilha). Troca de papéis entre estações.
 - [x] O5 · Relatório por competência no Simulador OSCE: exame físico, comunicação, raciocínio e técnica (cada item da correção classificado), média por sistema, variação das últimas 5 tentativas e foco sugerido. Comparação com a média anônima dos alunos (só somas por sistema e competência, exibida com ≥ 20 tentativas).
 - [~] O4 · Estações de comunicação. Feito: anamnese dirigida (#/anamnese/:id) com banco comum de 42 perguntas (comunicação, queixa, sintomas associados, antecedentes), paciente que responde pelo roteiro (com voz), ordem que conta, prova de 7 min ou treino, hipótese/diferenciais/conduta e correção item a item; casos de dor torácica (grátis), dor abdominal e cefaleia; nova competência "Anamnese" no relatório. Falta: mais casos (dispneia, síncope, febre, lombalgia), notícia difícil e orientação de alta.
@@ -110,7 +110,7 @@ Legenda: `[ ]` a fazer · `[~]` em andamento · `[x]` pronto.
 - [ ] 4B · Exames: **TC de crânio** esquemática, líquor.
 - [ ] 4C · Procedimentos: **escala de Glasgow e NIHSS** jogáveis, **punção lombar**.
 - [ ] 4D · Plantão: déficit focal, convulsão, cefaleia.
-- [ ] 4E · OSCE: já é o sistema mais completo (79 estações); revisar e polir.
+- [x] 4E · OSCE: já é o sistema mais completo (79 estações); revisar e polir. → feito em O3.
 
 ### 5. Renal, urinário e metabólico
 - [ ] 5A · Casos vivos: **cetoacidose diabética**, **hipoglicemia**, **hipercalemia**, **lesão renal aguda**.
@@ -166,6 +166,7 @@ Legenda: `[ ]` a fazer · `[~]` em andamento · `[x]` pronto.
 - 2026-11-28 · 3B: interpretação de exames do abdome (laboratório e radiografia).
 - 2026-11-28 · 3C: procedimentos de sondagem nasogástrica e paracentese.
 - 2026-11-28 · Jogo 3D: os casos vivos passam a acontecer numa sala de emergência 3D interativa.
+- 2026-11-29 · Neurológico revisado: 7 pontos-chave novos e inspeção neurológica mais fiel ao caso.
 - 2026-11-29 · App mais leve: compressão gzip no servidor (banco PR2 de 2,7 MB para 0,7 MB), Firebase só para quem tem conta, gráfico de estatísticas sem biblioteca (−365 KB), pacote principal 87 KB comprimido, download das outras provas só em ociosidade e fora do modo economia, qualidade gráfica automática no 3D.
 - 2026-11-29 · Abdome agudo: 4 estações novas (apendicite, colecistite, obstrução, pancreatite); total de 234 estações.
 - 2026-11-29 · Estações de anamnese dirigida: dor torácica, dor abdominal e cefaleia.

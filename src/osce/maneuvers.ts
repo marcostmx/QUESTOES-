@@ -226,7 +226,7 @@ export const MANOBRAS: Manobra[] = [
 
   /* ---------- NEUROLÓGICO ---------- */
   { id: 'neu-insp', nome: 'Inspeção neurológica (fácies, atitude, trofismo, movimentos)', sis: 'neurologico', regiao: 'geral',
-    rx: /inspe[çc][ãa]o neurol|trofismo|inspe[çc][ãa]o e exame breve/i, fk: /f[áa]cies|postura|atrofia|fascicula|consciente/i,
+    rx: /inspe[çc][ãa]o neurol|trofismo|inspe[çc][ãa]o e exame breve/i, fk: /f[áa]cies|postura|atrofia|fascicula|consciente|distoni|alien[íi]gena|(muito|marcadamente) assim[ée]tric|assimetria d[ae]/i,
     normal: 'Fácies atípica, atitude habitual, trofismo preservado, sem movimentos involuntários.' },
   { id: 'neu-nuca', nome: 'Rigidez de nuca', sis: 'neurologico', regiao: 'cabeca', postura: D,
     rx: /rigidez de nuca/i, fk: /flex[ãa]o passiva do pesco|rigidez de nuca/i, normal: 'Pescoço flexiona livremente.' },
