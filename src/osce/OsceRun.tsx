@@ -469,32 +469,32 @@ function Run({ e, modo, circuito }: { e: Estacao; modo: Modo; circuito: Circuito
       {/* topo */}
       <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-2 p-3">
         <div className="pointer-events-auto flex items-center gap-1.5 sm:gap-2">
-          <a href={href('osce')} className="flex size-10 items-center justify-center rounded-xl bg-white/90 text-ink shadow-card backdrop-blur hover:bg-white" aria-label="Sair">
+          <a href={href('osce')} className="flex size-10 items-center justify-center rounded-xl bg-surface/95 text-ink shadow-card backdrop-blur hover:bg-surface" aria-label="Sair">
             <ArrowLeft className="size-5" />
           </a>
-          <div className="max-w-[34vw] rounded-xl bg-white/90 px-2.5 py-1.5 shadow-card backdrop-blur sm:max-w-none sm:px-3">
+          <div className="max-w-[34vw] rounded-xl bg-surface/95 text-ink px-2.5 py-1.5 shadow-card backdrop-blur sm:max-w-none sm:px-3">
             <div className="truncate text-[11px] font-medium text-ink-3 uppercase">Estação {e.rotulo} · {nomeSistema(e.sistema)}{circuito ? ` · circuito ${circuito.i + 1}/${circuito.ids.length}` : ''}</div>
             <div className="text-[13px] font-semibold">{fase === 'leitura' ? 'Leitura do caso' : fase === 'estacao' ? (treino ? 'Treino livre' : 'Execução') : 'Correção'}</div>
           </div>
         </div>
         {fase !== 'resultado' && (
           <div className={cx('pointer-events-auto rounded-2xl px-3 py-1.5 font-mono text-[18px] font-bold shadow-card backdrop-blur tabular sm:px-4 sm:py-2 sm:text-[22px]',
-            fase === 'estacao' && !treino && restante <= 60 ? 'animate-pulse bg-bad text-white' : 'bg-white/90 text-ink')}>
+            fase === 'estacao' && !treino && restante <= 60 ? 'animate-pulse bg-bad text-white' : 'bg-surface/95 text-ink')}>
             {fase === 'estacao' && treino ? fmt((agora - inicio.current) / 1000) : fmt(restante)}
           </div>
         )}
         <div className="pointer-events-auto flex items-center gap-1.5 sm:gap-2">
           {fase !== 'resultado' && (
-            <Button size="sm" aria-label="Tarefas" className="bg-white/90 shadow-card" icon={<ClipboardList className="size-4" />} onClick={() => setPainel(p => !p)}><span className="hidden sm:inline">Tarefas</span></Button>
+            <Button size="sm" aria-label="Tarefas" className="bg-surface/95 shadow-card" icon={<ClipboardList className="size-4" />} onClick={() => setPainel(p => !p)}><span className="hidden sm:inline">Tarefas</span></Button>
           )}
           {voz.suportada() && (
             <button type="button" aria-label={vozOn ? 'Desligar a voz do paciente' : 'Ligar a voz do paciente'} title={vozOn ? 'Voz do paciente: ligada' : 'Voz do paciente: desligada'}
-              onClick={() => setVozOn(voz.alternar())} className="flex size-9 items-center justify-center rounded-lg bg-white/90 shadow-card">
+              onClick={() => setVozOn(voz.alternar())} className="flex size-9 items-center justify-center rounded-lg bg-surface/95 text-ink shadow-card">
               {vozOn ? <Volume2 className="size-4" /> : <VolumeX className="size-4" />}
             </button>
           )}
           <button type="button" aria-label="Tela cheia (F)" title="Tela cheia (F)" onClick={() => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.().catch(() => {}))}
-            className="hidden size-9 items-center justify-center rounded-lg bg-white/90 shadow-card sm:flex">
+            className="hidden size-9 items-center justify-center rounded-lg bg-surface/95 text-ink shadow-card sm:flex">
             <Expand className="size-4" />
           </button>
         </div>
@@ -503,7 +503,7 @@ function Run({ e, modo, circuito }: { e: Estacao; modo: Modo; circuito: Circuito
       {/* leitura: cartaz da porta */}
       {fase === 'leitura' && (
         <div className="absolute inset-x-0 top-20 bottom-0 overflow-y-auto px-3 pb-6">
-          <div className="animate-rise mx-auto max-w-2xl rounded-3xl border-4 border-[#1f2a44] bg-[#fffdf6] p-5 shadow-pop sm:p-7">
+          <div className="animate-rise mx-auto max-w-2xl rounded-3xl border-4 border-ink bg-surface text-ink p-5 shadow-pop sm:p-7">
             <div className="mb-3 flex items-center justify-between gap-3">
               <span className="rounded-lg bg-[#1f2a44] px-3 py-1 font-mono text-[13px] font-bold text-white">ESTAÇÃO {e.rotulo}</span>
               <span className="text-[12px] text-ink-3">{treino ? 'Modo treino · sem limite de tempo' : '1 min de leitura · 5 min de estação'}</span>
@@ -540,9 +540,9 @@ function Run({ e, modo, circuito }: { e: Estacao; modo: Modo; circuito: Circuito
 
       {/* balão de fala */}
       {fala_ && (
-        <div ref={bubble} key={fala_.key} className="pointer-events-none fixed z-30 max-w-[260px] -translate-x-1/2 -translate-y-full rounded-2xl border-2 border-ink bg-white px-3 py-2 text-[13.5px] font-medium shadow-pop">
+        <div ref={bubble} key={fala_.key} className="pointer-events-none fixed z-30 max-w-[260px] -translate-x-1/2 -translate-y-full rounded-2xl border-2 border-ink bg-surface text-ink px-3 py-2 text-[13.5px] font-medium shadow-pop">
           {fala_.txt}
-          <span className="absolute -bottom-2 left-1/2 size-3 -translate-x-1/2 rotate-45 border-r-2 border-b-2 border-ink bg-white" />
+          <span className="absolute -bottom-2 left-1/2 size-3 -translate-x-1/2 rotate-45 border-r-2 border-b-2 border-ink bg-surface" />
         </div>
       )}
 
@@ -557,7 +557,7 @@ function Run({ e, modo, circuito }: { e: Estacao; modo: Modo; circuito: Circuito
       {fase === 'estacao' && (
         <div className="safe-bottom absolute inset-x-0 bottom-0 p-2 sm:p-3">
           {/* celular: poucos botões grandes, o resto em folhas */}
-          <div className="mx-auto grid max-w-md touch-manipulation grid-cols-5 gap-1 rounded-2xl bg-white/95 p-1.5 shadow-pop backdrop-blur sm:hidden">
+          <div className="mx-auto grid max-w-md touch-manipulation grid-cols-5 gap-1 rounded-2xl bg-surface/95 text-ink p-1.5 shadow-pop backdrop-blur sm:hidden">
             <Acao icon={<ListChecks />} label="Abertura" done={(['higiene', 'apresentar', 'explicar', 'consentimento', 'privacidade', 'dor'] as const).every(k => t.abertura[k] != null)} onClick={() => naSala() && setAberturaMenu(true)} />
             <Acao icon={<MessagesSquare />} label="Perguntar" onClick={() => naSala() && setFalarMenu(true)} />
             <Acao icon={<BedDouble />} label="Posição" onClick={() => naSala() && setPosMenu(true)} />
@@ -565,7 +565,7 @@ function Run({ e, modo, circuito }: { e: Estacao; modo: Modo; circuito: Circuito
             <Acao icon={<Flag />} label="Finalizar" tone="bad" onClick={() => { if (confirm('Finalizar a estação agora?')) encerrar(); }} />
           </div>
           {/* computador/tablet: tudo à mão */}
-          <div className="mx-auto hidden max-w-5xl gap-1.5 overflow-x-auto rounded-2xl bg-white/92 p-1.5 shadow-pop backdrop-blur sm:flex">
+          <div className="mx-auto hidden max-w-5xl gap-1.5 overflow-x-auto rounded-2xl bg-surface/95 text-ink p-1.5 shadow-pop backdrop-blur sm:flex">
             <Acao icon={<Droplets />} label="Higienizar" done={t.abertura.higiene != null} onClick={higienizar} />
             <Acao icon={<Smile />} label="Apresentar-se" done={t.abertura.apresentar != null} onClick={() => abrir('apresentar')} />
             <Acao icon={<MessageCircle />} label="Explicar" done={t.abertura.explicar != null} onClick={() => abrir('explicar')} />
@@ -578,7 +578,7 @@ function Run({ e, modo, circuito }: { e: Estacao; modo: Modo; circuito: Circuito
             <Acao icon={<HeartHandshake />} label="Agradecer" done={t.fechamento.agradecer != null} onClick={agradecer} />
             <Acao icon={<Flag />} label="Finalizar" tone="bad" onClick={() => { if (confirm('Finalizar a estação agora?')) encerrar(); }} />
           </div>
-          <div className="mt-1 text-center text-[11px] font-medium text-ink/70 sm:mt-1.5 sm:text-[11.5px]">
+          <div className="mx-auto mt-1 w-fit max-w-full rounded-full bg-surface/85 px-3 py-0.5 text-center text-[11px] font-medium text-ink-2 backdrop-blur sm:mt-1.5 sm:text-[11.5px]">
             {fallback ? 'Modo 2D' : TOQUE ? 'Joystick para andar · arraste a tela para olhar · toque no paciente para examinar' : 'WASD para andar · arraste o mouse para olhar · clique no paciente para examinar · F tela cheia'}
             {!fallback && prox.dentro && prox.lado && ` · à ${prox.lado === 'direito' ? 'direita' : 'esquerda'} do paciente`}
           </div>
@@ -846,11 +846,11 @@ function AchadosLista({ log }: { log: Log[] }) {
 /** Modo sem 3D: silhueta clicável. */
 function Fallback2D({ e, onRegiao, postura }: { e: Estacao; onRegiao: (r: Regiao) => void; postura: Postura }) {
   const parte = (r: Regiao, label: string, cls: string) => (
-    <button type="button" onClick={() => onRegiao(r)} className={cx('rounded-lg border-2 border-[#1f2a44] bg-[#9ccbe8] text-[12px] font-semibold hover:bg-[#c2e2f5]', cls)}>{label}</button>
+    <button type="button" onClick={() => onRegiao(r)} className={cx('rounded-lg border-2 border-[#1f2a44] bg-[#9ccbe8] text-[12px] font-semibold text-[#1f2a44] hover:bg-[#c2e2f5]', cls)}>{label}</button>
   );
   return (
     <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 pt-16 pb-36">
-      <p className="text-[13px] text-ink-2">Paciente {e.paciente.sexo === 'F' ? 'feminina' : 'masculino'}, {e.paciente.idade} anos — {nomePostura(postura)}</p>
+      <p className="text-[13px] font-medium text-[#1f2a44]">Paciente {e.paciente.sexo === 'F' ? 'feminina' : 'masculino'}, {e.paciente.idade} anos — {nomePostura(postura)}</p>
       {parte('cabeca', 'Cabeça', 'h-14 w-14 rounded-2xl bg-[#f1c27d]')}
       <div className="flex gap-1.5">
         {parte('mmss', 'MSD', 'h-32 w-10')}
