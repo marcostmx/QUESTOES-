@@ -66,6 +66,8 @@ describe('anamnese falada', () => {
     expect(p('Consegue dormir deitado ou acorda à noite sem ar?')).toEqual(['s-ortopneia']);
     expect(p('O que o senhor estava fazendo quando desmaiou?')).toEqual(['h-sinc-circ']);
     expect(p('Quando acordou, ficou confuso ou mordeu a língua?')).toEqual(['h-sinc-recup']);
+    expect(p('Está sentindo dormência entre as pernas, no bumbum?')).toEqual(['s-sela']);
+    expect(p('Está conseguindo urinar?')).toEqual(['s-urina']);
   });
   it('várias perguntas numa fala, sem repetir as já feitas', () => {
     expect(p('Quando começou e onde dói?')).toEqual(['h-inicio', 'h-local']);

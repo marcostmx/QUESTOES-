@@ -10,7 +10,7 @@ import { Badge, Button, Card, PageHeader } from '../ui';
 
 const LINHAS: [string, string | boolean, string | boolean][] = [
   ['Estações de OSCE em 3D', '2 por sistema', `Todas (${(indiceOsce as unknown[]).length})`],
-  ['Anamnese dirigida (dor torácica, abdominal, cefaleia, dispneia, síncope)', 'Dor torácica', 'Todas'],
+  ['Anamnese dirigida (7 casos: dor torácica, abdominal, cefaleia, dispneia, síncope, febre, lombalgia)', 'Dor torácica', 'Todas'],
   ['Trilha OSCE com domínio e revisão', 'Parcial', 'Completa'],
   ['Prova OSCE completa e circuitos', false, true],
   ['Casos clínicos vivos', '2 casos', 'Todos'],
