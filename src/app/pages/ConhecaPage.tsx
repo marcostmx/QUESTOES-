@@ -9,7 +9,7 @@ import { href } from '../router';
 const N_ESTACOES = (data as unknown[]).length;
 
 const RECURSOS = [
-  { i: Gamepad2, t: `${N_ESTACOES} estações de OSCE em 3D`, d: 'Entre na sala, posicione o paciente, faça as manobras e receba o achado como na prova. Correção pelo checklist do avaliador.' },
+  { i: Gamepad2, t: `${N_ESTACOES} estações de OSCE em 3D`, d: 'Conduza a estação falando, como na prova: apresente-se, peça consentimento, posicione o paciente e diga as manobras. O paciente responde e o avaliador corrige pelo checklist.' },
   { i: RouteIcon, t: 'Trilha do 4º período', d: 'Do básico ao complexo: PA, ectoscopia, cabeça e pescoço, cardio, respiratório, abdome, urinário e neuro. Você sabe sempre qual é a próxima estação.' },
   { i: CalendarCheck, t: 'Ritmo até a prova', d: 'Informe a data do OSCE e o app calcula quantas estações treinar por dia. Estações dominadas voltam para revisão depois de 14 dias.' },
   { i: HeartPulse, t: `${CASOS.length} casos clínicos vivos`, d: 'Paciente com sinais vitais que mudam com o tempo e com as suas condutas, numa sala de emergência 3D com monitor e equipe.' },
