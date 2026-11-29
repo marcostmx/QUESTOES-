@@ -39,7 +39,9 @@
    "a-drogas": "Não, nunca usei.",
    "a-sexual": "Sou casado. Nunca tomei remédio para ereção.",
    "a-trabalho": "Sou motorista de ônibus. Moro com minha esposa.",
-   "a-cirurgias": "Nunca operei."
+   "a-cirurgias": "Nunca operei.",
+   "s-dortoracica": "Sim, é essa dor no peito que me trouxe aqui.",
+   "s-edema": "Não, as pernas estão normais."
   },
   "itens": [
    {
@@ -832,5 +834,494 @@
    "explicacao": "Na cefaleia em trovoada, a TC de crânio sem contraste nas primeiras horas tem alta sensibilidade para hemorragia subaracnóidea. Se for normal e a suspeita persistir, a punção lombar (xantocromia) está indicada. A angiotomografia identifica o aneurisma."
   },
   "pontoChave": "Na cefaleia, procure as bandeiras vermelhas: início súbito (em trovoada), primeira ou pior da vida ou mudança de padrão, déficit neurológico, febre e rigidez de nuca, idade acima de 50 anos, imunossupressão, gestação, uso de anticoagulante e relação com esforço."
+ },
+ {
+  "id": "ANAM-DI",
+  "titulo": "Dispneia",
+  "sistema": "cardiovascular",
+  "minutos": 7,
+  "porta": "Pronto-socorro. Antônio, 72 anos, procura atendimento por falta de ar. Faça a anamnese dirigida em até 7 minutos. Ao final, informe a hipótese principal, os diferenciais e a conduta inicial.",
+  "paciente": {
+   "nome": "Antônio",
+   "idade": 72,
+   "sexo": "M"
+  },
+  "respostas": {
+   "c-nome": "Antônio Carlos, 72 anos.",
+   "c-aberta": "Estou com muita falta de ar, doutor(a). Faz umas duas semanas e nos últimos dias piorou muito.",
+   "c-ideias": "Acho que é o coração de novo. Tive um infarto há cinco anos.",
+   "h-inicio": "Começou há umas duas semanas. Nos últimos três dias ficou bem pior.",
+   "h-modo": "Foi piorando aos poucos. Primeiro era só subindo escada, agora é andando dentro de casa.",
+   "h-local": "Não é dor, é falta de ar mesmo.",
+   "h-irradia": "Não tenho dor.",
+   "h-carater": "É um cansaço, um fôlego curto, não dói.",
+   "h-intensidade": "Hoje está forte, uns 8. Falo e já canso.",
+   "h-piora": "Piora quando ando e quando deito. No feriado comi muito churrasco e coisa salgada.",
+   "h-melhora": "Melhora um pouco sentado, com a cabeceira alta.",
+   "h-evolucao": "Só piorando.",
+   "h-previos": "Depois do infarto tive uma internação por água no pulmão, há dois anos.",
+   "s-dispneia": "Sim, é o que mais me incomoda.",
+   "s-ortopneia": "Durmo com três travesseiros e já acordei de madrugada sufocado, tive de sentar na beira da cama.",
+   "s-edema": "As pernas estão inchadas, o sapato nem entra.",
+   "s-peso": "Engordei uns 4 quilos em uma semana.",
+   "s-dortoracica": "Não tive dor no peito.",
+   "s-tosse": "Uma tosse seca, mais de noite. Não tenho catarro.",
+   "s-febre": "Não tive febre.",
+   "s-sincope": "Às vezes sinto o coração bater rápido, mas não desmaiei.",
+   "s-perna": "As duas pernas incham por igual, não dói a panturrilha. Não viajei.",
+   "s-urina": "Estou urinando pouco.",
+   "a-doencas": "Pressão alta, diabetes e o infarto de cinco anos atrás. O médico disse que o coração ficou fraco.",
+   "a-meds": "Enalapril, metformina, AAS e furosemida. A furosemida eu parei há umas três semanas porque me fazia urinar demais.",
+   "a-alergias": "Não tenho alergia.",
+   "a-tabaco": "Fumei 40 anos; parei depois do infarto.",
+   "a-alcool": "Não bebo.",
+   "a-familia": "Meu irmão também tem problema de coração.",
+   "a-trabalho": "Sou aposentado e moro com minha esposa.",
+   "a-cirurgias": "Fiz cateterismo com stent no infarto."
+  },
+  "itens": [
+   {
+    "texto": "Apresentou-se antes de começar a entrevista",
+    "bloco": "comunicacao",
+    "qualquer": [
+     "c-apresentar"
+    ],
+    "pts": 1,
+    "antesDe": "c-aberta"
+   },
+   {
+    "texto": "Começou com pergunta aberta, antes das perguntas fechadas",
+    "bloco": "comunicacao",
+    "qualquer": [
+     "c-aberta"
+    ],
+    "pts": 1,
+    "antesDe": "h-inicio"
+   },
+   {
+    "texto": "Acolheu a preocupação do paciente (empatia)",
+    "bloco": "comunicacao",
+    "qualquer": [
+     "c-empatia"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Explorou ideias e preocupações do paciente",
+    "bloco": "comunicacao",
+    "qualquer": [
+     "c-ideias"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Resumiu a história e confirmou com o paciente",
+    "bloco": "comunicacao",
+    "qualquer": [
+     "c-resumo"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Explicou os próximos passos",
+    "bloco": "comunicacao",
+    "qualquer": [
+     "c-proximos"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Tempo de evolução e progressão",
+    "bloco": "historia",
+    "qualquer": [
+     "h-inicio",
+     "h-evolucao"
+    ],
+    "pts": 1
+   },
+   {
+    "texto": "Relação com esforço (classe funcional)",
+    "bloco": "historia",
+    "qualquer": [
+     "h-modo",
+     "h-piora"
+    ],
+    "pts": 1
+   },
+   {
+    "texto": "Ortopneia e dispneia paroxística noturna",
+    "bloco": "historia",
+    "qualquer": [
+     "s-ortopneia"
+    ],
+    "pts": 1.5
+   },
+   {
+    "texto": "Edema de membros inferiores",
+    "bloco": "historia",
+    "qualquer": [
+     "s-edema"
+    ],
+    "pts": 1
+   },
+   {
+    "texto": "Ganho de peso",
+    "bloco": "historia",
+    "qualquer": [
+     "s-peso"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Dor torácica (isquemia como causa)",
+    "bloco": "alarme",
+    "qualquer": [
+     "s-dortoracica"
+    ],
+    "pts": 1
+   },
+   {
+    "texto": "Palpitações (arritmia como causa)",
+    "bloco": "alarme",
+    "qualquer": [
+     "s-sincope"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Febre ou tosse produtiva (infecção como causa)",
+    "bloco": "alarme",
+    "qualquer": [
+     "s-febre",
+     "s-tosse"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Dor ou edema assimétrico na panturrilha (afastar TEP)",
+    "bloco": "alarme",
+    "qualquer": [
+     "s-perna"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Doenças prévias (infarto, HAS, diabetes)",
+    "bloco": "antecedentes",
+    "qualquer": [
+     "a-doencas"
+    ],
+    "pts": 1
+   },
+   {
+    "texto": "Medicações e adesão ao tratamento",
+    "bloco": "antecedentes",
+    "qualquer": [
+     "a-meds"
+    ],
+    "pts": 1.5
+   },
+   {
+    "texto": "Alergias",
+    "bloco": "antecedentes",
+    "qualquer": [
+     "a-alergias"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Tabagismo",
+    "bloco": "antecedentes",
+    "qualquer": [
+     "a-tabaco"
+    ],
+    "pts": 0.5
+   }
+  ],
+  "hipotese": {
+   "pergunta": "Qual a hipótese principal?",
+   "opcoes": [
+    "Insuficiência cardíaca descompensada",
+    "Pneumonia comunitária",
+    "Exacerbação de DPOC",
+    "Crise de asma",
+    "Crise de ansiedade"
+   ],
+   "certas": [
+    0
+   ],
+   "explicacao": "Dispneia progressiva aos esforços que evolui para ortopneia e dispneia paroxística noturna, com edema de membros inferiores e ganho de peso, em paciente com infarto prévio e disfunção ventricular: insuficiência cardíaca descompensada. Os fatores de descompensação são a suspensão da furosemida e o excesso de sal."
+  },
+  "diferenciais": {
+   "pergunta": "Quais causas ou diferenciais precisam ser investigados? (marque todos)",
+   "opcoes": [
+    "Síndrome coronariana aguda (isquemia descompensando o coração)",
+    "Fibrilação atrial ou outra arritmia",
+    "Pneumonia",
+    "Tromboembolismo pulmonar",
+    "Apendicite aguda",
+    "Enxaqueca"
+   ],
+   "certas": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "explicacao": "Toda descompensação de insuficiência cardíaca pede a busca do gatilho: má adesão a medicamentos e dieta, isquemia, arritmia (especialmente fibrilação atrial), infecção, hipertensão descontrolada, tromboembolismo pulmonar e medicamentos (anti-inflamatórios)."
+  },
+  "conduta": {
+   "pergunta": "Qual a conduta inicial?",
+   "opcoes": [
+    "Sentar o paciente, oxigênio se SpO₂ < 90%, furosemida IV, ECG, radiografia de tórax, BNP, troponina, eletrólitos e função renal",
+    "Hidratação venosa vigorosa",
+    "Antibiótico oral e alta",
+    "Betabloqueador em dose alta imediatamente"
+   ],
+   "certas": [
+    0
+   ],
+   "explicacao": "No paciente congesto (perfil quente e úmido), o diurético de alça IV é a base. ECG e troponina buscam isquemia e arritmia; BNP e radiografia apoiam o diagnóstico. Na descompensação aguda não se inicia betabloqueador em dose alta; quem já usa geralmente mantém, salvo choque ou bradicardia."
+  },
+  "pontoChave": "Na dispneia, ortopneia, dispneia paroxística noturna, edema e ganho de peso apontam para congestão por insuficiência cardíaca. Pergunte sempre o gatilho: adesão aos remédios e à dieta, dor torácica, palpitações, infecção e sinais de tromboembolismo."
+ },
+ {
+  "id": "ANAM-SI",
+  "titulo": "Síncope",
+  "sistema": "cardiovascular",
+  "minutos": 7,
+  "porta": "Pronto-socorro. Paulo, 74 anos, foi trazido após desmaiar em casa. Faça a anamnese dirigida em até 7 minutos. Ao final, informe a hipótese principal, os diferenciais e a conduta inicial.",
+  "paciente": {
+   "nome": "Paulo",
+   "idade": 74,
+   "sexo": "M"
+  },
+  "respostas": {
+   "c-nome": "Paulo Henrique, 74 anos.",
+   "c-aberta": "Eu desmaiei hoje de manhã subindo a escada do prédio. Nunca tinha acontecido.",
+   "c-ideias": "Será que foi a pressão? Minha filha ficou muito assustada.",
+   "h-inicio": "Foi hoje de manhã, umas duas horas atrás.",
+   "h-modo": "Foi de repente, subindo a escada.",
+   "h-sinc-circ": "Estava subindo a escada carregando as compras. Caí de uma vez.",
+   "h-sinc-prodromo": "Não deu tempo de sentir quase nada. Só um aperto no peito logo antes.",
+   "h-sinc-recup": "Acordei em menos de um minuto, sabendo onde estava. Não mordi a língua nem fiz xixi na roupa.",
+   "h-sinc-testemunha": "O porteiro viu. Disse que fiquei uns 30 segundos apagado e não me debati.",
+   "h-local": "Agora não dói nada.",
+   "h-irradia": "Não tenho dor agora.",
+   "h-carater": "Não foi dor de cabeça nem tontura de rodar: apaguei.",
+   "h-intensidade": "Agora estou bem.",
+   "h-piora": "Nos últimos meses me sinto mal quando faço esforço.",
+   "h-melhora": "Melhoro quando paro e descanso.",
+   "h-evolucao": "Agora estou normal.",
+   "h-previos": "Nunca desmaiei, mas nos últimos meses fico tonto quando subo ladeira.",
+   "s-dortoracica": "Tenho tido um aperto no peito quando subo ladeira, que passa quando paro.",
+   "s-dispneia": "Ando cansando mais que antes para caminhar.",
+   "s-sincope": "Não senti o coração disparar.",
+   "s-neuro": "Não. Mexo tudo e falo normal.",
+   "s-nausea": "Não tive enjoo nem vômito.",
+   "s-sudorese": "Não suei.",
+   "a-doencas": "Tenho pressão alta. Uma vez o médico disse que eu tinha um sopro no coração, mas não fui ver.",
+   "a-meds": "Tomo losartana. Não uso remédio para dormir.",
+   "a-alergias": "Não tenho alergia.",
+   "a-familia": "Ninguém da família morreu de repente.",
+   "a-tabaco": "Nunca fumei.",
+   "a-alcool": "Não bebo.",
+   "a-trabalho": "Sou aposentado e moro com minha filha.",
+   "a-cirurgias": "Nunca operei."
+  },
+  "itens": [
+   {
+    "texto": "Apresentou-se antes de começar a entrevista",
+    "bloco": "comunicacao",
+    "qualquer": [
+     "c-apresentar"
+    ],
+    "pts": 1,
+    "antesDe": "c-aberta"
+   },
+   {
+    "texto": "Começou com pergunta aberta, antes das perguntas fechadas",
+    "bloco": "comunicacao",
+    "qualquer": [
+     "c-aberta"
+    ],
+    "pts": 1,
+    "antesDe": "h-inicio"
+   },
+   {
+    "texto": "Acolheu a preocupação do paciente (empatia)",
+    "bloco": "comunicacao",
+    "qualquer": [
+     "c-empatia"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Explorou ideias e preocupações do paciente",
+    "bloco": "comunicacao",
+    "qualquer": [
+     "c-ideias"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Resumiu a história e confirmou com o paciente",
+    "bloco": "comunicacao",
+    "qualquer": [
+     "c-resumo"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Explicou os próximos passos",
+    "bloco": "comunicacao",
+    "qualquer": [
+     "c-proximos"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Circunstância: esforço, posição e atividade",
+    "bloco": "historia",
+    "qualquer": [
+     "h-sinc-circ"
+    ],
+    "pts": 1.5
+   },
+   {
+    "texto": "Pródromos (reflexa × cardíaca)",
+    "bloco": "historia",
+    "qualquer": [
+     "h-sinc-prodromo"
+    ],
+    "pts": 1
+   },
+   {
+    "texto": "Recuperação: confusão, mordedura de língua, perda de urina (afastar crise epiléptica)",
+    "bloco": "historia",
+    "qualquer": [
+     "h-sinc-recup"
+    ],
+    "pts": 1
+   },
+   {
+    "texto": "Relato de testemunha (duração, abalos)",
+    "bloco": "historia",
+    "qualquer": [
+     "h-sinc-testemunha"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Episódios prévios",
+    "bloco": "historia",
+    "qualquer": [
+     "h-previos"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Dor torácica aos esforços",
+    "bloco": "alarme",
+    "qualquer": [
+     "s-dortoracica"
+    ],
+    "pts": 1
+   },
+   {
+    "texto": "Dispneia aos esforços",
+    "bloco": "alarme",
+    "qualquer": [
+     "s-dispneia"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Palpitações",
+    "bloco": "alarme",
+    "qualquer": [
+     "s-sincope"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Déficit neurológico",
+    "bloco": "alarme",
+    "qualquer": [
+     "s-neuro"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Cardiopatia e doenças prévias",
+    "bloco": "antecedentes",
+    "qualquer": [
+     "a-doencas"
+    ],
+    "pts": 1
+   },
+   {
+    "texto": "Medicações (anti-hipertensivos, sedativos)",
+    "bloco": "antecedentes",
+    "qualquer": [
+     "a-meds"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Morte súbita na família",
+    "bloco": "antecedentes",
+    "qualquer": [
+     "a-familia"
+    ],
+    "pts": 1
+   }
+  ],
+  "hipotese": {
+   "pergunta": "Qual a hipótese principal?",
+   "opcoes": [
+    "Síncope de causa cardíaca: estenose aórtica",
+    "Síncope vasovagal (reflexa)",
+    "Hipotensão ortostática",
+    "Crise epiléptica",
+    "Hipoglicemia"
+   ],
+   "certas": [
+    0
+   ],
+   "explicacao": "Síncope durante o esforço, sem pródromo, com angina e dispneia aos esforços em idoso com sopro conhecido: estenose aórtica (tríade de angina, síncope e dispneia). A recuperação rápida e completa, sem confusão, afasta crise epiléptica."
+  },
+  "diferenciais": {
+   "pergunta": "Quais diferenciais precisam ser considerados? (marque todos)",
+   "opcoes": [
+    "Bradiarritmia ou bloqueio atrioventricular",
+    "Taquicardia ventricular",
+    "Cardiomiopatia hipertrófica",
+    "Tromboembolismo pulmonar",
+    "Enxaqueca",
+    "Apendicite aguda"
+   ],
+   "certas": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "explicacao": "Síncope ao esforço ou sem pródromo é cardíaca até prova em contrário: obstrução da via de saída (estenose aórtica, cardiomiopatia hipertrófica), arritmias (bloqueios e taquicardia ventricular) e tromboembolismo pulmonar."
+  },
+  "conduta": {
+   "pergunta": "Qual a conduta inicial?",
+   "opcoes": [
+    "ECG, monitorização, ecocardiograma e investigação hospitalar (síncope de alto risco)",
+    "Alta com orientação de hidratação e meias elásticas",
+    "EEG ambulatorial",
+    "Teste de inclinação (tilt-test) ambulatorial e alta"
+   ],
+   "certas": [
+    0
+   ],
+   "explicacao": "Síncope com sinais de alto risco (esforço, ausência de pródromo, dor torácica, cardiopatia ou sopro, idade avançada) exige ECG, monitorização e ecocardiograma antes de qualquer alta."
+  },
+  "pontoChave": "Na síncope, a anamnese separa reflexa, ortostática e cardíaca. Sinais de alto risco: desmaio durante esforço ou deitado, sem pródromo, com palpitação ou dor torácica, cardiopatia conhecida e história familiar de morte súbita. Confusão prolongada, mordedura lateral de língua e abalos prolongados sugerem crise epiléptica."
  }
 ]
