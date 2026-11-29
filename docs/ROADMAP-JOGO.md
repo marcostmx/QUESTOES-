@@ -38,7 +38,7 @@ Os itens desta seção vêm antes dos sistemas do jogo abaixo. Configuração de
 
 ### O. OSCE (núcleo do produto)
 - [x] O1 · Trilha OSCE do 4º período: 10 módulos do básico ao complexo, domínio (duas notas ≥ 70%), revisão espaçada após 14 dias, próxima estação recomendada, data da prova com ritmo diário, cartão na Home.
-- [ ] O2 · OSCE abdome agudo: completar as lacunas (antigo 3E).
+- [x] O2 · OSCE abdome agudo: 4 estações novas com checklist (J11 apendicite: McBurney, Blumberg, Rovsing, psoas, obturador; J12 colecistite: Murphy, Tóquio, Charcot/Reynolds; J13 obstrução por bridas: inspeção, ausculta antes de palpar, percussão, estrangulamento; J14 pancreatite: Cullen/Grey-Turner, Atlanta, hidratação com metas) e 5 manobras novas no abdome agudo.
 - [ ] O3 · Neurológico: revisar e polir as 79 estações (antigo 4E).
 - [x] O6 · Treino em dupla (#/dupla): sala com código de 5 letras no Firestore (salas/{codigo}, só o servidor acessa), dois celulares sincronizados a cada segundo; avaliador escolhe a estação, controla leitura (1 min) e estação (5 min), revela achados e marca o checklist (feito/parcial/não feito); examinando vê enunciado, cronômetro e achados revelados, e no fim a nota e a correção item a item (entra no histórico e na trilha). Troca de papéis entre estações.
 - [x] O5 · Relatório por competência no Simulador OSCE: exame físico, comunicação, raciocínio e técnica (cada item da correção classificado), média por sistema, variação das últimas 5 tentativas e foco sugerido. Comparação com a média anônima dos alunos (só somas por sistema e competência, exibida com ≥ 20 tentativas).
@@ -103,7 +103,7 @@ Legenda: `[ ]` a fazer · `[~]` em andamento · `[x]` pronto.
 - [x] 3C · Procedimentos: **sondagem nasogástrica**, **paracentese**.
   - Feito: sondagem nasogástrica (medida NEX, flexão e deglutição, sinais de via aérea, confirmação por RX/pH, fixação) e paracentese (sem corrigir coagulopatia de rotina, QIE guiado por US, técnica em Z, exames do líquido, albumina > 5 L, tratar PBE).
 - [ ] 3D · Plantão: dor abdominal, vômitos, sangramento.
-- [ ] 3E · OSCE: completar as lacunas (abdome agudo). → ver O2.
+- [x] 3E · OSCE: completar as lacunas (abdome agudo). → feito em O2.
 
 ### 4. Neurológico
 - [ ] 4A · Casos vivos: **AVC isquêmico** (janela de trombólise, NIHSS), **estado de mal epiléptico**, **rebaixamento de consciência** (Glasgow), **meningite**.
@@ -166,6 +166,7 @@ Legenda: `[ ]` a fazer · `[~]` em andamento · `[x]` pronto.
 - 2026-11-28 · 3B: interpretação de exames do abdome (laboratório e radiografia).
 - 2026-11-28 · 3C: procedimentos de sondagem nasogástrica e paracentese.
 - 2026-11-28 · Jogo 3D: os casos vivos passam a acontecer numa sala de emergência 3D interativa.
+- 2026-11-29 · Abdome agudo: 4 estações novas (apendicite, colecistite, obstrução, pancreatite); total de 234 estações.
 - 2026-11-29 · Estações de anamnese dirigida: dor torácica, dor abdominal e cefaleia.
 - 2026-11-28 · Relatório do OSCE por competência, com média anônima dos alunos.
 - 2026-11-28 · Treino em dupla com dois celulares e código de sala.
