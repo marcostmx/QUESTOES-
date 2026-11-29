@@ -1,7 +1,7 @@
 /* Jornada do Residente: ficha, missões do dia, atributos (maestria), mapa dos chefes, loja e troféus. */
 import { useEffect, useMemo } from 'react';
-import { Coffee, Coins, Crown, Gift, Lightbulb, Lock, Shield, Star, Swords, Trophy } from 'lucide-react';
-import { CHEFES, creditos, inventario, LOJA, maestria, melhorNivel, missoesDoDia, nivelLiberado, NIVEIS, progressoMissao, rpg, useRpg, type Item } from '../core/rpg';
+import { CalendarClock, Coffee, Coins, Crown, DoorOpen, Gift, Lightbulb, Lock, Shield, Star, Swords, Trophy } from 'lucide-react';
+import { CHEFE_SEMANA, CHEFES, creditos, inventario, NIVEL_SEMANA, semanaVencida, temasConquistados, LOJA, maestria, melhorNivel, missoesDoDia, nivelLiberado, NIVEIS, progressoMissao, rpg, useRpg, type Item } from '../core/rpg';
 import { useBank } from '../core/bank';
 import { today, useStudy } from '../core/store';
 import { useSync } from '../core/sync';
@@ -90,6 +90,15 @@ export default function JornadaPage() {
 
       {/* mapa dos chefes + atributos */}
       <Section title="Alas do hospital-escola">
+        <a href={href('chefe/semana')} className="mb-3 flex items-center gap-4 rounded-2xl border border-ink bg-ink p-4 text-bg transition hover:shadow-card active:scale-[0.99]">
+          <CalendarClock className="size-7 shrink-0" />
+          <span className="min-w-0 flex-1">
+            <span className="block text-[12px] font-semibold tracking-wide uppercase opacity-70">{CHEFE_SEMANA.titulo}</span>
+            <span className="block text-[16px] font-semibold">{CHEFE_SEMANA.nome}</span>
+            <span className="block text-[12.5px] opacity-80">{NIVEL_SEMANA.questoes} questões de todas as matérias · {NIVEL_SEMANA.coracoes} corações · {semanaVencida(r) ? 'vencido nesta semana ✓' : `${NIVEL_SEMANA.creditos} créditos na primeira vitória da semana`}</span>
+          </span>
+          <Swords className="size-5 shrink-0" />
+        </a>
         <div className="mb-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {materias.map(mt => {
             const ch = CHEFES[mt.id];
@@ -127,6 +136,7 @@ export default function JornadaPage() {
                   })}
                 </div>
                 {!pode && <p className="mt-2 text-[12px] text-ink-3">Poucas questões disponíveis nesta ala.</p>}
+                <a href={href(`ala/${mt.id}`)} className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-semibold text-accent"><DoorOpen className="size-4" /> Masmorras por tema · {temasConquistados(r, mt.id).size} conquistadas</a>
               </Card>
             );
           })}
@@ -156,7 +166,11 @@ export default function JornadaPage() {
             {[...r.vitorias].reverse().slice(0, 10).map((v, i) => (
               <div key={i} className="flex items-center gap-3 px-4 py-3 text-[13.5px]">
                 {v.nivel === 3 ? <Crown className="size-5 shrink-0 text-warn" /> : <Trophy className="size-5 shrink-0 text-warn" />}
-                <span className="min-w-0 flex-1"><b>{CHEFES[v.materia].nome}</b> · nível {ROMANO[v.nivel]} · {subjectMeta(v.materia)?.name}</span>
+                <span className="min-w-0 flex-1">
+                  {v.tipo === 'masmorra' ? <><b>Masmorra: {v.tema}</b> · {subjectMeta(v.materia)?.name}</>
+                    : v.tipo === 'semana' ? <><b>{CHEFE_SEMANA.nome}</b> · chefe da semana</>
+                      : <><b>{CHEFES[v.materia as keyof typeof CHEFES].nome}</b> · nível {ROMANO[v.nivel]} · {subjectMeta(v.materia)?.name}</>}
+                </span>
                 <span className="tabular shrink-0 text-[12px] text-ink-3">{v.acertos}/{v.total} · {new Date(v.data).toLocaleDateString('pt-BR')}</span>
               </div>
             ))}
