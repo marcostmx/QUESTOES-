@@ -1,4 +1,5 @@
 import { TrilhaResumo } from '../components/TrilhaOsce';
+import { JornadaResumo } from '../components/JornadaResumo';
 import { useMemo } from 'react';
 import { ArrowRight, CalendarClock, Flame, Gamepad2, History, NotebookPen, Sparkles } from 'lucide-react';
 import { CURRENT_EXAM, EXAMS } from '../../data/schema';
@@ -79,7 +80,7 @@ export default function HomePage() {
 
       <CarreiraResumo />
 
-      <div className="mb-6"><TrilhaResumo /></div>
+      <div className="mb-6 grid gap-3 lg:grid-cols-2"><TrilhaResumo /><JornadaResumo /></div>
 
       <div className="mb-10 grid gap-3 lg:grid-cols-[1.4fr_1fr]">
         <Card className="relative overflow-hidden bg-ink p-6 text-bg sm:p-7">
