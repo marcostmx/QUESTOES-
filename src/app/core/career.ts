@@ -12,6 +12,8 @@ export interface CareerInput {
   exams: { date: number; grade: number; questions: number }[];
   casos?: { id: string; date: number; nota: number }[];
   ecg?: { date: number; acertos: number; total: number }[];
+  /** vitórias contra chefes da Jornada */
+  chefes?: { data: number; nivel: number; materia: string }[];
   today: string;
 }
 
@@ -26,6 +28,8 @@ export const XP = {
   desafio: 100,
   casoBase: 30,
   ecgAcerto: 5,
+  /** vitória contra chefe, por nível (1–3) */
+  chefe: [0, 60, 120, 220],
 };
 
 export const xpCaso = (r: { nota: number }) => XP.casoBase + r.nota;
@@ -109,6 +113,8 @@ export interface Totais {
   casos: number;
   casoMelhor: number;
   ecgAcertos: number;
+  chefes: number;
+  chefesNivel3: number;
 }
 
 export interface Conquista {
@@ -138,6 +144,8 @@ export const CONQUISTAS: Conquista[] = [
   { id: 'caso1', titulo: 'Primeiro plantão', descricao: 'Conclua um caso clínico vivo', medir: t => [t.casos, 1] },
   { id: 'caso90', titulo: 'Conduta de livro', descricao: 'Tire 90 ou mais num caso clínico vivo', medir: t => [t.casoMelhor, 90] },
   { id: 'ecg50', titulo: 'Leitor de ECG', descricao: 'Acerte 50 ECGs no treino', medir: t => [t.ecgAcertos, 50] },
+  { id: 'chefe1', titulo: 'Primeira batalha vencida', descricao: 'Derrote um chefe da Jornada', medir: t => [t.chefes, 1] },
+  { id: 'chefe3', titulo: 'Mestre de ala', descricao: 'Derrote um chefe no nível III', medir: t => [t.chefesNivel3, 1] },
   { id: 'desafio1', titulo: 'Desafio aceito', descricao: 'Complete um desafio do dia', medir: t => [t.desafios, 1] },
   { id: 'desafio10', titulo: 'Colecionador de desafios', descricao: 'Complete 10 desafios do dia', medir: t => [t.desafios, 10] },
 ];
@@ -214,7 +222,14 @@ export function carreira(inp: CareerInput): Carreira {
     ecg += x;
     if (toDateKey(new Date(r.date)) === inp.today) xpHoje += x;
   }
-  const xp = questoes + osce + simulados + desafios + casos + ecg;
+  let chefes = 0;
+  const lch = inp.chefes ?? [];
+  for (const v of lch) {
+    const x = XP.chefe[v.nivel] ?? 0;
+    chefes += x;
+    if (toDateKey(new Date(v.data)) === inp.today) xpHoje += x;
+  }
+  const xp = questoes + osce + simulados + desafios + casos + ecg + chefes;
 
   // sequências (dia ativo = respondeu questão ou fez OSCE)
   const ativo = (k: string) => {
@@ -251,6 +266,8 @@ export function carreira(inp: CareerInput): Carreira {
     casos: lc.length,
     casoMelhor: Math.max(0, ...lc.map(r => r.nota)),
     ecgAcertos: le.reduce((a, r) => a + r.acertos, 0),
+    chefes: lch.length,
+    chefesNivel3: lch.filter(v => v.nivel === 3).length,
   };
 
   const modelo = desafioDoDia(inp.today);

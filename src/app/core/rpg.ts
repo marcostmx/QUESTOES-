@@ -1,0 +1,166 @@
+/**
+ * Jornada do Residente: camada de RPG sobre o estudo.
+ *  - Maestria: cada matéria é um atributo (nível 1–10) que sobe com questões acertadas.
+ *  - Chefes: uma batalha por matéria, em 3 níveis. Acertos tiram vida do chefe (3 seguidos = golpe crítico);
+ *    erros custam um coração. As respostas contam no estudo normal (revisão, estatísticas, erros).
+ *  - Créditos: ganhos em missões diárias e vitórias; compram itens de batalha (dica e café).
+ * Estado guardado neste aparelho (pr.v2.rpg).
+ */
+import { useSyncExternalStore } from 'react';
+import type { Question, SubjectId } from '../../data/schema';
+import type { QuestionState, Result, StudyData } from './study';
+import { storage } from './store';
+
+/* ---------- chefes ---------- */
+export interface Chefe { nome: string; titulo: string; fala: string; derrota: string }
+export const CHEFES: Record<SubjectId, Chefe> = {
+  propedeutica: { nome: 'O Sopro Silencioso', titulo: 'Guardião da Ala de Semiologia', fala: 'Você nunca vai me ouvir no foco certo…', derrota: 'Fui auscultado. Bem no foco.' },
+  fisiopatologia: { nome: 'A Tempestade Inflamatória', titulo: 'Senhora da Ala de Fisiopatologia', fala: 'Citocinas, liberem-se!', derrota: 'A cascata… foi interrompida.' },
+  farmacologia: { nome: 'O Alquimista das Interações', titulo: 'Mestre da Ala de Farmacologia', fala: 'Duas doses, um citocromo, infinitas interações.', derrota: 'Meia-vida… chegando ao fim.' },
+  'bases-cirurgicas': { nome: 'O Senhor do Choque', titulo: 'Guardião do Centro Cirúrgico', fala: 'Sua volemia é minha!', derrota: 'Reposto e estabilizado. Vencido.' },
+  gis2: { nome: 'O Viés Oculto', titulo: 'Guardião da Ala de Epidemiologia', fala: 'Seu estudo está confundido desde o início.', derrota: 'Ajustado pelo fator de confusão…' },
+  'iesc-iv': { nome: 'A Fila Interminável', titulo: 'Senhora da Unidade Básica', fala: 'Hoje tem 40 pacientes e nenhum prontuário.', derrota: 'Atendimento organizado. Fila zerada.' },
+  'hmp-iv': { nome: 'O Paciente Evasivo', titulo: 'Guardião da Ala de Comunicação', fala: 'Não vou contar nada… a menos que você pergunte direito.', derrota: 'Você me escutou. Eu conto tudo.' },
+  sop3: { nome: 'O Labirinto do Néfron', titulo: 'Guardião da Ala de SOI III', fala: 'Filtre-me se for capaz.', derrota: 'Reabsorvido com sucesso.' },
+};
+
+export interface NivelChefe { questoes: number; acertosParaVencer: number; coracoes: number; creditos: number; xp: number }
+export const NIVEIS: NivelChefe[] = [
+  { questoes: 10, acertosParaVencer: 6, coracoes: 3, creditos: 40, xp: 60 },
+  { questoes: 12, acertosParaVencer: 8, coracoes: 3, creditos: 80, xp: 120 },
+  { questoes: 15, acertosParaVencer: 11, coracoes: 3, creditos: 150, xp: 220 },
+];
+
+/* ---------- maestria ---------- */
+const LIMIARES = [0, 5, 15, 30, 50, 80, 120, 170, 230, 300];
+/** questões distintas da matéria acertadas ao menos uma vez → nível 1–10 */
+export function maestria(questoes: Question[], estado: Record<string, QuestionState>) {
+  const acertadas = questoes.filter(q => (estado[q.id]?.correctCount ?? 0) > 0).length;
+  let nivel = 1;
+  while (nivel < LIMIARES.length && acertadas >= LIMIARES[nivel]) nivel++;
+  const atual = LIMIARES[nivel - 1];
+  const prox = LIMIARES[nivel] ?? null;
+  return { nivel, acertadas, prox, progresso: prox ? (acertadas - atual) / (prox - atual) : 1 };
+}
+
+/* ---------- batalha (puro) ---------- */
+export interface Batalha { vida: number; vidaMax: number; coracoes: number; combo: number; respondidas: number; acertos: number; total: number; fim: null | 'vitoria' | 'derrota'; ultimo?: { dano: number; critico: boolean; perdeu: boolean } }
+export const novaBatalha = (n: NivelChefe, disponiveis: number): Batalha => {
+  const total = Math.min(n.questoes, disponiveis);
+  const vidaMax = Math.min(n.acertosParaVencer, total) * 10;
+  return { vida: vidaMax, vidaMax, coracoes: n.coracoes, combo: 0, respondidas: 0, acertos: 0, total, fim: null };
+};
+/** aplica o resultado de uma resposta: acerto tira 10 de vida (20 no 3º acerto seguido); parcial tira 5; erro custa 1 coração */
+export function golpe(b: Batalha, r: Result): Batalha {
+  if (b.fim) return b;
+  const combo = r === 'correct' ? b.combo + 1 : 0;
+  const critico = r === 'correct' && combo > 0 && combo % 3 === 0;
+  const dano = r === 'correct' ? (critico ? 20 : 10) : r === 'partial' ? 5 : 0;
+  const perdeu = r === 'wrong';
+  const n: Batalha = {
+    ...b,
+    vida: Math.max(0, b.vida - dano),
+    coracoes: b.coracoes - (perdeu ? 1 : 0),
+    combo,
+    respondidas: b.respondidas + 1,
+    acertos: b.acertos + (r === 'correct' ? 1 : 0),
+    ultimo: { dano, critico, perdeu },
+  };
+  n.fim = n.vida <= 0 ? 'vitoria' : n.coracoes <= 0 || n.respondidas >= n.total ? 'derrota' : null;
+  return n;
+}
+
+/** sorteia as questões da batalha: objetivas, priorizando erros e não feitas */
+export function escolherQuestoes(pool: Question[], estado: Record<string, QuestionState>, n: number, rnd = Math.random): Question[] {
+  const obj = pool.filter(q => q.format !== 'open');
+  const peso = (q: Question) => {
+    const s = estado[q.id];
+    if (!s || !s.attempts) return 2; // nunca feita
+    if (s.lastResult === 'wrong' || s.lastResult === 'partial') return 3; // errada
+    return 1;
+  };
+  return obj
+    .map(q => ({ q, k: peso(q) + rnd() * 1.5 }))
+    .sort((a, b) => b.k - a.k)
+    .slice(0, n)
+    .map(x => x.q)
+    .sort(() => rnd() - 0.5);
+}
+
+/* ---------- missões diárias ---------- */
+export interface Missao { id: string; texto: string; alvo: number; creditos: number; tipo: 'responder' | 'acertar-materia' | 'osce' | 'chefe'; materia?: SubjectId }
+const hash = (s: string) => [...s].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0, 7);
+export function missoesDoDia(dia: string, materias: { id: SubjectId; nome: string }[]): Missao[] {
+  const m = materias[hash(dia) % Math.max(1, materias.length)];
+  const extra: Missao = hash(dia + 'x') % 2
+    ? { id: `${dia}:osce`, texto: 'Faça 1 estação de OSCE', alvo: 1, creditos: 30, tipo: 'osce' }
+    : { id: `${dia}:chefe`, texto: 'Vença uma batalha contra um chefe', alvo: 1, creditos: 40, tipo: 'chefe' };
+  return [
+    { id: `${dia}:responder`, texto: 'Responda 15 questões', alvo: 15, creditos: 20, tipo: 'responder' },
+    ...(m ? [{ id: `${dia}:acertar`, texto: `Acerte 5 questões de ${m.nome}`, alvo: 5, creditos: 30, tipo: 'acertar-materia' as const, materia: m.id }] : []),
+    extra,
+  ];
+}
+
+export function progressoMissao(mi: Missao, ctx: { dados: StudyData; dia: string; inicioDia: number; materiaDe: (id: string) => SubjectId | undefined; osceHoje: number; vitoriasHoje: number }) {
+  if (mi.tipo === 'responder') return Math.min(mi.alvo, ctx.dados.days[ctx.dia]?.answered ?? 0);
+  if (mi.tipo === 'osce') return Math.min(mi.alvo, ctx.osceHoje);
+  if (mi.tipo === 'chefe') return Math.min(mi.alvo, ctx.vitoriasHoje);
+  const n = Object.entries(ctx.dados.questions).filter(([id, s]) => (s.lastAt ?? 0) >= ctx.inicioDia && s.lastResult === 'correct' && ctx.materiaDe(id) === mi.materia).length;
+  return Math.min(mi.alvo, n);
+}
+
+/* ---------- estado salvo ---------- */
+export type Item = 'dica' | 'cafe';
+export const LOJA: Record<Item, { nome: string; desc: string; preco: number }> = {
+  dica: { nome: 'Dica do preceptor', desc: 'Elimina duas alternativas erradas da questão.', preco: 30 },
+  cafe: { nome: 'Café da madrugada', desc: 'Recupera um coração durante a batalha.', preco: 40 },
+};
+export interface Vitoria { materia: SubjectId; nivel: number; data: number; acertos: number; total: number }
+export interface RpgEstado { ganhos: { motivo: string; v: number; data: number }[]; gastos: number; inventario: Record<Item, number>; vitorias: Vitoria[]; resgatadas: string[]; batalhas: number }
+const KEY = 'pr.v2.rpg';
+const vazio = (): RpgEstado => ({ ganhos: [], gastos: 0, inventario: { dica: 1, cafe: 1 }, vitorias: [], resgatadas: [], batalhas: 0 });
+let est: RpgEstado = { ...vazio(), ...(storage.read<RpgEstado>(KEY) ?? {}) };
+const ouvintes = new Set<() => void>();
+const salvar = (n: RpgEstado) => {
+  est = n;
+  storage.write(KEY, est);
+  ouvintes.forEach(l => l());
+};
+export const creditos = (e: RpgEstado) => e.ganhos.reduce((a, g) => a + g.v, 0) - e.gastos;
+export const nivelLiberado = (e: RpgEstado, materia: SubjectId, nivel: number) => nivel === 1 || e.vitorias.some(v => v.materia === materia && v.nivel === nivel - 1);
+export const melhorNivel = (e: RpgEstado, materia: SubjectId) => Math.max(0, ...e.vitorias.filter(v => v.materia === materia).map(v => v.nivel));
+
+export const rpg = {
+  get: () => est,
+  subscribe(l: () => void) {
+    ouvintes.add(l);
+    return () => ouvintes.delete(l);
+  },
+  ganhar(v: number, motivo: string) {
+    salvar({ ...est, ganhos: [...est.ganhos, { motivo, v, data: Date.now() }].slice(-500) });
+  },
+  resgatar(mi: Missao) {
+    if (est.resgatadas.includes(mi.id)) return;
+    salvar({ ...est, resgatadas: [...est.resgatadas, mi.id].slice(-60), ganhos: [...est.ganhos, { motivo: `Missão: ${mi.texto}`, v: mi.creditos, data: Date.now() }] });
+  },
+  comprar(item: Item): boolean {
+    if (creditos(est) < LOJA[item].preco) return false;
+    salvar({ ...est, gastos: est.gastos + LOJA[item].preco, inventario: { ...est.inventario, [item]: est.inventario[item] + 1 } });
+    return true;
+  },
+  usar(item: Item): boolean {
+    if (est.inventario[item] <= 0) return false;
+    salvar({ ...est, inventario: { ...est.inventario, [item]: est.inventario[item] - 1 } });
+    return true;
+  },
+  iniciarBatalha() {
+    salvar({ ...est, batalhas: est.batalhas + 1 });
+  },
+  vencer(v: Vitoria, n: NivelChefe, primeira: boolean) {
+    const bonus = primeira ? n.creditos : Math.round(n.creditos / 4);
+    salvar({ ...est, vitorias: [...est.vitorias, v].slice(-300), ganhos: [...est.ganhos, { motivo: `Vitória: ${CHEFES[v.materia].nome} (nível ${v.nivel})`, v: bonus, data: Date.now() }] });
+    return bonus;
+  },
+};
+export const useRpg = () => useSyncExternalStore(rpg.subscribe, rpg.get, rpg.get);

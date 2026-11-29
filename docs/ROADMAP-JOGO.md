@@ -45,6 +45,13 @@ Os itens desta seção vêm antes dos sistemas do jogo abaixo. Configuração de
 - [x] O7 · OSCE pela fala: o aluno conduz a estação falando (Web Speech API, pt-BR, escuta contínua). Interpretador (src/osce/falaAluno.ts) reconhece abertura/encerramento (várias ações numa frase), posição, manobras pelo nome, perguntas de anamnese e respostas aos comandos (achados e hipóteses não repetem a manobra; "comando dois: …" escolhe o comando). Anamnese dirigida também falada (perguntasDaFala). Ignora a voz do paciente no alto-falante; botões continuam como alternativa. Corrigido também: caminhada automática que travava em móveis.
 - [~] O4 · Estações de comunicação. Feito: anamnese dirigida (#/anamnese/:id) com banco comum de 42 perguntas (comunicação, queixa, sintomas associados, antecedentes), paciente que responde pelo roteiro (com voz), ordem que conta, prova de 7 min ou treino, hipótese/diferenciais/conduta e correção item a item; casos de dor torácica (grátis), dor abdominal, cefaleia, dispneia (IC descompensada) e síncope (cardíaca, estenose aórtica); banco com 50 perguntas (ortopneia, edema, peso, dor torácica e 4 sobre o desmaio); nova competência "Anamnese" no relatório. Falta: febre e lombalgia, notícia difícil e orientação de alta (o dono ainda vai escolher a ordem).
 
+### R. RPG de estudo (Jornada do Residente)
+- [x] R1 · Jornada (#/jornada): ficha com avatar, posto e XP; maestria por matéria (nível 1–10 por questões distintas acertadas); missões diárias com créditos; chefes por matéria em 3 níveis (vida, corações, combo e golpe crítico, itens dica e café); loja; sala de troféus; vitórias dão XP e conquistas na Carreira; cartão na tela Hoje.
+- [ ] R2 · Sincronizar a Jornada entre aparelhos (créditos, itens, vitórias) junto com o progresso.
+- [ ] R3 · Chefe da semana (questões misturadas das 7 matérias) e masmorras por tema (sequência de salas com as questões de um tema).
+- [ ] R4 · Efeitos de jogo: animação de golpe e de dano, subida de nível de maestria comemorada, sons opcionais.
+- [ ] R5 · Equipamentos cosméticos do avatar liberados por troféus (jaleco, estetoscópio, crachá).
+
 ### M. Matérias do 4º período
 - [ ] M1 · Cobertura: mapear os temas de cada matéria × questões existentes e completar lacunas (mínimo de 150 por matéria; SOP3 e GIS2 estão baixas).
 - [ ] M2 · Resumos por tema nas 7 matérias.
@@ -167,6 +174,7 @@ Legenda: `[ ]` a fazer · `[~]` em andamento · `[x]` pronto.
 - 2026-11-28 · 3B: interpretação de exames do abdome (laboratório e radiografia).
 - 2026-11-28 · 3C: procedimentos de sondagem nasogástrica e paracentese.
 - 2026-11-28 · Jogo 3D: os casos vivos passam a acontecer numa sala de emergência 3D interativa.
+- 2026-11-29 · Jornada do Residente (RPG de estudo): maestria por matéria, missões diárias, chefes em 3 níveis, créditos, loja e troféus.
 - 2026-11-29 · OSCE pela fala: estação e anamnese conduzidas falando, com legenda, confirmação das ações e exemplos; caminhada até o paciente não trava mais.
 - 2026-11-29 · OSCE legível no tema escuro: topo, cronômetro, cartão de leitura, balão de fala, barra de ações e dicas passam a usar as cores do tema (antes texto claro em fundo branco fixo); texto sobre a cena 3D com cor própria.
 - 2026-11-29 · Anamnese dirigida: casos de dispneia e síncope; banco de perguntas ampliado para 50.

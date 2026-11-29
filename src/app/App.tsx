@@ -1,8 +1,8 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
-  BarChart3, Bookmark, Crown, Layers, Gamepad2, Trophy, HeartPulse, CalendarClock, ClipboardList, Ellipsis, Home, Library, Moon, NotebookPen, PartyPopper, PenLine, Search, Sun, SunMoon, UserRound, X,
+  BarChart3, Bookmark, Crown, Layers, Swords, Gamepad2, Trophy, HeartPulse, CalendarClock, ClipboardList, Ellipsis, Home, Library, Moon, NotebookPen, PartyPopper, PenLine, Search, Sun, SunMoon, UserRound, X,
 } from 'lucide-react';
-import { EXAMS, type ExamId } from '../data/schema';
+import { EXAMS, type ExamId, type SubjectId } from '../data/schema';
 import { useBank } from './core/bank';
 import { isDue } from './core/srs';
 import { isOpenError } from './core/study';
@@ -22,6 +22,8 @@ const LegalPage = lazy(() => import('./pages/LegalPage'));
 const AdminPage = lazy(() => import('./pages/AdminPage'));
 const FlashcardsPage = lazy(() => import('./pages/FlashcardsPage'));
 const DuplaPage = lazy(() => import('./pages/DuplaPage'));
+const JornadaPage = lazy(() => import('./pages/JornadaPage'));
+const BatalhaPage = lazy(() => import('./pages/BatalhaPage'));
 const AnamneseRun = lazy(() => import('../osce/AnamneseRun'));
 const PracticePage = lazy(() => import('./pages/PracticePage'));
 const SessionPage = lazy(() => import('./pages/SessionPage'));
@@ -105,6 +107,7 @@ function useNav(): NavItem[] {
     return [
       { path: '', label: 'Hoje', icon: Home },
       { path: 'osce', label: 'Simulador OSCE', icon: Gamepad2 },
+      { path: 'jornada', label: 'Jornada', icon: Swords },
       { path: 'praticar', label: 'Questões', icon: PenLine },
       { path: 'casos', label: 'Casos clínicos', icon: HeartPulse },
       { path: 'simulado', label: 'Simulado', icon: ClipboardList },
@@ -330,6 +333,7 @@ function page(parts: string[]): ReactNode {
     case 'admin': return <AdminPage />;
     case 'flashcards': return <FlashcardsPage />;
     case 'dupla': return <DuplaPage codigo={arg} />;
+    case 'jornada': return <JornadaPage />;
     case 'termos': return <LegalPage tipo="termos" />;
     case 'privacidade': return <LegalPage tipo="privacidade" />;
     case 'osce': return <OscePage />;
@@ -409,6 +413,13 @@ export default function App() {
     return (
       <Suspense fallback={<Loading label="Carregando…" />}>
         <ConhecaPage />
+      </Suspense>
+    );
+  }
+  if (route.parts[0] === 'chefe' && route.parts[1]) {
+    return (
+      <Suspense fallback={<Loading label="O chefe está chegando…" />}>
+        <BatalhaPage key={route.path} materia={route.parts[1] as SubjectId} nivel={Math.min(3, Math.max(1, Number(route.parts[2] ?? 1)))} />
       </Suspense>
     );
   }

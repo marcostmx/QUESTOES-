@@ -6,6 +6,7 @@ import { today, useStudy } from '../core/store';
 import { useOsceHistory } from '../../osce/history';
 import { useCasoHistory } from '../../casos/history';
 import { useEcgHistory } from '../../casos/ecgHistory';
+import { useRpg } from '../core/rpg';
 
 export function useCarreira() {
   const data = useStudy();
@@ -13,7 +14,8 @@ export function useCarreira() {
   const exams = useExamHistory();
   const casos = useCasoHistory();
   const ecg = useEcgHistory();
-  return useMemo(() => carreira({ days: data.days, osce, exams, casos, ecg, today: today() }), [data.days, osce, exams, casos, ecg]);
+  const chefes = useRpg().vitorias;
+  return useMemo(() => carreira({ days: data.days, osce, exams, casos, ecg, chefes, today: today() }), [data.days, osce, exams, casos, ecg, chefes]);
 }
 
 /** Selo do nível (hexágono com a sigla) */
