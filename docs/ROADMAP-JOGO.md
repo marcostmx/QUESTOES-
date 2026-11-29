@@ -166,6 +166,7 @@ Legenda: `[ ]` a fazer · `[~]` em andamento · `[x]` pronto.
 - 2026-11-28 · 3B: interpretação de exames do abdome (laboratório e radiografia).
 - 2026-11-28 · 3C: procedimentos de sondagem nasogástrica e paracentese.
 - 2026-11-28 · Jogo 3D: os casos vivos passam a acontecer numa sala de emergência 3D interativa.
+- 2026-11-29 · OSCE legível no tema escuro: topo, cronômetro, cartão de leitura, balão de fala, barra de ações e dicas passam a usar as cores do tema (antes texto claro em fundo branco fixo); texto sobre a cena 3D com cor própria.
 - 2026-11-29 · Anamnese dirigida: casos de dispneia e síncope; banco de perguntas ampliado para 50.
 - 2026-11-29 · Neurológico revisado: 7 pontos-chave novos e inspeção neurológica mais fiel ao caso.
 - 2026-11-29 · App mais leve: compressão gzip no servidor (banco PR2 de 2,7 MB para 0,7 MB), Firebase só para quem tem conta, gráfico de estatísticas sem biblioteca (−365 KB), pacote principal 87 KB comprimido, download das outras provas só em ociosidade e fora do modo economia, qualidade gráfica automática no 3D.
