@@ -539,7 +539,12 @@ export class World {
     const p = where === 'pia' ? new THREE.Vector3(PIA.x - 0.2, 0, PIA.z + 0.85) : this.examSpot();
     this.target = p;
     this.arrive = then ?? null;
+    this.travado = 0;
+    this.distAnt = Infinity;
   }
+  /** caminhada automática que não progride (móvel no caminho): posiciona direto no destino */
+  private travado = 0;
+  private distAnt = Infinity;
 
   private examSpot() {
     if (this.posture === 'pe') return new THREE.Vector3(MACA.x - 0.6, 0, MACA.z + 1.7);
@@ -725,9 +730,14 @@ export class World {
         p.z += dz;
         moved = true;
       }
-      if (!moved && this.target) {
-        this.target = null;
-        this.arrive = null;
+      if (this.target) {
+        const d = this.target.clone().sub(p).setY(0).length();
+        this.travado = !moved || d > this.distAnt - 0.002 ? this.travado + dt : 0;
+        this.distAnt = d;
+        if (this.travado > 0.5) {
+          p.set(this.target.x, p.y, this.target.z); // chega no próximo quadro e executa a ação pendente
+          this.travado = 0;
+        }
       }
     }
     this.andando = moving;

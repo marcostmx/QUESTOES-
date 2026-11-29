@@ -3,13 +3,13 @@ import { useEffect, useRef, useState } from 'react';
 import { Mic, MicOff } from 'lucide-react';
 import { cx } from '../app/ui';
 
-type Rec = {
+export type Rec = {
   lang: string; continuous: boolean; interimResults: boolean;
   start(): void; stop(): void; abort(): void;
   onresult: ((ev: { resultIndex: number; results: ArrayLike<{ isFinal: boolean; 0: { transcript: string } }> }) => void) | null;
   onend: (() => void) | null; onerror: ((ev: { error: string }) => void) | null;
 };
-const Ctor = (): (new () => Rec) | null => {
+export const Ctor = (): (new () => Rec) | null => {
   const w = window as unknown as { SpeechRecognition?: new () => Rec; webkitSpeechRecognition?: new () => Rec };
   return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
 };

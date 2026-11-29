@@ -1,7 +1,7 @@
 /* Estação OSCE imersiva: corredor → leitura (1 min) → sala (5 min) → checklist. */
 import { Component, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
-  ArrowLeft, BedDouble, BookOpen, Check, Volume2, VolumeX, Gauge, ListChecks, MessagesSquare, ChevronDown, ClipboardList, Droplets, Expand, Flag, Hand, HeartHandshake, Info, Lock, MessageCircle, RotateCcw, ShieldCheck, Smile, Stethoscope, X,
+  ArrowLeft, BedDouble, Mic, BookOpen, Check, Volume2, VolumeX, Gauge, ListChecks, MessagesSquare, ChevronDown, ClipboardList, Droplets, Expand, Flag, Hand, HeartHandshake, Info, Lock, MessageCircle, RotateCcw, ShieldCheck, Smile, Stethoscope, X,
 } from 'lucide-react';
 import indice from '../data/osce/indice.json';
 import type { EstacaoIndice } from './indice';
@@ -16,12 +16,14 @@ import { xpOsce } from '../app/core/career';
 import { osceHistory, useOsceHistory } from './history';
 import { porCompetencia } from './competencias';
 import { COLAS } from './colas';
-import { doSistema, POSTURAS, REGIOES, type Manobra, type Postura, type Regiao } from './maneuvers';
+import { byId, doSistema, POSTURAS, REGIOES, type Manobra, type Postura, type Regiao } from './maneuvers';
 import { World, webglOk, type Alvo, type Proximidade } from './scene';
 import { sfx } from './sfx';
 import { Manometro } from './Manometro';
 import { Joystick } from './Joystick';
-import { Microfone } from './Microfone';
+import { Microfone, temDitado } from './Microfone';
+import { MicEstacao, type Retorno } from './MicEstacao';
+import { interpretar } from './falaAluno';
 import { padraoMotor } from './motor';
 import { somDaManobra, type Som } from './ausculta';
 import { AuscultaCard } from './AuscultaCard';
@@ -456,6 +458,59 @@ function Run({ e, modo, circuito }: { e: Estacao; modo: Modo; circuito: Circuito
   const manobrasSis = useMemo(() => doSistema(e.sistema), [e.sistema]);
   const regioesSis = useMemo(() => (Object.keys(REGIOES) as Regiao[]).filter(r => manobrasSis.some(m => m.regiao === r)), [manobrasSis]);
 
+  /* ----- estação conduzida pela fala ----- */
+  const [falaOn, setFalaOnState] = useState<boolean>(() => storage.read<boolean>('pr.v2.osce.fala') ?? true);
+  const setFalaOn = (v: boolean) => {
+    setFalaOnState(v);
+    storage.write('pr.v2.osce.fala', v);
+  };
+  const ROTULO_ABERTURA = { apresentar: 'Apresentou-se', explicar: 'Explicou o exame', consentimento: 'Pediu consentimento', privacidade: 'Garantiu privacidade', dor: 'Perguntou sobre dor' } as const;
+  const ouvirFala = (texto: string): Retorno => {
+    if (fase !== 'estacao') return { ok: [] };
+    const s = tRef.current;
+    const verbais = e.comandos.map((_, i) => i).filter(i => temParteVerbal(e, i));
+    const pendentes = verbais.filter(i => !(s.respostas[i] ?? '').trim());
+    const ints = interpretar(texto, { manobras: manobrasSis, perguntas, comandosVerbais: pendentes.length ? pendentes : verbais });
+    if (!ints.length) return { ok: [], aviso: 'Não reconheci uma ação. Toque em ? para ver exemplos.' };
+    const ok: string[] = [];
+    let atraso = 0;
+    for (const it of ints) {
+      if (it.tipo === 'higiene') {
+        higienizar();
+        ok.push('Higienizar as mãos');
+      } else if (it.tipo === 'abertura') {
+        abrir(it.k);
+        ok.push(ROTULO_ABERTURA[it.k]);
+      } else if (it.tipo === 'agradecer') {
+        agradecer();
+        ok.push('Agradeceu');
+      } else if (it.tipo === 'postura') {
+        posicionar(it.p);
+        ok.push(nomePostura(it.p));
+      } else if (it.tipo === 'manobra') {
+        const m = byId.get(it.id);
+        if (!m) continue;
+        // várias manobras na mesma frase: uma de cada vez
+        setTimeout(() => manobra(m), atraso);
+        atraso += 1800;
+        ok.push(m.nome);
+      } else if (it.tipo === 'pergunta') {
+        perguntar(it.id);
+        ok.push(perguntas.find(q => q.id === it.id)?.pergunta ?? 'Pergunta');
+      } else if (it.tipo === 'resposta' && it.comando != null) {
+        const i = it.comando;
+        setT(x => ({ ...x, respostas: { ...x.respostas, [i]: ((x.respostas[i] ?? '') + ' ' + it.texto).trim() } }));
+        ok.push(`Resposta do comando ${i + 1} anotada`);
+      }
+    }
+    return { ok };
+  };
+  const ouvirRef = useRef(ouvirFala);
+  ouvirRef.current = ouvirFala;
+  useEffect(() => {
+    if (import.meta.env.DEV) (window as unknown as Record<string, unknown>).__falaTeste = (x: string) => ouvirRef.current(x);
+  }, []);
+
   return (
     <div className="fixed inset-0 overflow-hidden bg-[#bfe3f5] text-ink select-none">
       {!fallback ? (
@@ -511,6 +566,12 @@ function Run({ e, modo, circuito }: { e: Estacao; modo: Modo; circuito: Circuito
             {e.tipo === 'discussao' && (
               <p className="mb-3 rounded-xl bg-accent-soft px-3 py-2 text-[13px] text-accent">Estação de discussão: o exame já está descrito no caso. Entre, cumprimente o paciente e responda os comandos ao avaliador em “Tarefas”.</p>
             )}
+            <p className="mb-3 flex items-start gap-2 rounded-xl bg-accent-soft px-3 py-2 text-[13px] text-accent">
+              <Mic className="mt-0.5 size-4 shrink-0" />
+              {temDitado()
+                ? <span>Conduza a estação <b>falando</b>, como na prova: higiene, apresentação, consentimento, posição do paciente, manobras e respostas. O microfone liga ao entrar na sala.</span>
+                : <span>Este navegador não reconhece voz. Use os botões, ou abra no Chrome, Edge ou Safari para conduzir a estação falando.</span>}
+            </p>
             {e.checklist && <p className="mb-3 rounded-xl bg-good-soft px-3 py-2 text-[13px] text-good">Estação com checklist {e.id.startsWith('JOGO-') ? 'do avaliador (elaborado para o jogo, 10 pontos)' : 'oficial do avaliador (10 pontos)'}. O achado só é informado se a manobra for feita corretamente.</p>}
             <h2 className="mb-1.5 text-[13px] font-semibold tracking-wide text-ink-3 uppercase">Caso clínico</h2>
             <p className="text-[15px] leading-relaxed">{e.caso}</p>
@@ -545,6 +606,8 @@ function Run({ e, modo, circuito }: { e: Estacao; modo: Modo; circuito: Circuito
           <span className="absolute -bottom-2 left-1/2 size-3 -translate-x-1/2 rotate-45 border-r-2 border-b-2 border-ink bg-surface" />
         </div>
       )}
+
+      <MicEstacao ativo={fase === 'estacao'} ligado={falaOn} setLigado={setFalaOn} onFala={ouvirFala} />
 
       {/* joystick (celular) */}
       {fase === 'estacao' && TOQUE && !fallback && (

@@ -1,10 +1,12 @@
 /* Estação de anamnese dirigida: entrevista por perguntas, raciocínio no fim e correção item a item. */
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, Check, MessageCircle, RotateCcw, Volume2, VolumeX, X } from 'lucide-react';
+import { ArrowLeft, Check, MessageCircle, Mic, MicOff, RotateCcw, Volume2, VolumeX, X } from 'lucide-react';
+import { storage } from '../app/core/store';
+import { useEscuta } from './MicEstacao';
 import { href } from '../app/router';
 import { obter } from '../app/core/conteudo';
 import { Badge, Button, cx, Ring } from '../app/ui';
-import { BANCO, CATEGORIAS, corrigirAnamnese, nomeBloco, pergunta, responder, type Bloco, type CasoAnamnese, type Categoria, type Correcao, type Escolha } from './anamnese';
+import { BANCO, CATEGORIAS, corrigirAnamnese, perguntasDaFala, nomeBloco, pergunta, responder, type Bloco, type CasoAnamnese, type Categoria, type Correcao, type Escolha } from './anamnese';
 import { osceHistory } from './history';
 import { voz } from './voz';
 
@@ -49,6 +51,31 @@ function Run({ c }: { c: CasoAnamnese }) {
   }, [falas.length]);
   useEffect(() => () => voz.parar(), []);
 
+  // entrevista falada: o que o aluno diz vira pergunta ao paciente
+  const [falaOn, setFalaOnState] = useState<boolean>(() => storage.read<boolean>('pr.v2.osce.fala') ?? true);
+  const setFalaOn = (v: boolean) => {
+    setFalaOnState(v);
+    storage.write('pr.v2.osce.fala', v);
+  };
+  const [aviso, setAviso] = useState('');
+  const feitasRef = useRef(feitas);
+  feitasRef.current = feitas;
+  const escuta = useEscuta({
+    ativo: fase === 'entrevista',
+    ligado: falaOn,
+    setLigado: setFalaOn,
+    onFinal: texto => {
+      const ids = perguntasDaFala(texto, feitasRef.current);
+      if (!ids.length) {
+        const repetida = perguntasDaFala(texto).length > 0;
+        setAviso(repetida ? `“${texto}” — você já fez essa pergunta.` : `“${texto}” — não reconheci a pergunta. Tente de outro jeito ou toque numa da lista.`);
+        return;
+      }
+      setAviso('');
+      ids.forEach(perguntar);
+    },
+  });
+
   const perguntar = (pid: string) => {
     if (feitas.includes(pid)) return;
     const r = responder(c, pid);
@@ -88,7 +115,7 @@ function Run({ c }: { c: CasoAnamnese }) {
             ))}
           </div>
           <Button variant="primary" size="lg" className="mt-5 w-full" onClick={() => { setInicio(Date.now()); setAgora(Date.now()); setFase('entrevista'); }}>Entrar e começar</Button>
-          <p className="mt-3 text-center text-[12px] text-ink-3">Escolha as perguntas na ordem em que faria na prova. A ordem conta: apresente-se e comece com uma pergunta aberta.</p>
+          <p className="mt-3 text-center text-[12px] text-ink-3">Faça a entrevista falando, como na prova: o microfone liga ao entrar e o paciente responde. Também dá para tocar nas perguntas. A ordem conta: apresente-se e comece com uma pergunta aberta.</p>
         </div>
       </div>
     );
@@ -121,6 +148,18 @@ function Run({ c }: { c: CasoAnamnese }) {
         </div>
         <div className="border-t border-line bg-surface">
           <div className="mx-auto max-w-2xl">
+            {escuta.suportado && (
+              <div className="flex items-center gap-2.5 px-3 pt-2.5">
+                <button type="button" onClick={() => setFalaOn(!falaOn)} aria-pressed={falaOn} aria-label={falaOn ? 'Pausar o microfone' : 'Ligar o microfone'}
+                  className={cx('relative flex size-11 shrink-0 items-center justify-center rounded-full transition active:scale-95', falaOn ? 'bg-bad text-white' : 'bg-surface-2 text-ink')}>
+                  {falaOn && <span className="absolute inset-0 animate-ping rounded-full bg-bad/30" />}
+                  {falaOn ? <Mic className="relative size-5" /> : <MicOff className="size-5" />}
+                </button>
+                <p className={cx('min-w-0 flex-1 text-[13px]', escuta.erro ? 'text-bad' : escuta.parcial ? 'text-ink-2 italic' : aviso ? 'text-warn' : 'text-ink-3')}>
+                  {escuta.erro || (escuta.parcial ? `${escuta.parcial}…` : aviso || (falaOn ? 'Pergunte em voz alta, como na prova. Ou toque numa pergunta.' : 'Microfone pausado. Toque nas perguntas ou ligue o microfone.'))}
+                </p>
+              </div>
+            )}
             <div className="flex gap-1.5 overflow-x-auto px-3 pt-2.5 pb-1.5">
               {CATEGORIAS.map(k => (
                 <button key={k} type="button" onClick={() => setCat(k)} className={cx('shrink-0 rounded-full px-3 py-1.5 text-[12.5px] font-semibold', cat === k ? 'bg-ink text-bg' : 'bg-surface-2 text-ink-2')}>{k}</button>

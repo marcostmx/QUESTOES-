@@ -47,3 +47,29 @@ describe('estações de anamnese', () => {
     expect(responder(C[0], 'c-resumo')).toBe('Isso mesmo.');
   });
 });
+
+import { perguntasDaFala } from '../anamnese';
+describe('anamnese falada', () => {
+  const p = (t: string) => perguntasDaFala(t);
+  it('reconhece as perguntas mais comuns', () => {
+    expect(p('Boa tarde, meu nome é Pedro, sou estudante de medicina')).toEqual(['c-apresentar']);
+    expect(p('O que traz o senhor aqui hoje?')).toEqual(['c-aberta']);
+    expect(p('Quando começou essa dor?')).toEqual(['h-inicio']);
+    expect(p('Onde exatamente dói?')).toEqual(['h-local']);
+    expect(p('A dor vai para algum outro lugar?')).toEqual(['h-irradia']);
+    expect(p('De zero a dez, quanto dói?')).toEqual(['h-intensidade']);
+    expect(p('O senhor toma algum remédio?')).toEqual(['a-meds']);
+    expect(p('Tem alergia a algum medicamento?')).toContain('a-alergias');
+    expect(p('Fuma ou já fumou?')).toEqual(['a-tabaco']);
+    expect(p('Alguém da família tem doença do coração?')).toContain('a-familia');
+    expect(p('Teve febre?')).toEqual(['s-febre']);
+    expect(p('Consegue dormir deitado ou acorda à noite sem ar?')).toEqual(['s-ortopneia']);
+    expect(p('O que o senhor estava fazendo quando desmaiou?')).toEqual(['h-sinc-circ']);
+    expect(p('Quando acordou, ficou confuso ou mordeu a língua?')).toEqual(['h-sinc-recup']);
+  });
+  it('várias perguntas numa fala, sem repetir as já feitas', () => {
+    expect(p('Quando começou e onde dói?')).toEqual(['h-inicio', 'h-local']);
+    expect(perguntasDaFala('Quando começou e onde dói?', ['h-inicio'])).toEqual(['h-local']);
+    expect(p('Tomou algum remédio para a dor?')).toEqual(['h-melhora']);
+  });
+});

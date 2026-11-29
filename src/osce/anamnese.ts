@@ -146,3 +146,77 @@ export function corrigirAnamnese(c: CasoAnamnese, feitas: string[], marcas: { hi
 }
 
 export const indiceAnamnese = (cs: CasoAnamnese[]): IndiceAnamnese[] => cs.map(c => ({ id: c.id, titulo: c.titulo, sistema: c.sistema, minutos: c.minutos, porta: c.porta, paciente: c.paciente }));
+
+/* ---------- perguntas ditas em voz alta ---------- */
+const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+const SINC = /desmai|apag/;
+/** como cada pergunta do banco costuma ser dita (texto já sem acentos) */
+const FALAS: Record<string, RegExp> = {
+  'c-apresentar': /\b(meu nome e|me chamo|sou (o|a) (doutor|doutora|estudante|academic|interno|interna|medic)|sou estudante|sou academic)/,
+  'c-nome': /\b(seu nome|como (o senhor|a senhora|voce) se chama|sua idade|quantos anos)/,
+  'c-aberta': /\b(o que (te |lhe |o |a )?traz|em que posso (te |lhe )?ajudar|o que aconteceu|qual (e )?(a )?(sua )?queixa|o que (o senhor|a senhora|voce) (esta )?sentindo|me conte o que)/,
+  'c-empatia': /\b(imagino|entendo (que|sua|a sua)|sinto muito|fique tranquil|vou (te |lhe )?ajudar|deve estar (preocupad|assustad|com medo))/,
+  'c-ideias': /\b(o que (o senhor|a senhora|voce) acha|o que (mais )?(te |lhe )?preocupa|tem (algum )?medo|alguma preocupacao|acha que (e|seja))/,
+  'c-resumo': /\b(resumindo|deixa eu ver se entendi|se eu entendi|vou resumir|recapitulando)/,
+  'c-duvidas': /\b(alguma duvida|ficou (com )?(alguma )?duvida|quer perguntar alguma)/,
+  'c-proximos': /\b(proximos passos|agora vou (te |lhe |o |a )?examinar|vamos fazer (alguns )?exames|vou (pedir|solicitar) (alguns )?exames|vou examinar)/,
+  'h-inicio': /\b(quando comecou|desde quando|ha quanto tempo|quanto tempo faz)/,
+  'h-modo': /\b(de repente|aos poucos|como comecou|o que (o senhor|a senhora|voce) estava fazendo quando comecou)/,
+  'h-local': /\b(onde (e|exatamente|doi|fica|esta)|mostr\w* (com o dedo|onde)|qual (o )?lugar|local da dor)/,
+  'h-irradia': /\b(irradia|vai para (algum|outro)|espalha|corre para|passa para outro)/,
+  'h-carater': /\b(como e (a|essa) dor|tipo de dor|e (em )?aperto|pontada|queimacao|colica|como (o senhor|a senhora|voce) descreve)/,
+  'h-intensidade': /\b(de (0|zero) a (10|dez)|intensidade|nota (para|de) (0|zero)|quanto doi|qual a forca)/,
+  'h-piora': /\b(o que piora|piora (com|quando)|alguma coisa piora|algo piora)/,
+  'h-melhora': /\b(o que melhora|melhora (com|quando)|alguma coisa melhora|alivia|tomou algum (remedio|medicamento) para)/,
+  'h-evolucao': /\b(melhorou|piorou|esta igual|como evoluiu|ficou mais forte)/,
+  'h-previos': /\b(ja teve (isso|isto|algo parecido|antes|essa dor)|primeira vez|outras vezes|ja aconteceu antes)/,
+  'h-sinc-circ': /\b(o que (o senhor|a senhora|voce)? ?estava fazendo|estava (em pe|sentad|deitad)|fazendo (algum )?esforco)/,
+  'h-sinc-prodromo': /\b(antes de (desmaiar|apagar)|sentiu (algo|alguma coisa) antes|deu (algum )?aviso)/,
+  'h-sinc-recup': /\b(como acordou|quando acordou|mordeu a lingua|perdeu urina|fez xixi|ficou confus)/,
+  'h-sinc-testemunha': /\b(alguem viu|testemunha|quanto tempo (ficou )?(desacordad|apagad|desmaiad)|se debateu|abalos|tremedeira)/,
+  's-febre': /\b(febre|calafrio)/,
+  's-nausea': /\b(enjoo|enjoad|nausea|vomit)/,
+  's-dispneia': /\b(falta de ar|dificuldade (para|de) respirar|cansaco para respirar|sem folego)/,
+  's-ortopneia': /\b(dormir deitad|deitar reto|travesseiro|acorda (a noite|de madrugada)|consegue deitar)/,
+  's-edema': /\b(inchad|inchaco|incham?)\b(?!.*panturrilha)/,
+  's-peso': /\b(peso|engordou|emagreceu)/,
+  's-dortoracica': /\b(dor no peito|aperto no peito|dor toracica|desconforto no peito)/,
+  's-sudorese': /\b(suou|suor|sudorese|suando)/,
+  's-sincope': /\b(desmaiou|palpitac|coracao (disparado|acelerado|batendo forte)|tontura|tonto)/,
+  's-intestino': /\b(intestino|evacua|fezes|diarreia|coco|prisao de ventre|constipa|gases)/,
+  's-urina': /\b(urin|xixi|ardor|disuria)/,
+  's-apetite': /\b(apetite|fome|conseguiu comer)/,
+  's-gineco': /\b(menstrua|corrimento|sangramento vaginal|gravid)/,
+  's-neuro': /\b(fraqueza|formigamento|dormencia|dificuldade (para|de) falar|visao|enxerg)/,
+  's-meningeo': /\b(pescoco (esta )?(duro|rigido)|rigidez|luz incomoda|claridade)/,
+  's-tosse': /\b(tosse|catarro|escarro)/,
+  's-dorso': /\b(costas|rasga|rasgando)/,
+  's-perna': /\b(panturrilha|batata da perna|viajou|viagem longa|cirurgia recente)/,
+  'a-doencas': /\b(tem (alguma )?doenca|problema de saude|pressao alta|hipertens|diabet|colesterol|doenca cronica)/,
+  'a-cirurgias': /\b(cirurgia|operou|operad|internad|internacao)/,
+  'a-meds': /\b(remedio|medicament|medicacao|toma (algum|alguma)|usa (algum|alguma))/,
+  'a-alergias': /\b(alergi)/,
+  'a-familia': /\b(familia|seu pai|sua mae|irmao|irma|parente)/,
+  'a-tabaco': /\b(fuma|fumou|cigarro|tabag)/,
+  'a-alcool': /\b(bebe|bebida|alcool|cerveja)/,
+  'a-drogas': /\b(droga|cocaina|maconha|crack)/,
+  'a-sexual': /\b(vida sexual|parceir|preservativo|camisinha|anticoncepcional|relacao sexual|namorad)/,
+  'a-trabalho': /\b(trabalh|profissao|mora com|com quem (o senhor |a senhora |voce )?mora)/,
+};
+
+/** perguntas do banco reconhecidas numa fala (na ordem em que aparecem; até 3) */
+export function perguntasDaFala(texto: string, jaFeitas: string[] = []): string[] {
+  const n = norm(texto);
+  const achou: { id: string; i: number }[] = [];
+  for (const [id, rx] of Object.entries(FALAS)) {
+    if (id.startsWith('h-sinc') && !SINC.test(n) && id !== 'h-sinc-recup' && id !== 'h-sinc-testemunha') continue;
+    const m = rx.exec(n);
+    if (m) achou.push({ id, i: m.index });
+  }
+  // remédio "para a dor" é a pergunta de melhora, não a lista de medicações
+  const ids = new Set(achou.map(a => a.id));
+  if (ids.has('h-melhora') && ids.has('a-meds') && /para (a )?(dor|isso)/.test(n)) achou.splice(achou.findIndex(a => a.id === 'a-meds'), 1);
+  if (ids.has('h-sinc-circ') && ids.has('h-modo')) achou.splice(achou.findIndex(a => a.id === 'h-modo'), 1);
+  if (ids.has('s-sincope') && achou.some(a => a.id.startsWith('h-sinc'))) achou.splice(achou.findIndex(a => a.id === 's-sincope'), 1);
+  return achou.sort((a, b) => a.i - b.i).map(a => a.id).filter(id => !jaFeitas.includes(id)).slice(0, 3);
+}
