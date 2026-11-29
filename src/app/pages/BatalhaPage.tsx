@@ -1,6 +1,7 @@
 /* Batalha contra o chefe de uma ala: questões da matéria, vida do chefe, corações, combo e itens. */
 import { useEffect, useState } from 'react';
-import { ArrowLeft, Coffee, Coins, Crown, Heart, Lightbulb, Shield, Skull, Swords, Trophy, Zap } from 'lucide-react';
+import { ArrowLeft, Coffee, Coins, Crown, Heart, Lightbulb, Shield, Skull, Swords, Trophy, Volume2, VolumeX, Zap } from 'lucide-react';
+import { ligarSom, somLigado, somRpg } from '../core/somRpg';
 import type { Question, SubjectId } from '../../data/schema';
 import { useBank } from '../core/bank';
 import { canConfirm, gradeAnswer, type SessionAnswer } from '../core/session';
@@ -30,6 +31,8 @@ export default function BatalhaPage({ modo }: { modo: ModoBatalha }) {
   const [a, setA] = useState<SessionAnswer>({});
   const [premio, setPremio] = useState<number | null>(null);
   const data = useStudy();
+  const [som, setSom] = useState(somLigado);
+  const [efeito, setEfeito] = useState<{ k: number; dano: number; critico: boolean; perdeu: boolean } | null>(null);
 
   useEffect(() => {
     if (!bank.ready || questoes || !n) return;
@@ -56,6 +59,14 @@ export default function BatalhaPage({ modo }: { modo: ModoBatalha }) {
     patch({ result, revealed: true });
     const nb = golpe(b, result);
     setB(nb);
+    if (nb.ultimo) {
+      setEfeito({ k: Date.now(), ...nb.ultimo });
+      if (nb.fim === 'vitoria') somRpg.vitoria();
+      else if (nb.fim === 'derrota') somRpg.derrota();
+      else if (nb.ultimo.perdeu) somRpg.dano();
+      else if (nb.ultimo.critico) somRpg.critico();
+      else if (nb.ultimo.dano) somRpg.acerto();
+    }
     if (nb.fim === 'vitoria') {
       const v: Vitoria = modo.tipo === 'semana'
         ? { tipo: 'semana', materia: 'todas', nivel: 3, data: Date.now(), acertos: nb.acertos, total: nb.respondidas }
@@ -93,21 +104,30 @@ export default function BatalhaPage({ modo }: { modo: ModoBatalha }) {
 
   return (
     <div className="min-h-dvh bg-bg pb-16">
+      {efeito?.perdeu && <div key={efeito.k} aria-hidden className="anim-clarao pointer-events-none fixed inset-0 z-50 bg-bad" />}
       {/* arena */}
       <div className="sticky top-0 z-20 border-b border-line bg-surface/95 backdrop-blur">
         <div className="mx-auto max-w-[820px] px-4 py-3">
           <div className="mb-2 flex items-center gap-2">
             <a href={href('jornada')} aria-label="Sair da batalha" className="rounded-lg p-1.5 text-ink-2 hover:bg-surface-2"><ArrowLeft className="size-5" /></a>
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-bad-soft text-bad"><Shield className="size-5" /></span>
+            <span key={efeito && !efeito.perdeu ? efeito.k : 'chefe'} className={cx('relative flex size-10 shrink-0 items-center justify-center rounded-xl bg-bad-soft text-bad', efeito && !efeito.perdeu && efeito.dano > 0 && 'anim-treme')}>
+              <Shield className="size-5" />
+              {efeito && efeito.dano > 0 && (
+                <span key={efeito.k} className={cx('anim-flutua pointer-events-none absolute -top-2 left-1/2 rounded-md px-1.5 text-[13px] font-bold whitespace-nowrap', efeito.critico ? 'bg-warn text-white' : 'bg-bad text-white')}>
+                  {efeito.critico ? 'CRÍTICO ' : ''}−{efeito.dano}
+                </span>
+              )}
+            </span>
             <div className="min-w-0 flex-1">
               <p className="truncate text-[15px] font-semibold">{ch.nome} <span className="text-[12px] font-normal text-ink-3">· {rotulo}</span></p>
               <p className="truncate text-[12px] text-ink-3">{meta.name} · questão {Math.min(i + 1, b.total)} de {b.total}</p>
             </div>
             <span className="tabular text-[13px] font-semibold text-bad">{b.vida}/{b.vidaMax}</span>
+            <button type="button" aria-label={som ? 'Desligar sons' : 'Ligar sons'} onClick={() => { ligarSom(!som); setSom(!som); }} className="rounded-lg p-1.5 text-ink-2 hover:bg-surface-2">{som ? <Volume2 className="size-4" /> : <VolumeX className="size-4" />}</button>
           </div>
           <Bar value={b.vida / b.vidaMax} color="var(--bad)" className="h-3" />
           <div className="mt-2 flex items-center gap-3">
-            <span className="flex gap-0.5" aria-label={`${b.coracoes} corações`}>
+            <span key={efeito?.perdeu ? efeito.k : 'cor'} className={cx('flex gap-0.5', efeito?.perdeu && 'anim-treme')} aria-label={`${b.coracoes} corações`}>
               {Array.from({ length: Math.max(n.coracoes, b.coracoes) }, (_, k) => <Heart key={k} className={cx('size-5', k < b.coracoes ? 'fill-bad text-bad' : 'text-line-strong')} />)}
             </span>
             {b.combo >= 2 && !b.fim && <span className="inline-flex items-center gap-1 rounded-full bg-warn-soft px-2 py-0.5 text-[12px] font-semibold text-warn"><Zap className="size-3.5" />Combo {b.combo}{b.combo % 3 === 2 ? ' · próximo é crítico!' : ''}</span>}
@@ -183,7 +203,11 @@ export default function BatalhaPage({ modo }: { modo: ModoBatalha }) {
                   const result = 'wrong' as const;
                   study.answer(q.id, result, {});
                   setA(prev => ({ ...prev, result, revealed: true }));
-                  setB(golpe(b, result));
+                  const nb = golpe(b, result);
+                  setB(nb);
+                  setEfeito({ k: Date.now(), dano: 0, critico: false, perdeu: true });
+                  if (nb.fim === 'derrota') somRpg.derrota();
+                  else somRpg.dano();
                 },
                 onSelfGrade: () => {},
                 onText: () => {},

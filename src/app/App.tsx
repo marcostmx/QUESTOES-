@@ -11,6 +11,7 @@ import { useSync, startSync } from './core/sync';
 import { href, useRoute } from './router';
 import { cx, Loading } from './ui';
 import { CareerWatcher } from './components/CareerWatcher';
+import { MaestriaWatcher } from './components/MaestriaWatcher';
 import { Portao } from './components/Premium';
 import { LIMITE_QUESTOES_DIA } from './core/acesso';
 import { useAssinatura } from './core/assinatura';
@@ -421,6 +422,7 @@ export default function App() {
   if (route.parts[0] === 'chefe' && route.parts[1]) {
     return (
       <Suspense fallback={<Loading label="O chefe está chegando…" />}>
+        <MaestriaWatcher />
         <BatalhaPage key={route.path} modo={route.parts[1] === 'semana' ? { tipo: 'semana' } : { tipo: 'chefe', materia: route.parts[1] as SubjectId, nivel: Math.min(3, Math.max(1, Number(route.parts[2] ?? 1))) }} />
       </Suspense>
     );
@@ -428,6 +430,7 @@ export default function App() {
   if (route.parts[0] === 'masmorra' && route.parts[1] && route.parts[2]) {
     return (
       <Suspense fallback={<Loading label="Abrindo a masmorra…" />}>
+        <MaestriaWatcher />
         <BatalhaPage key={route.path} modo={{ tipo: 'masmorra', materia: route.parts[1] as SubjectId, tema: route.parts.slice(2).join('/') }} />
       </Suspense>
     );
@@ -486,6 +489,7 @@ export default function App() {
           <SessionPage />
         </PortaoQuestoes>
         <GoalCelebration />
+        <MaestriaWatcher />
       </Suspense>
     );
   }
@@ -505,6 +509,7 @@ export default function App() {
       </div>
       <MobileNav current={route.path} />
       <CareerWatcher />
+      <MaestriaWatcher />
       <GoalCelebration />
     </div>
   );
