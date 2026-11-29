@@ -49,3 +49,23 @@ describe('Jornada do Residente', () => {
     expect(missoesDoDia('2026-11-29', ms)).toHaveLength(3);
   });
 });
+
+import { creditos, inventario, mesclarRpg, normalizarRpg, vazioRpg } from './rpg';
+describe('Jornada sincronizada', () => {
+  it('mescla dois aparelhos sem perder nem duplicar', () => {
+    const a = { ...vazioRpg(), ganhos: [{ motivo: 'm1', v: 40, data: 1 }], compras: [{ item: 'dica' as const, v: 30, data: 2 }], vitorias: [{ materia: 'farmacologia' as const, nivel: 1, data: 3, acertos: 6, total: 7 }], resgatadas: ['d:x'] };
+    const b = { ...vazioRpg(), ganhos: [{ motivo: 'm1', v: 40, data: 1 }, { motivo: 'm2', v: 80, data: 5 }], usos: [{ item: 'cafe' as const, data: 6 }], resgatadas: ['d:y'], batalhas: 4 };
+    const m = mesclarRpg(a, b);
+    expect(creditos(m)).toBe(40 + 80 - 30);
+    expect(inventario(m)).toEqual({ dica: 2, cafe: 0 });
+    expect(m.vitorias).toHaveLength(1);
+    expect(m.resgatadas.sort()).toEqual(['d:x', 'd:y']);
+    expect(m.batalhas).toBe(4);
+    expect(mesclarRpg(m, m)).toEqual(m);
+  });
+  it('aceita o formato antigo', () => {
+    const e = normalizarRpg({ ganhos: [{ motivo: 'x', v: 100, data: 1 }], gastos: 30, inventario: { dica: 2, cafe: 1 } });
+    expect(creditos(e)).toBe(70);
+    expect('gastos' in e).toBe(false);
+  });
+});

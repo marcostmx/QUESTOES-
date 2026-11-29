@@ -1,12 +1,13 @@
 /**
  * Sincronização entre dispositivos via Firebase (login Google + Firestore).
- * Documento: users/{uid}/sync/study-v2  →  { userId, progress, dailyHistory, lastDevice, updatedAt }
+ * Documento: users/{uid}/sync/study-v2  →  { userId, progress, dailyHistory, rpg, lastDevice, updatedAt }
  * Os nomes dos campos seguem as regras de segurança em firestore.rules.
  */
 import { useSyncExternalStore } from 'react';
 import type { User } from 'firebase/auth';
 import type { StudyData } from './study';
 import { study } from './store';
+import { rpg } from './rpg';
 
 export interface SyncState {
   user: { uid: string; name: string; email: string; photo?: string } | null;
@@ -53,6 +54,7 @@ async function push(data: StudyData) {
       userId: currentUid,
       progress: data.questions,
       dailyHistory: data.days,
+      rpg: rpg.get(),
       lastDevice: deviceName(),
       updatedAt: Date.now(),
     });
@@ -83,11 +85,17 @@ async function attach(user: User) {
     );
     const ref = doc(db, 'users', user.uid, 'sync', DOC_ID);
     const snap = await getDoc(ref);
-    if (snap.exists()) study.mergeRemote(fromDoc(snap.data()));
+    if (snap.exists()) {
+      study.mergeRemote(fromDoc(snap.data()));
+      rpg.mergeRemote(snap.data().rpg);
+    }
     await push(study.get());
     unsubscribeDoc?.();
     unsubscribeDoc = onSnapshot(ref, s => {
-      if (s.exists() && !s.metadata.hasPendingWrites) study.mergeRemote(fromDoc(s.data()));
+      if (s.exists() && !s.metadata.hasPendingWrites) {
+        study.mergeRemote(fromDoc(s.data()));
+        rpg.mergeRemote(s.data().rpg);
+      }
     });
   } catch (e: any) {
     set({ status: 'error', error: e?.message ?? String(e) });
@@ -152,6 +160,7 @@ export function startSync() {
   if (started) return;
   started = true;
   study.onLocalChange(schedulePush);
+  rpg.onLocalChange(schedulePush);
   if (jaLogou()) return ouvirAuth();
   void temSessaoSalva().then(tem => (tem ? ouvirAuth() : set({ ready: true })));
 }
