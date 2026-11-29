@@ -5,24 +5,8 @@ import { storage } from '../core/store';
 import { href } from '../router';
 import { Badge, Card, Chip, cx, PageHeader, Ring, Section } from '../ui';
 
-/* ---------- histórico das rodadas (entra na Carreira) ---------- */
-export interface EcgRecord { date: number; acertos: number; total: number }
-const KEY = 'pr.v2.ecg';
-let lista: EcgRecord[] = storage.read<EcgRecord[]>(KEY) ?? [];
-const ouvintes = new Set<() => void>();
-export const ecgHistory = {
-  get: () => lista,
-  subscribe(l: () => void) {
-    ouvintes.add(l);
-    return () => ouvintes.delete(l);
-  },
-  save(r: EcgRecord) {
-    lista = [r, ...lista].slice(0, 200);
-    storage.write(KEY, lista);
-    ouvintes.forEach(l => l());
-  },
-};
-export const useEcgHistory = () => useSyncExternalStore(ecgHistory.subscribe, ecgHistory.get, ecgHistory.get);
+import { ecgHistory } from '../../casos/ecgHistory';
+export { ecgHistory, useEcgHistory, type EcgRecord } from '../../casos/ecgHistory';
 
 const RODADA = 8;
 function embaralha<T>(a: T[]) {

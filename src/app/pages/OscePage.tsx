@@ -1,6 +1,7 @@
 /* OSCE: escolha da estação (sem revelar o subtema), modos, circuito e histórico. */
 import { Cadeado } from '../components/Premium';
 import { TrilhaOsce } from '../components/TrilhaOsce';
+import { lerPreferencia, salvarPreferencia } from '../../osce/qualidade';
 import { CompetenciasOsce } from '../components/CompetenciasOsce';
 import { AnamneseLista } from '../components/AnamneseLista';
 import { useMemo, useState } from 'react';
@@ -48,6 +49,7 @@ export default function OscePage() {
     setVisualState(v);
     storage.write(VISUAL_KEY, v);
   };
+  const [graficos, setGraficos] = useState(lerPreferencia);
   const hist = useOsceHistory();
   const best = useMemo(() => melhores(hist), [hist]);
   const lista = ESTACOES.filter(e => (sis === 'todos' || e.sistema === sis) && (fonte === 'todas' || fonteDe(e) === fonte));
@@ -136,6 +138,16 @@ export default function OscePage() {
                 className={cx('rounded-xl border p-3 text-left transition', visual === id ? 'border-accent bg-accent-soft' : 'border-line hover:border-line-strong')}>
                 <span className={cx('block text-[14px] font-semibold', visual === id && 'text-accent')}>{nome}</span>
                 <span className="block text-[12px] text-ink-2">{desc}</span>
+              </button>
+            ))}
+          </div>
+          <div className="mt-4 mb-1 text-[13px] font-semibold text-ink-3 uppercase">Gráficos</div>
+          <div role="radiogroup" className="grid grid-cols-3 gap-2">
+            {([['auto', 'Automático', 'Ajusta ao aparelho'], ['leve', 'Leve', 'Mais rápido, menos bateria'], ['alta', 'Alta', 'Sombras e oclusão']] as const).map(([id, nome, desc]) => (
+              <button key={id} type="button" role="radio" aria-checked={graficos === id} onClick={() => { setGraficos(id); salvarPreferencia(id); }}
+                className={cx('rounded-xl border p-2.5 text-left transition', graficos === id ? 'border-accent bg-accent-soft' : 'border-line hover:border-line-strong')}>
+                <span className={cx('block text-[13.5px] font-semibold', graficos === id && 'text-accent')}>{nome}</span>
+                <span className="block text-[11.5px] text-ink-2">{desc}</span>
               </button>
             ))}
           </div>

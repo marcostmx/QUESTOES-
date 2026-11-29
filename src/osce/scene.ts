@@ -7,6 +7,7 @@ import { poseMarcha, RITMO, type PadraoMotor } from './motor';
 import { Cortina, desenhaAchados, Monitor } from './sala3d';
 import type { Achado3d, Vitais } from './visual';
 import { humano } from './humano';
+import { abaixo, config, Medidor, nivelInicial, type Nivel } from './qualidade';
 import { construirSala, desenhaTelaAvaliador, LUMINARIAS, SALA, type Caixa } from './salaOsce';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
@@ -176,6 +177,9 @@ export class World {
   private tela!: { cv: HTMLCanvasElement; tex: THREE.CanvasTexture };
   private telaSeg = -1;
   private composer: EffectComposer | null = null;
+  private nivel: Nivel = nivelInicial();
+  private medidor = new Medidor();
+  private semComposer = !config(this.nivel).posProcesso;
   private envTex: THREE.Texture | null = null;
   /** primeira pessoa: direção do olhar */
   private yaw = 0;
@@ -205,10 +209,11 @@ export class World {
 
   constructor(private canvas: HTMLCanvasElement, private o: WorldOpts) {
     CLIN = o.estilo === 'clinico';
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    const q = config(this.nivel);
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: q.antialias, powerPreference: 'high-performance' });
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.0;
-    this.renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    this.renderer.setPixelRatio(q.pixelRatio);
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -234,7 +239,7 @@ export class World {
     const luz = new THREE.DirectionalLight(0xfff4e6, 1.15);
     luz.position.set(0.8, 7, 1.4);
     luz.castShadow = true;
-    luz.shadow.mapSize.set(2048, 2048);
+    luz.shadow.mapSize.set(q.sombra, q.sombra);
     Object.assign(luz.shadow.camera, { left: -5.2, right: 5.2, top: 5.2, bottom: -5.2, near: 2, far: 10 });
     luz.shadow.bias = -0.0004;
     luz.shadow.normalBias = 0.02;
@@ -781,6 +786,7 @@ export class World {
     this.raf = requestAnimationFrame(this.loop);
     if (document.hidden) return;
     const dt = Math.min(0.1, this.clock.getDelta());
+    this.ajustarQualidade(dt);
     this.step(dt);
     this.breathe();
     this.animar(dt);
@@ -867,8 +873,25 @@ export class World {
   };
 
   /** Pós-processamento: oclusão de ambiente (GTAO) para assentar móveis e cantos. Só em WebGL 2. */
+
+  /** baixa a qualidade em tempo real quando o aparelho não acompanha */
+  private ajustarQualidade(dt: number) {
+    if (!this.medidor.quadro(dt)) return;
+    const n = abaixo(this.nivel);
+    if (!n) return;
+    this.nivel = n;
+    const c = config(n);
+    this.renderer.setPixelRatio(c.pixelRatio);
+    if (!c.posProcesso && this.composer) {
+      this.composer.dispose();
+      this.composer = null;
+    }
+    this.semComposer = !c.posProcesso;
+    this.resize();
+  }
+
   private montaComposer(w: number, h: number) {
-    if (!this.renderer.capabilities.isWebGL2) return;
+    if (this.semComposer || !this.renderer.capabilities.isWebGL2) return;
     try {
       const rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: 4 });
       const c = new EffectComposer(this.renderer, rt);

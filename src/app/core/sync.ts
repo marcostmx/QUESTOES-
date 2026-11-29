@@ -99,17 +99,44 @@ function fromDoc(d: any): StudyData {
 }
 
 let started = false;
-/** Inicia a escuta de login. Chamado uma vez na abertura do app. */
-export function startSync() {
-  if (started) return;
-  started = true;
-  study.onLocalChange(schedulePush);
+let ouvindo = false;
+const LOGADO = 'pr.v2.logado';
+const marcarLogado = (v: boolean) => {
+  try {
+    if (v) localStorage.setItem(LOGADO, '1');
+    else localStorage.removeItem(LOGADO);
+  } catch { /* sem armazenamento */ }
+};
+const jaLogou = () => {
+  try {
+    return localStorage.getItem(LOGADO) === '1';
+  } catch {
+    return false;
+  }
+};
+/** sessão do Firebase salva neste navegador (sem baixar o SDK): banco IndexedDB criado pelo Auth */
+async function temSessaoSalva(): Promise<boolean> {
+  try {
+    const dbs = await indexedDB.databases?.();
+    return !!dbs?.some(d => d.name === 'firebaseLocalStorageDb');
+  } catch {
+    return false;
+  }
+}
+
+/** Liga o Firebase e passa a ouvir o login (carrega ~800 KB: só quando há ou haverá conta). */
+function ouvirAuth() {
+  if (ouvindo) return;
+  ouvindo = true;
   fb()
     .then(({ auth, onAuthStateChanged }) => {
       onAuthStateChanged(auth, user => {
         set({ ready: true });
-        if (user) void attach(user);
-        else {
+        if (user) {
+          marcarLogado(true);
+          void attach(user);
+        } else {
+          marcarLogado(false);
           currentUid = null;
           unsubscribeDoc?.();
           unsubscribeDoc = null;
@@ -120,10 +147,21 @@ export function startSync() {
     .catch(e => set({ ready: true, status: 'error', error: String(e) }));
 }
 
+/** Inicia a escuta de login. Quem nunca entrou não baixa o Firebase até tocar em "Entrar". */
+export function startSync() {
+  if (started) return;
+  started = true;
+  study.onLocalChange(schedulePush);
+  if (jaLogou()) return ouvirAuth();
+  void temSessaoSalva().then(tem => (tem ? ouvirAuth() : set({ ready: true })));
+}
+
 export async function login(): Promise<string | null> {
   try {
+    ouvirAuth();
     const { auth, googleProvider, signInWithPopup } = await fb();
     await signInWithPopup(auth, googleProvider);
+    marcarLogado(true);
     return null;
   } catch (e: any) {
     const code = e?.code ?? '';
@@ -158,8 +196,10 @@ export function useSync(): SyncState {
 
 /** Token do usuário logado, para chamadas ao servidor (assinatura). */
 export async function idToken(): Promise<string | null> {
+  if (!ouvindo) return null; // ninguém logado neste aparelho: não carrega o Firebase só para isso
   try {
     const { auth } = await fb();
+    await auth.authStateReady?.(); // espera a sessão salva ser restaurada
     return auth.currentUser ? await auth.currentUser.getIdToken() : null;
   } catch {
     return null;

@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react';
 import { BarChart3 } from 'lucide-react';
-import { Bar as RBar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import type { Question, QuestionKind } from '../../data/schema';
 import { topicsOf, useBank } from '../core/bank';
 import { addDays } from '../core/srs';
@@ -94,22 +93,7 @@ export default function StatsPage() {
         }
       >
         <Card className="p-4 pt-6">
-          <div className="h-56">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={s.days} margin={{ left: -24, right: 4 }}>
-                <CartesianGrid vertical={false} stroke="var(--line)" />
-                <XAxis dataKey="label" tickLine={false} axisLine={false} tick={{ fill: 'var(--ink-3)', fontSize: 11 }} interval="preserveStartEnd" minTickGap={16} />
-                <YAxis allowDecimals={false} tickLine={false} axisLine={false} tick={{ fill: 'var(--ink-3)', fontSize: 11 }} />
-                <Tooltip
-                  cursor={{ fill: 'var(--surface-2)' }}
-                  contentStyle={{ background: 'var(--surface)', border: '1px solid var(--line)', borderRadius: 12, fontSize: 13, color: 'var(--ink)' }}
-                  labelStyle={{ color: 'var(--ink-2)', marginBottom: 4 }}
-                />
-                <RBar dataKey="certas" stackId="a" fill="var(--good)" name="Certas" />
-                <RBar dataKey="erradas" stackId="a" fill="var(--bad)" name="Erradas" radius={[4, 4, 0, 0]} />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
+          <BarrasPorDia dias={s.days} />
         </Card>
       </Section>
 
@@ -176,5 +160,53 @@ function RateList({ rows }: { rows: { key: string; label: string; color?: string
         );
       })}
     </Card>
+  );
+}
+
+/** Barras empilhadas leves (certas + erradas por dia), sem biblioteca de gráficos. */
+function BarrasPorDia({ dias }: { dias: { key: string; label: string; certas: number; erradas: number }[] }) {
+  const [foco, setFoco] = useState<number | null>(null);
+  const max = Math.max(1, ...dias.map(d => d.certas + d.erradas));
+  const passo = max <= 4 ? 1 : Math.ceil(max / 4 / 5) * 5;
+  const topo = Math.ceil(max / passo) * passo;
+  const marcas = Array.from({ length: topo / passo + 1 }, (_, i) => i * passo);
+  const cada = Math.max(1, Math.ceil(dias.length / 7)); // rótulos do eixo x sem colisão
+  const f = foco != null ? dias[foco] : null;
+  return (
+    <div>
+      <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-ink-2">
+        <span className="inline-flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-good" />Certas</span>
+        <span className="inline-flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-bad" />Erradas</span>
+        <span className="tabular ml-auto text-ink-3" aria-live="polite">{f ? `${f.label}: ${f.certas} certas, ${f.erradas} erradas` : 'Toque numa barra para ver o dia'}</span>
+      </div>
+      <div className="flex h-52 gap-2">
+        <div className="tabular flex flex-col-reverse justify-between pb-5 text-right text-[11px] text-ink-3">{marcas.map(m => <span key={m} className="leading-none">{m}</span>)}</div>
+        <div className="relative min-w-0 flex-1">
+          <div className="pointer-events-none absolute inset-x-0 top-0 bottom-5 flex flex-col-reverse justify-between">
+            {marcas.map(m => <span key={m} className="border-t border-line" />)}
+          </div>
+          <div className="absolute inset-x-0 top-0 bottom-5 flex items-end gap-[2px]" onMouseLeave={() => setFoco(null)}>
+            {dias.map((d, i) => {
+              const tot = d.certas + d.erradas;
+              return (
+                <button key={d.key} type="button" aria-label={`${d.label}: ${d.certas} certas, ${d.erradas} erradas`}
+                  onMouseEnter={() => setFoco(i)} onFocus={() => setFoco(i)} onClick={() => setFoco(i)}
+                  className={cx('flex h-full min-w-0 flex-1 flex-col justify-end rounded-t-[4px]', foco === i && 'bg-surface-2')}>
+                  {tot > 0 && (
+                    <span className="flex flex-col gap-[2px] overflow-hidden rounded-t-[4px]" style={{ height: `${(tot / topo) * 100}%` }}>
+                      {d.erradas > 0 && <span className="w-full bg-bad" style={{ flex: d.erradas }} />}
+                      {d.certas > 0 && <span className="w-full bg-good" style={{ flex: d.certas }} />}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+          <div className="absolute inset-x-0 bottom-0 flex gap-[2px]">
+            {dias.map((d, i) => <span key={d.key} className="tabular min-w-0 flex-1 overflow-visible text-center text-[11px] whitespace-nowrap text-ink-3">{i % cada === 0 || i === dias.length - 1 ? d.label : ''}</span>)}
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }

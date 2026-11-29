@@ -16,7 +16,7 @@ import { ResumeBanner } from './PracticePage';
 import { WeakSpots } from '../components/WeakSpots';
 import { PlanCard } from '../components/PlanCard';
 import { startSession } from './SessionPage';
-import { Selo, useCarreira } from './CareerPage';
+import { Selo, useCarreira } from '../components/carreira';
 
 function greeting() {
   const h = new Date().getHours();

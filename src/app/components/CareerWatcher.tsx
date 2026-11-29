@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import { Award, X } from 'lucide-react';
 import { storage } from '../core/store';
-import { Selo, useCarreira } from '../pages/CareerPage';
+import { Selo, useCarreira } from './carreira';
 import { href } from '../router';
 
 const KEY = 'pr.v2.carreira.visto';

@@ -2,6 +2,7 @@
  * Servidor do app: em desenvolvimento usa o Vite como middleware;
  * em produção serve os arquivos estáticos de dist/.
  */
+import compression from 'compression';
 import express from 'express';
 import path from 'path';
 import { rotasAssinatura } from './server/assinatura';
@@ -14,6 +15,8 @@ async function startServer() {
   const PORT = Number(process.env.PORT) || 3000;
 
   app.set('trust proxy', true);
+  // gzip/brotli não vêm do Cloud Run: comprime JSON (questões), JS e CSS aqui (≈ 5× menos dados)
+  app.use(compression({ threshold: 1024 }));
   app.use(rotasAssinatura());
   app.use(rotasConteudo());
   app.use(rotasSala());
