@@ -137,7 +137,32 @@ export interface RpgEstado {
   vitorias: Vitoria[];
   resgatadas: string[];
   batalhas: number;
+  /** visual escolhido para o avatar (o mais recente vence na mescla) */
+  visual?: Visual;
 }
+
+/* ---------- guarda-roupa do avatar ---------- */
+export type Slot = 'jaleco' | 'esteto' | 'extra';
+export interface Visual { jaleco: string; esteto: string; extra: string; data: number }
+export interface ItemVisual { id: string; slot: Slot; nome: string; cor: string; como: string; libera: (c: { e: RpgEstado; maxMaestria: number }) => boolean }
+const chefesVencidos = (e: RpgEstado, nivel = 1) => new Set(e.vitorias.filter(v => (v.tipo ?? 'chefe') === 'chefe' && v.nivel >= nivel).map(v => v.materia)).size;
+const masmorras = (e: RpgEstado) => new Set(e.vitorias.filter(v => v.tipo === 'masmorra').map(v => `${v.materia}|${v.tema}`)).size;
+export const GUARDA_ROUPA: ItemVisual[] = [
+  { id: 'jaleco-branco', slot: 'jaleco', nome: 'Jaleco branco', cor: '#f7f7f5', como: 'Padrão', libera: () => true },
+  { id: 'jaleco-azul', slot: 'jaleco', nome: 'Jaleco azul', cor: '#93c5fd', como: 'Vença o primeiro chefe', libera: ({ e }) => chefesVencidos(e) >= 1 },
+  { id: 'jaleco-verde', slot: 'jaleco', nome: 'Pijama cirúrgico', cor: '#5eaaa8', como: 'Vença O Senhor do Choque', libera: ({ e }) => e.vitorias.some(v => v.materia === 'bases-cirurgicas' && (v.tipo ?? 'chefe') === 'chefe') },
+  { id: 'jaleco-grafite', slot: 'jaleco', nome: 'Jaleco grafite', cor: '#4b5563', como: 'Vença o chefe da semana', libera: ({ e }) => e.vitorias.some(v => v.tipo === 'semana') },
+  { id: 'jaleco-dourado', slot: 'jaleco', nome: 'Jaleco dourado', cor: '#e8c35a', como: 'Domine 3 alas no nível III', libera: ({ e }) => chefesVencidos(e, 3) >= 3 },
+  { id: 'esteto-preto', slot: 'esteto', nome: 'Estetoscópio clássico', cor: '#263238', como: 'Padrão', libera: () => true },
+  { id: 'esteto-vermelho', slot: 'esteto', nome: 'Estetoscópio vermelho', cor: '#dc2626', como: 'Conquiste 5 masmorras', libera: ({ e }) => masmorras(e) >= 5 },
+  { id: 'esteto-dourado', slot: 'esteto', nome: 'Estetoscópio dourado', cor: '#d4a017', como: 'Maestria nível 10 em uma matéria', libera: ({ maxMaestria }) => maxMaestria >= 10 },
+  { id: 'extra-nenhum', slot: 'extra', nome: 'Sem acessório', cor: 'transparent', como: 'Padrão', libera: () => true },
+  { id: 'extra-oculos', slot: 'extra', nome: 'Óculos de estudo', cor: '#1f2937', como: 'Conquiste 10 masmorras', libera: ({ e }) => masmorras(e) >= 10 },
+  { id: 'extra-touca', slot: 'extra', nome: 'Touca cirúrgica', cor: '#5eaaa8', como: 'Vença O Senhor do Choque no nível III', libera: ({ e }) => e.vitorias.some(v => v.materia === 'bases-cirurgicas' && v.nivel === 3 && (v.tipo ?? 'chefe') === 'chefe') },
+  { id: 'extra-coroa', slot: 'extra', nome: 'Coroa de preceptor', cor: '#e8c35a', como: 'Domine todas as alas no nível III', libera: ({ e }) => chefesVencidos(e, 3) >= 7 },
+];
+export const VISUAL_PADRAO: Visual = { jaleco: 'jaleco-branco', esteto: 'esteto-preto', extra: 'extra-nenhum', data: 0 };
+export const itemVisual = (id: string) => GUARDA_ROUPA.find(i => i.id === id);
 const KEY = 'pr.v2.rpg';
 const INICIAL: Record<Item, number> = { dica: 1, cafe: 1 };
 export const vazioRpg = (): RpgEstado => ({ ganhos: [], compras: [], usos: [], vitorias: [], resgatadas: [], batalhas: 0 });
@@ -165,6 +190,7 @@ export function mesclarRpg(a: RpgEstado, b: RpgEstado): RpgEstado {
     vitorias: unir(a.vitorias, b.vitorias, v => `${v.data}|${v.materia}|${v.nivel}`, 400),
     resgatadas: [...new Set([...a.resgatadas, ...b.resgatadas])].slice(-90),
     batalhas: Math.max(a.batalhas, b.batalhas),
+    ...((a.visual?.data ?? -1) >= (b.visual?.data ?? -1) ? (a.visual ? { visual: a.visual } : {}) : b.visual ? { visual: b.visual } : {}),
   };
 }
 
@@ -221,6 +247,10 @@ export const rpg = {
     if (inventario(est)[item] <= 0) return false;
     salvar({ ...est, usos: [...est.usos, { item, data: Date.now() }] });
     return true;
+  },
+  vestir(slot: Slot, id: string) {
+    const v = { ...VISUAL_PADRAO, ...(est.visual ?? {}), [slot]: id, data: Date.now() };
+    salvar({ ...est, visual: v });
   },
   iniciarBatalha() {
     salvar({ ...est, batalhas: est.batalhas + 1 });
