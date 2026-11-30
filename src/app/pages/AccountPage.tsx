@@ -155,7 +155,7 @@ export default function AccountPage() {
               </button>
             ))}
           </div>
-          <p className="mt-2 text-[13px] text-ink-3">Depois desse tempo seguido respondendo questões, o app sugere uma pausa curta. Pausas regulares ajudam a fixar o conteúdo e a evitar exaustão.</p>
+          <p className="mt-2 text-[13px] text-ink-3">Depois desse tempo seguido respondendo questões, o app sugere uma pausa curta. Pausas regulares ajudam a fixar o conteúdo e a evitar exaustão. Depois da meia-noite, ele lembra uma vez de dormir: o sono consolida a memória.</p>
           <label className="mt-5 flex cursor-pointer items-start gap-3">
             <input type="checkbox" checked={!!prefs.modoFoco} onChange={e => preferences.set({ modoFoco: e.target.checked })} className="mt-1 size-4 accent-[var(--accent)]" />
             <span>
