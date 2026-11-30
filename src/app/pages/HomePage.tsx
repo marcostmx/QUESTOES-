@@ -30,7 +30,7 @@ export default function HomePage() {
   const bank = useBank();
   const data = useStudy();
   const sync = useSync();
-  const { dailyGoal } = usePrefs();
+  const { dailyGoal, modoFoco } = usePrefs();
   const t = today();
 
   const stats = useMemo(() => {
@@ -80,7 +80,7 @@ export default function HomePage() {
 
       <CarreiraResumo />
 
-      <div className="mb-6 grid gap-3 lg:grid-cols-2"><TrilhaResumo /><JornadaResumo /></div>
+      <div className={cx('mb-6 grid gap-3', !modoFoco && 'lg:grid-cols-2')}><TrilhaResumo />{!modoFoco && <JornadaResumo />}</div>
 
       <div className="mb-10 grid gap-3 lg:grid-cols-[1.4fr_1fr]">
         <Card className="relative overflow-hidden bg-ink p-6 text-bg sm:p-7">
