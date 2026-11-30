@@ -24,6 +24,7 @@ Regras fixas:
 - Celular é prioridade: tudo jogável por toque.
 - Nunca commitar segredos. Nunca forçar push nem reescrever histórico.
 - Depois de alterar questões ou estações, rode `npm run datas-revisao` para atualizar a data de revisão mostrada ao aluno.
+- **Geração de casos pausada (30/11)**: não criar casos vivos nem pacientes de plantão novos. Itens marcados `[-]` estão pausados e devem ser pulados até o dono liberar.
 - **OSCE só com conteúdo dos materiais do curso** (cadernos da monitoria, material de estudo, simulado de 100 estações). Não criar estações nem casos novos de OSCE. As 14 estações "JOGO-" e os 9 casos de anamnese e comunicação criados antes ficam apenas como "treino extra (fora do material)", desligado por padrão e fora da trilha, sorteio, circuitos, prova completa, dupla e sugestões.
 
 ## Prioridade atual: plataforma de OSCE + 4º período (produto por assinatura)
@@ -131,27 +132,27 @@ Legenda: `[ ]` a fazer · `[~]` em andamento · `[x]` pronto.
 - [x] 3E · OSCE: completar as lacunas (abdome agudo). → feito em O2.
 
 ### 4. Neurológico
-- [~] 4A · Casos vivos: **AVC isquêmico** (janela de trombólise, NIHSS), **estado de mal epiléptico**, **rebaixamento de consciência** (Glasgow), **meningite**.
+- [-] 4A · Casos vivos: **AVC isquêmico** (janela de trombólise, NIHSS), **estado de mal epiléptico**, **rebaixamento de consciência** (Glasgow), **meningite**. **(pausado pelo dono em 30/11)**
   - Feito: AVC isquêmico com oclusão de M1 (`avc-isquemico`): hora do último momento visto bem, glicemia capilar, NIHSS, TC em até 25 min, labetalol para PA < 185/110, trombólise (alteplase ou tenecteplase) com porta-agulha ≤ 60 min, angio-TC e trombectomia; o déficit piora sem reperfusão; trombolisar sem TC, com PA alta ou fora da janela causa transformação hemorrágica; penaliza nitroprussiato até 130/80, AAS e heparina na fase aguda. Faltam mal epiléptico, rebaixamento de consciência e meningite.
 - [ ] 4B · Exames: **TC de crânio** esquemática, líquor.
 - [ ] 4C · Procedimentos: **escala de Glasgow e NIHSS** jogáveis, **punção lombar**.
-- [ ] 4D · Plantão: déficit focal, convulsão, cefaleia.
+- [-] 4D · Plantão: déficit focal, convulsão, cefaleia. **(pausado pelo dono em 30/11)**
 - [x] 4E · OSCE: já é o sistema mais completo (79 estações); revisar e polir. → feito em O3.
 
 ### 5. Renal, urinário e metabólico
-- [ ] 5A · Casos vivos: **cetoacidose diabética**, **hipoglicemia**, **hipercalemia**, **lesão renal aguda**.
+- [-] 5A · Casos vivos: **cetoacidose diabética**, **hipoglicemia**, **hipercalemia**, **lesão renal aguda**. **(pausado pelo dono em 30/11)**
 - [ ] 5B · Exames: eletrólitos e **ECG da hipercalemia** (reaproveita o 1B).
 - [ ] 5C · Procedimento: **sondagem vesical**.
-- [ ] 5D · Plantão: oligúria, alteração de consciência no diabético.
-- [ ] 5E · OSCE: completar as lacunas (urinário).
+- [-] 5D · Plantão: oligúria, alteração de consciência no diabético. **(pausado pelo dono em 30/11)**
+- [-] 5E · OSCE: completar as lacunas (urinário). **(fora da regra: OSCE só dos materiais)**
 
 ### 6. Trauma, pele, cabeça e pescoço
-- [ ] 6A · Casos vivos: **trauma pelo ABCDE** (ATLS), **choque hemorrágico**, **anafilaxia**.
+- [-] 6A · Casos vivos: **trauma pelo ABCDE** (ATLS), **choque hemorrágico**, **anafilaxia**. **(pausado pelo dono em 30/11)**
 - [ ] 6C · Procedimentos: **sutura simples**, **acesso venoso periférico**.
-- [ ] 6E · OSCE: completar as lacunas (cabeça e pescoço, pele).
+- [-] 6E · OSCE: completar as lacunas (cabeça e pescoço, pele). **(fora da regra: OSCE só dos materiais)**
 
 ### 7. Transversal (entra ao longo do caminho)
-- [ ] Plantão completo misturando os sistemas, com placar.
+- [-] Plantão completo misturando os sistemas, com placar. **(pausado pelo dono em 30/11)**
 - [ ] Prescrição com dose, via, alergias e interações.
 - [~] Novos cenários 3D (sala de emergência, enfermaria) e o caso vivo dentro da sala 3D.
   - Feito: sala de emergência 3D (`src/casos/Emergencia3D.ts`) para todos os casos vivos: paciente reage aos vitais (respiração, cianose, palidez, parada), monitor com o ritmo real, bipes e alarmes, estações clicáveis (paciente, monitor, exames, medicações, carrinho de parada, telefone) com marcadores e barra de estações, compressões na RCP e clarão/tranco no choque. Modo 2D continua disponível. Refeito: personagens humanos (tronco contínuo, articulações, rosto com olhos, sobrancelhas, nariz, orelhas e boca) no OSCE e na emergência; enfermeira que caminha até a estação em que o estudante age, contorna a maca e assume as compressões na parada; oclusão de ambiente (desktop); enquadramento próprio no celular. Falta: enfermaria, animações de procedimentos (acesso, IOT) e plantão dentro do 3D.
@@ -192,6 +193,7 @@ Legenda: `[ ]` a fazer · `[~]` em andamento · `[x]` pronto.
 - 2026-11-28 · 3B: interpretação de exames do abdome (laboratório e radiografia).
 - 2026-11-28 · 3C: procedimentos de sondagem nasogástrica e paracentese.
 - 2026-11-28 · Jogo 3D: os casos vivos passam a acontecer numa sala de emergência 3D interativa.
+- 2026-11-30 · Geração de casos pausada a pedido do dono (casos vivos e plantões marcados [-]).
 - 2026-11-30 · Caso vivo de AVC isquêmico (trombólise e trombectomia).
 - 2026-11-30 · Plantão do pronto-socorro de abdome e digestivo (10 pacientes).
 - 2026-11-30 · Ranking semanal opcional (apelido, sem e-mail).
