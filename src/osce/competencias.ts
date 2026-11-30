@@ -55,3 +55,14 @@ export function relatorio(hist: OsceRecord[], sistemaDe?: (id: string) => Sistem
   const pior = comDados.length ? comDados.reduce((a, b) => (b.media! < a.media! ? b : a)) : null;
   return { linhas, tentativas: com.length, pior };
 }
+
+/**
+ * Calibração da autoavaliação: diferença média entre a nota estimada e a nota real
+ * (positiva = superestima). Usa as tentativas mais recentes com palpite e nota fechada.
+ */
+export function calibracao(hist: OsceRecord[], max = 20): { n: number; vies: number; erro: number } | null {
+  const com = [...hist].filter(r => r.palpite != null && r.pendentes === 0).sort((a, b) => b.date - a.date).slice(0, max);
+  if (com.length < 3) return null;
+  const d = com.map(r => r.palpite! - r.nota);
+  return { n: com.length, vies: Math.round(d.reduce((a, b) => a + b, 0) / d.length), erro: Math.round(d.reduce((a, b) => a + Math.abs(b), 0) / d.length) };
+}

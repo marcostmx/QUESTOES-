@@ -1,10 +1,10 @@
 /* Desempenho no OSCE por competência: barras (0–100), variação recente e o foco sugerido. */
 import { useMemo, useState } from 'react';
-import { Minus, Target, TrendingDown, TrendingUp } from 'lucide-react';
+import { Gauge, Minus, Target, TrendingDown, TrendingUp } from 'lucide-react';
 import indice from '../../data/osce/indice.json';
 import anamneseIndice from '../../data/osce/anamnese-indice.json';
 import type { IndiceAnamnese } from '../../osce/anamnese';
-import { relatorio } from '../../osce/competencias';
+import { calibracao, relatorio } from '../../osce/competencias';
 import { nomeSistema } from '../../osce/engine';
 import { useOsceHistory } from '../../osce/history';
 import { useMediasOsce } from '../../osce/medias';
@@ -27,6 +27,7 @@ export function CompetenciasOsce() {
   const medias = useMediasOsce();
   const daTurma = medias?.[sis === 'todos' ? 'geral' : sis] ?? {};
   const temMedia = Object.keys(daTurma).length > 0;
+  const cal = useMemo(() => calibracao(hist), [hist]);
   if (!total) return null;
 
   return (
@@ -85,6 +86,15 @@ export function CompetenciasOsce() {
             <p className="font-semibold">Foco sugerido: {r.pior.nome}</p>
             <p className="mt-0.5 text-ink-2">{r.pior.dica}</p>
             <a href={href('flashcards')} className="mt-1.5 inline-block font-semibold text-accent">Revisar os erros do OSCE nos flashcards</a>
+          </div>
+        </div>
+      )}
+      {cal && (
+        <div className="mt-3 flex gap-3 rounded-2xl bg-surface-2 p-4">
+          <Gauge className="mt-0.5 size-5 shrink-0 text-ink-2" />
+          <div className="text-[13.5px]">
+            <p className="font-semibold">Autoavaliação: {Math.abs(cal.vies) <= 5 ? 'bem calibrada' : cal.vies > 0 ? `você se superestima em ${cal.vies} pontos` : `você se subestima em ${-cal.vies} pontos`}</p>
+            <p className="mt-0.5 text-ink-2">Erro médio de {cal.erro} pontos entre a nota estimada e a real nas últimas {cal.n} estações.{cal.vies > 5 ? ' Antes de encerrar, repasse mentalmente o checklist: o que costuma faltar?' : ''}</p>
           </div>
         </div>
       )}

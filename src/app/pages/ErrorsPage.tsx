@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Check, NotebookPen, Play, RotateCcw } from 'lucide-react';
 import type { SubjectId } from '../../data/schema';
 import { useBank } from '../core/bank';
-import { ERROR_CAUSES, isOpenError, type ErrorCause } from '../core/study';
+import { ERROR_CAUSES, erroComCerteza, isOpenError, type ErrorCause } from '../core/study';
 import { study, useStudy } from '../core/store';
 import { QuestionList } from '../question/QuestionList';
 import { activeSubjects } from '../subjects';
@@ -13,7 +13,7 @@ export default function ErrorsPage() {
   const bank = useBank();
   const data = useStudy();
   const [subject, setSubject] = useState<SubjectId | null>(null);
-  const [cause, setCause] = useState<ErrorCause | 'sem' | null>(null);
+  const [cause, setCause] = useState<ErrorCause | 'sem' | 'certeza' | null>(null);
   const [showResolved, setShowResolved] = useState(false);
 
   const base = useMemo(
@@ -26,7 +26,7 @@ export default function ErrorsPage() {
         .sort((a, b) => (data.questions[b.id]?.lastAt ?? 0) - (data.questions[a.id]?.lastAt ?? 0)),
     [bank, data, showResolved],
   );
-  const list = base.filter(q => (!subject || q.subject === subject) && (!cause || (cause === 'sem' ? !data.questions[q.id]?.cause : data.questions[q.id]?.cause === cause)));
+  const list = base.filter(q => (!subject || q.subject === subject) && (!cause || (cause === 'certeza' ? erroComCerteza(data.questions[q.id]) : cause === 'sem' ? !data.questions[q.id]?.cause : data.questions[q.id]?.cause === cause)));
 
   if (!bank.ready) return <Loading />;
   const causeLabel = (c?: ErrorCause) => ERROR_CAUSES.find(x => x.id === c)?.label;
@@ -72,8 +72,8 @@ export default function ErrorsPage() {
             })}
           </div>
           <div className="scrollbar-none -mx-4 flex gap-2 overflow-x-auto px-4">
-            {[...ERROR_CAUSES, { id: 'sem' as const, label: 'Sem causa' }].map(c => {
-              const n = base.filter(q => (c.id === 'sem' ? !data.questions[q.id]?.cause : data.questions[q.id]?.cause === c.id)).length;
+            {[{ id: 'certeza' as const, label: 'Errei com certeza' }, ...ERROR_CAUSES, { id: 'sem' as const, label: 'Sem causa' }].map(c => {
+              const n = base.filter(q => (c.id === 'certeza' ? erroComCerteza(data.questions[q.id]) : c.id === 'sem' ? !data.questions[q.id]?.cause : data.questions[q.id]?.cause === c.id)).length;
               return n ? (
                 <Chip key={c.id} active={cause === c.id} onClick={() => setCause(cause === c.id ? null : c.id)} count={n}>
                   {c.label}
@@ -89,8 +89,9 @@ export default function ErrorsPage() {
           items={list}
           states={data.questions}
           extra={(_, s) =>
-            s?.cause || s?.note ? (
+            s?.cause || s?.note || erroComCerteza(s) ? (
               <span className="mt-2 flex flex-col gap-1.5">
+                {erroComCerteza(s) && <Badge tone="bad" className="self-start">Errei com certeza</Badge>}
                 {s.cause && <Badge tone="accent" className="self-start">{causeLabel(s.cause)}</Badge>}
                 {s.note && <span className="block border-l-2 border-line-strong pl-3 text-[13px] text-ink-2 italic">{s.note}</span>}
               </span>

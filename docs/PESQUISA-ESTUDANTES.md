@@ -10,9 +10,16 @@ Serve de critério para priorizar o roteiro (seção E do ROADMAP-JOGO.md).
 | Uso de IA generativa (ChatGPT) entre 50% e 76%, com preocupação com a precisão. | PMC10765768; PubMed 39092290 | Conteúdo fechado e revisado; correção do OSCE por checklist do material, não por texto gerado. |
 | Esgotamento (burnout) entre 30% e 50% dos estudantes brasileiros de Medicina; sono e pausas protegem. | PMC8041684; Rev. Neurociências (Unifesp); RSD Journal; Revista Bioética (CFM) | **Lembrete de pausa**, **modo foco** e contato do **CVV (188)** e do apoio psicológico da faculdade. |
 | Gamificação: evidência mista e de baixa qualidade; funciona como motivação extra, não substitui a prática. | PMC12604828 | Jornada (RPG) opcional; o modo foco esconde comemorações e o cartão da Jornada. |
+| Estudantes de Medicina tendem a superestimar o que sabem; respostas erradas dadas com alta confiança indicam conceitos aprendidos errado. Marcar a confiança junto da resposta expõe esses erros. | BMC Med Educ (s12909-022-03820-x; s12909-020-02352-6); PMC6775028 | **Confiança** (chute/dúvida/certeza) em cada questão, filtro **Errei com certeza** e painel de confiança nas Estatísticas. |
+| Rever a própria atuação no OSCE e comparar com a avaliação melhora a autoavaliação (p < 0,01) e a sensação de preparo. | Mitchell et al., Clin Teach 2021; PMC8872021 | **Autoavaliação antes da nota** em cada estação, com calibração no relatório. |
 | Treino de OSCE entre colegas é bem avaliado (99% satisfeitos com avaliadores pares). | PMC12328371 | Treino em dupla com dois celulares e checklist do material. |
 
 Links:
+- https://link.springer.com/10.1186/s12909-022-03820-x
+- https://link.springer.com/10.1186/s12909-020-02352-6
+- https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6775028/
+- https://pmc.ncbi.nlm.nih.gov/articles/PMC8872021/
+- https://spiral.imperial.ac.uk/entities/publication/5b62bd60-216f-4adb-b611-eb8d52a3297c
 - https://pmc.ncbi.nlm.nih.gov/articles/PMC10767013
 - https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6347772/
 - https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6966898/

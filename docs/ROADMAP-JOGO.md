@@ -62,6 +62,9 @@ Base: docs/PESQUISA-ESTUDANTES.md (o que os estudantes de Medicina usam e pedem,
 - [x] E2 · Bem-estar: lembrete de pausa após 25/50/90 min seguidos (ou desligado), modo foco (sem comemorações, avisos de nível e cartão da Jornada) e contato do CVV (188) na Conta.
 - [x] E3 · Reportar erro em questões (no gabarito comentado), estações e anamneses (no resultado): motivo + detalhes, guardado no servidor (Firestore reportes, sem e-mail), com lista no painel do administrador para resolver ou descartar.
 - [ ] E4 · Data de revisão do conteúdo visível (questão e estação mostram a fonte e quando foram revisadas).
+- [x] E5 · Autoavaliação no OSCE: antes da correção o aluno estima a nota (0–100); o resultado compara estimativa × nota e o relatório por competência mostra a calibração (viés e erro médio nas últimas estações). Pode pular ou desligar.
+- [x] E6 · Confiança nas questões (Chute · Dúvida · Certeza): erro com certeza vira "Errei com certeza" no caderno de erros (provável conceito aprendido errado) e as Estatísticas mostram o acerto por nível de confiança.
+- [ ] E7 · Porcentagem dos alunos em cada alternativa (agregado anônimo), mostrada depois de responder.
 
 ### M. Matérias do 4º período
 - [ ] M1 · Cobertura: mapear os temas de cada matéria × questões existentes e completar lacunas (mínimo de 150 por matéria; SOP3 e GIS2 estão baixas).
@@ -185,6 +188,7 @@ Legenda: `[ ]` a fazer · `[~]` em andamento · `[x]` pronto.
 - 2026-11-28 · 3B: interpretação de exames do abdome (laboratório e radiografia).
 - 2026-11-28 · 3C: procedimentos de sondagem nasogástrica e paracentese.
 - 2026-11-28 · Jogo 3D: os casos vivos passam a acontecer numa sala de emergência 3D interativa.
+- 2026-11-30 · Metacognição: autoavaliação antes da nota no OSCE e confiança (chute/dúvida/certeza) nas questões, com "Errei com certeza" no caderno de erros e painel de confiança nas Estatísticas. A média anônima do OSCE passa a receber uma contribuição por tentativa (antes, cada autoavaliação reenviava).
 - 2026-11-30 · Reportar erro em questões e estações, com fila no painel do administrador; janelas de diálogo abrem por cima de tudo (antes podiam ficar atrás do rodapé no computador).
 - 2026-11-30 · Alinhado às pesquisas com estudantes: revisão do dia unificada (questões, flashcards e OSCE), lembrete de pausa, modo foco e apoio do CVV.
 - 2026-11-30 · OSCE restrito aos materiais: estações e casos criados para o jogo viram "treino extra (fora do material)", desligado por padrão.

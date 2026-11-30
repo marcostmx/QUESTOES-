@@ -73,7 +73,7 @@ export default function QuestionPage({ id }: { id?: string }) {
           onConfirm: () => {
             if (a.result || !canConfirm(q, a)) return;
             const result = gradeAnswer(q, a);
-            study.answer(q.id, result, { selected: q.format === 'mcq' ? a.selected : undefined, guessed: a.guessed });
+            study.answer(q.id, result, { selected: q.format === 'mcq' ? a.selected : undefined, guessed: a.guessed, sure: a.sure });
             patch({ result, revealed: true });
           },
           onReveal: () => {
@@ -88,7 +88,8 @@ export default function QuestionPage({ id }: { id?: string }) {
             patch({ result: r });
           },
           onText: t => patch({ text: t }),
-          onGuessed: g => patch({ guessed: g }),
+          onGuessed: g => patch(g ? { guessed: g, sure: false } : { guessed: g }),
+          onSure: v => patch(v ? { sure: v, guessed: false } : { sure: v }),
         }}
       />
     </div>

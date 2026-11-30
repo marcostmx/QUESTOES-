@@ -121,6 +121,8 @@ export default function StatsPage() {
         </Card>
       </Section>
 
+      <Calibracao states={bank.all.map(q => data.questions[q.id]).filter((x): x is QuestionState => !!x?.lastResult)} />
+
       <div className="grid gap-x-6 lg:grid-cols-2">
         <Section title="Por estilo de questão">
           <RateList rows={s.byKind.map(({ k, a }) => ({ key: k, label: KIND_LABEL[k], a }))} />
@@ -208,5 +210,41 @@ function BarrasPorDia({ dias }: { dias: { key: string; label: string; certas: nu
         </div>
       </div>
     </div>
+  );
+}
+
+/** Acerto conforme a confiança declarada na última resposta: mostra se a certeza do aluno é confiável. */
+function Calibracao({ states }: { states: QuestionState[] }) {
+  const grupos = [
+    { rot: 'Com certeza', f: (x: QuestionState) => !!x.sure },
+    { rot: 'Com dúvida', f: (x: QuestionState) => !x.sure && !x.guessed },
+    { rot: 'No chute', f: (x: QuestionState) => !!x.guessed },
+  ].map(g => {
+    const l = states.filter(g.f);
+    return { ...g, n: l.length, pct: l.length ? Math.round((l.filter(x => x.lastResult === 'correct').length / l.length) * 100) : null };
+  });
+  const certeza = grupos[0];
+  if (certeza.n < 5) return null;
+  const erradas = certeza.n - Math.round(((certeza.pct ?? 0) * certeza.n) / 100);
+  return (
+    <Section title="Sua confiança">
+      <Card className="p-5">
+        <div className="grid grid-cols-3 gap-3">
+          {grupos.map(g => (
+            <div key={g.rot}>
+              <p className="text-[12.5px] text-ink-3">{g.rot}</p>
+              <p className={cx('font-display tabular text-[26px] font-semibold', toneFor(g.pct))}>{g.pct == null ? '—' : `${g.pct}%`}</p>
+              <p className="tabular text-[12px] text-ink-3">{plural(g.n, 'questão', 'questões')}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-4 border-t border-line pt-3 text-[13px] text-ink-2">
+          {certeza.pct! >= 90
+            ? 'Quando você tem certeza, quase sempre acerta: boa calibração.'
+            : `Você errou ${plural(erradas, 'questão', 'questões')} em que tinha certeza. Esses são os erros mais perigosos na prova — revise em Caderno de erros › Errei com certeza.`}{' '}
+          Marque a confiança antes de responder (Chute, Dúvida ou Certeza) para este painel ficar preciso.
+        </p>
+      </Card>
+    </Section>
   );
 }
