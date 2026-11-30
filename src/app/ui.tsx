@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 /** Componentes de interface reutilizáveis. */
 import { useEffect, useRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { X } from 'lucide-react';
@@ -209,7 +210,8 @@ export function Dialog({ open, onClose, title, children, wide }: { open: boolean
     };
   }, [open, onClose]);
   if (!open) return null;
-  return (
+  // portal: um ancestral com transform/animação faria o "fixed" ficar preso a ele (e atrás do rodapé)
+  return createPortal(
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-label={title}>
       <div className="absolute inset-0 bg-black/40 backdrop-blur-[2px]" onClick={onClose} />
       <div
@@ -230,7 +232,8 @@ export function Dialog({ open, onClose, title, children, wide }: { open: boolean
         )}
         <div className="overflow-y-auto">{children}</div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

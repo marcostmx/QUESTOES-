@@ -1,9 +1,10 @@
 /* Painel do administrador: assinantes, receita, cancelamentos e conversão (só ADMIN_EMAILS). */
 import { useEffect, useState } from 'react';
-import { RefreshCw } from 'lucide-react';
+import { Check, Flag, RefreshCw, X } from 'lucide-react';
+import { href } from '../router';
 import { idToken } from '../core/sync';
 import { precoBRL, useAssinatura } from '../core/assinatura';
-import { Badge, Button, Card, Empty, Loading, PageHeader } from '../ui';
+import { Badge, Button, Card, Empty, IconButton, Loading, PageHeader, Section, toast } from '../ui';
 
 interface Resumo {
   vendas: boolean; preco: number;
@@ -79,6 +80,69 @@ export default function AdminPage() {
           </tbody>
         </table>
       </Card>
+      <Reportes />
     </div>
+  );
+}
+
+interface Reporte { id: string; tipo: 'questao' | 'osce' | 'anamnese'; alvo: string; motivo: string; texto: string; exame?: string; criadoEm: string }
+const MOTIVO: Record<string, string> = { gabarito: 'Gabarito errado', enunciado: 'Enunciado', explicacao: 'Explicação', desatualizado: 'Desatualizado', outro: 'Outro' };
+const TIPO: Record<Reporte['tipo'], string> = { questao: 'Questão', osce: 'Estação OSCE', anamnese: 'Anamnese' };
+const link = (r: Reporte) => href(r.tipo === 'questao' ? `questao/${r.alvo}` : `${r.tipo}/${r.alvo}`) + (r.tipo === 'questao' ? '' : '?modo=treino');
+
+/** Erros reportados pelos alunos (abertos), com resolver/descartar. */
+function Reportes() {
+  const [lista, setLista] = useState<Reporte[] | null>(null);
+  const [erro, setErro] = useState(false);
+  const cabecalho = async () => {
+    const tok = await idToken();
+    return tok ? { Authorization: `Bearer ${tok}` } : {};
+  };
+  const carregar = async () => {
+    try {
+      const res = await fetch('/api/admin/reportes', { headers: await cabecalho() });
+      if (!res.ok) throw new Error();
+      setLista(await res.json());
+      setErro(false);
+    } catch {
+      setErro(true);
+    }
+  };
+  useEffect(() => {
+    void carregar();
+  }, []);
+  const fechar = async (id: string, status: 'resolvido' | 'descartado') => {
+    const res = await fetch(`/api/admin/reportes/${id}`, { method: 'POST', headers: { 'Content-Type': 'application/json', ...(await cabecalho()) }, body: JSON.stringify({ status }) }).catch(() => null);
+    if (!res?.ok) return toast('Não foi possível atualizar.');
+    setLista(l => l?.filter(x => x.id !== id) ?? null);
+    toast(status === 'resolvido' ? 'Marcado como resolvido.' : 'Reporte descartado.');
+  };
+  return (
+    <Section title={`Erros reportados${lista?.length ? ` (${lista.length})` : ''}`} className="mt-10">
+      {erro ? (
+        <Card className="p-5 text-[13.5px] text-ink-2">Não foi possível ler os reportes. <Button size="sm" variant="ghost" onClick={carregar}>Tentar de novo</Button></Card>
+      ) : !lista ? (
+        <Card className="p-5 text-[13.5px] text-ink-3">Carregando…</Card>
+      ) : !lista.length ? (
+        <Empty icon={<Flag className="size-5" />} title="Nenhum erro reportado">Quando um aluno reportar um problema numa questão ou estação, ele aparece aqui.</Empty>
+      ) : (
+        <div className="space-y-2">
+          {lista.map(r => (
+            <Card key={r.id} className="flex items-start gap-3 p-4">
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Badge tone={r.motivo === 'gabarito' ? 'bad' : r.motivo === 'desatualizado' ? 'warn' : 'neutral'}>{MOTIVO[r.motivo] ?? r.motivo}</Badge>
+                  <a href={link(r)} className="font-mono text-[12.5px] text-accent hover:underline">{TIPO[r.tipo]} {r.alvo}</a>
+                  <span className="text-[12px] text-ink-3">{new Date(r.criadoEm).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}</span>
+                </div>
+                {r.texto && <p className="mt-1.5 text-[13.5px] whitespace-pre-wrap text-ink-2">{r.texto}</p>}
+              </div>
+              <IconButton label="Resolvido" onClick={() => fechar(r.id, 'resolvido')}><Check className="size-4 text-good" /></IconButton>
+              <IconButton label="Descartar" onClick={() => fechar(r.id, 'descartado')}><X className="size-4" /></IconButton>
+            </Card>
+          ))}
+        </div>
+      )}
+    </Section>
   );
 }
