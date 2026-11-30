@@ -39,7 +39,7 @@ export function PausaWatcher() {
     inicio.current = Date.now();
   };
   return (
-    <div role="status" className="fixed inset-x-3 bottom-24 z-[60] mx-auto flex max-w-md items-start gap-3 rounded-2xl border border-line bg-surface p-4 text-ink shadow-pop sm:bottom-6">
+    <div role="status" className="fixed inset-x-3 bottom-24 z-[45] mx-auto flex max-w-md items-start gap-3 rounded-2xl border border-line bg-surface p-4 text-ink shadow-pop sm:bottom-6">
       {aviso === 'sono' ? <Moon className="mt-0.5 size-5 shrink-0 text-accent" /> : <Coffee className="mt-0.5 size-5 shrink-0 text-accent" />}
       <div className="min-w-0 flex-1">
         <p className="text-[14.5px] font-semibold">{aviso === 'sono' ? 'Já passou da meia-noite' : 'Hora de uma pausa?'}</p>
