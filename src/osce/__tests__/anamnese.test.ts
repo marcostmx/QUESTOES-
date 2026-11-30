@@ -92,3 +92,17 @@ describe('anamnese falada', () => {
     expect(p('Tomou algum remédio para a dor?')).toEqual(['h-melhora']);
   });
 });
+
+describe('orientação de alta falada', () => {
+  const al = (C as CasoAnamnese[]).find(c => c.id === 'ANAM-AL')!;
+  const permit = new Set(bancoDoCaso(al).map(p => p.id));
+  const f = (t: string) => perguntasDaFala(t, [], al.extras, permit);
+  it('reconhece as orientações', () => {
+    expect(f('O que o senhor entendeu sobre o que aconteceu?')).toContain('o-entendimento');
+    expect(f('Esses dois remédios protegem o stent, o senhor não pode parar sem falar com o cardiologista')).toContain('o-dupla');
+    expect(f('Se a dor no peito não passar, ligue para o SAMU, 192')).toContain('o-alarme');
+    expect(f('Me explica com suas palavras como o senhor vai tomar os remédios')).toContain('o-teach');
+    expect(f('Vamos para a sala de espera')).not.toContain('o-estilo');
+    expect(f('Vamos manter a dupla antiagregação')).toContain('o-jargao');
+  });
+});

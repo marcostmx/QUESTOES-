@@ -2115,5 +2115,302 @@
    "explicacao": "A paciente tem direito à informação no ritmo que escolher. A conversa termina com plano concreto, retorno marcado e rede de apoio. Esconder o diagnóstico ou deixar a família decidir fere a autonomia."
   },
   "pontoChave": "Na notícia difícil: prepare o ambiente, descubra o que a paciente sabe e quanto quer saber, avise antes, dê a notícia em linguagem simples, faça silêncio e acolha a emoção, e termine com plano, resumo e retorno. Evite jargão e falsas promessas."
+ },
+ {
+  "id": "ANAM-AL",
+  "titulo": "Orientação de alta",
+  "sistema": "cardiovascular",
+  "minutos": 8,
+  "porta": "Enfermaria de cardiologia. Raimundo, 61 anos, tabagista, recebe alta hoje, quatro dias após um infarto tratado com stent. A receita tem AAS 100 mg, ticagrelor 90 mg de 12 em 12 horas, atorvastatina 80 mg, metoprolol e enalapril. Oriente a alta em até 8 minutos.",
+  "paciente": {
+   "nome": "Raimundo",
+   "idade": 61,
+   "sexo": "M"
+  },
+  "categorias": [
+   "Comunicação",
+   "Orientação de alta"
+  ],
+  "rotulos": [
+   "Checar entendimento",
+   "Barreiras de adesão",
+   "Dupla antiagregação"
+  ],
+  "extras": [
+   {
+    "id": "o-entendimento",
+    "cat": "Orientação de alta",
+    "texto": "Perguntar o que ele entendeu sobre o que aconteceu",
+    "rx": "\\b(o que (o senhor|voce) (entendeu|sabe|ja sabe) (sobre|do que)|o que (te |lhe )?explicaram|o que aconteceu com (o senhor|voce))"
+   },
+   {
+    "id": "o-meds",
+    "cat": "Orientação de alta",
+    "texto": "Explicar cada remédio: para que serve, dose e horário",
+    "rx": "\\b(cada remedio|para que serve|vou explicar (os|cada|seus) remedios|esse remedio e para|tomar (de manha|a noite|de 12 em 12|uma vez ao dia))"
+   },
+   {
+    "id": "o-dupla",
+    "cat": "Orientação de alta",
+    "texto": "Explicar que os dois remédios para o stent (AAS e ticagrelor) não podem ser suspensos por conta própria",
+    "rx": "\\b(nao (pode|deve) (parar|suspender|interromper)|nunca pare|sem falar com (o|a) (medic|cardiolog)|protege o stent|entupir o stent)"
+   },
+   {
+    "id": "o-efeitos",
+    "cat": "Orientação de alta",
+    "texto": "Orientar efeitos adversos e o que fazer (sangramento, falta de ar leve, dor muscular)",
+    "rx": "\\b(efeitos? (colateral|colaterais|adversos?)|sangramento|manchas roxas|dor muscular|se (sentir|tiver) (algum )?efeito)"
+   },
+   {
+    "id": "o-barreiras",
+    "cat": "Orientação de alta",
+    "texto": "Perguntar o que pode atrapalhar tomar os remédios (custo, esquecimento, horários)",
+    "rx": "\\b(o que pode atrapalhar|dificuldade (para|de) (tomar|comprar)|consegue comprar|farmacia popular|esquec|lembrar de tomar|caro\\b)"
+   },
+   {
+    "id": "o-alarme",
+    "cat": "Orientação de alta",
+    "texto": "Orientar sinais de alarme: dor no peito por mais de 20 minutos, falta de ar ou desmaio → emergência / SAMU 192",
+    "rx": "\\b(sinais? de alarme|samu|192|procur\\w* (a )?(emergencia|pronto socorro|hospital)|dor no peito (que )?(nao passa|por mais))"
+   },
+   {
+    "id": "o-tabaco",
+    "cat": "Orientação de alta",
+    "texto": "Aconselhar a parar de fumar e oferecer ajuda",
+    "rx": "\\b(parar de fumar|deixar (de fumar|o cigarro)|largar o cigarro|tabagismo|adesivo de nicotina)"
+   },
+   {
+    "id": "o-estilo",
+    "cat": "Orientação de alta",
+    "texto": "Orientar dieta, atividade física gradual e reabilitação cardíaca",
+    "rx": "\\b(dieta|alimentacao|sal\\b|caminhad|atividade fisica|exercicio|reabilitacao)"
+   },
+   {
+    "id": "o-retorno",
+    "cat": "Orientação de alta",
+    "texto": "Combinar retorno com o cardiologista",
+    "rx": "\\b(retorno|consulta (com|de)|volt\\w* (aqui|na consulta)|cardiologista em)"
+   },
+   {
+    "id": "o-teach",
+    "cat": "Orientação de alta",
+    "texto": "Pedir que ele repita, com as palavras dele, como vai tomar os remédios",
+    "rx": "\\b(com (as )?suas palavras|me (explica|conta|diz) como (o senhor|voce) vai tomar|repet\\w* para mim|para eu ver se (expliquei|ficou claro))"
+   },
+   {
+    "id": "o-jargao",
+    "cat": "Orientação de alta",
+    "texto": "Dizer: “Vamos manter a dupla antiagregação e a estatina de alta potência.”",
+    "rx": "\\b(dupla antiagrega|estatina de alta potencia|antiagregante|betabloqueador|ieca)"
+   },
+   {
+    "id": "o-receita",
+    "cat": "Orientação de alta",
+    "texto": "Entregar a receita sem explicar: “Está tudo na receita.”",
+    "rx": "\\b(esta tudo (na|escrito na) receita|so seguir a receita|leia a receita)"
+   },
+   {
+    "id": "o-culpa",
+    "cat": "Orientação de alta",
+    "texto": "Culpar: “Isso aconteceu porque o senhor fuma.”",
+    "rx": "\\b(aconteceu porque (o senhor|voce)|a culpa (e|foi)|se (o senhor|voce) tivesse)"
+   }
+  ],
+  "respostas": {
+   "c-apresentar": "Bom dia.",
+   "c-nome": "Raimundo, 61 anos.",
+   "c-aberta": "Hoje vou embora, né? Estou meio perdido com tanto remédio.",
+   "c-ideias": "Tenho medo de ter outro infarto em casa.",
+   "c-empatia": "Obrigado, doutor(a).",
+   "c-duvidas": "Posso voltar a dirigir? Sou motorista de aplicativo.",
+   "c-resumo": "Isso mesmo.",
+   "c-proximos": "Tá bom.",
+   "o-entendimento": "Entendi que entupiu uma veia do coração e colocaram uma molinha. Mas achei que agora estava curado.",
+   "o-meds": "Então são cinco… o AAS e esse outro são para a molinha não entupir, o do colesterol à noite, e os dois da pressão e do coração. Vou anotar.",
+   "o-dupla": "Ah, então não posso parar nem se eu me sentir bem. E se algum médico mandar parar para arrancar um dente?",
+   "o-efeitos": "Se aparecer manchas roxas ou sangramento eu aviso. E se der um pouco de falta de ar com o ticagrelor, não paro por conta própria, certo?",
+   "o-barreiras": "Esse ticagrelor é caro… não sei se consigo comprar todo mês. E eu esqueço remédio da noite.",
+   "o-alarme": "Se a dor no peito voltar e não passar, ligo 192 e não fico esperando em casa.",
+   "o-tabaco": "Vou tentar parar. Fumo há 40 anos… preciso de ajuda.",
+   "o-estilo": "Vou cortar a fritura e o sal. E a caminhada começo quando?",
+   "o-retorno": "Volto com o cardiologista daqui a um mês, então.",
+   "o-teach": "Tomo AAS de manhã, o ticagrelor de manhã e à noite, sem parar por um ano; o do colesterol à noite; e os da pressão de manhã. Se a dor voltar, 192.",
+   "o-jargao": "Dupla o quê? Desculpe, não entendi.",
+   "o-receita": "(Ele olha a receita, confuso.) Mas qual é para quê?",
+   "o-culpa": "(Ele abaixa a cabeça, envergonhado.) Eu sei…"
+  },
+  "itens": [
+   {
+    "texto": "Apresentou-se e confirmou o nome",
+    "bloco": "comunicacao",
+    "qualquer": [
+     "c-apresentar",
+     "c-nome"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Perguntou o que o paciente entendeu antes de orientar",
+    "bloco": "comunicacao",
+    "qualquer": [
+     "o-entendimento",
+     "c-ideias"
+    ],
+    "pts": 1,
+    "antesDe": "o-meds"
+   },
+   {
+    "texto": "Explicou cada remédio (para que serve, dose, horário)",
+    "bloco": "alta",
+    "qualquer": [
+     "o-meds"
+    ],
+    "pts": 1.5
+   },
+   {
+    "texto": "Explicou que a dupla antiagregação não pode ser suspensa por conta própria",
+    "bloco": "alta",
+    "qualquer": [
+     "o-dupla"
+    ],
+    "pts": 1.5
+   },
+   {
+    "texto": "Orientou efeitos adversos e o que fazer",
+    "bloco": "alta",
+    "qualquer": [
+     "o-efeitos"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Investigou barreiras de adesão (custo, esquecimento)",
+    "bloco": "alta",
+    "qualquer": [
+     "o-barreiras"
+    ],
+    "pts": 1
+   },
+   {
+    "texto": "Orientou sinais de alarme e o que fazer (emergência, 192)",
+    "bloco": "alta",
+    "qualquer": [
+     "o-alarme"
+    ],
+    "pts": 1.5
+   },
+   {
+    "texto": "Aconselhou parar de fumar e ofereceu ajuda",
+    "bloco": "alta",
+    "qualquer": [
+     "o-tabaco"
+    ],
+    "pts": 1
+   },
+   {
+    "texto": "Orientou dieta, atividade física e reabilitação",
+    "bloco": "alta",
+    "qualquer": [
+     "o-estilo"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Combinou retorno",
+    "bloco": "alta",
+    "qualquer": [
+     "o-retorno"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Conferiu o entendimento pedindo que ele repita (teach-back)",
+    "bloco": "comunicacao",
+    "qualquer": [
+     "o-teach"
+    ],
+    "pts": 1.5
+   },
+   {
+    "texto": "Abriu espaço para dúvidas",
+    "bloco": "comunicacao",
+    "qualquer": [
+     "c-duvidas"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "Evitou jargão técnico",
+    "bloco": "alta",
+    "qualquer": [
+     "o-jargao"
+    ],
+    "pts": 0.5,
+    "evitar": true
+   },
+   {
+    "texto": "Não entregou a receita sem explicar",
+    "bloco": "alta",
+    "qualquer": [
+     "o-receita"
+    ],
+    "pts": 0.5,
+    "evitar": true
+   },
+   {
+    "texto": "Não culpou o paciente",
+    "bloco": "alta",
+    "qualquer": [
+     "o-culpa"
+    ],
+    "pts": 0.5,
+    "evitar": true
+   }
+  ],
+  "hipotese": {
+   "pergunta": "Como confirmar que o paciente entendeu as orientações?",
+   "opcoes": [
+    "Pedir que ele explique, com as próprias palavras, como vai tomar os remédios (teach-back)",
+    "Perguntar apenas “entendeu?”",
+    "Entregar um folheto e encerrar",
+    "Repetir as mesmas frases mais alto"
+   ],
+   "certas": [
+    0
+   ],
+   "explicacao": "No teach-back o paciente explica com as próprias palavras o que vai fazer; o profissional corrige o que faltou. “Entendeu?” quase sempre recebe um “sim” que não garante compreensão."
+  },
+  "diferenciais": {
+   "pergunta": "Quais fatores atrapalham a adesão e devem ser investigados? (marque todos)",
+   "opcoes": [
+    "Custo dos remédios",
+    "Esquecimento",
+    "Efeitos colaterais",
+    "Muitos comprimidos e horários",
+    "Tipo sanguíneo",
+    "Altura do paciente"
+   ],
+   "certas": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "explicacao": "Custo, esquecimento, efeitos colaterais, esquemas complexos, crenças sobre a doença e baixo letramento em saúde são as barreiras mais comuns. Soluções: Farmácia Popular, alarmes, porta-comprimidos e simplificar horários."
+  },
+  "conduta": {
+   "pergunta": "Após infarto tratado com stent, por quanto tempo em geral se mantém a dupla antiagregação (AAS + inibidor de P2Y12)?",
+   "opcoes": [
+    "Cerca de 12 meses, ajustando se o risco de sangramento for alto; o AAS segue por toda a vida",
+    "Apenas 7 dias",
+    "Somente enquanto houver dor no peito",
+    "Pode suspender quando se sentir bem"
+   ],
+   "certas": [
+    0
+   ],
+   "explicacao": "Na síndrome coronariana aguda com stent, a dupla antiagregação é mantida em geral por 12 meses (pode ser encurtada em alto risco de sangramento, por decisão do cardiologista). Suspender por conta própria aumenta muito o risco de trombose do stent."
+  },
+  "pontoChave": "Na orientação de alta: descubra o que o paciente entendeu, explique cada remédio em linguagem simples, enfatize o que não pode ser suspenso, investigue barreiras de adesão, ensine os sinais de alarme e confira com teach-back."
  }
 ]
