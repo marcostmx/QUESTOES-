@@ -3,8 +3,9 @@
  * responde pelo roteiro do caso, e no fim o aluno dá a hipótese, os diferenciais e a conduta inicial.
  * O banco de perguntas é público; os casos (respostas, checklist e gabarito) vêm do servidor.
  */
-export type Categoria = 'Comunicação' | 'Queixa e história' | 'Sintomas associados' | 'Antecedentes e hábitos';
-export interface PerguntaBanco { id: string; cat: Categoria; texto: string; padrao?: string }
+export type Categoria = 'Comunicação' | 'Queixa e história' | 'Sintomas associados' | 'Antecedentes e hábitos' | 'Notícia difícil';
+/** rx: como a fala costuma ser dita (texto sem acentos), para falas próprias de um caso */
+export interface PerguntaBanco { id: string; cat: Categoria; texto: string; padrao?: string; rx?: string }
 
 export const BANCO: PerguntaBanco[] = [
   // comunicação (atitudes; o paciente reage)
@@ -67,8 +68,9 @@ export const CATEGORIAS: Categoria[] = ['Comunicação', 'Queixa e história', '
 const POR_ID = new Map(BANCO.map(p => [p.id, p]));
 export const pergunta = (id: string) => POR_ID.get(id);
 
-export type Bloco = 'comunicacao' | 'historia' | 'alarme' | 'antecedentes';
-export interface ItemAnamnese { texto: string; bloco: Bloco; qualquer: string[]; pts: number; antesDe?: string }
+export type Bloco = 'comunicacao' | 'historia' | 'alarme' | 'antecedentes' | 'spikes';
+/** evitar: pontua quando o aluno NÃO faz a ação (ex.: falsa promessa) */
+export interface ItemAnamnese { texto: string; bloco: Bloco; qualquer: string[]; pts: number; antesDe?: string; evitar?: boolean }
 export interface Escolha { pergunta: string; opcoes: string[]; certas: number[]; explicacao: string }
 export interface CasoAnamnese {
   id: string;
@@ -83,11 +85,21 @@ export interface CasoAnamnese {
   diferenciais: Escolha;
   conduta: Escolha;
   pontoChave: string;
+  /** falas próprias do caso e grupos de perguntas exibidos (padrão: todos os do banco comum) */
+  extras?: PerguntaBanco[];
+  categorias?: Categoria[];
+  /** títulos das três perguntas finais (padrão: hipótese, diferenciais e conduta) */
+  rotulos?: [string, string, string];
 }
 export interface IndiceAnamnese { id: string; titulo: string; sistema: string; minutos: number; porta: string; paciente: CasoAnamnese['paciente'] }
 
 /** resposta do paciente: a do roteiro, ou a padrão da pergunta, ou "não sei" */
-export const responder = (c: CasoAnamnese, id: string) => c.respostas[id] ?? pergunta(id)?.padrao ?? 'Não sei dizer, doutor(a).';
+export const bancoDoCaso = (c: Pick<CasoAnamnese, 'extras' | 'categorias'>): PerguntaBanco[] => {
+  const todas = [...BANCO, ...(c.extras ?? [])];
+  return c.categorias ? todas.filter(p => c.categorias!.includes(p.cat)) : todas;
+};
+export const perguntaDoCaso = (c: Pick<CasoAnamnese, 'extras'>, id: string) => pergunta(id) ?? c.extras?.find(p => p.id === id);
+export const responder = (c: CasoAnamnese, id: string) => c.respostas[id] ?? perguntaDoCaso(c, id)?.padrao ?? 'Não sei dizer, doutor(a).';
 
 export interface Correcao {
   itens: { texto: string; bloco: Bloco; pts: number; feito: boolean; detalhe?: string }[];
@@ -96,7 +108,7 @@ export interface Correcao {
   comp: { comunicacao?: number; anamnese?: number; raciocinio?: number };
 }
 
-const NOMES_BLOCO: Record<Bloco, string> = { comunicacao: 'Comunicação', historia: 'Caracterização da queixa', alarme: 'Sinais de alarme', antecedentes: 'Antecedentes e hábitos' };
+const NOMES_BLOCO: Record<Bloco, string> = { comunicacao: 'Comunicação', spikes: 'Protocolo SPIKES', historia: 'Caracterização da queixa', alarme: 'Sinais de alarme', antecedentes: 'Antecedentes e hábitos' };
 export const nomeBloco = (b: Bloco) => NOMES_BLOCO[b];
 
 /** pontuação de uma escolha: única = tudo ou nada; múltipla = proporcional aos acertos, descontando os erros */
@@ -112,6 +124,7 @@ export function corrigirAnamnese(c: CasoAnamnese, feitas: string[], marcas: { hi
   const pos = (id: string) => feitas.indexOf(id);
   const itens = c.itens.map(it => {
     const i = Math.min(...it.qualquer.map(pos).filter(x => x >= 0));
+    if (it.evitar) return { texto: it.texto, bloco: it.bloco, pts: it.pts, feito: !Number.isFinite(i), detalhe: Number.isFinite(i) ? 'Você fez o que devia evitar.' : undefined };
     let feito = Number.isFinite(i);
     let detalhe: string | undefined;
     if (feito && it.antesDe) {
@@ -124,9 +137,9 @@ export function corrigirAnamnese(c: CasoAnamnese, feitas: string[], marcas: { hi
     return { texto: it.texto, bloco: it.bloco, pts: it.pts, feito, detalhe };
   });
   const escolhas = [
-    { titulo: 'Hipótese principal', pts: 2, e: c.hipotese, marcadas: marcas.hipotese },
-    { titulo: 'Diagnósticos diferenciais', pts: 1, e: c.diferenciais, marcadas: marcas.diferenciais },
-    { titulo: 'Conduta inicial', pts: 1, e: c.conduta, marcadas: marcas.conduta },
+    { titulo: c.rotulos?.[0] ?? 'Hipótese principal', pts: 2, e: c.hipotese, marcadas: marcas.hipotese },
+    { titulo: c.rotulos?.[1] ?? 'Diagnósticos diferenciais', pts: 1, e: c.diferenciais, marcadas: marcas.diferenciais },
+    { titulo: c.rotulos?.[2] ?? 'Conduta inicial', pts: 1, e: c.conduta, marcadas: marcas.conduta },
   ].map(x => ({ ...x, obtido: pontuarEscolha(x.e, x.marcadas, x.pts) }));
   const total = itens.reduce((a, i) => a + i.pts, 0) + escolhas.reduce((a, x) => a + x.pts, 0);
   const got = itens.reduce((a, i) => a + (i.feito ? i.pts : 0), 0) + escolhas.reduce((a, x) => a + x.obtido, 0);
@@ -139,8 +152,8 @@ export function corrigirAnamnese(c: CasoAnamnese, feitas: string[], marcas: { hi
     escolhas,
     nota: Math.round((got / total) * 100),
     comp: {
-      comunicacao: pct(itens.filter(i => i.bloco === 'comunicacao').map(i => ({ pts: i.pts, v: i.feito ? i.pts : 0 }))),
-      anamnese: pct(itens.filter(i => i.bloco !== 'comunicacao').map(i => ({ pts: i.pts, v: i.feito ? i.pts : 0 }))),
+      comunicacao: pct(itens.filter(i => i.bloco === 'comunicacao' || i.bloco === 'spikes').map(i => ({ pts: i.pts, v: i.feito ? i.pts : 0 }))),
+      anamnese: pct(itens.filter(i => i.bloco !== 'comunicacao' && i.bloco !== 'spikes').map(i => ({ pts: i.pts, v: i.feito ? i.pts : 0 }))),
       raciocinio: pct(escolhas.map(x => ({ pts: x.pts, v: x.obtido }))),
     },
   };
@@ -207,10 +220,16 @@ const FALAS: Record<string, RegExp> = {
 };
 
 /** perguntas do banco reconhecidas numa fala (na ordem em que aparecem; até 3) */
-export function perguntasDaFala(texto: string, jaFeitas: string[] = []): string[] {
+export function perguntasDaFala(texto: string, jaFeitas: string[] = [], extras: PerguntaBanco[] = [], permitidas?: Set<string>): string[] {
   const n = norm(texto);
   const achou: { id: string; i: number }[] = [];
+  for (const p of extras) {
+    if (!p.rx) continue;
+    const m = new RegExp(p.rx).exec(n);
+    if (m) achou.push({ id: p.id, i: m.index });
+  }
   for (const [id, rx] of Object.entries(FALAS)) {
+    if (permitidas && !permitidas.has(id)) continue;
     if (id.startsWith('h-sinc') && !SINC.test(n) && id !== 'h-sinc-recup' && id !== 'h-sinc-testemunha') continue;
     const m = rx.exec(n);
     if (m) achou.push({ id, i: m.index });

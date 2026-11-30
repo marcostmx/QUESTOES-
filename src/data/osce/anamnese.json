@@ -1817,5 +1817,303 @@
    "explicacao": "Suspeita de cauda equina pede ressonância magnética de urgência e descompressão cirúrgica precoce; a demora piora o prognóstico de bexiga, intestino e marcha. Sondagem vesical para a retenção."
   },
   "pontoChave": "Em toda lombalgia, pergunte as bandeiras vermelhas: fraqueza nas pernas, anestesia em sela, retenção ou incontinência urinária e fecal, febre, uso de drogas injetáveis, câncer, perda de peso e trauma. Sem elas, a maioria é mecânica e melhora em semanas."
+ },
+ {
+  "id": "ANAM-ND",
+  "titulo": "Notícia difícil",
+  "sistema": "comunicacao",
+  "minutos": 8,
+  "porta": "Ambulatório. Helena, 62 anos, volta para receber o resultado da biópsia de um nódulo na mama, que confirmou câncer de mama. Comunique a notícia em até 8 minutos. Ao final, responda às perguntas sobre a comunicação.",
+  "paciente": {
+   "nome": "Helena",
+   "idade": 62,
+   "sexo": "F"
+  },
+  "categorias": [
+   "Comunicação",
+   "Notícia difícil"
+  ],
+  "rotulos": [
+   "Protocolo usado",
+   "Reações a acolher",
+   "Próximo passo"
+  ],
+  "extras": [
+   {
+    "id": "n-ambiente",
+    "cat": "Notícia difícil",
+    "texto": "Garantir um lugar reservado, sentar-se e perguntar se deseja um acompanhante",
+    "rx": "\\b(sent(ar|e se|ado|ada|emos)|lugar reservado|sala reservada|privacidade|acompanhante|quer que (eu )?chame|alguem para ficar)"
+   },
+   {
+    "id": "n-percepcao",
+    "cat": "Notícia difícil",
+    "texto": "Perguntar o que ela já sabe ou imagina sobre os exames",
+    "rx": "\\b(o que (a senhora|voce) (ja )?(sabe|entendeu|imagina|acha)|o que (te |lhe )?(disseram|falaram)|o que sabe sobre)"
+   },
+   {
+    "id": "n-convite",
+    "cat": "Notícia difícil",
+    "texto": "Perguntar quanto ela deseja saber agora",
+    "rx": "\\b(quanto (a senhora |voce )?(quer|deseja|gostaria de) saber|gostaria que eu (explicasse|contasse)|prefere que eu|posso (te |lhe )?(explicar|contar) (o|os) resultado|quer saber (todos )?os detalhes)"
+   },
+   {
+    "id": "n-aviso",
+    "cat": "Notícia difícil",
+    "texto": "Avisar antes: “Infelizmente, o resultado não foi o que esperávamos.”",
+    "rx": "\\b(infelizmente|nao tenho boas noticias|noticia dificil|lamento (te |lhe )?(dizer|informar)|nao (foi|e) o que (esperavamos|a gente esperava))"
+   },
+   {
+    "id": "n-noticia",
+    "cat": "Notícia difícil",
+    "texto": "Dar a notícia em palavras simples: “A biópsia mostrou um câncer de mama.”",
+    "rx": "\\b(biopsia (mostrou|confirmou|deu)|(e|foi|tem) (um )?cancer|tumor maligno|e maligno)"
+   },
+   {
+    "id": "n-silencio",
+    "cat": "Notícia difícil",
+    "texto": "Fazer uma pausa e deixar a paciente reagir",
+    "rx": "\\b(vou (te |lhe )?dar um (tempo|momento)|pode chorar|fique a vontade|com calma|leve o tempo|estou aqui (com|para))"
+   },
+   {
+    "id": "n-emocao",
+    "cat": "Notícia difícil",
+    "texto": "Nomear e acolher a emoção: “Vejo que isso a assustou muito.”",
+    "rx": "\\b(vejo que|percebo que|isso (a |te )?assustou|deve ser (muito )?(dificil|assustador|duro)|e normal sentir)"
+   },
+   {
+    "id": "n-plano",
+    "cat": "Notícia difícil",
+    "texto": "Explicar os próximos passos: exames de estadiamento e consulta com a oncologia",
+    "rx": "\\b(proximos passos|estadiamento|oncolog|tem tratamento|vamos (planejar|cuidar|tratar))"
+   },
+   {
+    "id": "n-resumo",
+    "cat": "Notícia difícil",
+    "texto": "Resumir e conferir o que ela entendeu",
+    "rx": "\\b(o que (a senhora|voce) entendeu|pode me dizer o que entendeu|resumindo|para ver se ficou claro|com suas palavras)"
+   },
+   {
+    "id": "n-apoio",
+    "cat": "Notícia difícil",
+    "texto": "Combinar retorno e rede de apoio (família, equipe, psicologia)",
+    "rx": "\\b(retorno|vamos nos ver|nao vai (estar|ficar) sozinha|psicolog|rede de apoio|quem pode (te |lhe )?ajudar)"
+   },
+   {
+    "id": "n-falsa",
+    "cat": "Notícia difícil",
+    "texto": "Dizer: “Fique tranquila, vai ficar tudo bem.”",
+    "rx": "\\b(vai ficar tudo bem|nao (precisa|se) preocup|nao e nada|nao e grave)"
+   },
+   {
+    "id": "n-jargao",
+    "cat": "Notícia difícil",
+    "texto": "Explicar com termos técnicos: “carcinoma ductal invasivo, grau histológico 2, receptores hormonais positivos”",
+    "rx": "\\b(carcinoma ductal|grau histologico|receptores? hormona|her ?2|imuno ?histoquimica)"
+   },
+   {
+    "id": "n-pressa",
+    "cat": "Notícia difícil",
+    "texto": "Dar o resultado logo ao chegar, ainda em pé no corredor",
+    "rx": "\\b(vou direto ao ponto|vou ser rapido|tenho pouco tempo|rapidinho|ja vou falando)"
+   }
+  ],
+  "respostas": {
+   "c-apresentar": "Bom dia.",
+   "c-nome": "Helena, 62 anos.",
+   "c-aberta": "Vim buscar o resultado da biópsia. Estou muito nervosa.",
+   "c-ideias": "Tenho medo de ser câncer. Minha irmã teve.",
+   "c-empatia": "Obrigada.",
+   "c-duvidas": "Vou conseguir trabalhar durante o tratamento?",
+   "c-proximos": "E o que vem agora?",
+   "c-resumo": "Isso.",
+   "n-ambiente": "Obrigada. Pode chamar meu marido? Ele está lá fora.",
+   "n-percepcao": "O médico do posto disse que o nódulo era suspeito e precisava de biópsia. Estou com medo de ser coisa ruim.",
+   "n-convite": "Quero saber tudo, doutor(a). Mas fale devagar.",
+   "n-aviso": "(Ela respira fundo e segura a mão do marido.) Pode falar.",
+   "n-noticia": "(Silêncio. Os olhos se enchem de lágrimas.) Câncer… eu sabia… E agora?",
+   "n-silencio": "(Ela chora por alguns instantes.) Desculpe…",
+   "n-emocao": "É muito medo. Lembro da minha irmã.",
+   "n-plano": "Então tem tratamento? Isso me dá um pouco de força.",
+   "n-resumo": "Entendi que é um câncer de mama e que vou fazer exames e passar com o oncologista para decidir o tratamento.",
+   "n-apoio": "Meu marido e minha filha vão comigo. Obrigada por explicar com calma.",
+   "n-falsa": "Vai mesmo? (Ela parece não acreditar.)",
+   "n-jargao": "Desculpe… não entendi nada disso.",
+   "n-pressa": "(Ela fica paralisada, sem saber o que dizer.)"
+  },
+  "itens": [
+   {
+    "texto": "Apresentou-se antes de começar",
+    "bloco": "comunicacao",
+    "qualquer": [
+     "c-apresentar"
+    ],
+    "pts": 0.5,
+    "antesDe": "n-noticia"
+   },
+   {
+    "texto": "Confirmou o nome da paciente",
+    "bloco": "comunicacao",
+    "qualquer": [
+     "c-nome"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "S · Preparou o ambiente (lugar reservado, sentado, acompanhante) antes da notícia",
+    "bloco": "spikes",
+    "qualquer": [
+     "n-ambiente"
+    ],
+    "pts": 1,
+    "antesDe": "n-noticia"
+   },
+   {
+    "texto": "P · Perguntou o que ela já sabe antes da notícia",
+    "bloco": "spikes",
+    "qualquer": [
+     "n-percepcao",
+     "c-ideias"
+    ],
+    "pts": 1,
+    "antesDe": "n-noticia"
+   },
+   {
+    "texto": "I · Perguntou quanto ela deseja saber antes da notícia",
+    "bloco": "spikes",
+    "qualquer": [
+     "n-convite"
+    ],
+    "pts": 1,
+    "antesDe": "n-noticia"
+   },
+   {
+    "texto": "K · Avisou antes de dar a notícia",
+    "bloco": "spikes",
+    "qualquer": [
+     "n-aviso"
+    ],
+    "pts": 1,
+    "antesDe": "n-noticia"
+   },
+   {
+    "texto": "K · Deu a notícia em linguagem simples",
+    "bloco": "spikes",
+    "qualquer": [
+     "n-noticia"
+    ],
+    "pts": 1.5
+   },
+   {
+    "texto": "E · Deu tempo e acolheu a emoção",
+    "bloco": "spikes",
+    "qualquer": [
+     "n-silencio",
+     "n-emocao",
+     "c-empatia"
+    ],
+    "pts": 1.5
+   },
+   {
+    "texto": "S · Explicou os próximos passos (plano)",
+    "bloco": "spikes",
+    "qualquer": [
+     "n-plano",
+     "c-proximos"
+    ],
+    "pts": 1
+   },
+   {
+    "texto": "S · Resumiu e conferiu o entendimento",
+    "bloco": "spikes",
+    "qualquer": [
+     "n-resumo",
+     "c-resumo"
+    ],
+    "pts": 0.5
+   },
+   {
+    "texto": "S · Combinou retorno, apoio e abriu espaço para dúvidas",
+    "bloco": "spikes",
+    "qualquer": [
+     "n-apoio",
+     "c-duvidas"
+    ],
+    "pts": 1
+   },
+   {
+    "texto": "Evitou falsas promessas (“vai ficar tudo bem”)",
+    "bloco": "spikes",
+    "qualquer": [
+     "n-falsa"
+    ],
+    "pts": 1,
+    "evitar": true
+   },
+   {
+    "texto": "Evitou jargão técnico",
+    "bloco": "spikes",
+    "qualquer": [
+     "n-jargao"
+    ],
+    "pts": 0.5,
+    "evitar": true
+   },
+   {
+    "texto": "Evitou dar a notícia com pressa",
+    "bloco": "spikes",
+    "qualquer": [
+     "n-pressa"
+    ],
+    "pts": 0.5,
+    "evitar": true
+   }
+  ],
+  "hipotese": {
+   "pergunta": "Qual protocolo estrutura a comunicação de más notícias?",
+   "opcoes": [
+    "SPIKES",
+    "SOAP",
+    "ABCDE do trauma",
+    "Escala de Glasgow",
+    "Critérios de Wells"
+   ],
+   "certas": [
+    0
+   ],
+   "explicacao": "SPIKES: Setting (ambiente), Perception (o que o paciente sabe), Invitation (quanto quer saber), Knowledge (dar a informação em linguagem simples, com aviso prévio), Emotions (acolher com empatia) e Strategy/Summary (plano, resumo e retorno)."
+  },
+  "diferenciais": {
+   "pergunta": "Quais reações da paciente devem ser acolhidas, e não corrigidas? (marque todas)",
+   "opcoes": [
+    "Choro",
+    "Silêncio prolongado",
+    "Raiva",
+    "Negação inicial",
+    "Pedir que ela pare de chorar para continuar",
+    "Mudar logo de assunto para algo positivo"
+   ],
+   "certas": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "explicacao": "Choro, silêncio, raiva e negação são reações esperadas. A resposta empática é nomear a emoção, dar tempo e permanecer presente, sem apressar nem minimizar."
+  },
+  "conduta": {
+   "pergunta": "Qual o próximo passo adequado?",
+   "opcoes": [
+    "Combinar retorno breve com o plano (estadiamento e oncologia), oferecer apoio e incluir a família se ela quiser",
+    "Entregar o laudo e encaminhar sem explicar",
+    "Adiar a conversa para não deixá-la triste",
+    "Pedir que a família decida se ela deve saber"
+   ],
+   "certas": [
+    0
+   ],
+   "explicacao": "A paciente tem direito à informação no ritmo que escolher. A conversa termina com plano concreto, retorno marcado e rede de apoio. Esconder o diagnóstico ou deixar a família decidir fere a autonomia."
+  },
+  "pontoChave": "Na notícia difícil: prepare o ambiente, descubra o que a paciente sabe e quanto quer saber, avise antes, dê a notícia em linguagem simples, faça silêncio e acolha a emoção, e termine com plano, resumo e retorno. Evite jargão e falsas promessas."
  }
 ]

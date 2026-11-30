@@ -6,7 +6,7 @@ import { useEscuta } from './MicEstacao';
 import { href } from '../app/router';
 import { obter } from '../app/core/conteudo';
 import { Badge, Button, cx, Ring } from '../app/ui';
-import { BANCO, CATEGORIAS, corrigirAnamnese, perguntasDaFala, nomeBloco, pergunta, responder, type Bloco, type CasoAnamnese, type Categoria, type Correcao, type Escolha } from './anamnese';
+import { bancoDoCaso, CATEGORIAS, corrigirAnamnese, perguntaDoCaso, perguntasDaFala, nomeBloco, responder, type Bloco, type CasoAnamnese, type Categoria, type Correcao, type Escolha } from './anamnese';
 import { osceHistory } from './history';
 import { voz } from './voz';
 
@@ -29,6 +29,9 @@ function Run({ c }: { c: CasoAnamnese }) {
   const [prova, setProva] = useState(true);
   const [feitas, setFeitas] = useState<string[]>([]);
   const [falas, setFalas] = useState<Fala[]>([]);
+  const banco = useMemo(() => bancoDoCaso(c), [c]);
+  const permitidas = useMemo(() => new Set(banco.map(p => p.id)), [banco]);
+  const cats = useMemo(() => (c.categorias ?? CATEGORIAS).filter(k => banco.some(p => p.cat === k)), [c, banco]);
   const [cat, setCat] = useState<Categoria>('Comunicação');
   const [inicio, setInicio] = useState(0);
   const [agora, setAgora] = useState(Date.now());
@@ -65,9 +68,9 @@ function Run({ c }: { c: CasoAnamnese }) {
     ligado: falaOn,
     setLigado: setFalaOn,
     onFinal: texto => {
-      const ids = perguntasDaFala(texto, feitasRef.current);
+      const ids = perguntasDaFala(texto, feitasRef.current, c.extras, permitidas);
       if (!ids.length) {
-        const repetida = perguntasDaFala(texto).length > 0;
+        const repetida = perguntasDaFala(texto, [], c.extras, permitidas).length > 0;
         setAviso(repetida ? `“${texto}” — você já fez essa pergunta.` : `“${texto}” — não reconheci a pergunta. Tente de outro jeito ou toque numa da lista.`);
         return;
       }
@@ -80,7 +83,7 @@ function Run({ c }: { c: CasoAnamnese }) {
     if (feitas.includes(pid)) return;
     const r = responder(c, pid);
     setFeitas(f => [...f, pid]);
-    setFalas(f => [...f, { quem: 'eu', texto: pergunta(pid)!.texto }, { quem: 'paciente', texto: r }]);
+    setFalas(f => [...f, { quem: 'eu', texto: perguntaDoCaso(c, pid)?.texto ?? '' }, { quem: 'paciente', texto: r }]);
     voz.falar(r.replace(/\([^)]*\)/g, ''), c.paciente.sexo, c.paciente.idade);
   };
   const corrigir = () => {
@@ -122,7 +125,7 @@ function Run({ c }: { c: CasoAnamnese }) {
   }
 
   if (fase === 'entrevista') {
-    const lista = BANCO.filter(p => p.cat === cat);
+    const lista = banco.filter(p => p.cat === cat);
     return (
       <div className="fixed inset-0 flex flex-col bg-bg">
         <header className="flex items-center gap-2 border-b border-line bg-surface px-3 py-2">
@@ -161,7 +164,7 @@ function Run({ c }: { c: CasoAnamnese }) {
               </div>
             )}
             <div className="flex gap-1.5 overflow-x-auto px-3 pt-2.5 pb-1.5">
-              {CATEGORIAS.map(k => (
+              {cats.map(k => (
                 <button key={k} type="button" onClick={() => setCat(k)} className={cx('shrink-0 rounded-full px-3 py-1.5 text-[12.5px] font-semibold', cat === k ? 'bg-ink text-bg' : 'bg-surface-2 text-ink-2')}>{k}</button>
               ))}
             </div>
@@ -210,7 +213,7 @@ function Run({ c }: { c: CasoAnamnese }) {
           <div>
             <p className="text-[12px] font-semibold tracking-wide text-accent uppercase">Anamnese · {c.titulo}</p>
             <h1 className="font-display text-[24px] font-semibold">Nota {r.nota}%</h1>
-            <p className="text-[13px] text-ink-3">{feitas.length} perguntas · comunicação {r.comp.comunicacao ?? 0}% · anamnese {r.comp.anamnese ?? 0}% · raciocínio {r.comp.raciocinio ?? 0}%</p>
+            <p className="text-[13px] text-ink-3">{[`${feitas.length} perguntas`, ...(['comunicacao', 'anamnese', 'raciocinio'] as const).filter(k => r.comp[k] != null).map(k => `${k === 'comunicacao' ? 'comunicação' : k === 'raciocinio' ? 'raciocínio' : 'anamnese'} ${r.comp[k]}%`)].join(' · ')}</p>
           </div>
         </div>
         <div className="mb-5 flex flex-wrap gap-2">
