@@ -14,8 +14,10 @@ export function useCarreira() {
   const exams = useExamHistory();
   const casos = useCasoHistory();
   const ecg = useEcgHistory();
-  const chefes = useRpg().vitorias;
-  return useMemo(() => carreira({ days: data.days, osce, exams, casos, ecg, chefes, today: today() }), [data.days, osce, exams, casos, ecg, chefes]);
+  const rp = useRpg();
+  const chefes = rp.vitorias;
+  const cobertos = rp.cobertos;
+  return useMemo(() => carreira({ days: data.days, osce, exams, casos, ecg, chefes, cobertos, today: today() }), [data.days, osce, exams, casos, ecg, chefes, cobertos]);
 }
 
 /** Selo do nível (hexágono com a sigla) */

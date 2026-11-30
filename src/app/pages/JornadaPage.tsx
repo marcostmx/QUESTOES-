@@ -1,8 +1,9 @@
 /* Jornada do Residente: ficha, missões do dia, atributos (maestria), mapa dos chefes, loja e troféus. */
 import { useEffect, useMemo } from 'react';
-import { CalendarClock, Coffee, Coins, Crown, DoorOpen, Gift, Lightbulb, Lock, Shield, Star, Swords, Trophy } from 'lucide-react';
-import { CHEFE_SEMANA, CHEFES, creditos, GUARDA_ROUPA, inventario, VISUAL_PADRAO, type Slot, NIVEL_SEMANA, semanaVencida, temasConquistados, LOJA, maestria, melhorNivel, missoesDoDia, nivelLiberado, NIVEIS, progressoMissao, rpg, useRpg, type Item } from '../core/rpg';
+import { CalendarClock, Coffee, Coins, Crown, DoorOpen, Gift, Lightbulb, Lock, Package, Shield, ShieldCheck, Star, Swords, Trophy } from 'lucide-react';
+import { CHEFE_SEMANA, CHEFES, creditos, DIAS_PARA_BAU, diasAtivosNaSemana, semanaDe, GUARDA_ROUPA, inventario, VISUAL_PADRAO, type Slot, NIVEL_SEMANA, semanaVencida, temasConquistados, LOJA, maestria, melhorNivel, missoesDoDia, nivelLiberado, NIVEIS, progressoMissao, rpg, useRpg, type Item } from '../core/rpg';
 import { useBank } from '../core/bank';
+import { toDateKey } from '../core/srs';
 import { today, useStudy } from '../core/store';
 import { useSync } from '../core/sync';
 import { useOsceHistory } from '../../osce/history';
@@ -59,6 +60,7 @@ export default function JornadaPage() {
           <span className="inline-flex items-center gap-3 rounded-xl bg-surface-2 px-3 py-2 text-[13px] text-ink-2">
             <span className="inline-flex items-center gap-1"><Lightbulb className="size-4" /> {inv.dica}</span>
             <span className="inline-flex items-center gap-1"><Coffee className="size-4" /> {inv.cafe}</span>
+            <span className="inline-flex items-center gap-1" title="Escudos de plantão"><ShieldCheck className="size-4" /> {inv.escudo}</span>
           </span>
         </div>
       </Card>
@@ -87,6 +89,28 @@ export default function JornadaPage() {
           })}
         </div>
       </Section>
+
+      {/* baú da semana */}
+      {(() => {
+        const semana = semanaDe(Date.now());
+        const ativos = diasAtivosNaSemana(dia, k2 => (data.days[k2]?.answered ?? 0) > 0 || osce.some(o => toDateKey(new Date(o.date)) === k2) || r.cobertos.includes(k2));
+        const aberto = r.baus.includes(semana);
+        const pode = ativos >= DIAS_PARA_BAU && !aberto;
+        return (
+          <Card className="mb-6 flex flex-wrap items-center gap-4 p-4">
+            <span className={cx('flex size-12 shrink-0 items-center justify-center rounded-xl', aberto ? 'bg-good-soft text-good' : 'bg-warn-soft text-warn')}><Package className="size-6" /></span>
+            <div className="min-w-0 flex-1">
+              <p className="text-[14.5px] font-semibold">Baú da semana</p>
+              <p className="text-[12.5px] text-ink-2">{aberto ? 'Aberto nesta semana. Volta na segunda-feira.' : `Estude ${DIAS_PARA_BAU} dias nesta semana para abrir · ${Math.min(ativos, DIAS_PARA_BAU)}/${DIAS_PARA_BAU}`}</p>
+              {!aberto && <Bar value={Math.min(1, ativos / DIAS_PARA_BAU)} className="mt-2 max-w-xs" />}
+            </div>
+            <Button variant={pode ? 'primary' : 'secondary'} disabled={!pode} icon={<Gift className="size-4" />} onClick={() => {
+              const p = rpg.abrirBau(semana);
+              if (p) toast(`Baú: +${p.creditos} créditos${p.item ? ` e 1 ${LOJA[p.item].nome}` : ''}`);
+            }}>Abrir</Button>
+          </Card>
+        );
+      })()}
 
       {/* mapa dos chefes + atributos */}
       <Section title="Alas do hospital-escola">
@@ -148,7 +172,7 @@ export default function JornadaPage() {
         <div className="mb-6 grid gap-3 sm:grid-cols-2">
           {(Object.keys(LOJA) as Item[]).map(it => (
             <Card key={it} className="flex items-center gap-3 p-4">
-              <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">{it === 'dica' ? <Lightbulb className="size-5" /> : <Coffee className="size-5" />}</span>
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">{it === 'dica' ? <Lightbulb className="size-5" /> : it === 'cafe' ? <Coffee className="size-5" /> : <ShieldCheck className="size-5" />}</span>
               <div className="min-w-0 flex-1">
                 <p className="text-[14.5px] font-semibold">{LOJA[it].nome} <span className="text-[12px] font-normal text-ink-3">· você tem {inv[it]}</span></p>
                 <p className="text-[12.5px] text-ink-2">{LOJA[it].desc}</p>

@@ -14,6 +14,8 @@ export interface CareerInput {
   ecg?: { date: number; acertos: number; total: number }[];
   /** vitórias contra chefes da Jornada */
   chefes?: { data: number; nivel: number; materia: string }[];
+  /** dias sem estudo cobertos por escudo de plantão (contam na sequência) */
+  cobertos?: string[];
   today: string;
 }
 
@@ -232,9 +234,10 @@ export function carreira(inp: CareerInput): Carreira {
   const xp = questoes + osce + simulados + desafios + casos + ecg + chefes;
 
   // sequências (dia ativo = respondeu questão ou fez OSCE)
+  const cobertos = new Set(inp.cobertos ?? []);
   const ativo = (k: string) => {
     const d = porDia.get(k);
-    return !!d && (d.respondidas > 0 || d.osce > 0);
+    return (!!d && (d.respondidas > 0 || d.osce > 0)) || cobertos.has(k);
   };
   let cursor = ativo(inp.today) ? inp.today : addDays(inp.today, -1);
   let sequencia = 0;
@@ -242,7 +245,7 @@ export function carreira(inp: CareerInput): Carreira {
     sequencia++;
     cursor = addDays(cursor, -1);
   }
-  const chaves = [...porDia.keys()].filter(ativo).sort();
+  const chaves = [...new Set([...porDia.keys(), ...cobertos])].filter(ativo).sort();
   let melhorSequencia = 0, run = 0, ant = '';
   for (const k of chaves) {
     run = ant && addDays(ant, 1) === k ? run + 1 : 1;
