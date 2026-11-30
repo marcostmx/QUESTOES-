@@ -5,7 +5,7 @@ import { foraDoMaterial } from '../../osce/indice';
 import { lerPreferencia, salvarPreferencia } from '../../osce/qualidade';
 import { CompetenciasOsce } from '../components/CompetenciasOsce';
 import { AnamneseLista } from '../components/AnamneseLista';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { AlertTriangle, ArrowRight, ClipboardCheck, Gamepad2, Hand, ListChecks, MousePointerClick, RotateCcw, Route as RouteIcon, Shuffle, Timer, Users } from 'lucide-react';
 import data from '../../data/osce/indice.json';
 import { REGRAS_GERAIS } from '../../osce/colas';
@@ -15,7 +15,7 @@ import { melhores, useOsceHistory } from '../../osce/history';
 import { errosFrequentes, paraRefazer } from '../../osce/erros';
 import type { Sistema } from '../../osce/maneuvers';
 import { storage } from '../core/store';
-import { href } from '../router';
+import { href, useRoute } from '../router';
 import { Badge, Bar, Button, Card, Chip, cx, Dialog, PageHeader, Section } from '../ui';
 
 const TODAS = data as unknown as Estacao[];
@@ -38,7 +38,13 @@ const FONTES: { id: Fonte; nome: string }[] = [
 const SIS_PROVA: Sistema[] = ['abdome', 'cardiovascular', 'respiratorio', 'neurologico', 'pressao'];
 
 export default function OscePage() {
-  const [sis, setSis] = useState<Sistema | 'todos'>('todos');
+  const route = useRoute();
+  const doLink = route.query.get('sistema') as Sistema | null;
+  const [sis, setSis] = useState<Sistema | 'todos'>(() => (doLink && SISTEMAS.some(s => s.id === doLink) ? doLink : 'todos'));
+  useEffect(() => {
+    // vindo de uma questão ("Treinar no OSCE"): vai direto às estações daquele sistema
+    if (doLink) setTimeout(() => document.getElementById('estacoes')?.scrollIntoView({ block: 'start' }), 150);
+  }, [doLink]);
   const [fonte, setFonte] = useState<Fonte>('todas');
   const [cfg, setCfg] = useState(false);
   const [nProva, setNProva] = useState(6);
@@ -254,6 +260,7 @@ export default function OscePage() {
         ))}
       </div>
 
+      <div id="estacoes" className="scroll-mt-20" />
       <Section title={`Estações · ${feitas}/${lista.length} treinadas`}>
         <div className="grid grid-cols-3 gap-2 sm:gap-2.5 lg:grid-cols-5">
           {lista.map(e => {

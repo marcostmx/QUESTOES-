@@ -9,6 +9,7 @@ import { obter } from '../app/core/conteudo';
 import { href } from '../app/router';
 import { Badge, Button, cx, Ring, toast } from '../app/ui';
 import { ReportarErro } from '../app/components/ReportarErro';
+import { TeoriaDaEstacao } from '../app/components/TeoriaOsce';
 import {
   achado, anamnese, CLASSES_PA, cobertura, corrigir, ESTACAO_S, falhas, statusCobertura, sugestoes, fala, LEITURA_S, manobrasDoComando, nomePostura, nomeSistema, novaTentativa, statusPratico, temParteVerbal,
   type Abertura, type Estacao, type LeituraPA, type Status, type Tentativa,
@@ -1049,6 +1050,7 @@ function Resultado({ chave, e, t, res, log, notas, setNota, onRefazer, onProxima
           <Button variant="ghost" to="osce">Todas as estações</Button>
           <ReportarErro tipo="osce" alvo={e.id} className="h-10" />
         </div>}
+        {onRefazer && <TeoriaDaEstacao sistema={e.sistema} className="mb-6" />}
 
         {e.pacienteSimulado && <p className="mb-5 rounded-2xl bg-surface-2 px-4 py-3 text-[13px] text-ink-2"><b>Paciente simulado:</b> {e.pacienteSimulado}</p>}
 
