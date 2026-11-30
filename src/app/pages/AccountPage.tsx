@@ -144,6 +144,18 @@ export default function AccountPage() {
         <p className="mt-2 text-[13px] text-ink-3">Questões por dia. Aparece na tela inicial e o app comemora quando você bate a meta.</p>
       </Section>
 
+      <Section title="Leitura">
+        <div className="grid grid-cols-3 gap-1 rounded-xl bg-surface-2 p-1 sm:max-w-sm">
+          {([[1, 'Normal'], [1.15, 'Grande'], [1.3, 'Maior']] as const).map(([v, nome]) => (
+            <button key={v} type="button" onClick={() => preferences.set({ textoQ: v })}
+              className={cx('h-10 rounded-lg font-medium transition', (prefs.textoQ ?? 1) === v ? 'bg-surface text-ink shadow-card' : 'text-ink-2 hover:text-ink')} style={{ fontSize: `${13.5 * v}px` }}>
+              {nome}
+            </button>
+          ))}
+        </div>
+        <p className="mt-2 text-[13px] text-ink-3">Tamanho do texto das questões, alternativas e comentários. Em cada questão, "Ouvir questão" lê o enunciado e as alternativas em voz alta.</p>
+      </Section>
+
       <Section title="Bem-estar">
         <Card className="p-5 sm:p-6">
           <p className="mb-2 text-[14px] font-semibold">Lembrete de pausa</p>

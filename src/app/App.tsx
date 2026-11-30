@@ -69,6 +69,11 @@ function useTheme() {
     mq.addEventListener('change', apply);
     return () => mq.removeEventListener('change', apply);
   }, [theme]);
+  // acessibilidade: tamanho do texto das questões
+  const { textoQ } = usePrefs();
+  useEffect(() => {
+    document.documentElement.style.setProperty('--texto-q', String(textoQ ?? 1));
+  }, [textoQ]);
 }
 
 function ThemeToggle({ compact }: { compact?: boolean }) {
