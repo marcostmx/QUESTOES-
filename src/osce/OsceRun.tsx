@@ -10,6 +10,7 @@ import { href } from '../app/router';
 import { Badge, Button, cx, Ring, toast } from '../app/ui';
 import { ReportarErro } from '../app/components/ReportarErro';
 import { TeoriaDaEstacao } from '../app/components/TeoriaOsce';
+import { revisaoOsce } from '../app/core/revisao';
 import {
   achado, anamnese, CLASSES_PA, cobertura, corrigir, ESTACAO_S, falhas, statusCobertura, sugestoes, fala, LEITURA_S, manobrasDoComando, nomePostura, nomeSistema, novaTentativa, statusPratico, temParteVerbal,
   type Abertura, type Estacao, type LeituraPA, type Status, type Tentativa,
@@ -1026,7 +1027,7 @@ function Resultado({ chave, e, t, res, log, notas, setNota, onRefazer, onProxima
                 })()}
               </p>
             )}
-            {e.fonte && <p className="text-[12px] text-ink-3">Fonte: {e.fonte}</p>}
+            {e.fonte && <p className="text-[12px] text-ink-3">Fonte: {e.fonte}{revisaoOsce() ? ` · estações revisadas em ${revisaoOsce()}` : ''}</p>}
           </div>
         </div>
         {rec?.palpite != null && <ComparaPalpite palpite={rec.palpite} nota={res.nota} fechada={res.pendentes === 0} />}
