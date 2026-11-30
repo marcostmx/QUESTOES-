@@ -54,7 +54,7 @@ Os itens desta seção vêm antes dos sistemas do jogo abaixo. Configuração de
 - [x] R4 · Efeitos de jogo: chefe treme e o dano flutua (crítico destacado), clarão vermelho e corações tremendo no contra-ataque, sons sintetizados desligáveis, aviso de subida de maestria; respeita movimento reduzido.
 - [x] R5 · Guarda-roupa do avatar: jalecos, estetoscópios e acessórios (óculos, touca, coroa) liberados por vitórias, masmorras e maestria; visual sincronizado.
 - [x] R6 · Escudo de plantão (item da loja, 1 de presente; usado sozinho ao abrir o app quando ontem ficou sem estudo e havia sequência) e baú da semana (5 dias de estudo na semana; prêmio fixo por semana com créditos e às vezes item). Dias cobertos contam na sequência da Carreira; tudo sincronizado.
-- [ ] R7 · Ranking semanal opcional entre colegas (XP da semana, apelido escolhido pelo aluno, sem e-mail), com ligas.
+- [x] R7 · Ranking semanal opcional na Jornada: entra quem está logado e escolhe um apelido (validado, sem e-mail); pontos = acertos da semana + 10 por estação de OSCE (teto 4.000, só sobem); top 20 e a própria posição; "Sair do ranking" apaga o registro; escondido no modo foco. Ligas ficam para quando houver muitos participantes.
 - [x] R8 · Chefes de OSCE (#/chefe-osce/:sistema): 5 chefes (abdome, cardiovascular, respiratório, neurológico, aferição da PA); 3 estações dos materiais sorteadas (prefere as não feitas; no grátis, as liberadas), em modo prova; vale a primeira tentativa de cada estação; a nota vira dano e média 70 derruba o chefe (150 créditos na primeira vitória, XP de nível II). Botão "Voltar à batalha" no resultado da estação.
 
 ### E. Experiência do estudante (pesquisas)
@@ -190,6 +190,7 @@ Legenda: `[ ]` a fazer · `[~]` em andamento · `[x]` pronto.
 - 2026-11-28 · 3B: interpretação de exames do abdome (laboratório e radiografia).
 - 2026-11-28 · 3C: procedimentos de sondagem nasogástrica e paracentese.
 - 2026-11-28 · Jogo 3D: os casos vivos passam a acontecer numa sala de emergência 3D interativa.
+- 2026-11-30 · Ranking semanal opcional (apelido, sem e-mail).
 - 2026-11-30 · Data de revisão de cada banco e das estações visível para o aluno.
 - 2026-11-30 · SOP3 chega a 150 questões: todas as matérias da PR2 com pelo menos 150.
 - 2026-11-30 · SOP3 com mais 32 inéditas (120 no total).

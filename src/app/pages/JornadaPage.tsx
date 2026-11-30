@@ -11,6 +11,7 @@ import { nomeSistema } from '../../osce/engine';
 import { activeSubjects, subjectMeta } from '../subjects';
 import { useCarreira } from '../components/carreira';
 import { Avatar } from '../components/Avatar';
+import { RankingSemanal } from '../components/RankingSemanal';
 import { href } from '../router';
 import { Bar, Button, Card, cx, Loading, PageHeader, Section, toast } from '../ui';
 
@@ -232,6 +233,8 @@ export default function JornadaPage() {
           })}
         </Card>
       </Section>
+
+      <RankingSemanal />
 
       {/* troféus */}
       <Section title="Sala de troféus">

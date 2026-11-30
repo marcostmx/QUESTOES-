@@ -60,6 +60,8 @@ Os erros que os alunos reportam (botão "Reportar erro" na questão e no fim das
 
 A porcentagem dos alunos em cada alternativa fica em Firestore `estat_questoes/{id}` (contagens o0…o9 e n; só a primeira resposta de cada aluno, sem identificação). O servidor soma em memória e grava a cada 30 segundos e ao desligar; a distribuição aparece com 10 respostas ou mais.
 
+O ranking semanal (opcional, na Jornada) fica em Firestore `ranking/{segunda-feira}/alunos/{uid}` com apelido e pontos (nunca e-mail). Só quem está logado e escolhe participar aparece; "Sair do ranking" apaga o registro da semana.
+
 ## Antes de vender
 
 - Termos de uso e política de privacidade (LGPD): estão no roteiro, item P3.
