@@ -30,6 +30,7 @@ function Run({ c }: { c: CasoAnamnese }) {
   const [feitas, setFeitas] = useState<string[]>([]);
   const [falas, setFalas] = useState<Fala[]>([]);
   const banco = useMemo(() => bancoDoCaso(c), [c]);
+  const tipoEstacao = c.categorias ? 'Comunicação' : 'Anamnese dirigida';
   const permitidas = useMemo(() => new Set(banco.map(p => p.id)), [banco]);
   const cats = useMemo(() => (c.categorias ?? CATEGORIAS).filter(k => banco.some(p => p.cat === k)), [c, banco]);
   const [cat, setCat] = useState<Categoria>('Comunicação');
@@ -105,7 +106,7 @@ function Run({ c }: { c: CasoAnamnese }) {
       <div className="flex min-h-dvh items-center justify-center bg-bg p-4">
         <div className="w-full max-w-lg rounded-3xl border border-line bg-surface p-6 shadow-pop">
           <a href={href('osce')} className="mb-4 inline-flex items-center gap-1 text-[13px] font-semibold text-ink-2"><ArrowLeft className="size-4" /> Simulador OSCE</a>
-          <p className="text-[12px] font-semibold tracking-wide text-accent uppercase">Anamnese dirigida · {c.titulo}</p>
+          <p className="text-[12px] font-semibold tracking-wide text-accent uppercase">{tipoEstacao} · {c.titulo}</p>
           <h1 className="mt-1 font-display text-[26px] font-semibold">{c.paciente.nome}, {c.paciente.idade} anos</h1>
           <p className="mt-3 text-[15px] leading-relaxed text-ink-2">{c.porta}</p>
           <div role="radiogroup" className="mt-5 grid grid-cols-2 gap-2">
@@ -130,7 +131,7 @@ function Run({ c }: { c: CasoAnamnese }) {
       <div className="fixed inset-0 flex flex-col bg-bg">
         <header className="flex items-center gap-2 border-b border-line bg-surface px-3 py-2">
           <div className="min-w-0 flex-1">
-            <p className="truncate text-[12px] text-ink-3">Anamnese · {c.titulo}</p>
+            <p className="truncate text-[12px] text-ink-3">{tipoEstacao} · {c.titulo}</p>
             <p className="truncate text-[15px] font-semibold">{c.paciente.nome}, {c.paciente.idade} anos</p>
           </div>
           {resta != null && <span className={cx('tabular rounded-xl px-3 py-1.5 font-mono text-[18px] font-semibold', resta <= 60 ? 'bg-bad text-white' : 'bg-surface-2')}>{Math.floor(Math.max(0, resta) / 60)}:{String(Math.max(0, resta) % 60).padStart(2, '0')}</span>}
@@ -211,7 +212,7 @@ function Run({ c }: { c: CasoAnamnese }) {
         <div className="mb-5 flex items-center gap-4">
           <Ring value={r.nota / 100} size={72} stroke={6} color={r.nota >= 70 ? 'var(--good)' : 'var(--warn)'}><span className="text-[18px] font-semibold">{r.nota}</span></Ring>
           <div>
-            <p className="text-[12px] font-semibold tracking-wide text-accent uppercase">Anamnese · {c.titulo}</p>
+            <p className="text-[12px] font-semibold tracking-wide text-accent uppercase">{tipoEstacao} · {c.titulo}</p>
             <h1 className="font-display text-[24px] font-semibold">Nota {r.nota}%</h1>
             <p className="text-[13px] text-ink-3">{[`${feitas.length} perguntas`, ...(['comunicacao', 'anamnese', 'raciocinio'] as const).filter(k => r.comp[k] != null).map(k => `${k === 'comunicacao' ? 'comunicação' : k === 'raciocinio' ? 'raciocínio' : 'anamnese'} ${r.comp[k]}%`)].join(' · ')}</p>
           </div>

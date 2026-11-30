@@ -12,7 +12,7 @@ const CASOS = indice as unknown as IndiceAnamnese[];
 export function AnamneseLista() {
   const best = melhores(useOsceHistory());
   return (
-    <Section title="Anamnese dirigida">
+    <Section title="Anamnese e comunicação">
       <div className="mb-6 grid gap-2.5 sm:grid-cols-3">
         {CASOS.map(c => {
           const b = best.get(c.id);

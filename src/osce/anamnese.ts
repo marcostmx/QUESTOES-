@@ -3,7 +3,7 @@
  * responde pelo roteiro do caso, e no fim o aluno dá a hipótese, os diferenciais e a conduta inicial.
  * O banco de perguntas é público; os casos (respostas, checklist e gabarito) vêm do servidor.
  */
-export type Categoria = 'Comunicação' | 'Queixa e história' | 'Sintomas associados' | 'Antecedentes e hábitos' | 'Notícia difícil';
+export type Categoria = 'Comunicação' | 'Queixa e história' | 'Sintomas associados' | 'Antecedentes e hábitos' | 'Notícia difícil' | 'Orientação de alta';
 /** rx: como a fala costuma ser dita (texto sem acentos), para falas próprias de um caso */
 export interface PerguntaBanco { id: string; cat: Categoria; texto: string; padrao?: string; rx?: string }
 
@@ -68,7 +68,7 @@ export const CATEGORIAS: Categoria[] = ['Comunicação', 'Queixa e história', '
 const POR_ID = new Map(BANCO.map(p => [p.id, p]));
 export const pergunta = (id: string) => POR_ID.get(id);
 
-export type Bloco = 'comunicacao' | 'historia' | 'alarme' | 'antecedentes' | 'spikes';
+export type Bloco = 'comunicacao' | 'historia' | 'alarme' | 'antecedentes' | 'spikes' | 'alta';
 /** evitar: pontua quando o aluno NÃO faz a ação (ex.: falsa promessa) */
 export interface ItemAnamnese { texto: string; bloco: Bloco; qualquer: string[]; pts: number; antesDe?: string; evitar?: boolean }
 export interface Escolha { pergunta: string; opcoes: string[]; certas: number[]; explicacao: string }
@@ -108,7 +108,7 @@ export interface Correcao {
   comp: { comunicacao?: number; anamnese?: number; raciocinio?: number };
 }
 
-const NOMES_BLOCO: Record<Bloco, string> = { comunicacao: 'Comunicação', spikes: 'Protocolo SPIKES', historia: 'Caracterização da queixa', alarme: 'Sinais de alarme', antecedentes: 'Antecedentes e hábitos' };
+const NOMES_BLOCO: Record<Bloco, string> = { comunicacao: 'Comunicação', spikes: 'Protocolo SPIKES', alta: 'Orientações de alta', historia: 'Caracterização da queixa', alarme: 'Sinais de alarme', antecedentes: 'Antecedentes e hábitos' };
 export const nomeBloco = (b: Bloco) => NOMES_BLOCO[b];
 
 /** pontuação de uma escolha: única = tudo ou nada; múltipla = proporcional aos acertos, descontando os erros */
@@ -152,8 +152,8 @@ export function corrigirAnamnese(c: CasoAnamnese, feitas: string[], marcas: { hi
     escolhas,
     nota: Math.round((got / total) * 100),
     comp: {
-      comunicacao: pct(itens.filter(i => i.bloco === 'comunicacao' || i.bloco === 'spikes').map(i => ({ pts: i.pts, v: i.feito ? i.pts : 0 }))),
-      anamnese: pct(itens.filter(i => i.bloco !== 'comunicacao' && i.bloco !== 'spikes').map(i => ({ pts: i.pts, v: i.feito ? i.pts : 0 }))),
+      comunicacao: pct(itens.filter(i => i.bloco === 'comunicacao' || i.bloco === 'spikes' || i.bloco === 'alta').map(i => ({ pts: i.pts, v: i.feito ? i.pts : 0 }))),
+      anamnese: pct(itens.filter(i => i.bloco !== 'comunicacao' && i.bloco !== 'spikes' && i.bloco !== 'alta').map(i => ({ pts: i.pts, v: i.feito ? i.pts : 0 }))),
       raciocinio: pct(escolhas.map(x => ({ pts: x.pts, v: x.obtido }))),
     },
   };
