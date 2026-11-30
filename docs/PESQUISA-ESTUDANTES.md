@@ -12,9 +12,12 @@ Serve de critério para priorizar o roteiro (seção E do ROADMAP-JOGO.md).
 | Gamificação: evidência mista e de baixa qualidade; funciona como motivação extra, não substitui a prática. | PMC12604828 | Jornada (RPG) opcional; o modo foco esconde comemorações e o cartão da Jornada. |
 | Estudantes de Medicina tendem a superestimar o que sabem; respostas erradas dadas com alta confiança indicam conceitos aprendidos errado. Marcar a confiança junto da resposta expõe esses erros. | BMC Med Educ (s12909-022-03820-x; s12909-020-02352-6); PMC6775028 | **Confiança** (chute/dúvida/certeza) em cada questão, filtro **Errei com certeza** e painel de confiança nas Estatísticas. |
 | Rever a própria atuação no OSCE e comparar com a avaliação melhora a autoavaliação (p < 0,01) e a sensação de preparo. | Mitchell et al., Clin Teach 2021; PMC8872021 | **Autoavaliação antes da nota** em cada estação, com calibração no relatório. |
+| Nos bancos de questões mais usados (UWorld), os alunos valorizam ver a porcentagem que marcou cada alternativa e o desempenho comparado. | medical.uworld.com/usmle/features; AMA (FAQ UWorld) | **Porcentagem dos alunos em cada alternativa**, com aviso de questão difícil. |
 | Treino de OSCE entre colegas é bem avaliado (99% satisfeitos com avaliadores pares). | PMC12328371 | Treino em dupla com dois celulares e checklist do material. |
 
 Links:
+- https://Medical.UWorld.com/usmle/features/
+- https://www.ama-assn.org/medical-students/succeed-medical-school/uworld-medical-frequently-asked-questions
 - https://link.springer.com/10.1186/s12909-022-03820-x
 - https://link.springer.com/10.1186/s12909-020-02352-6
 - https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6775028/
