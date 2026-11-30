@@ -1,7 +1,7 @@
 /* Estação OSCE imersiva: corredor → leitura (1 min) → sala (5 min) → checklist. */
 import { Component, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
-  ArrowLeft, BedDouble, Mic, BookOpen, Check, Volume2, VolumeX, Gauge, ListChecks, MessagesSquare, ChevronDown, ClipboardList, Droplets, Expand, Flag, Hand, HeartHandshake, Info, Lock, MessageCircle, RotateCcw, ShieldCheck, Smile, Stethoscope, X,
+  ArrowLeft, BedDouble, Mic, BookOpen, Check, Volume2, VolumeX, Gauge, ListChecks, MessagesSquare, ChevronDown, ClipboardList, Droplets, Expand, Flag, Hand, HeartHandshake, Info, Lock, MessageCircle, RotateCcw, ShieldCheck, Smile, Stethoscope, Swords, X,
 } from 'lucide-react';
 import indice from '../data/osce/indice.json';
 import { foraDoMaterial, type EstacaoIndice } from './indice';
@@ -1050,6 +1050,15 @@ function Resultado({ chave, e, t, res, log, notas, setNota, onRefazer, onProxima
           <Button variant="ghost" to="osce">Todas as estações</Button>
           <ReportarErro tipo="osce" alvo={e.id} className="h-10" />
         </div>}
+        {onRefazer && (() => {
+          const bt = storage.read<{ sistema: string; ids: string[]; registrada?: boolean }>('pr.v2.chefe-osce');
+          return bt && !bt.registrada && bt.ids.includes(e.id) ? (
+            <div className="mb-6">
+              {res.pendentes > 0 && <p className="mb-2 text-[13px] text-warn">Autoavalie os {res.pendentes} item(ns) verbais abaixo antes de voltar: os que ficarem sem resposta contam como não feitos no dano.</p>}
+              <Button variant="primary" className="w-full sm:w-auto" icon={<Swords className="size-4" />} to={`chefe-osce/${bt.sistema}`}>Voltar à batalha do chefe</Button>
+            </div>
+          ) : null;
+        })()}
         {onRefazer && <TeoriaDaEstacao sistema={e.sistema} className="mb-6" />}
 
         {e.pacienteSimulado && <p className="mb-5 rounded-2xl bg-surface-2 px-4 py-3 text-[13px] text-ink-2"><b>Paciente simulado:</b> {e.pacienteSimulado}</p>}

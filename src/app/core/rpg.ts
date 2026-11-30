@@ -30,6 +30,44 @@ export const NIVEL_MASMORRA: NivelChefe = { questoes: 8, acertosParaVencer: 6, c
 export const NIVEL_SEMANA: NivelChefe = { questoes: 15, acertosParaVencer: 10, coracoes: 4, creditos: 200, xp: 220 };
 export const CHEFE_SEMANA: Chefe = { nome: 'O Plantão de 36 Horas', titulo: 'Chefe da semana: todas as alas', fala: 'Sem dormir, sem comer, sem fim. Vamos ver quanto você aguenta.', derrota: 'Plantão passado. Pode ir descansar, residente.' };
 /** chave da semana (segunda-feira da semana, AAAA-MM-DD) */
+/* ---------- chefes de OSCE: estações dos materiais; a nota de cada estação vira dano ---------- */
+export type SistemaChefe = 'abdome' | 'cardiovascular' | 'respiratorio' | 'neurologico' | 'pressao';
+export const CHEFES_OSCE: Record<SistemaChefe, Chefe> = {
+  abdome: { nome: 'O Avaliador do Abdome', titulo: 'Chefe de OSCE · abdome', fala: 'Inspeção, ausculta, percussão, palpação. Nessa ordem. Mostre.', derrota: 'Abdome examinado como manda o checklist. Aprovado.' },
+  cardiovascular: { nome: 'A Banca do Precórdio', titulo: 'Chefe de OSCE · cardiovascular', fala: 'Focos, bulhas, sopros e pulsos. Sem pular etapa.', derrota: 'Ritmo regular, bulhas normofonéticas, candidato aprovado.' },
+  respiratorio: { nome: 'O Examinador do Tórax', titulo: 'Chefe de OSCE · respiratório', fala: 'Expansibilidade, frêmito, percussão e ausculta comparativa. Os dois lados.', derrota: 'Murmúrio presente e simétrico. Você passou.' },
+  neurologico: { nome: 'O Guardião dos Reflexos', titulo: 'Chefe de OSCE · neurológico', fala: 'Força, reflexos, sensibilidade, coordenação, marcha. Quero ver tudo.', derrota: 'Exame neurológico completo. Pode seguir.' },
+  pressao: { nome: 'A Senhora do Manguito', titulo: 'Chefe de OSCE · aferição da PA', fala: 'Repouso, manguito certo, palpatório antes. Errou o preparo, errou a medida.', derrota: 'Duas medidas, média correta. Bem aferido.' },
+};
+export const SISTEMAS_CHEFE = Object.keys(CHEFES_OSCE) as SistemaChefe[];
+/** cada estação vale até 100 de dano; para vencer, média de 70 */
+export const NOTA_CHEFE_OSCE = 70;
+export const NIVEL_OSCE: NivelChefe = { questoes: 3, acertosParaVencer: 3 * NOTA_CHEFE_OSCE, coracoes: 0, creditos: 150, xp: 120 };
+export interface BatalhaOsce { sistema: SistemaChefe; inicio: number; ids: string[] }
+
+/** sorteia as estações do chefe (prefere as ainda não feitas) */
+export function escolherEstacoes(disponiveis: string[], feitas: Set<string>, n = 3, rnd = Math.random): string[] {
+  const emb = [...disponiveis].map(id => ({ id, k: (feitas.has(id) ? 1 : 0) + rnd() * 0.9 })).sort((a, b) => a.k - b.k);
+  return emb.slice(0, n).map(x => x.id);
+}
+
+/**
+ * Estado da batalha a partir do histórico do OSCE: vale a PRIMEIRA tentativa de cada estação feita depois
+ * do início (como na prova, sem refazer). Itens verbais não autoavaliados contam como não feitos. Vida = 70 × nº de estações.
+ */
+export function estadoBatalhaOsce(b: BatalhaOsce, hist: { id: string; date: number; nota: number; pendentes: number }[]) {
+  const vidaMax = b.ids.length * NOTA_CHEFE_OSCE;
+  const golpes = b.ids.map(id => {
+    const t = hist.filter(r => r.id === id && r.date >= b.inicio).sort((x, y) => x.date - y.date)[0];
+    return { id, nota: t ? t.nota : null, pendente: !!t && t.pendentes > 0 };
+  });
+  const dano = golpes.reduce((a, g) => a + (g.nota ?? 0), 0);
+  const fechadas = golpes.filter(g => g.nota != null).length;
+  const vida = Math.max(0, vidaMax - dano);
+  const fim: null | 'vitoria' | 'derrota' = fechadas < b.ids.length ? null : vida === 0 ? 'vitoria' : 'derrota';
+  return { golpes, dano, vida, vidaMax, fim };
+}
+
 export function semanaDe(t: number) {
   const d = new Date(t);
   d.setHours(12, 0, 0, 0);
@@ -129,7 +167,7 @@ export const LOJA: Record<Item, { nome: string; desc: string; preco: number }> =
   cafe: { nome: 'Café da madrugada', desc: 'Recupera um coração durante a batalha.', preco: 40 },
   escudo: { nome: 'Escudo de plantão', desc: 'Protege sua sequência de estudo se você passar um dia sem estudar (usado sozinho).', preco: 60 },
 };
-export interface Vitoria { materia: SubjectId | 'todas'; nivel: number; data: number; acertos: number; total: number; tipo?: 'chefe' | 'masmorra' | 'semana'; tema?: string }
+export interface Vitoria { materia: SubjectId | 'todas'; nivel: number; data: number; acertos: number; total: number; tipo?: 'chefe' | 'masmorra' | 'semana' | 'osce'; tema?: string }
 /** listas com data: mesclam entre aparelhos sem conflito (união por chave) */
 export interface RpgEstado {
   ganhos: { motivo: string; v: number; data: number }[];
@@ -303,7 +341,7 @@ export const rpg = {
   },
   vencer(v: Vitoria, n: NivelChefe, primeira: boolean) {
     const bonus = primeira ? n.creditos : Math.round(n.creditos / 4);
-    const motivo = v.tipo === 'masmorra' ? `Masmorra: ${v.tema}` : v.tipo === 'semana' ? `Chefe da semana: ${CHEFE_SEMANA.nome}` : `Vitória: ${CHEFES[v.materia as SubjectId].nome} (nível ${v.nivel})`;
+    const motivo = v.tipo === 'osce' ? `Chefe de OSCE: ${CHEFES_OSCE[v.tema as SistemaChefe]?.nome ?? v.tema}` : v.tipo === 'masmorra' ? `Masmorra: ${v.tema}` : v.tipo === 'semana' ? `Chefe da semana: ${CHEFE_SEMANA.nome}` : `Vitória: ${CHEFES[v.materia as SubjectId].nome} (nível ${v.nivel})`;
     salvar({ ...est, vitorias: [...est.vitorias, v].slice(-400), ganhos: [...est.ganhos, { motivo, v: bonus, data: Date.now() }] });
     return bonus;
   },

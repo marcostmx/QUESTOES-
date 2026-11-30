@@ -1,12 +1,13 @@
 /* Jornada do Residente: ficha, missões do dia, atributos (maestria), mapa dos chefes, loja e troféus. */
 import { useEffect, useMemo } from 'react';
-import { CalendarClock, Coffee, Coins, Crown, DoorOpen, Gift, Lightbulb, Lock, Package, Shield, ShieldCheck, Star, Swords, Trophy } from 'lucide-react';
-import { CHEFE_SEMANA, CHEFES, creditos, DIAS_PARA_BAU, diasAtivosNaSemana, semanaDe, GUARDA_ROUPA, inventario, VISUAL_PADRAO, type Slot, NIVEL_SEMANA, semanaVencida, temasConquistados, LOJA, maestria, melhorNivel, missoesDoDia, nivelLiberado, NIVEIS, progressoMissao, rpg, useRpg, type Item } from '../core/rpg';
+import { CalendarClock, Coffee, Coins, Crown, DoorOpen, Gamepad2, Gift, Lightbulb, Lock, Package, Shield, ShieldCheck, Star, Swords, Trophy } from 'lucide-react';
+import { CHEFE_SEMANA, CHEFES, CHEFES_OSCE, SISTEMAS_CHEFE, NIVEL_OSCE, NOTA_CHEFE_OSCE, creditos, DIAS_PARA_BAU, diasAtivosNaSemana, semanaDe, GUARDA_ROUPA, inventario, VISUAL_PADRAO, type Slot, NIVEL_SEMANA, semanaVencida, temasConquistados, LOJA, maestria, melhorNivel, missoesDoDia, nivelLiberado, NIVEIS, progressoMissao, rpg, useRpg, type Item } from '../core/rpg';
 import { useBank } from '../core/bank';
 import { toDateKey } from '../core/srs';
 import { today, useStudy } from '../core/store';
 import { useSync } from '../core/sync';
 import { useOsceHistory } from '../../osce/history';
+import { nomeSistema } from '../../osce/engine';
 import { activeSubjects, subjectMeta } from '../subjects';
 import { useCarreira } from '../components/carreira';
 import { Avatar } from '../components/Avatar';
@@ -111,6 +112,27 @@ export default function JornadaPage() {
           </Card>
         );
       })()}
+
+      {/* chefes de OSCE */}
+      <Section title="Chefes do OSCE">
+        <p className="-mt-2 mb-3 text-[13px] text-ink-2">Estações dos materiais do curso em modo prova; a nota de cada uma vira dano. Média de {NOTA_CHEFE_OSCE} derruba o chefe · {NIVEL_OSCE.creditos} créditos na primeira vitória.</p>
+        <div className="mb-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          {SISTEMAS_CHEFE.map(s => {
+            const ch = CHEFES_OSCE[s];
+            const venceu = r.vitorias.some(v => v.tipo === 'osce' && v.tema === s);
+            return (
+              <a key={s} href={href(`chefe-osce/${s}`)} className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-4 transition hover:border-line-strong hover:shadow-card active:scale-[0.99]">
+                <span className={cx('flex size-11 shrink-0 items-center justify-center rounded-xl', venceu ? 'bg-warn-soft text-warn' : 'bg-surface-2 text-ink-2')}>{venceu ? <Crown className="size-5" /> : <Gamepad2 className="size-5" />}</span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-[14.5px] font-semibold">{ch.nome}</span>
+                  <span className="block text-[12px] text-ink-3">{nomeSistema(s)}{venceu ? ' · vencido ✓' : ''}</span>
+                </span>
+                <Swords className="size-4 shrink-0 text-ink-3" />
+              </a>
+            );
+          })}
+        </div>
+      </Section>
 
       {/* mapa dos chefes + atributos */}
       <Section title="Alas do hospital-escola">
@@ -219,11 +241,12 @@ export default function JornadaPage() {
               <div key={i} className="flex items-center gap-3 px-4 py-3 text-[13.5px]">
                 {v.nivel === 3 ? <Crown className="size-5 shrink-0 text-warn" /> : <Trophy className="size-5 shrink-0 text-warn" />}
                 <span className="min-w-0 flex-1">
-                  {v.tipo === 'masmorra' ? <><b>Masmorra: {v.tema}</b> · {subjectMeta(v.materia)?.name}</>
+                  {v.tipo === 'osce' ? <><b>{CHEFES_OSCE[v.tema as keyof typeof CHEFES_OSCE]?.nome ?? 'Chefe de OSCE'}</b> · chefe de OSCE · {nomeSistema(v.tema as never)}</>
+                    : v.tipo === 'masmorra' ? <><b>Masmorra: {v.tema}</b> · {subjectMeta(v.materia)?.name}</>
                     : v.tipo === 'semana' ? <><b>{CHEFE_SEMANA.nome}</b> · chefe da semana</>
                       : <><b>{CHEFES[v.materia as keyof typeof CHEFES].nome}</b> · nível {ROMANO[v.nivel]} · {subjectMeta(v.materia)?.name}</>}
                 </span>
-                <span className="tabular shrink-0 text-[12px] text-ink-3">{v.acertos}/{v.total} · {new Date(v.data).toLocaleDateString('pt-BR')}</span>
+                <span className="tabular shrink-0 text-[12px] text-ink-3">{v.tipo === 'osce' ? `${v.acertos} de dano` : `${v.acertos}/${v.total}`} · {new Date(v.data).toLocaleDateString('pt-BR')}</span>
               </div>
             ))}
           </Card>
