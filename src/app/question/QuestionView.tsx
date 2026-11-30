@@ -10,6 +10,7 @@ import { Badge, Button, cx, SubjectTag } from '../ui';
 import { TopicSummaryButton } from '../components/TopicSummary';
 import { ReportarErro } from '../components/ReportarErro';
 import { useDistribuicao } from '../core/estatQuestoes';
+import { OsceDoTema } from '../components/TeoriaOsce';
 
 export interface QuestionHandlers {
   onSelect: (i: number) => void;
@@ -69,6 +70,7 @@ function Explanation({ q }: { q: Question }) {
       {q.source && <p className="mt-4 border-t border-line pt-3 text-[12.5px] text-ink-3">Fonte: {q.source}</p>}
       <div className="mt-3 -ml-2 flex flex-wrap items-center gap-1">
         <TopicSummaryButton exam={q.exam} subject={q.subject} topic={q.topic} />
+        <OsceDoTema subject={q.subject} topic={q.topic} />
         <ReportarErro tipo="questao" alvo={q.id} exame={q.exam} />
       </div>
     </section>

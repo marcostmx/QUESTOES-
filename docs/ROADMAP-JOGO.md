@@ -69,7 +69,7 @@ Base: docs/PESQUISA-ESTUDANTES.md (o que os estudantes de Medicina usam e pedem,
 ### M. Matérias do 4º período
 - [ ] M1 · Cobertura: mapear os temas de cada matéria × questões existentes e completar lacunas (mínimo de 150 por matéria; SOP3 e GIS2 estão baixas).
 - [ ] M2 · Resumos por tema nas 7 matérias.
-- [ ] M3 · Integração OSCE ↔ teoria: cada estação aponta resumos e questões do mesmo tema.
+- [x] M3 · Integração OSCE ↔ teoria: o resultado da estação mostra o tema de Propedêutica correspondente (praticar 10 questões, priorizando as nunca feitas e as erradas, e o resumo do tema); cada questão desses temas tem "Treinar no OSCE", que abre as estações do mesmo sistema (#/osce?sistema=…).
 - [x] M4 · Flashcards do que o aluno errou (questões erradas e falhas do OSCE: manobra, posição, abertura/fechamento, PA, respostas faladas), com caixas de Leitner e filtro Questões/OSCE (#/flashcards).
 
 ## Organização do jogo: por sistema
@@ -188,6 +188,7 @@ Legenda: `[ ]` a fazer · `[~]` em andamento · `[x]` pronto.
 - 2026-11-28 · 3B: interpretação de exames do abdome (laboratório e radiografia).
 - 2026-11-28 · 3C: procedimentos de sondagem nasogástrica e paracentese.
 - 2026-11-28 · Jogo 3D: os casos vivos passam a acontecer numa sala de emergência 3D interativa.
+- 2026-11-30 · Ponte OSCE ↔ teoria: da estação para as questões e o resumo do tema, e da questão para as estações do sistema.
 - 2026-11-30 · Porcentagem dos alunos em cada alternativa, depois de responder.
 - 2026-11-30 · Metacognição: autoavaliação antes da nota no OSCE e confiança (chute/dúvida/certeza) nas questões, com "Errei com certeza" no caderno de erros e painel de confiança nas Estatísticas. A média anônima do OSCE passa a receber uma contribuição por tentativa (antes, cada autoavaliação reenviava).
 - 2026-11-30 · Reportar erro em questões e estações, com fila no painel do administrador; janelas de diálogo abrem por cima de tudo (antes podiam ficar atrás do rodapé no computador).
