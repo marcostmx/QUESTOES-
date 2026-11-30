@@ -1,5 +1,14 @@
 import { useMemo } from 'react';
-import { CalendarCheck, Play } from 'lucide-react';
+import { ArrowRight, CalendarCheck, Gamepad2, Layers, Play } from 'lucide-react';
+import indiceOsce from '../../data/osce/indice.json';
+import { foraDoMaterial, type EstacaoIndice } from '../../osce/indice';
+import { useOsceHistory } from '../../osce/history';
+import { trilha } from '../../osce/trilha';
+import { nomeSistema } from '../../osce/engine';
+import { montarBaralho, useFlashEstados, vence } from '../core/flashcards';
+import { subjectMeta } from '../subjects';
+import { href } from '../router';
+import { storage } from '../core/store';
 import { useBank } from '../core/bank';
 import { dueQueue } from '../core/session';
 import { addDays } from '../core/srs';
@@ -72,6 +81,8 @@ export default function ReviewPage() {
         </div>
       )}
 
+      <TambemHoje outros={info.due.length > 0} />
+
       {info.tracked > 0 && (
         <>
           <Section title="Próximos 14 dias">
@@ -105,5 +116,51 @@ export default function ReviewPage() {
         </>
       )}
     </>
+  );
+}
+
+const ESTACOES = (indiceOsce as unknown as EstacaoIndice[]).filter(e => !foraDoMaterial(e.id));
+const ROTULO = new Map(ESTACOES.map(e => [e.id, e.rotulo]));
+
+/** O resto da revisão do dia: flashcards vencidos e estações de OSCE que voltaram para revisão. */
+function TambemHoje({ outros }: { outros: boolean }) {
+  const bank = useBank();
+  const data = useStudy();
+  const hist = useOsceHistory();
+  const estados = useFlashEstados();
+  const agora = Date.now();
+  const flash = useMemo(
+    () => montarBaralho(bank.byId, data.questions, hist, id => subjectMeta(id)?.name ?? id).filter(c => vence(estados[c.id], agora)).length,
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [bank.all, data.questions, hist, estados],
+  );
+  const revisar = useMemo(() => trilha(ESTACOES, hist).flatMap(m => m.estacoes.filter(x => x.status === 'revisar').map(x => ({ ...x, sistema: m.sistema }))), [hist]);
+  if (!flash && !revisar.length) return null;
+  const modo = storage.read<string>('pr.v2.osce.modo') ?? 'prova';
+  return (
+    <Section title={outros ? 'Também para hoje' : 'Para hoje'}>
+      <div className="mb-10 grid gap-3 sm:grid-cols-2">
+        {flash > 0 && (
+          <a href={href('flashcards')} className="flex items-center gap-4 rounded-2xl border border-line bg-surface p-4 transition hover:border-line-strong hover:shadow-card">
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent"><Layers className="size-5" /></span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-[15px] font-semibold">{plural(flash, 'flashcard', 'flashcards')} dos seus erros</span>
+              <span className="block text-[12.5px] text-ink-2">Revisão rápida: vire, lembre e marque como foi.</span>
+            </span>
+            <ArrowRight className="size-4 shrink-0 text-ink-3" />
+          </a>
+        )}
+        {revisar.length > 0 && (
+          <a href={href(`osce/${revisar[0].id}`) + `?modo=${modo}`} className="flex items-center gap-4 rounded-2xl border border-line bg-surface p-4 transition hover:border-line-strong hover:shadow-card">
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent"><Gamepad2 className="size-5" /></span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-[15px] font-semibold">{plural(revisar.length, 'estação de OSCE', 'estações de OSCE')} para revisar</span>
+              <span className="block text-[12.5px] text-ink-2">Dominadas há mais de 14 dias. Comece pela {ROTULO.get(revisar[0].id)} · {nomeSistema(revisar[0].sistema)}.</span>
+            </span>
+            <ArrowRight className="size-4 shrink-0 text-ink-3" />
+          </a>
+        )}
+      </div>
+    </Section>
   );
 }

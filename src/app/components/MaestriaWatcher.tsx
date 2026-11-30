@@ -4,7 +4,7 @@ import { Sparkles } from 'lucide-react';
 import { useBank } from '../core/bank';
 import { maestria } from '../core/rpg';
 import { somRpg } from '../core/somRpg';
-import { storage, useStudy } from '../core/store';
+import { storage, usePrefs, useStudy } from '../core/store';
 import { activeSubjects } from '../subjects';
 
 const KEY = 'pr.v2.rpg.maestria';
@@ -12,6 +12,7 @@ const KEY = 'pr.v2.rpg.maestria';
 export function MaestriaWatcher() {
   const bank = useBank();
   const data = useStudy();
+  const { modoFoco } = usePrefs();
   const [aviso, setAviso] = useState<{ nome: string; nivel: number } | null>(null);
   const ultimo = useRef<Record<string, number> | null>(null);
   useEffect(() => {
@@ -36,7 +37,7 @@ export function MaestriaWatcher() {
     const t = setTimeout(() => setAviso(null), 3800);
     return () => clearTimeout(t);
   }, [aviso]);
-  if (!aviso) return null;
+  if (!aviso || modoFoco) return null;
   return (
     <div role="status" className="goal-burst pointer-events-none fixed top-20 left-1/2 z-[70] flex items-center gap-3 rounded-2xl bg-ink px-5 py-3 text-bg shadow-pop">
       <Sparkles className="size-5 text-warn" />

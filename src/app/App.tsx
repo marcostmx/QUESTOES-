@@ -13,6 +13,7 @@ import { cx, Loading } from './ui';
 import { CareerWatcher } from './components/CareerWatcher';
 import { MaestriaWatcher } from './components/MaestriaWatcher';
 import { EscudoWatcher } from './components/EscudoWatcher';
+import { PausaWatcher } from './components/PausaWatcher';
 import { Portao } from './components/Premium';
 import { LIMITE_QUESTOES_DIA } from './core/acesso';
 import { useAssinatura } from './core/assinatura';
@@ -373,7 +374,7 @@ function PortaoQuestoes({ children }: { children: ReactNode }) {
 /** Comemoração discreta quando a meta do dia é atingida. */
 function GoalCelebration() {
   const data = useStudy();
-  const { dailyGoal } = usePrefs();
+  const { dailyGoal, modoFoco } = usePrefs();
   const n = data.days[today()]?.answered ?? 0;
   const prev = useRef(n);
   const [show, setShow] = useState(false);
@@ -386,7 +387,7 @@ function GoalCelebration() {
     }
     prev.current = n;
   }, [n, dailyGoal]);
-  if (!show) return null;
+  if (!show || modoFoco) return null;
   return (
     <div role="status" className="goal-burst pointer-events-none fixed top-20 left-1/2 z-[70] flex items-center gap-3 rounded-2xl bg-good px-5 py-3 text-white shadow-pop">
       <PartyPopper className="size-5" />
@@ -491,6 +492,7 @@ export default function App() {
         </PortaoQuestoes>
         <GoalCelebration />
         <MaestriaWatcher />
+        <PausaWatcher />
       </Suspense>
     );
   }
@@ -512,6 +514,7 @@ export default function App() {
       <CareerWatcher />
       <MaestriaWatcher />
       <EscudoWatcher />
+      <PausaWatcher />
       <GoalCelebration />
     </div>
   );

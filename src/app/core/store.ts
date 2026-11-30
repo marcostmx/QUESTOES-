@@ -114,6 +114,10 @@ export interface Prefs {
   examDates?: Partial<Record<ExamId, string>>;
   /** Data da prova de OSCE (AAAA-MM-DD), para o ritmo da trilha. */
   osceDate?: string;
+  /** lembrete de pausa após N minutos seguidos respondendo (0 = desligado; padrão 50) */
+  pausaMin?: number;
+  /** modo foco: sem comemorações, avisos de nível e cartões de jogo */
+  modoFoco?: boolean;
 }
 const PREFS_KEY = 'pr1.v2.prefs';
 // A prova escolhida vale só para a visita atual: o app sempre abre na prova atual.
@@ -129,7 +133,7 @@ export const preferences = {
   set(patch: Partial<Prefs>) {
     prefs = { ...prefs, ...patch };
     if (patch.exam && !EXAMS.some(e => e.id === patch.exam)) prefs.exam = CURRENT_EXAM;
-    safeWrite(PREFS_KEY, { theme: prefs.theme, dailyGoal: prefs.dailyGoal, examDates: prefs.examDates, osceDate: prefs.osceDate });
+    safeWrite(PREFS_KEY, { theme: prefs.theme, dailyGoal: prefs.dailyGoal, examDates: prefs.examDates, osceDate: prefs.osceDate, pausaMin: prefs.pausaMin, modoFoco: prefs.modoFoco });
     prefListeners.forEach(l => l());
   },
 };

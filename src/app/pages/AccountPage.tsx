@@ -144,6 +144,31 @@ export default function AccountPage() {
         <p className="mt-2 text-[13px] text-ink-3">Questões por dia. Aparece na tela inicial e o app comemora quando você bate a meta.</p>
       </Section>
 
+      <Section title="Bem-estar">
+        <Card className="p-5 sm:p-6">
+          <p className="mb-2 text-[14px] font-semibold">Lembrete de pausa</p>
+          <div className="grid grid-cols-4 gap-1 rounded-xl bg-surface-2 p-1 sm:max-w-sm">
+            {[0, 25, 50, 90].map(m => (
+              <button key={m} type="button" onClick={() => preferences.set({ pausaMin: m })}
+                className={cx('tabular h-10 rounded-lg text-[13.5px] font-medium transition', (prefs.pausaMin ?? 50) === m ? 'bg-surface text-ink shadow-card' : 'text-ink-2 hover:text-ink')}>
+                {m ? `${m} min` : 'Desligado'}
+              </button>
+            ))}
+          </div>
+          <p className="mt-2 text-[13px] text-ink-3">Depois desse tempo seguido respondendo questões, o app sugere uma pausa curta. Pausas regulares ajudam a fixar o conteúdo e a evitar exaustão.</p>
+          <label className="mt-5 flex cursor-pointer items-start gap-3">
+            <input type="checkbox" checked={!!prefs.modoFoco} onChange={e => preferences.set({ modoFoco: e.target.checked })} className="mt-1 size-4 accent-[var(--accent)]" />
+            <span>
+              <span className="block text-[14px] font-semibold">Modo foco</span>
+              <span className="block text-[13px] text-ink-3">Esconde comemorações, avisos de nível e o cartão da Jornada. O progresso continua sendo registrado.</span>
+            </span>
+          </label>
+          <div className="mt-5 rounded-xl bg-surface-2 p-4 text-[13px] text-ink-2">
+            <b className="text-ink">Não está bem?</b> A rotina de Medicina pesa, e pedir ajuda é parte do cuidado. O CVV atende de graça, 24 horas, pelo telefone <b className="text-ink">188</b> e pelo site <a className="font-semibold text-accent underline" href="https://cvv.org.br" target="_blank" rel="noreferrer">cvv.org.br</a>. Procure também o serviço de apoio psicológico da sua faculdade.
+          </div>
+        </Card>
+      </Section>
+
       <Section title="Backup">
         <Card className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
           <p className="max-w-md text-[14px] text-ink-2">Baixe um arquivo com todo o seu progresso ({answered} questões respondidas) ou importe um backup anterior — os dados são mesclados, nada é perdido.</p>

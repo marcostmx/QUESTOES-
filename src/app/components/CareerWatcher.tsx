@@ -1,7 +1,7 @@
 /** Comemora quando o aluno sobe de nível ou desbloqueia uma conquista (em qualquer tela). */
 import { useEffect, useState } from 'react';
 import { Award, X } from 'lucide-react';
-import { storage } from '../core/store';
+import { storage, usePrefs } from '../core/store';
 import { Selo, useCarreira } from './carreira';
 import { href } from '../router';
 
@@ -11,6 +11,7 @@ type Aviso = { tipo: 'nivel'; nome: string; sigla: string; indice: number } | { 
 
 export function CareerWatcher() {
   const k = useCarreira();
+  const { modoFoco } = usePrefs();
   const [fila, setFila] = useState<Aviso[]>([]);
 
   useEffect(() => {
@@ -36,7 +37,7 @@ export function CareerWatcher() {
     const t = setTimeout(() => setFila(f => f.slice(1)), 5000);
     return () => clearTimeout(t);
   }, [a]);
-  if (!a) return null;
+  if (!a || modoFoco) return null;
 
   return (
     <div className="pointer-events-none fixed inset-x-0 top-4 z-[70] flex justify-center px-4" role="status" aria-live="polite">
