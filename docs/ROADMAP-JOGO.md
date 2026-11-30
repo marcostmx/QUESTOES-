@@ -131,7 +131,8 @@ Legenda: `[ ]` a fazer · `[~]` em andamento · `[x]` pronto.
 - [x] 3E · OSCE: completar as lacunas (abdome agudo). → feito em O2.
 
 ### 4. Neurológico
-- [ ] 4A · Casos vivos: **AVC isquêmico** (janela de trombólise, NIHSS), **estado de mal epiléptico**, **rebaixamento de consciência** (Glasgow), **meningite**.
+- [~] 4A · Casos vivos: **AVC isquêmico** (janela de trombólise, NIHSS), **estado de mal epiléptico**, **rebaixamento de consciência** (Glasgow), **meningite**.
+  - Feito: AVC isquêmico com oclusão de M1 (`avc-isquemico`): hora do último momento visto bem, glicemia capilar, NIHSS, TC em até 25 min, labetalol para PA < 185/110, trombólise (alteplase ou tenecteplase) com porta-agulha ≤ 60 min, angio-TC e trombectomia; o déficit piora sem reperfusão; trombolisar sem TC, com PA alta ou fora da janela causa transformação hemorrágica; penaliza nitroprussiato até 130/80, AAS e heparina na fase aguda. Faltam mal epiléptico, rebaixamento de consciência e meningite.
 - [ ] 4B · Exames: **TC de crânio** esquemática, líquor.
 - [ ] 4C · Procedimentos: **escala de Glasgow e NIHSS** jogáveis, **punção lombar**.
 - [ ] 4D · Plantão: déficit focal, convulsão, cefaleia.
@@ -191,6 +192,7 @@ Legenda: `[ ]` a fazer · `[~]` em andamento · `[x]` pronto.
 - 2026-11-28 · 3B: interpretação de exames do abdome (laboratório e radiografia).
 - 2026-11-28 · 3C: procedimentos de sondagem nasogástrica e paracentese.
 - 2026-11-28 · Jogo 3D: os casos vivos passam a acontecer numa sala de emergência 3D interativa.
+- 2026-11-30 · Caso vivo de AVC isquêmico (trombólise e trombectomia).
 - 2026-11-30 · Plantão do pronto-socorro de abdome e digestivo (10 pacientes).
 - 2026-11-30 · Ranking semanal opcional (apelido, sem e-mail).
 - 2026-11-30 · Data de revisão de cada banco e das estações visível para o aluno.
