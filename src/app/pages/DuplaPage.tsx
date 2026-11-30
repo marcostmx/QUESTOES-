@@ -4,14 +4,14 @@ import { Check, Copy, Eye, Lock, Shuffle, Users, X } from 'lucide-react';
 import indice from '../../data/osce/indice.json';
 import { nomeManobra, nomeSistema, SISTEMAS } from '../../osce/engine';
 import { osceHistory } from '../../osce/history';
-import type { EstacaoIndice } from '../../osce/indice';
+import { foraDoMaterial, type EstacaoIndice } from '../../osce/indice';
 import { pode } from '../core/acesso';
 import { useAssinatura } from '../core/assinatura';
 import { idToken, login, useSync } from '../core/sync';
 import { href } from '../router';
 import { Badge, Button, Card, Chip, cx, PageHeader, Ring, Spinner, toast } from '../ui';
 
-const ESTACOES = (indice as unknown as EstacaoIndice[]).filter(e => e.tipo !== 'discussao');
+const ESTACOES = (indice as unknown as EstacaoIndice[]).filter(e => e.tipo !== 'discussao' && !foraDoMaterial(e.id));
 const DUR = { leitura: 60, estacao: 300 } as const;
 type Marca = 'feito' | 'parcial' | 'nao';
 interface Vista {

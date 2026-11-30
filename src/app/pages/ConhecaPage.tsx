@@ -2,11 +2,12 @@
 import { Activity, ArrowRight, Layers, BookOpen, CalendarCheck, Check, Crown, Gamepad2, HeartPulse, Route as RouteIcon, Smartphone, Users } from 'lucide-react';
 import data from '../../data/osce/indice.json';
 import { CASOS } from '../../casos/catalogo';
+import { foraDoMaterial } from '../../osce/indice';
 import { precoBRL, useAssinatura } from '../core/assinatura';
 import { BotaoAssinar } from '../components/Premium';
 import { href } from '../router';
 
-const N_ESTACOES = (data as unknown[]).length;
+const N_ESTACOES = (data as unknown as { id: string }[]).filter(e => !foraDoMaterial(e.id)).length;
 
 const RECURSOS = [
   { i: Gamepad2, t: `${N_ESTACOES} estações de OSCE em 3D`, d: 'Conduza a estação falando, como na prova: apresente-se, peça consentimento, posicione o paciente e diga as manobras. O paciente responde e o avaliador corrige pelo checklist.' },

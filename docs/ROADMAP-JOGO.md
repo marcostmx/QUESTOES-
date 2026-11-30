@@ -23,6 +23,7 @@ Regras fixas:
 - O conteúdo médico precisa estar correto e de acordo com diretrizes atuais (AHA/ACLS, Manchester, SBC). Na dúvida, deixar mais simples, sem inventar.
 - Celular é prioridade: tudo jogável por toque.
 - Nunca commitar segredos. Nunca forçar push nem reescrever histórico.
+- **OSCE só com conteúdo dos materiais do curso** (cadernos da monitoria, material de estudo, simulado de 100 estações). Não criar estações nem casos novos de OSCE. As 14 estações "JOGO-" e os 9 casos de anamnese e comunicação criados antes ficam apenas como "treino extra (fora do material)", desligado por padrão e fora da trilha, sorteio, circuitos, prova completa, dupla e sugestões.
 
 ## Prioridade atual: plataforma de OSCE + 4º período (produto por assinatura)
 
@@ -177,6 +178,7 @@ Legenda: `[ ]` a fazer · `[~]` em andamento · `[x]` pronto.
 - 2026-11-28 · 3B: interpretação de exames do abdome (laboratório e radiografia).
 - 2026-11-28 · 3C: procedimentos de sondagem nasogástrica e paracentese.
 - 2026-11-28 · Jogo 3D: os casos vivos passam a acontecer numa sala de emergência 3D interativa.
+- 2026-11-30 · OSCE restrito aos materiais: estações e casos criados para o jogo viram "treino extra (fora do material)", desligado por padrão.
 - 2026-11-30 · Escudo de plantão e baú da semana na Jornada.
 - 2026-11-30 · Estação de orientação de alta e adesão (pós-infarto com stent).
 - 2026-11-30 · Estação de notícia difícil (SPIKES), com falas próprias por caso e itens a evitar.

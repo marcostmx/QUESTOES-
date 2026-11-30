@@ -1,11 +1,12 @@
 /* Revisão dos erros do OSCE: agrega as falhas das últimas tentativas e sugere a estação que treina cada uma. */
 import indice from '../data/osce/indice.json';
 import { nomeManobra, nomeSistema } from './engine';
-import type { EstacaoIndice } from './indice';
+import { foraDoMaterial, type EstacaoIndice } from './indice';
 import type { OsceRecord } from './history';
 import type { Sistema } from './maneuvers';
 
-const ESTACOES = indice as unknown as EstacaoIndice[];
+const ESTACOES = (indice as unknown as EstacaoIndice[]).filter(e => !foraDoMaterial(e.id));
+const TODAS = indice as unknown as EstacaoIndice[];
 
 export interface ErroFrequente { tag: string; label: string; n: number; tentativas: number; estacao?: string }
 
@@ -60,5 +61,5 @@ export function errosFrequentes(hist: OsceRecord[], best: Map<string, number>, l
 /** Estações já feitas com nota abaixo de 70, da pior para a melhor. */
 export function paraRefazer(best: Map<string, number>, limite = 6) {
   return [...best.entries()].filter(([, n]) => n < 70).sort((a, b) => a[1] - b[1]).slice(0, limite)
-    .map(([id, n]) => ({ e: ESTACOES.find(x => x.id === id)!, n })).filter(x => x.e);
+    .map(([id, n]) => ({ e: TODAS.find(x => x.id === id)!, n })).filter(x => x.e);
 }
