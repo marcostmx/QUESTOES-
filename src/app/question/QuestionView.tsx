@@ -8,6 +8,7 @@ import { renderMarkdown } from '../core/text';
 import { KIND_LABEL, subjectMeta } from '../subjects';
 import { Badge, Button, cx, SubjectTag } from '../ui';
 import { TopicSummaryButton } from '../components/TopicSummary';
+import { ReportarErro } from '../components/ReportarErro';
 
 export interface QuestionHandlers {
   onSelect: (i: number) => void;
@@ -64,7 +65,10 @@ function Explanation({ q }: { q: Question }) {
       <h3 className="mb-3 text-[12px] font-semibold tracking-wide text-ink-3 uppercase">{q.format === 'open' ? 'Resposta esperada' : 'Gabarito comentado'}</h3>
       <Rich text={q.explanation} className="prose-sm" />
       {q.source && <p className="mt-4 border-t border-line pt-3 text-[12.5px] text-ink-3">Fonte: {q.source}</p>}
-      <TopicSummaryButton exam={q.exam} subject={q.subject} topic={q.topic} className="mt-3 -ml-2" />
+      <div className="mt-3 -ml-2 flex flex-wrap items-center gap-1">
+        <TopicSummaryButton exam={q.exam} subject={q.subject} topic={q.topic} />
+        <ReportarErro tipo="questao" alvo={q.id} exame={q.exam} />
+      </div>
     </section>
   );
 }

@@ -8,6 +8,7 @@ import { foraDoMaterial, type EstacaoIndice } from './indice';
 import { obter } from '../app/core/conteudo';
 import { href } from '../app/router';
 import { Badge, Button, cx, Ring, toast } from '../app/ui';
+import { ReportarErro } from '../app/components/ReportarErro';
 import {
   achado, anamnese, CLASSES_PA, cobertura, corrigir, ESTACAO_S, falhas, statusCobertura, sugestoes, fala, LEITURA_S, manobrasDoComando, nomePostura, nomeSistema, novaTentativa, statusPratico, temParteVerbal,
   type Abertura, type Estacao, type LeituraPA, type Status, type Tentativa,
@@ -991,6 +992,7 @@ function Resultado({ e, t, res, log, notas, setNota, onRefazer, onProxima, circu
           <Button variant="primary" icon={<RotateCcw className="size-4" />} onClick={onRefazer}>Refazer</Button>
           <Button onClick={onProxima}>{circuito && !ultimo ? `Próxima do circuito (${circuito.i + 2}/${circuito.ids.length})` : 'Próxima estação'}</Button>
           <Button variant="ghost" to="osce">Todas as estações</Button>
+          <ReportarErro tipo="osce" alvo={e.id} className="h-10" />
         </div>}
 
         {e.pacienteSimulado && <p className="mb-5 rounded-2xl bg-surface-2 px-4 py-3 text-[13px] text-ink-2"><b>Paciente simulado:</b> {e.pacienteSimulado}</p>}

@@ -6,6 +6,7 @@ import { useEscuta } from './MicEstacao';
 import { href } from '../app/router';
 import { obter } from '../app/core/conteudo';
 import { Badge, Button, cx, Ring } from '../app/ui';
+import { ReportarErro } from '../app/components/ReportarErro';
 import { bancoDoCaso, CATEGORIAS, corrigirAnamnese, perguntaDoCaso, perguntasDaFala, nomeBloco, responder, type Bloco, type CasoAnamnese, type Categoria, type Correcao, type Escolha } from './anamnese';
 import { osceHistory } from './history';
 import { voz } from './voz';
@@ -220,6 +221,7 @@ function Run({ c }: { c: CasoAnamnese }) {
         <div className="mb-5 flex flex-wrap gap-2">
           <Button variant="primary" icon={<RotateCcw className="size-4" />} onClick={refazer}>Refazer</Button>
           <Button to="osce">Voltar ao OSCE</Button>
+          <ReportarErro tipo="anamnese" alvo={c.id} className="h-10" />
         </div>
         {blocos.map(b => (
           <section key={b} className="mb-4 overflow-hidden rounded-2xl border border-line bg-surface">

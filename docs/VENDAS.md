@@ -56,6 +56,8 @@ As salas ficam em Firestore `salas/{codigo}` (expiram em 4 horas) e só o servid
 
 Cada estação concluída por aluno logado soma as notas por competência em Firestore `agregados/osce` (só somas e contagens por sistema; nada identifica o aluno). A média só aparece com 20 tentativas ou mais.
 
+Os erros que os alunos reportam (botão "Reportar erro" na questão e no fim das estações) ficam em Firestore `reportes/{id}` (só o servidor acessa; sem e-mail nem IP; até 30 por dia por conta ou IP) e aparecem no painel do administrador (#/admin), onde cada um é marcado como resolvido ou descartado.
+
 ## Antes de vender
 
 - Termos de uso e política de privacidade (LGPD): estão no roteiro, item P3.
