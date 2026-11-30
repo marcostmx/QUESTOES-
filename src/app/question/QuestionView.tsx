@@ -9,6 +9,7 @@ import { KIND_LABEL, subjectMeta } from '../subjects';
 import { Badge, Button, cx, SubjectTag } from '../ui';
 import { TopicSummaryButton } from '../components/TopicSummary';
 import { ReportarErro } from '../components/ReportarErro';
+import { useDistribuicao } from '../core/estatQuestoes';
 
 export interface QuestionHandlers {
   onSelect: (i: number) => void;
@@ -200,6 +201,7 @@ function Options({ q, answer, h }: { q: Question; answer: SessionAnswer; h: Ques
   const eliminated = new Set(answer.eliminated ?? []);
   const correct = new Set(multi ? q.answerIndices : [q.answerIndex]);
   const chosen = new Set(multi ? answer.picked : answer.selected !== undefined ? [answer.selected] : []);
+  const dist = useDistribuicao(q.id, done && !multi);
 
   return (
     <>
@@ -238,9 +240,15 @@ function Options({ q, answer, h }: { q: Question; answer: SessionAnswer; h: Ques
                 >
                   {tone === 'good' ? <Check className="size-4" /> : tone === 'bad' ? <X className="size-4" /> : optionLabel(q, i)}
                 </span>
-                <span className={cx('min-w-0 pt-0.5', isElim && !done && 'line-through decoration-ink-3/70')}>
+                <span className={cx('min-w-0 flex-1 pt-0.5', isElim && !done && 'line-through decoration-ink-3/70')}>
                   {opt}
                   {tone === 'missed' && <span className="mt-1 block text-[12.5px] font-medium text-good">Também era correta</span>}
+                  {dist && (
+                    <span className="mt-2 flex items-center gap-2" title={`${dist.pct[i] ?? 0}% dos alunos marcaram esta alternativa`}>
+                      <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface-3"><span className={cx('block h-full rounded-full', isAns ? 'bg-good' : 'bg-ink-3')} style={{ width: `${dist.pct[i] ?? 0}%` }} /></span>
+                      <span className="tabular w-9 text-right text-[12px] font-semibold text-ink-2">{dist.pct[i] ?? 0}%</span>
+                    </span>
+                  )}
                 </span>
               </button>
               {!done && (
@@ -261,6 +269,12 @@ function Options({ q, answer, h }: { q: Question; answer: SessionAnswer; h: Ques
           );
         })}
       </ol>
+      {dist && (
+        <p className="mt-2.5 text-[12px] text-ink-3">
+          Barras: como {dist.n.toLocaleString('pt-BR')} alunos responderam na primeira tentativa.{' '}
+          {(dist.pct[q.answerIndex!] ?? 0) < 50 ? `Só ${dist.pct[q.answerIndex!] ?? 0}% acertaram: é uma questão difícil.` : ''}
+        </p>
+      )}
     </>
   );
 }

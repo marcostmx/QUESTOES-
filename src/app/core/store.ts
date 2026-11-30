@@ -72,6 +72,11 @@ export const study = {
     return () => changeHooks.delete(h);
   },
   answer(id: string, result: Result, opts: { selected?: number; guessed?: boolean; sure?: boolean } = {}) {
+    // primeira resposta do aluno a uma questão de alternativa única entra na estatística anônima por alternativa
+    if (opts.selected != null && !state.questions[id]?.attempts) {
+      const sel = opts.selected;
+      void import('./estatQuestoes').then(m => m.registrarResposta(id, sel));
+    }
     set(recordAnswer(state, { id, result, ...opts, now: Date.now(), today: today() }));
   },
   toggleFavorite(id: string) {

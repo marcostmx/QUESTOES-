@@ -58,6 +58,8 @@ Cada estação concluída por aluno logado soma as notas por competência em Fir
 
 Os erros que os alunos reportam (botão "Reportar erro" na questão e no fim das estações) ficam em Firestore `reportes/{id}` (só o servidor acessa; sem e-mail nem IP; até 30 por dia por conta ou IP) e aparecem no painel do administrador (#/admin), onde cada um é marcado como resolvido ou descartado.
 
+A porcentagem dos alunos em cada alternativa fica em Firestore `estat_questoes/{id}` (contagens o0…o9 e n; só a primeira resposta de cada aluno, sem identificação). O servidor soma em memória e grava a cada 30 segundos e ao desligar; a distribuição aparece com 10 respostas ou mais.
+
 ## Antes de vender
 
 - Termos de uso e política de privacidade (LGPD): estão no roteiro, item P3.
