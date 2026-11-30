@@ -12,6 +12,7 @@ import { href, useRoute } from './router';
 import { cx, Loading } from './ui';
 import { CareerWatcher } from './components/CareerWatcher';
 import { MaestriaWatcher } from './components/MaestriaWatcher';
+import { EscudoWatcher } from './components/EscudoWatcher';
 import { Portao } from './components/Premium';
 import { LIMITE_QUESTOES_DIA } from './core/acesso';
 import { useAssinatura } from './core/assinatura';
@@ -510,6 +511,7 @@ export default function App() {
       <MobileNav current={route.path} />
       <CareerWatcher />
       <MaestriaWatcher />
+      <EscudoWatcher />
       <GoalCelebration />
     </div>
   );

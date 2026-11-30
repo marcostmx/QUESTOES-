@@ -123,10 +123,11 @@ export function progressoMissao(mi: Missao, ctx: { dados: StudyData; dia: string
 }
 
 /* ---------- estado salvo (sincronizado com a conta) ---------- */
-export type Item = 'dica' | 'cafe';
+export type Item = 'dica' | 'cafe' | 'escudo';
 export const LOJA: Record<Item, { nome: string; desc: string; preco: number }> = {
   dica: { nome: 'Dica do preceptor', desc: 'Elimina duas alternativas erradas da questão.', preco: 30 },
   cafe: { nome: 'Café da madrugada', desc: 'Recupera um coração durante a batalha.', preco: 40 },
+  escudo: { nome: 'Escudo de plantão', desc: 'Protege sua sequência de estudo se você passar um dia sem estudar (usado sozinho).', preco: 60 },
 };
 export interface Vitoria { materia: SubjectId | 'todas'; nivel: number; data: number; acertos: number; total: number; tipo?: 'chefe' | 'masmorra' | 'semana'; tema?: string }
 /** listas com data: mesclam entre aparelhos sem conflito (união por chave) */
@@ -137,8 +138,33 @@ export interface RpgEstado {
   vitorias: Vitoria[];
   resgatadas: string[];
   batalhas: number;
+  /** dias sem estudo cobertos por escudo (AAAA-MM-DD) e baús semanais abertos (segunda-feira da semana) */
+  cobertos: string[];
+  baus: string[];
   /** visual escolhido para o avatar (o mais recente vence na mescla) */
   visual?: Visual;
+}
+
+/* ---------- baú da semana ---------- */
+export const DIAS_PARA_BAU = 5;
+/** prêmio fixo para a semana (mesmo em qualquer aparelho) */
+export function premioBau(semana: string): { creditos: number; item?: Item } {
+  const h = hash('bau:' + semana);
+  const itens: (Item | undefined)[] = ['escudo', 'cafe', 'dica', undefined, undefined];
+  return { creditos: 50 + (h % 8) * 10, item: itens[(h >>> 4) % itens.length] };
+}
+/** dias da semana (de segunda até hoje) em que houve estudo */
+export function diasAtivosNaSemana(hoje: string, ativo: (dia: string) => boolean): number {
+  const seg = semanaDe(new Date(hoje + 'T12:00:00').getTime());
+  let n = 0;
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(seg + 'T12:00:00');
+    d.setDate(d.getDate() + i);
+    const k = d.toISOString().slice(0, 10);
+    if (k > hoje) break;
+    if (ativo(k)) n++;
+  }
+  return n;
 }
 
 /* ---------- guarda-roupa do avatar ---------- */
@@ -164,13 +190,13 @@ export const GUARDA_ROUPA: ItemVisual[] = [
 export const VISUAL_PADRAO: Visual = { jaleco: 'jaleco-branco', esteto: 'esteto-preto', extra: 'extra-nenhum', data: 0 };
 export const itemVisual = (id: string) => GUARDA_ROUPA.find(i => i.id === id);
 const KEY = 'pr.v2.rpg';
-const INICIAL: Record<Item, number> = { dica: 1, cafe: 1 };
-export const vazioRpg = (): RpgEstado => ({ ganhos: [], compras: [], usos: [], vitorias: [], resgatadas: [], batalhas: 0 });
+const INICIAL: Record<Item, number> = { dica: 1, cafe: 1, escudo: 1 };
+export const vazioRpg = (): RpgEstado => ({ ganhos: [], compras: [], usos: [], vitorias: [], resgatadas: [], batalhas: 0, cobertos: [], baus: [] });
 
 /** aceita o formato antigo (saldo de gastos e inventário) */
 export function normalizarRpg(x: unknown): RpgEstado {
   const o = (x ?? {}) as Partial<RpgEstado> & { gastos?: number };
-  const e: RpgEstado = { ...vazioRpg(), ...o, compras: [...(o.compras ?? [])], usos: [...(o.usos ?? [])] };
+  const e: RpgEstado = { ...vazioRpg(), ...o, compras: [...(o.compras ?? [])], usos: [...(o.usos ?? [])], cobertos: [...(o.cobertos ?? [])], baus: [...(o.baus ?? [])] };
   if (o.gastos && !o.compras?.length) e.compras.push({ item: 'legado', v: o.gastos, data: 0 });
   delete (e as Partial<RpgEstado> & { gastos?: number; inventario?: unknown }).gastos;
   delete (e as Partial<RpgEstado> & { inventario?: unknown }).inventario;
@@ -190,6 +216,8 @@ export function mesclarRpg(a: RpgEstado, b: RpgEstado): RpgEstado {
     vitorias: unir(a.vitorias, b.vitorias, v => `${v.data}|${v.materia}|${v.nivel}`, 400),
     resgatadas: [...new Set([...a.resgatadas, ...b.resgatadas])].slice(-90),
     batalhas: Math.max(a.batalhas, b.batalhas),
+    cobertos: [...new Set([...a.cobertos, ...b.cobertos])].sort().slice(-120),
+    baus: [...new Set([...a.baus, ...b.baus])].sort().slice(-60),
     ...((a.visual?.data ?? -1) >= (b.visual?.data ?? -1) ? (a.visual ? { visual: a.visual } : {}) : b.visual ? { visual: b.visual } : {}),
   };
 }
@@ -197,7 +225,7 @@ export function mesclarRpg(a: RpgEstado, b: RpgEstado): RpgEstado {
 export const creditos = (e: RpgEstado) => e.ganhos.reduce((a, g) => a + g.v, 0) - e.compras.reduce((a, c) => a + c.v, 0);
 export const inventario = (e: RpgEstado): Record<Item, number> => {
   const conta = (it: Item) => INICIAL[it] + e.compras.filter(c => c.item === it).length - e.usos.filter(u => u.item === it).length;
-  return { dica: conta('dica'), cafe: conta('cafe') };
+  return { dica: conta('dica'), cafe: conta('cafe'), escudo: conta('escudo') };
 };
 const ehChefe = (v: Vitoria) => (v.tipo ?? 'chefe') === 'chefe';
 export const nivelLiberado = (e: RpgEstado, materia: SubjectId, nivel: number) => nivel === 1 || e.vitorias.some(v => ehChefe(v) && v.materia === materia && v.nivel === nivel - 1);
@@ -247,6 +275,24 @@ export const rpg = {
     if (inventario(est)[item] <= 0) return false;
     salvar({ ...est, usos: [...est.usos, { item, data: Date.now() }] });
     return true;
+  },
+  /** usa um escudo para cobrir um dia sem estudo */
+  cobrir(dia: string): boolean {
+    if (est.cobertos.includes(dia) || inventario(est).escudo <= 0) return false;
+    salvar({ ...est, usos: [...est.usos, { item: 'escudo', data: Date.now() }], cobertos: [...est.cobertos, dia].slice(-120) });
+    return true;
+  },
+  abrirBau(semana: string): { creditos: number; item?: Item } | null {
+    if (est.baus.includes(semana)) return null;
+    const p = premioBau(semana);
+    const agora = Date.now();
+    salvar({
+      ...est,
+      baus: [...est.baus, semana].slice(-60),
+      ganhos: [...est.ganhos, { motivo: 'Baú da semana', v: p.creditos, data: agora }],
+      compras: p.item ? [...est.compras, { item: p.item, v: 0, data: agora + 1 }] : est.compras,
+    });
+    return p;
   },
   vestir(slot: Slot, id: string) {
     const v = { ...VISUAL_PADRAO, ...(est.visual ?? {}), [slot]: id, data: Date.now() };

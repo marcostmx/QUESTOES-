@@ -51,7 +51,7 @@ Os itens desta seção vêm antes dos sistemas do jogo abaixo. Configuração de
 - [x] R3 · Masmorras por tema (#/ala/:materia → #/masmorra/:materia/:tema; 8 questões, 6 acertos, tema conquistado) e chefe da semana "O Plantão de 36 Horas" (#/chefe/semana; 15 questões de todas as matérias, 4 corações, 200 créditos na primeira vitória da semana).
 - [x] R4 · Efeitos de jogo: chefe treme e o dano flutua (crítico destacado), clarão vermelho e corações tremendo no contra-ataque, sons sintetizados desligáveis, aviso de subida de maestria; respeita movimento reduzido.
 - [x] R5 · Guarda-roupa do avatar: jalecos, estetoscópios e acessórios (óculos, touca, coroa) liberados por vitórias, masmorras e maestria; visual sincronizado.
-- [ ] R6 · Escudo de sequência (item que protege a sequência de estudo num dia perdido) e baú semanal de recompensas pela sequência.
+- [x] R6 · Escudo de plantão (item da loja, 1 de presente; usado sozinho ao abrir o app quando ontem ficou sem estudo e havia sequência) e baú da semana (5 dias de estudo na semana; prêmio fixo por semana com créditos e às vezes item). Dias cobertos contam na sequência da Carreira; tudo sincronizado.
 - [ ] R7 · Ranking semanal opcional entre colegas (XP da semana, apelido escolhido pelo aluno, sem e-mail), com ligas.
 - [ ] R8 · Chefes de OSCE: batalha com estações (nota da estação vira dano) e com casos clínicos vivos.
 
@@ -177,6 +177,7 @@ Legenda: `[ ]` a fazer · `[~]` em andamento · `[x]` pronto.
 - 2026-11-28 · 3B: interpretação de exames do abdome (laboratório e radiografia).
 - 2026-11-28 · 3C: procedimentos de sondagem nasogástrica e paracentese.
 - 2026-11-28 · Jogo 3D: os casos vivos passam a acontecer numa sala de emergência 3D interativa.
+- 2026-11-30 · Escudo de plantão e baú da semana na Jornada.
 - 2026-11-30 · Estação de orientação de alta e adesão (pós-infarto com stent).
 - 2026-11-30 · Estação de notícia difícil (SPIKES), com falas próprias por caso e itens a evitar.
 - 2026-11-29 · Anamnese dirigida: casos de febre (pielonefrite) e lombalgia (cauda equina); pergunta de anestesia em sela.
