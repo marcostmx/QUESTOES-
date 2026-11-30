@@ -10,6 +10,7 @@ export interface EstacaoIndice {
   id: string;
   n: number;
   rotulo: string;
+  titulo?: string;
   sistema: Estacao['sistema'];
   tipo?: Estacao['tipo'];
   extra?: boolean;
@@ -24,6 +25,7 @@ export function gerarIndice(estacoes: Estacao[]): EstacaoIndice[] {
     id: e.id,
     n: e.n,
     rotulo: e.rotulo,
+    ...(e.titulo ? { titulo: e.titulo } : {}),
     sistema: e.sistema,
     ...(e.tipo ? { tipo: e.tipo } : {}),
     ...(e.extra ? { extra: true } : {}),
@@ -32,3 +34,6 @@ export function gerarIndice(estacoes: Estacao[]): EstacaoIndice[] {
     manobras: [...new Set(e.comandos.flatMap((_, i) => manobrasDoComando(e, i)))],
   }));
 }
+
+/** Estações criadas para o jogo, fora dos materiais do curso: ficam só no "treino extra" (desligado por padrão). */
+export const foraDoMaterial = (id: string) => id.startsWith('JOGO-');

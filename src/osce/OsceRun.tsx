@@ -4,7 +4,7 @@ import {
   ArrowLeft, BedDouble, Mic, BookOpen, Check, Volume2, VolumeX, Gauge, ListChecks, MessagesSquare, ChevronDown, ClipboardList, Droplets, Expand, Flag, Hand, HeartHandshake, Info, Lock, MessageCircle, RotateCcw, ShieldCheck, Smile, Stethoscope, X,
 } from 'lucide-react';
 import indice from '../data/osce/indice.json';
-import type { EstacaoIndice } from './indice';
+import { foraDoMaterial, type EstacaoIndice } from './indice';
 import { obter } from '../app/core/conteudo';
 import { href } from '../app/router';
 import { Badge, Button, cx, Ring, toast } from '../app/ui';
@@ -450,7 +450,7 @@ function Run({ e, modo, circuito }: { e: Estacao; modo: Modo; circuito: Circuito
       location.hash = href(`osce/${circuito.ids[circuito.i + 1]}`) + `?modo=${modo}&c=${circuito.ids.join(',')}&i=${circuito.i + 1}&t=${circuito.inicio}`;
       return;
     }
-    const mesmos = ESTACOES.filter(x => x.sistema === e.sistema);
+    const mesmos = ESTACOES.filter(x => x.sistema === e.sistema && foraDoMaterial(x.id) === foraDoMaterial(e.id));
     const n = mesmos[(mesmos.findIndex(x => x.id === e.id) + 1) % mesmos.length];
     location.hash = href(`osce/${n.id}`) + `?modo=${modo}`;
   };

@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import indiceOsce from '../../data/osce/indice.json';
+import { foraDoMaterial } from '../../osce/indice';
 import { ArrowLeft, Check, Crown, Lock } from 'lucide-react';
 import { assinar, precoBRL, useAssinatura } from '../core/assinatura';
 import { pode, type Recurso } from '../core/acesso';
@@ -7,7 +8,7 @@ import { href } from '../router';
 import { Button, Spinner } from '../ui';
 
 export const BENEFICIOS = [
-  `Todas as ${(indiceOsce as unknown[]).length} estações de OSCE em 3D e as anamneses dirigidas, com checklist do avaliador`,
+  `Todas as ${(indiceOsce as { id: string }[]).filter(e => !foraDoMaterial(e.id)).length} estações de OSCE dos materiais do curso, em 3D, com checklist do avaliador`,
   'Prova OSCE completa cronometrada e circuitos por sistema',
   'Todos os casos clínicos vivos, plantões de triagem e procedimentos',
   'Todas as questões de provas anteriores e o banco completo das 7 matérias do 4º período, sem limite diário',

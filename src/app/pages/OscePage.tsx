@@ -1,6 +1,7 @@
 /* OSCE: escolha da estação (sem revelar o subtema), modos, circuito e histórico. */
 import { Cadeado } from '../components/Premium';
 import { TrilhaOsce } from '../components/TrilhaOsce';
+import { foraDoMaterial } from '../../osce/indice';
 import { lerPreferencia, salvarPreferencia } from '../../osce/qualidade';
 import { CompetenciasOsce } from '../components/CompetenciasOsce';
 import { AnamneseLista } from '../components/AnamneseLista';
@@ -17,7 +18,11 @@ import { storage } from '../core/store';
 import { href } from '../router';
 import { Badge, Bar, Button, Card, Chip, cx, Dialog, PageHeader, Section } from '../ui';
 
-const ESTACOES = data as unknown as Estacao[];
+const TODAS = data as unknown as Estacao[];
+/** só as estações dos materiais do curso; as criadas para o jogo ficam no treino extra */
+const ESTACOES = TODAS.filter(e => !foraDoMaterial(e.id));
+const EXTRAS = TODAS.filter(e => foraDoMaterial(e.id));
+const EXTRAS_KEY = 'pr.v2.osce.extras';
 const PRINCIPAIS: Sistema[] = ['abdome', 'cardiovascular', 'respiratorio', 'neurologico'];
 type Modo = 'prova' | 'treino';
 const MODO_KEY = 'pr.v2.osce.modo';
@@ -25,10 +30,10 @@ const VISUAL_KEY = 'pr.v2.osce.visual';
 type Visual = 'blocos' | 'clinico';
 
 const sorteia = <T,>(l: T[]) => l[Math.floor(Math.random() * l.length)];
-type Fonte = 'todas' | 'cadernos' | 'material' | 'simulado' | 'jogo';
-const fonteDe = (e: Estacao): Exclude<Fonte, 'todas'> => (e.id.startsWith('JOGO-') ? 'jogo' : e.id.startsWith('SIM-') ? 'simulado' : e.extra ? 'material' : 'cadernos');
+type Fonte = 'todas' | 'cadernos' | 'material' | 'simulado';
+const fonteDe = (e: Estacao): Exclude<Fonte, 'todas'> => (e.id.startsWith('SIM-') ? 'simulado' : e.extra ? 'material' : 'cadernos');
 const FONTES: { id: Fonte; nome: string }[] = [
-  { id: 'todas', nome: 'Todas as fontes' }, { id: 'cadernos', nome: 'Cadernos da monitoria' }, { id: 'material', nome: 'Material de estudo' }, { id: 'simulado', nome: 'Simulado 100' }, { id: 'jogo', nome: 'Estações do jogo' },
+  { id: 'todas', nome: 'Todas as fontes' }, { id: 'cadernos', nome: 'Cadernos da monitoria' }, { id: 'material', nome: 'Material de estudo' }, { id: 'simulado', nome: 'Simulado 100' },
 ];
 const SIS_PROVA: Sistema[] = ['abdome', 'cardiovascular', 'respiratorio', 'neurologico', 'pressao'];
 
@@ -50,6 +55,11 @@ export default function OscePage() {
     storage.write(VISUAL_KEY, v);
   };
   const [graficos, setGraficos] = useState(lerPreferencia);
+  const [extras, setExtrasState] = useState<boolean>(() => storage.read<boolean>(EXTRAS_KEY) ?? false);
+  const setExtras = (v: boolean) => {
+    setExtrasState(v);
+    storage.write(EXTRAS_KEY, v);
+  };
   const hist = useOsceHistory();
   const best = useMemo(() => melhores(hist), [hist]);
   const lista = ESTACOES.filter(e => (sis === 'todos' || e.sistema === sis) && (fonte === 'todas' || fonteDe(e) === fonte));
@@ -109,12 +119,32 @@ export default function OscePage() {
           </div>
         }
       >
-        Entre na sala, examine o paciente em 3D e seja avaliado pelo checklist da estação. São {ESTACOES.length} estações, dos cadernos de treino e do material de estudo.
+        Entre na sala, examine o paciente em 3D e seja avaliado pelo checklist da estação. São {ESTACOES.length} estações, todas dos materiais do curso: cadernos da monitoria, material de estudo e simulado de 100 estações.
       </PageHeader>
 
       <TrilhaOsce />
       <CompetenciasOsce />
-      <AnamneseLista />
+      <Card className="mb-6 p-4">
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="min-w-0 flex-1">
+            <p className="text-[14.5px] font-semibold">Treino extra (fora do material)</p>
+            <p className="text-[12.5px] text-ink-2">{EXTRAS.length} estações e os casos de anamnese e comunicação criados para o jogo. Não fazem parte dos materiais do curso nem entram na trilha, no sorteio ou na prova completa.</p>
+          </div>
+          <Button size="sm" onClick={() => setExtras(!extras)}>{extras ? 'Ocultar' : 'Mostrar'}</Button>
+        </div>
+        {extras && (
+          <div className="mt-4">
+            <div className="mb-4 flex flex-wrap gap-1.5">
+              {EXTRAS.map(e => (
+                <a key={e.id} href={href(`osce/${e.id}`) + q()} title={e.titulo} className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-dashed border-line px-3 text-[12.5px] font-medium hover:border-accent">
+                  <span className="font-mono font-semibold">{e.rotulo}</span> {e.titulo ?? nomeSistema(e.sistema)}
+                </a>
+              ))}
+            </div>
+            <AnamneseLista />
+          </div>
+        )}
+      </Card>
 
       <div className="mb-6 grid gap-3 lg:grid-cols-[1fr_1.2fr]">
         <Card className="p-5">
@@ -289,7 +319,7 @@ export default function OscePage() {
         <Section title="Últimas tentativas" className="mt-8">
           <Card className="divide-y divide-line">
             {hist.slice(0, 8).map(r => {
-              const e = ESTACOES.find(x => x.id === r.id);
+              const e = TODAS.find(x => x.id === r.id);
               return (
                 <a key={r.key} href={href(`osce/${r.id}`) + q()} className="flex items-center gap-3 px-4 py-3 text-[14px] hover:bg-surface-2">
                   <Gamepad2 className="size-4 text-ink-3" />
