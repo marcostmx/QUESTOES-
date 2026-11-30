@@ -11,6 +11,7 @@ import { TopicSummaryButton } from '../components/TopicSummary';
 import { ReportarErro } from '../components/ReportarErro';
 import { useDistribuicao } from '../core/estatQuestoes';
 import { textoFalado } from './textoFalado';
+import { revisaoBanco } from '../core/revisao';
 import { OsceDoTema } from '../components/TeoriaOsce';
 
 export interface QuestionHandlers {
@@ -68,7 +69,12 @@ function Explanation({ q }: { q: Question }) {
     <section className="animate-rise mt-6 rounded-2xl border border-line bg-surface p-5 sm:p-6" aria-label="Gabarito comentado">
       <h3 className="mb-3 text-[12px] font-semibold tracking-wide text-ink-3 uppercase">{q.format === 'open' ? 'Resposta esperada' : 'Gabarito comentado'}</h3>
       <Rich text={q.explanation} className="prose-sm" />
-      {q.source && <p className="mt-4 border-t border-line pt-3 text-[12.5px] text-ink-3">Fonte: {q.source}</p>}
+      {(q.source || revisaoBanco(q.exam, q.subject)) && (
+        <p className="mt-4 border-t border-line pt-3 text-[12.5px] text-ink-3">
+          {q.source && <>Fonte: {q.source}</>}
+          {revisaoBanco(q.exam, q.subject) && <span className="block">Banco de {subjectMeta(q.subject)?.name ?? q.subject} revisado em {revisaoBanco(q.exam, q.subject)}.</span>}
+        </p>
+      )}
       <div className="mt-3 -ml-2 flex flex-wrap items-center gap-1">
         <TopicSummaryButton exam={q.exam} subject={q.subject} topic={q.topic} />
         <OsceDoTema subject={q.subject} topic={q.topic} />

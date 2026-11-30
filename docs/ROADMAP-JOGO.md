@@ -23,6 +23,7 @@ Regras fixas:
 - O conteúdo médico precisa estar correto e de acordo com diretrizes atuais (AHA/ACLS, Manchester, SBC). Na dúvida, deixar mais simples, sem inventar.
 - Celular é prioridade: tudo jogável por toque.
 - Nunca commitar segredos. Nunca forçar push nem reescrever histórico.
+- Depois de alterar questões ou estações, rode `npm run datas-revisao` para atualizar a data de revisão mostrada ao aluno.
 - **OSCE só com conteúdo dos materiais do curso** (cadernos da monitoria, material de estudo, simulado de 100 estações). Não criar estações nem casos novos de OSCE. As 14 estações "JOGO-" e os 9 casos de anamnese e comunicação criados antes ficam apenas como "treino extra (fora do material)", desligado por padrão e fora da trilha, sorteio, circuitos, prova completa, dupla e sugestões.
 
 ## Prioridade atual: plataforma de OSCE + 4º período (produto por assinatura)
@@ -61,7 +62,7 @@ Base: docs/PESQUISA-ESTUDANTES.md (o que os estudantes de Medicina usam e pedem,
 - [x] E1 · Revisão do dia unificada: a tela Revisão mostra também os flashcards vencidos e as estações de OSCE que voltaram para revisão.
 - [x] E2 · Bem-estar: lembrete de pausa após 25/50/90 min seguidos (ou desligado), modo foco (sem comemorações, avisos de nível e cartão da Jornada) e contato do CVV (188) na Conta.
 - [x] E3 · Reportar erro em questões (no gabarito comentado), estações e anamneses (no resultado): motivo + detalhes, guardado no servidor (Firestore reportes, sem e-mail), com lista no painel do administrador para resolver ou descartar.
-- [ ] E4 · Data de revisão do conteúdo visível (questão e estação mostram a fonte e quando foram revisadas).
+- [x] E4 · Data de revisão do conteúdo visível: o gabarito comentado mostra a fonte e "Banco de <matéria> revisado em dd/mm/aaaa"; o resultado do OSCE mostra a data das estações. As datas vêm do git (src/data/revisao.json, `npm run datas-revisao`).
 - [x] E5 · Autoavaliação no OSCE: antes da correção o aluno estima a nota (0–100); o resultado compara estimativa × nota e o relatório por competência mostra a calibração (viés e erro médio nas últimas estações). Pode pular ou desligar.
 - [x] E6 · Confiança nas questões (Chute · Dúvida · Certeza): erro com certeza vira "Errei com certeza" no caderno de erros (provável conceito aprendido errado) e as Estatísticas mostram o acerto por nível de confiança.
 - [x] E7 · Porcentagem dos alunos em cada alternativa: a primeira resposta de cada aluno (só id + alternativa) vai em lote ao servidor, que soma em memória e grava a cada 30 s (Firestore estat_questoes); depois de responder, barras em cada alternativa (com ≥ 10 respostas) e aviso de questão difícil.
@@ -189,6 +190,7 @@ Legenda: `[ ]` a fazer · `[~]` em andamento · `[x]` pronto.
 - 2026-11-28 · 3B: interpretação de exames do abdome (laboratório e radiografia).
 - 2026-11-28 · 3C: procedimentos de sondagem nasogástrica e paracentese.
 - 2026-11-28 · Jogo 3D: os casos vivos passam a acontecer numa sala de emergência 3D interativa.
+- 2026-11-30 · Data de revisão de cada banco e das estações visível para o aluno.
 - 2026-11-30 · SOP3 chega a 150 questões: todas as matérias da PR2 com pelo menos 150.
 - 2026-11-30 · SOP3 com mais 32 inéditas (120 no total).
 - 2026-11-30 · GIS2 chega a 150 questões (30 novas, 12 de validade e precisão).
