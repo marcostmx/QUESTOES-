@@ -67,7 +67,7 @@ Base: docs/PESQUISA-ESTUDANTES.md (o que os estudantes de Medicina usam e pedem,
 - [x] E7 · Porcentagem dos alunos em cada alternativa: a primeira resposta de cada aluno (só id + alternativa) vai em lote ao servidor, que soma em memória e grava a cada 30 s (Firestore estat_questoes); depois de responder, barras em cada alternativa (com ≥ 10 respostas) e aviso de questão difícil.
 
 ### M. Matérias do 4º período
-- [~] M1 · Cobertura: mapear os temas de cada matéria × questões existentes e completar lacunas (mínimo de 150 por matéria). SOP3: +43 inéditas (rim, reprodutor masculino e feminino, ciclo, embriologia) → 88; falta GIS2 (77) e SOP3 até 150.
+- [~] M1 · Cobertura: mapear os temas de cada matéria × questões existentes e completar lacunas (mínimo de 150 por matéria). SOP3: +43 inéditas (rim, reprodutor masculino e feminino, ciclo, embriologia) → 88. GIS2: +43 inéditas com números calculados por script (S, E, VPP, VPN, RV+, acurácia, prevalência × VPP, RR, risco atribuível, FAE, NNH/NNT, OR, chance de exposição) e conceitos (perdas na coorte, Berkson, escolha do delineamento, Kappa, validade interna/externa, SnNout) → 120. Faltam SOP3 e GIS2 até 150.
 - [ ] M2 · Resumos por tema nas 7 matérias.
 - [x] M3 · Integração OSCE ↔ teoria: o resultado da estação mostra o tema de Propedêutica correspondente (praticar 10 questões, priorizando as nunca feitas e as erradas, e o resumo do tema); cada questão desses temas tem "Treinar no OSCE", que abre as estações do mesmo sistema (#/osce?sistema=…).
 - [x] M4 · Flashcards do que o aluno errou (questões erradas e falhas do OSCE: manobra, posição, abertura/fechamento, PA, respostas faladas), com caixas de Leitner e filtro Questões/OSCE (#/flashcards).
@@ -188,6 +188,7 @@ Legenda: `[ ]` a fazer · `[~]` em andamento · `[x]` pronto.
 - 2026-11-28 · 3B: interpretação de exames do abdome (laboratório e radiografia).
 - 2026-11-28 · 3C: procedimentos de sondagem nasogástrica e paracentese.
 - 2026-11-28 · Jogo 3D: os casos vivos passam a acontecer numa sala de emergência 3D interativa.
+- 2026-11-30 · GIS2 com 43 questões inéditas de cálculo e conceito (números gerados e conferidos por script).
 - 2026-11-30 · SOP3 com 43 questões inéditas (antes só questões de prova, nada no plano grátis) e lembrete de sono depois da meia-noite.
 - 2026-11-30 · Ponte OSCE ↔ teoria: da estação para as questões e o resumo do tema, e da questão para as estações do sistema.
 - 2026-11-30 · Porcentagem dos alunos em cada alternativa, depois de responder.
