@@ -126,7 +126,8 @@ Legenda: `[ ]` a fazer · `[~]` em andamento · `[x]` pronto.
   - Feito: `#/procedimento/exames-abdome` (10 interpretações: padrão hepatocelular × colestático, álcool, PBE com GASA, Child-Pugh, lipase × amilase, Gilbert, ureia na HDA, pneumoperitônio, volvo de sigmoide). O motor de procedimentos ganhou o tipo 'exame'. Radiografia de abdome desenhada pode entrar depois, como a de tórax.
 - [x] 3C · Procedimentos: **sondagem nasogástrica**, **paracentese**.
   - Feito: sondagem nasogástrica (medida NEX, flexão e deglutição, sinais de via aérea, confirmação por RX/pH, fixação) e paracentese (sem corrigir coagulopatia de rotina, QIE guiado por US, técnica em Z, exames do líquido, albumina > 5 L, tratar PBE).
-- [ ] 3D · Plantão: dor abdominal, vômitos, sangramento.
+- [x] 3D · Plantão: dor abdominal, vômitos, sangramento.
+  - Feito: plantão abdominal `#/plantao/abdome` (10 pacientes: HDA varicosa em choque, colangite grave, gravidez ectópica rota, pancreatite com dor intensa, criança desidratada e letárgica, apendicite, obstrução por bridas, melena estável, gastroenterite leve, dispepsia crônica), ligado aos casos vivos de abdome; cartão na tela de Casos.
 - [x] 3E · OSCE: completar as lacunas (abdome agudo). → feito em O2.
 
 ### 4. Neurológico
@@ -190,6 +191,7 @@ Legenda: `[ ]` a fazer · `[~]` em andamento · `[x]` pronto.
 - 2026-11-28 · 3B: interpretação de exames do abdome (laboratório e radiografia).
 - 2026-11-28 · 3C: procedimentos de sondagem nasogástrica e paracentese.
 - 2026-11-28 · Jogo 3D: os casos vivos passam a acontecer numa sala de emergência 3D interativa.
+- 2026-11-30 · Plantão do pronto-socorro de abdome e digestivo (10 pacientes).
 - 2026-11-30 · Ranking semanal opcional (apelido, sem e-mail).
 - 2026-11-30 · Data de revisão de cada banco e das estações visível para o aluno.
 - 2026-11-30 · SOP3 chega a 150 questões: todas as matérias da PR2 com pelo menos 150.
