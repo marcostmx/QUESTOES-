@@ -54,7 +54,7 @@ Os itens desta seção vêm antes dos sistemas do jogo abaixo. Configuração de
 - [x] R5 · Guarda-roupa do avatar: jalecos, estetoscópios e acessórios (óculos, touca, coroa) liberados por vitórias, masmorras e maestria; visual sincronizado.
 - [x] R6 · Escudo de plantão (item da loja, 1 de presente; usado sozinho ao abrir o app quando ontem ficou sem estudo e havia sequência) e baú da semana (5 dias de estudo na semana; prêmio fixo por semana com créditos e às vezes item). Dias cobertos contam na sequência da Carreira; tudo sincronizado.
 - [ ] R7 · Ranking semanal opcional entre colegas (XP da semana, apelido escolhido pelo aluno, sem e-mail), com ligas.
-- [ ] R8 · Chefes de OSCE: batalha com estações (nota da estação vira dano) e com casos clínicos vivos.
+- [x] R8 · Chefes de OSCE (#/chefe-osce/:sistema): 5 chefes (abdome, cardiovascular, respiratório, neurológico, aferição da PA); 3 estações dos materiais sorteadas (prefere as não feitas; no grátis, as liberadas), em modo prova; vale a primeira tentativa de cada estação; a nota vira dano e média 70 derruba o chefe (150 créditos na primeira vitória, XP de nível II). Botão "Voltar à batalha" no resultado da estação.
 
 ### E. Experiência do estudante (pesquisas)
 Base: docs/PESQUISA-ESTUDANTES.md (o que os estudantes de Medicina usam e pedem, segundo estudos de 2019–2025).
@@ -188,6 +188,7 @@ Legenda: `[ ]` a fazer · `[~]` em andamento · `[x]` pronto.
 - 2026-11-28 · 3B: interpretação de exames do abdome (laboratório e radiografia).
 - 2026-11-28 · 3C: procedimentos de sondagem nasogástrica e paracentese.
 - 2026-11-28 · Jogo 3D: os casos vivos passam a acontecer numa sala de emergência 3D interativa.
+- 2026-11-30 · Chefes do OSCE na Jornada: a nota das estações vira dano.
 - 2026-11-30 · Resumos de HMP-IV (26 temas): todas as 7 matérias têm resumo por tema.
 - 2026-11-30 · Resumos de SOP3 (5 temas) e lembretes de bem-estar por baixo das janelas abertas.
 - 2026-11-30 · GIS2 com 43 questões inéditas de cálculo e conceito (números gerados e conferidos por script).

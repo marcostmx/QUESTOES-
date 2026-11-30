@@ -1,3 +1,4 @@
+import type { SistemaChefe } from './core/rpg';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   BarChart3, Bookmark, Crown, Layers, Swords, Gamepad2, Trophy, HeartPulse, CalendarClock, ClipboardList, Ellipsis, Home, Library, Moon, NotebookPen, PartyPopper, PenLine, Search, Sun, SunMoon, UserRound, X,
@@ -23,6 +24,7 @@ const PlanosPage = lazy(() => import('./pages/PlanosPage'));
 const ConhecaPage = lazy(() => import('./pages/ConhecaPage'));
 const LegalPage = lazy(() => import('./pages/LegalPage'));
 const AdminPage = lazy(() => import('./pages/AdminPage'));
+const ChefeOscePage = lazy(() => import('./pages/ChefeOscePage'));
 const FlashcardsPage = lazy(() => import('./pages/FlashcardsPage'));
 const DuplaPage = lazy(() => import('./pages/DuplaPage'));
 const JornadaPage = lazy(() => import('./pages/JornadaPage'));
@@ -338,6 +340,7 @@ function page(parts: string[]): ReactNode {
     case 'flashcards': return <FlashcardsPage />;
     case 'dupla': return <DuplaPage codigo={arg} />;
     case 'jornada': return <JornadaPage />;
+    case 'chefe-osce': return <ChefeOscePage key={arg} sistema={arg as SistemaChefe} />;
     case 'ala': return <AlaPage materia={arg as SubjectId} />;
     case 'termos': return <LegalPage tipo="termos" />;
     case 'privacidade': return <LegalPage tipo="privacidade" />;

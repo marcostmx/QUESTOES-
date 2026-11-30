@@ -86,7 +86,7 @@ describe('guarda-roupa', () => {
   });
 });
 
-import { diasAtivosNaSemana, premioBau, semanaDe } from './rpg';
+import { diasAtivosNaSemana, escolherEstacoes, estadoBatalhaOsce, premioBau, semanaDe } from './rpg';
 import { carreira } from './career';
 describe('escudo de plantão e baú da semana', () => {
   it('escudo cobre o dia e mantém a sequência', () => {
@@ -106,5 +106,35 @@ describe('escudo de plantão e baú da semana', () => {
     const m = mesclarRpg({ ...vazioRpg(), cobertos: ['a'], baus: ['s1'] }, { ...vazioRpg(), cobertos: ['b', 'a'], baus: ['s2'] });
     expect(m.cobertos).toEqual(['a', 'b']);
     expect(m.baus).toEqual(['s1', 's2']);
+  });
+});
+
+describe('chefe de OSCE', () => {
+  const b = { sistema: 'abdome' as const, inicio: 1000, ids: ['A', 'B', 'C'] };
+  it('soma a primeira tentativa de cada estação depois do início', () => {
+    const h = [
+      { id: 'A', date: 500, nota: 100, pendentes: 0 }, // antes do início: não conta
+      { id: 'A', date: 1100, nota: 80, pendentes: 0 },
+      { id: 'A', date: 1200, nota: 100, pendentes: 0 }, // refazer não conta
+      { id: 'B', date: 1300, nota: 60, pendentes: 0 },
+    ];
+    const e = estadoBatalhaOsce(b, h);
+    expect(e.dano).toBe(140);
+    expect(e.vida).toBe(70);
+    expect(e.fim).toBeNull();
+  });
+  it('vence com média ≥ 70 e perde abaixo', () => {
+    const base = [{ id: 'A', date: 1100, nota: 80, pendentes: 0 }, { id: 'B', date: 1200, nota: 70, pendentes: 0 }];
+    expect(estadoBatalhaOsce(b, [...base, { id: 'C', date: 1300, nota: 60, pendentes: 0 }]).fim).toBe('vitoria');
+    expect(estadoBatalhaOsce(b, [...base, { id: 'C', date: 1300, nota: 50, pendentes: 0 }]).fim).toBe('derrota');
+  });
+  it('itens pendentes contam como não feitos', () => {
+    const h = [{ id: 'A', date: 1100, nota: 80, pendentes: 0 }, { id: 'B', date: 1200, nota: 70, pendentes: 0 }, { id: 'C', date: 1300, nota: 40, pendentes: 2 }];
+    const e = estadoBatalhaOsce(b, h);
+    expect(e.fim).toBe('derrota');
+    expect(e.golpes[2].pendente).toBe(true);
+  });
+  it('sorteio prefere estações ainda não feitas', () => {
+    expect(escolherEstacoes(['A', 'B', 'C', 'D'], new Set(['A', 'B']), 2, () => 0.5).sort()).toEqual(['C', 'D']);
   });
 });
