@@ -45,3 +45,22 @@ describe('plantão respiratório', () => {
     expect(r.nota).toBeGreaterThanOrEqual(90);
   });
 });
+
+import { FICHAS_ABD } from '../plantao';
+describe('plantão abdominal', () => {
+  it('triagem correta e prioridade pela gravidade: nota alta', () => {
+    const p = new Plantao(FICHAS_ABD);
+    joga(p, c => c, 'gravidade');
+    const r = p.resultado();
+    expect(r.nTri).toBe(10);
+    expect(r.graves).toBe(0);
+    expect(r.nota).toBeGreaterThanOrEqual(90);
+  });
+  it('subtriar todos como verde e atender por chegada derruba a nota', () => {
+    const p = new Plantao(FICHAS_ABD);
+    joga(p, () => 'verde', 'chegada');
+    const r = p.resultado();
+    expect(r.subtri).toBeGreaterThan(3);
+    expect(r.nota).toBeLessThan(50);
+  });
+});

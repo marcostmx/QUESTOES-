@@ -103,9 +103,43 @@ export const FICHAS_RESP: Ficha[] = [
     porque: 'Demanda de receita sem sintomas agudos: azul.' },
 ];
 
+export const FICHAS_ABD: Ficha[] = [
+  { id: 'a1', nome: 'Seu Joaquim', idade: 58, chegada: 0, dur: 12, cor: 'vermelho', caso: 'hda-varicosa',
+    queixa: 'Vomitou sangue vivo em grande quantidade', detalhes: 'Cirrótico, pálido, sudoreico, sonolento.', vitais: 'PA 82/50 · FC 128 · SpO₂ 95%',
+    porque: 'Choque (hipotensão com má perfusão) por hemorragia: vermelho.' },
+  { id: 'a2', nome: 'Larissa', idade: 19, chegada: 4, dur: 6, cor: 'verde',
+    queixa: 'Diarreia aquosa desde ontem, sem sangue', detalhes: 'Bebendo bem, urinando normalmente, sem febre.', vitais: 'PA 112/70 · FC 86 · Tax 36,9',
+    porque: 'Sintomas leves e recentes, sem desidratação nem dor intensa: verde.' },
+  { id: 'a3', nome: 'Dona Celeste', idade: 74, chegada: 15, dur: 12, cor: 'vermelho', caso: 'colangite-grave',
+    queixa: 'Febre, olhos amarelos e dor na barriga, hoje confusa', detalhes: 'Calafrios desde ontem; pele fria.', vitais: 'PA 84/50 · FC 122 · Tax 39,2 · SpO₂ 93%',
+    porque: 'Choque e alteração do nível de consciência: vermelho.' },
+  { id: 'a4', nome: 'Rogério', idade: 52, chegada: 18, dur: 5, cor: 'azul',
+    queixa: 'Queimação no estômago há meses, quer pedido de endoscopia', detalhes: 'Sem perda de peso, sem vômitos, sem sangramento.', vitais: 'PA 128/80 · FC 74',
+    porque: 'Queixa crônica, estável, sem sinais de alarme: azul (ambulatório).' },
+  { id: 'a5', nome: 'Fernanda', idade: 28, chegada: 33, dur: 12, cor: 'vermelho',
+    queixa: 'Dor súbita no baixo ventre e tontura', detalhes: 'Menstruação atrasada 7 semanas; desmaiou em casa.', vitais: 'PA 86/54 · FC 124 · SpO₂ 98%',
+    porque: 'Choque em mulher em idade fértil (suspeita de gravidez ectópica rota): vermelho.' },
+  { id: 'a6', nome: 'Marcelo', idade: 47, chegada: 36, dur: 10, cor: 'laranja', caso: 'pancreatite-biliar',
+    queixa: 'Dor forte no estômago que vai para as costas, vomitando', detalhes: 'Começou após um churrasco; tem pedra na vesícula.', vitais: 'PA 132/84 · FC 104 · dor 9/10',
+    porque: 'Dor intensa (8–10): laranja.' },
+  { id: 'a7', nome: 'Gabriel', idade: 21, chegada: 52, dur: 10, cor: 'amarelo', caso: 'apendicite-aguda',
+    queixa: 'Dor que começou no umbigo e foi para o lado direito', detalhes: 'Sem fome, náuseas; dói ao andar.', vitais: 'PA 124/76 · FC 98 · Tax 38,1 · dor 6/10',
+    porque: 'Dor moderada (5–7) e febre: amarelo.' },
+  { id: 'a8', nome: 'Heloísa', idade: 4, chegada: 58, dur: 10, cor: 'laranja',
+    queixa: 'Vômitos e diarreia há 2 dias, muito quieta', detalhes: 'Olhos fundos, boca seca, sem urinar há 10 horas, sonolenta.', vitais: 'FC 156 · enchimento capilar 4 s · Tax 37,8',
+    porque: 'Criança com desidratação grave e letargia: laranja.' },
+  { id: 'a9', nome: 'Seu Antônio', idade: 66, chegada: 70, dur: 10, cor: 'amarelo', caso: 'obstrucao-bridas',
+    queixa: 'Barriga inchada, vômitos e sem evacuar há 3 dias', detalhes: 'Já operou o intestino; vômitos persistentes.', vitais: 'PA 138/82 · FC 102 · dor 6/10',
+    porque: 'Vômitos persistentes com dor moderada, estável: amarelo.' },
+  { id: 'a10', nome: 'Dona Lúcia', idade: 61, chegada: 74, dur: 8, cor: 'amarelo',
+    queixa: 'Fezes pretas como borra de café há 2 dias', detalhes: 'Usa anti-inflamatório para dor no joelho; sem tontura.', vitais: 'PA 126/78 · FC 90 · SpO₂ 97%',
+    porque: 'Sangramento digestivo (melena) sem instabilidade: amarelo (não pode esperar muito).' },
+];
+
 export const FICHAS_POR_SISTEMA: Record<string, { titulo: string; fichas: Ficha[] }> = {
   cardiovascular: { titulo: 'Cardiovascular', fichas: FICHAS_CARDIO },
   respiratorio: { titulo: 'Respiratório', fichas: FICHAS_RESP },
+  abdome: { titulo: 'Abdome e digestivo', fichas: FICHAS_ABD },
 };
 
 export interface Paciente extends Ficha {

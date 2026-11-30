@@ -40,6 +40,14 @@ export default function CasosPage() {
         </span>
         <ArrowRight className="size-4 shrink-0 opacity-70" />
       </a>
+      <a href={href('plantao/abdome')} className="mb-3 flex items-center gap-4 rounded-2xl border border-ink bg-ink p-4 text-bg transition hover:shadow-card active:scale-[0.99]">
+        <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white/15"><Users className="size-5" /></span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-[15px] font-semibold">Plantão do pronto-socorro · Abdome e digestivo</span>
+          <span className="block text-[13px] opacity-75">Dor abdominal, vômitos e sangramento: classifique o risco e decida quem atender primeiro. 10 pacientes.</span>
+        </span>
+        <ArrowRight className="size-4 shrink-0 opacity-70" />
+      </a>
       <a href={href('ecg')} className="mb-3 flex items-center gap-4 rounded-2xl border border-line bg-surface p-4 transition hover:border-line-strong hover:shadow-card active:scale-[0.99]">
         <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent"><Activity className="size-5" /></span>
         <span className="min-w-0 flex-1">
