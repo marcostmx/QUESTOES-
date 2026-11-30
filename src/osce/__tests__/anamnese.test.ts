@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import casos from '../../data/osce/anamnese.json';
 import indice from '../../data/osce/anamnese-indice.json';
-import { BANCO, corrigirAnamnese, indiceAnamnese, pergunta, pontuarEscolha, responder, type CasoAnamnese } from '../anamnese';
+import { BANCO, bancoDoCaso, corrigirAnamnese, indiceAnamnese, perguntaDoCaso, pontuarEscolha, responder, type CasoAnamnese } from '../anamnese';
 
 const C = casos as unknown as CasoAnamnese[];
 
@@ -12,23 +12,40 @@ describe('estações de anamnese', () => {
   it('casos consistentes com o banco e o índice em dia', () => {
     expect(indice).toEqual(JSON.parse(JSON.stringify(indiceAnamnese(C))));
     for (const c of C) {
-      for (const id of Object.keys(c.respostas)) expect(pergunta(id), `${c.id}: ${id}`).toBeTruthy();
+      for (const id of Object.keys(c.respostas)) expect(perguntaDoCaso(c, id), `${c.id}: ${id}`).toBeTruthy();
       for (const it of c.itens) {
-        for (const id of it.qualquer) expect(pergunta(id), `${c.id}: ${id}`).toBeTruthy();
-        if (it.antesDe) expect(pergunta(it.antesDe)).toBeTruthy();
+        for (const id of it.qualquer) expect(perguntaDoCaso(c, id), `${c.id}: ${id}`).toBeTruthy();
+        if (it.antesDe) expect(perguntaDoCaso(c, it.antesDe)).toBeTruthy();
       }
       for (const e of [c.hipotese, c.diferenciais, c.conduta]) for (const k of e.certas) expect(e.opcoes[k]).toBeTruthy();
       // toda pergunta pontuada da história tem resposta própria do caso
       for (const it of c.itens.filter(i => i.bloco !== 'comunicacao')) expect(it.qualquer.some(id => c.respostas[id]), `${c.id}: ${it.texto}`).toBe(true);
     }
   });
-  it('perfeito = 100; vazio = 0', () => {
+  it('perfeito = 100; vazio só pontua o que era para evitar', () => {
     for (const c of C) {
-      const tudo = ['c-apresentar', 'c-nome', 'c-aberta', ...BANCO.map(p => p.id).filter(id => id !== 'c-apresentar' && id !== 'c-aberta' && id !== 'c-nome')];
+      const evitar = new Set(c.itens.filter(i => i.evitar).flatMap(i => i.qualquer));
+      const resto = bancoDoCaso(c).map(p => p.id).filter(id => !['c-apresentar', 'c-nome', 'c-aberta'].includes(id) && !evitar.has(id));
+      const tudo = ['c-apresentar', 'c-nome', 'c-aberta', ...resto];
       const r = corrigirAnamnese(c, tudo, { hipotese: c.hipotese.certas, diferenciais: c.diferenciais.certas, conduta: c.conduta.certas });
       expect(r.nota, c.id).toBe(100);
-      expect(corrigirAnamnese(c, [], { hipotese: [], diferenciais: [], conduta: [] }).nota).toBe(0);
+      const vazio = corrigirAnamnese(c, [], { hipotese: [], diferenciais: [], conduta: [] });
+      const total = c.itens.reduce((a, i) => a + i.pts, 0) + 4;
+      const soEvitar = c.itens.filter(i => i.evitar).reduce((a, i) => a + i.pts, 0);
+      expect(vazio.nota, c.id).toBe(Math.round((soEvitar / total) * 100));
     }
+  });
+  it('notícia difícil: falas próprias pela voz e itens a evitar', () => {
+    const nd = C.find(c => c.id === 'ANAM-ND')!;
+    const permit = new Set(bancoDoCaso(nd).map(p => p.id));
+    expect(perguntasDaFala('Vamos nos sentar aqui numa sala reservada. A senhora quer que eu chame alguém?', [], nd.extras, permit)).toContain('n-ambiente');
+    expect(perguntasDaFala('Infelizmente o resultado não foi o que esperávamos', [], nd.extras, permit)).toEqual(['n-aviso']);
+    expect(perguntasDaFala('A biópsia mostrou um câncer de mama', [], nd.extras, permit)).toEqual(['n-noticia']);
+    expect(perguntasDaFala('Fique tranquila, vai ficar tudo bem', [], nd.extras, permit)).toContain('n-falsa');
+    expect(perguntasDaFala('Quando começou a dor?', [], nd.extras, permit)).toEqual([]); // fora do caso
+    const r = corrigirAnamnese(nd, ['c-apresentar', 'n-noticia', 'n-falsa'], { hipotese: [], diferenciais: [], conduta: [] });
+    expect(r.itens.find(i => i.texto.startsWith('Evitou falsas'))!.feito).toBe(false);
+    expect(r.itens.find(i => i.texto.startsWith('S · Preparou'))!.feito).toBe(false);
   });
   it('ordem: pergunta fechada antes da aberta não pontua a abertura', () => {
     const c = C[0];
