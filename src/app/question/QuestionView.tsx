@@ -1,5 +1,5 @@
-import { memo, useMemo, useState } from 'react';
-import { Bookmark, BookmarkCheck, Check, CircleHelp, Eye, EyeOff, Minus, NotebookPen, Square, SquareCheck, Strikethrough, TriangleAlert, X } from 'lucide-react';
+import { memo, useEffect, useMemo, useState } from 'react';
+import { Bookmark, BookmarkCheck, Check, CircleHelp, Eye, EyeOff, Minus, Square as Parar, Volume2, NotebookPen, Square, SquareCheck, Strikethrough, TriangleAlert, X } from 'lucide-react';
 import { optionLabel, type Question } from '../../data/schema';
 import { canConfirm, tfScore, type SessionAnswer } from '../core/session';
 import { ERROR_CAUSES, type QuestionState, type Result } from '../core/study';
@@ -10,6 +10,7 @@ import { Badge, Button, cx, SubjectTag } from '../ui';
 import { TopicSummaryButton } from '../components/TopicSummary';
 import { ReportarErro } from '../components/ReportarErro';
 import { useDistribuicao } from '../core/estatQuestoes';
+import { textoFalado } from './textoFalado';
 import { OsceDoTema } from '../components/TeoriaOsce';
 
 export interface QuestionHandlers {
@@ -112,6 +113,31 @@ function CausePicker({ id, state }: { id: string; state?: QuestionState }) {
 }
 
 /** Aviso para questões que não vieram de prova do professor. */
+/** "Ouvir": lê o enunciado e as alternativas com a voz do aparelho (pt-BR). */
+function OuvirQuestao({ q }: { q: Question }) {
+  const [falando, setFalando] = useState(false);
+  const ok = typeof window !== 'undefined' && 'speechSynthesis' in window;
+  useEffect(() => () => { if (ok) speechSynthesis.cancel(); }, [q.id, ok]);
+  if (!ok) return null;
+  const alternar = () => {
+    speechSynthesis.cancel();
+    if (falando) return setFalando(false);
+    const u = new SpeechSynthesisUtterance(textoFalado(q));
+    u.lang = 'pt-BR';
+    const v = speechSynthesis.getVoices().find(x => /pt[-_]BR/i.test(x.lang));
+    if (v) u.voice = v;
+    u.onend = () => setFalando(false);
+    u.onerror = () => setFalando(false);
+    setFalando(true);
+    speechSynthesis.speak(u);
+  };
+  return (
+    <button type="button" onClick={alternar} aria-pressed={falando} className="mb-3 -ml-1 inline-flex h-8 items-center gap-1.5 rounded-lg px-2 text-[12.5px] font-semibold text-ink-3 transition hover:bg-surface-2 hover:text-ink">
+      {falando ? <Parar className="size-3.5 fill-current" /> : <Volume2 className="size-4" />} {falando ? 'Parar leitura' : 'Ouvir questão'}
+    </button>
+  );
+}
+
 export function OriginNotice({ q }: { q: Question }) {
   if (q.origin === 'prova') return null;
   const where = q.source?.replace(/^Inédita\s*·\s*/i, '');
@@ -149,8 +175,9 @@ export function QuestionView({
   const done = !!answer.result;
 
   return (
-    <article>
+    <article data-questao>
       <OriginNotice q={q} />
+      {!examMode && <OuvirQuestao q={q} />}
       <div className="text-[1.125rem] leading-[1.72] font-[450] sm:text-[1.1875rem]">
         <Rich text={q.stem} className="text-[inherit] leading-[inherit]" />
       </div>

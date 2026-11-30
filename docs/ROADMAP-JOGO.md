@@ -65,6 +65,7 @@ Base: docs/PESQUISA-ESTUDANTES.md (o que os estudantes de Medicina usam e pedem,
 - [x] E5 · Autoavaliação no OSCE: antes da correção o aluno estima a nota (0–100); o resultado compara estimativa × nota e o relatório por competência mostra a calibração (viés e erro médio nas últimas estações). Pode pular ou desligar.
 - [x] E6 · Confiança nas questões (Chute · Dúvida · Certeza): erro com certeza vira "Errei com certeza" no caderno de erros (provável conceito aprendido errado) e as Estatísticas mostram o acerto por nível de confiança.
 - [x] E7 · Porcentagem dos alunos em cada alternativa: a primeira resposta de cada aluno (só id + alternativa) vai em lote ao servidor, que soma em memória e grava a cada 30 s (Firestore estat_questoes); depois de responder, barras em cada alternativa (com ≥ 10 respostas) e aviso de questão difícil.
+- [x] E8 · Acessibilidade de leitura: tamanho do texto das questões (normal, grande, maior) na Conta e "Ouvir questão" (enunciado, tabelas lidas como frases e alternativas, com a voz pt-BR do aparelho).
 
 ### M. Matérias do 4º período
 - [~] M1 · Cobertura: mapear os temas de cada matéria × questões existentes e completar lacunas (mínimo de 150 por matéria). SOP3: +43 inéditas (rim, reprodutor masculino e feminino, ciclo, embriologia) → 88. GIS2: +43 inéditas com números calculados por script (S, E, VPP, VPN, RV+, acurácia, prevalência × VPP, RR, risco atribuível, FAE, NNH/NNT, OR, chance de exposição) e conceitos (perdas na coorte, Berkson, escolha do delineamento, Kappa, validade interna/externa, SnNout) → 120. Faltam SOP3 e GIS2 até 150.
@@ -188,6 +189,7 @@ Legenda: `[ ]` a fazer · `[~]` em andamento · `[x]` pronto.
 - 2026-11-28 · 3B: interpretação de exames do abdome (laboratório e radiografia).
 - 2026-11-28 · 3C: procedimentos de sondagem nasogástrica e paracentese.
 - 2026-11-28 · Jogo 3D: os casos vivos passam a acontecer numa sala de emergência 3D interativa.
+- 2026-11-30 · Tamanho do texto das questões e "Ouvir questão".
 - 2026-11-30 · Chefes do OSCE na Jornada: a nota das estações vira dano.
 - 2026-11-30 · Resumos de HMP-IV (26 temas): todas as 7 matérias têm resumo por tema.
 - 2026-11-30 · Resumos de SOP3 (5 temas) e lembretes de bem-estar por baixo das janelas abertas.

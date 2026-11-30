@@ -342,3 +342,8 @@ button:disabled {
   .anim-treme, .anim-flutua, .anim-clarao { animation: none; }
   .anim-flutua { opacity: 0; }
 }
+
+/* acessibilidade: tamanho do texto das questões (Conta › Leitura) */
+article[data-questao] {
+  zoom: var(--texto-q, 1);
+}
