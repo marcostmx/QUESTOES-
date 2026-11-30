@@ -26,6 +26,8 @@ export interface QuestionState {
   lastSelected?: number;
   /** Última resposta foi marcada como chute. */
   guessed?: boolean;
+  /** Última resposta foi dada com certeza (errar com certeza = provável conceito aprendido errado). */
+  sure?: boolean;
   srs?: SrsState;
   favorite?: boolean;
   note?: string;
@@ -56,6 +58,7 @@ export interface AnswerInput {
   result: Result;
   selected?: number;
   guessed?: boolean;
+  sure?: boolean;
   now: number;
   today: string;
 }
@@ -78,6 +81,7 @@ export function recordAnswer(data: StudyData, a: AnswerInput): StudyData {
     lastAt: a.now,
     lastSelected: a.selected,
     guessed: !!a.guessed,
+    sure: !!a.sure && !a.guessed,
     srs: schedule(prev.srs, gradeFor(a.result, a.guessed), a.today),
     // um novo erro reabre o item no caderno de erros
     resolved: a.result === 'correct' ? prev.resolved : false,
@@ -145,3 +149,6 @@ export const isOpenError = (s: QuestionState | undefined) =>
   !!s && (s.lastResult === 'wrong' || s.lastResult === 'partial') && !s.resolved;
 
 export const isAnswered = (s: QuestionState | undefined) => !!s && s.attempts > 0;
+
+/** Erro dado com certeza: o sinal mais forte de equívoco (conceito aprendido errado). */
+export const erroComCerteza = (s?: QuestionState) => !!s?.sure && s.lastResult === 'wrong';

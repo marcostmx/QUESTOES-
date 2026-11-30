@@ -66,6 +66,7 @@ function Runner({ session }: { session: Session }) {
         onSelfGrade: r => sessions.selfGrade(q, r),
         onText: t => sessions.setText(q.id, t),
         onGuessed: g => sessions.setGuessed(q.id, g),
+        onSure: v => sessions.setSure(q.id, v),
       }
     : null;
 

@@ -71,7 +71,7 @@ export const study = {
     changeHooks.add(h);
     return () => changeHooks.delete(h);
   },
-  answer(id: string, result: Result, opts: { selected?: number; guessed?: boolean } = {}) {
+  answer(id: string, result: Result, opts: { selected?: number; guessed?: boolean; sure?: boolean } = {}) {
     set(recordAnswer(state, { id, result, ...opts, now: Date.now(), today: today() }));
   },
   toggleFavorite(id: string) {

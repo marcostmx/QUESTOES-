@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import data from '../../data/osce/stations.json';
 import { corrigir, novaTentativa, type Estacao, type Item } from '../engine';
-import { competenciaDoItem, porCompetencia, relatorio } from '../competencias';
+import { calibracao, competenciaDoItem, porCompetencia, relatorio } from '../competencias';
 import type { OsceRecord } from '../history';
 
 const E = data as unknown as Estacao[];
@@ -35,5 +35,16 @@ describe('relatório por competência', () => {
     expect(ex.anterior).toBe(40);
     expect(r.pior?.id).toBe('exame');
     expect(r.linhas.find(l => l.id === 'tecnica')!.media).toBeNull();
+  });
+});
+
+describe('calibracao', () => {
+  const r = (palpite: number | undefined, nota: number, i: number, pendentes = 0) => ({ key: `k${i}`, id: 'X', date: i, nota, pendentes, palpite });
+  it('precisa de 3 tentativas com palpite e nota fechada', () => {
+    expect(calibracao([r(80, 60, 1), r(70, 60, 2), r(undefined, 60, 3), r(90, 50, 4, 2)])).toBeNull();
+  });
+  it('calcula o viés (superestimar é positivo) e o erro médio', () => {
+    expect(calibracao([r(80, 60, 1), r(70, 60, 2), r(40, 70, 3)])).toEqual({ n: 3, vies: 0, erro: 20 });
+    expect(calibracao([r(90, 60, 1), r(80, 60, 2), r(70, 60, 3)])).toEqual({ n: 3, vies: 20, erro: 20 });
   });
 });

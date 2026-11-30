@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { emptyStudy, isOpenError, mergeStudy, patchQuestion, recordAnswer, resetProgress, streak } from './study';
+import { emptyStudy, erroComCerteza, isOpenError, mergeStudy, patchQuestion, recordAnswer, resetProgress, streak } from './study';
 import { addDays } from './srs';
 
 const today = '2026-11-07';
@@ -63,5 +63,16 @@ describe('outros', () => {
     expect(streak(days, today, addDays)).toBe(2);
     expect(streak({ ...days, [today]: { answered: 1, correct: 0 } }, today, addDays)).toBe(3);
     expect(streak(days, '2026-11-09', addDays)).toBe(0);
+  });
+});
+
+describe('certeza', () => {
+  it('erro com certeza vira equívoco; chute anula a certeza', () => {
+    let d = recordAnswer(emptyStudy(), { id: 'q1', result: 'wrong', sure: true, now: 1, today: '2026-11-30' });
+    expect(erroComCerteza(d.questions.q1)).toBe(true);
+    d = recordAnswer(d, { id: 'q1', result: 'correct', sure: true, now: 2, today: '2026-12-01' });
+    expect(erroComCerteza(d.questions.q1)).toBe(false);
+    d = recordAnswer(d, { id: 'q2', result: 'wrong', sure: true, guessed: true, now: 3, today: '2026-12-01' });
+    expect(d.questions.q2.sure).toBe(false);
   });
 });

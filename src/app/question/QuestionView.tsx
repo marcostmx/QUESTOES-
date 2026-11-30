@@ -20,6 +20,7 @@ export interface QuestionHandlers {
   onSelfGrade: (r: Result) => void;
   onText: (t: string) => void;
   onGuessed: (g: boolean) => void;
+  onSure?: (v: boolean) => void;
 }
 
 const Rich = memo(function Rich({ text, className }: { text: string; className?: string }) {
@@ -171,10 +172,7 @@ export function QuestionView({
                   Responder
                 </Button>
               </span>
-              <label className="flex h-12 cursor-pointer items-center gap-2 rounded-xl px-2 text-[14px] text-ink-2 select-none">
-                <input type="checkbox" checked={!!answer.guessed} onChange={e => h.onGuessed(e.target.checked)} className="size-4 accent-[var(--accent)]" />
-                Estou chutando
-              </label>
+              <Certeza answer={answer} h={h} />
               <Button variant="ghost" className="ml-auto" icon={<Eye className="size-4" />} onClick={h.onReveal}>
                 Ver gabarito
               </Button>
@@ -345,6 +343,29 @@ const BANNER = {
   bad: { box: 'bg-bad-soft text-bad', dot: 'bg-bad' },
 } as const;
 
+/** Confiança antes de responder: chute, (dúvida = nada marcado) ou certeza. */
+function Certeza({ answer, h }: { answer: SessionAnswer; h: QuestionHandlers }) {
+  const btn = (ativo: boolean) => cx('h-9 rounded-lg px-3 text-[13px] font-semibold transition', ativo ? 'bg-surface text-ink shadow-card' : 'text-ink-3 hover:text-ink-2');
+  if (!h.onSure) {
+    return (
+      <label className="flex h-12 cursor-pointer items-center gap-2 rounded-xl px-2 text-[14px] text-ink-2 select-none">
+        <input type="checkbox" checked={!!answer.guessed} onChange={e => h.onGuessed(e.target.checked)} className="size-4 accent-[var(--accent)]" />
+        Estou chutando
+      </label>
+    );
+  }
+  return (
+    <div className="flex items-center gap-2" role="group" aria-label="Sua confiança na resposta">
+      <span className="text-[12.5px] text-ink-3">Confiança</span>
+      <div className="flex rounded-xl bg-surface-2 p-1">
+        <button type="button" aria-pressed={!!answer.guessed} className={btn(!!answer.guessed)} onClick={() => h.onGuessed(!answer.guessed)}>Chute</button>
+        <button type="button" aria-pressed={!answer.guessed && !answer.sure} className={btn(!answer.guessed && !answer.sure)} onClick={() => { if (answer.guessed) h.onGuessed(false); if (answer.sure) h.onSure!(false); }}>Dúvida</button>
+        <button type="button" aria-pressed={!!answer.sure} className={btn(!!answer.sure)} onClick={() => h.onSure!(!answer.sure)}>Certeza</button>
+      </div>
+    </div>
+  );
+}
+
 function ResultBanner({ q, answer }: { q: Question; answer: SessionAnswer }) {
   const r = answer.result;
   const tone = r === 'correct' ? 'good' : r === 'partial' ? 'warn' : 'bad';
@@ -361,10 +382,14 @@ function ResultBanner({ q, answer }: { q: Question; answer: SessionAnswer }) {
     const letter = optionLabel(q, q.answerIndex!);
     text = r === 'correct' ? (answer.guessed ? 'Acertou — mas no chute. Ela volta logo para revisão.' : 'Resposta correta.') : skipped ? `Sem resposta. A correta é a ${letter}.` : `Incorreta. A correta é a ${letter}.`;
   }
+  const equivoco = r !== 'correct' && !!answer.sure;
   return (
     <div className={cx('animate-rise mt-6 flex items-center gap-3 rounded-2xl px-4 py-3.5', BANNER[tone].box, r === 'correct' && 'animate-glow')} role="status">
       <span className={cx('flex size-8 shrink-0 items-center justify-center rounded-full text-white', BANNER[tone].dot)}>{r === 'correct' ? <Check className="size-4" /> : r === 'partial' ? <Minus className="size-4" /> : <X className="size-4" />}</span>
-      <p className="text-[15px] font-semibold">{text}</p>
+      <div>
+        <p className="text-[15px] font-semibold">{text}</p>
+        {equivoco && <p className="mt-0.5 text-[13px] text-ink-2">Você tinha certeza: costuma ser um conceito aprendido errado. Leia o comentário com calma; ela fica em “Errei com certeza” no caderno de erros.</p>}
+      </div>
     </div>
   );
 }

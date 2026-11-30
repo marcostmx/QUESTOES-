@@ -55,7 +55,7 @@ export default function BatalhaPage({ modo }: { modo: ModoBatalha }) {
   const responder = () => {
     if (!q || a.result || !canConfirm(q, a)) return;
     const result = gradeAnswer(q, a);
-    study.answer(q.id, result, { selected: q.format === 'mcq' ? a.selected : undefined, guessed: a.guessed });
+    study.answer(q.id, result, { selected: q.format === 'mcq' ? a.selected : undefined, guessed: a.guessed, sure: a.sure });
     patch({ result, revealed: true });
     const nb = golpe(b, result);
     setB(nb);
@@ -211,7 +211,8 @@ export default function BatalhaPage({ modo }: { modo: ModoBatalha }) {
                 },
                 onSelfGrade: () => {},
                 onText: () => {},
-                onGuessed: g => patch({ guessed: g }),
+                onGuessed: g => patch(g ? { guessed: g, sure: false } : { guessed: g }),
+                onSure: v => patch(v ? { sure: v, guessed: false } : { sure: v }),
               }}
             />
             {a.result && !b.fim && (

@@ -820,7 +820,7 @@ function Run({ e, modo, circuito }: { e: Estacao; modo: Modo; circuito: Circuito
       {fase === 'troca' && circuito && <Troca circuito={circuito} modo={modo} />}
 
       {res && (
-        <Resultado e={e} t={t} res={res} circuito={circuito} log={log} notas={notas} setNota={(i, s) => setNotas(n => ({ ...n, [i]: s }))} onRefazer={refazer} onProxima={proxima} />
+        <Resultado chave={attemptKey.current} e={e} t={t} res={res} circuito={circuito} log={log} notas={notas} setNota={(i, s) => setNotas(n => ({ ...n, [i]: s }))} onRefazer={refazer} onProxima={proxima} />
       )}
     </div>
   );
@@ -926,8 +926,48 @@ function Fallback2D({ e, onRegiao, postura }: { e: Estacao; onRegiao: (r: Regiao
   );
 }
 
-function Resultado({ e, t, res, log, notas, setNota, onRefazer, onProxima, circuito, embutido }: {
-  e: Estacao; t: Tentativa; res: ReturnType<typeof corrigir>; log: Log[]; circuito: Circuito | null;
+const PALPITE_KEY = 'pr.v2.osce.palpite';
+
+/** Autoavaliação antes da correção: estimar a própria nota treina a calibração (saber o que se sabe). */
+function Palpite({ rotulo, onPalpite, onPular }: { rotulo: string; onPalpite: (v: number) => void; onPular: (nunca: boolean) => void }) {
+  const [v, setV] = useState(60);
+  const [nunca, setNunca] = useState(false);
+  return (
+    <div className="rounded-3xl border border-line bg-surface p-6 shadow-card">
+      <p className="text-[12px] font-medium text-ink-3 uppercase">{rotulo}</p>
+      <h1 className="font-display mt-1 text-[24px] leading-tight font-semibold">Antes da correção: quanto você acha que tirou?</h1>
+      <p className="mt-2 text-[13.5px] text-ink-2">Comparar a sua estimativa com a nota real mostra se você está se avaliando bem — uma habilidade que pesa no dia da prova.</p>
+      <div className="mt-6 text-center">
+        <span className="font-display tabular text-[44px] font-semibold">{v}</span>
+        <span className="text-[15px] text-ink-3">/100</span>
+      </div>
+      <input type="range" min={0} max={100} step={5} value={v} onChange={ev => setV(Number(ev.target.value))} aria-label="Nota estimada" className="mt-2 w-full accent-[var(--accent)]" />
+      <div className="flex justify-between text-[11.5px] text-ink-3"><span>0</span><span>50</span><span>70</span><span>100</span></div>
+      <Button variant="primary" size="lg" className="mt-6 w-full" onClick={() => onPalpite(v)}>Ver minha nota</Button>
+      <div className="mt-3 flex items-center justify-between gap-3">
+        <label className="flex items-center gap-2 text-[12.5px] text-ink-2">
+          <input type="checkbox" checked={nunca} onChange={ev => setNunca(ev.target.checked)} className="size-4 accent-[var(--accent)]" />
+          Não perguntar mais
+        </label>
+        <Button size="sm" variant="ghost" onClick={() => onPular(nunca)}>Pular</Button>
+      </div>
+    </div>
+  );
+}
+
+function ComparaPalpite({ palpite, nota, fechada }: { palpite: number; nota: number; fechada: boolean }) {
+  const d = palpite - nota;
+  const ok = Math.abs(d) <= 10;
+  const texto = ok ? 'Boa calibração: você se avaliou bem.' : d > 0 ? `Você se superestimou em ${d} pontos. Releia os itens que perdeu: são os pontos cegos.` : `Você se subestimou em ${-d} pontos. Você sabe mais do que imagina.`;
+  return (
+    <div className={cx('mb-6 rounded-2xl border px-4 py-3 text-[13.5px]', ok ? 'border-good/30 bg-good-soft' : 'border-warn/30 bg-warn-soft')}>
+      <b>Sua estimativa: {palpite}</b> · nota {fechada ? '' : 'parcial '}{nota}. {fechada ? texto : 'Autoavalie os itens pendentes para fechar a comparação.'}
+    </div>
+  );
+}
+
+function Resultado({ chave, e, t, res, log, notas, setNota, onRefazer, onProxima, circuito, embutido }: {
+  chave?: string; e: Estacao; t: Tentativa; res: ReturnType<typeof corrigir>; log: Log[]; circuito: Circuito | null;
   notas: Record<number, Status | null>; setNota: (i: number, s: Status) => void; onRefazer?: () => void; onProxima?: () => void; embutido?: boolean;
 }) {
   const grupos = ['Abertura', 'Técnica', 'Encerramento'] as const;
@@ -936,6 +976,7 @@ function Resultado({ e, t, res, log, notas, setNota, onRefazer, onProxima, circu
   const ultimo = circuito && circuito.i + 1 >= circuito.ids.length;
   const doCircuito = circuito ? hist.filter(r => r.circuito === circuito.inicio) : [];
   const cola = COLAS[e.sistema];
+  const [pularPalpite, setPularPalpite] = useState(() => storage.read<boolean>(PALPITE_KEY) === false);
   const pts = (x: number) => x.toLocaleString('pt-BR', { minimumFractionDigits: x % 1 ? 1 : 0, maximumFractionDigits: 2 });
   const Nota = ({ chave }: { chave: number }) => (
     <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
@@ -950,6 +991,19 @@ function Resultado({ e, t, res, log, notas, setNota, onRefazer, onProxima, circu
       ))}
     </div>
   );
+  const rec = embutido || !chave ? undefined : hist.find(x => x.key === chave);
+  if (rec && rec.palpite == null && !pularPalpite && res.itens.length > 0) {
+    return (
+      <div className="absolute inset-0 z-50 overflow-y-auto bg-bg">
+        <div className="mx-auto max-w-md px-4 pt-24 pb-16">
+          <Palpite rotulo={`Estação ${e.rotulo} · ${nomeSistema(e.sistema)}`} onPalpite={v => osceHistory.palpite(rec.key, v)} onPular={nunca => {
+            if (nunca) storage.write(PALPITE_KEY, false);
+            setPularPalpite(true);
+          }} />
+        </div>
+      </div>
+    );
+  }
   return (
     <div className={embutido ? '' : 'absolute inset-0 z-50 overflow-y-auto bg-bg'}>
       <div className={embutido ? '' : 'mx-auto max-w-3xl px-4 pt-20 pb-16'}>
@@ -974,6 +1028,7 @@ function Resultado({ e, t, res, log, notas, setNota, onRefazer, onProxima, circu
             {e.fonte && <p className="text-[12px] text-ink-3">Fonte: {e.fonte}</p>}
           </div>
         </div>
+        {rec?.palpite != null && <ComparaPalpite palpite={rec.palpite} nota={res.nota} fechada={res.pendentes === 0} />}
 
         {ultimo && doCircuito.length > 0 && (
           <div className="mb-6 rounded-2xl border border-accent/30 bg-accent-soft p-4">

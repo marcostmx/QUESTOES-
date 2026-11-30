@@ -101,6 +101,8 @@ export interface SessionAnswer {
   /** Resposta escrita (questões abertas). */
   text?: string;
   guessed?: boolean;
+  /** marcou "tenho certeza" */
+  sure?: boolean;
   /** Gabarito visível. */
   revealed?: boolean;
   /** Resultado registrado (só uma vez por questão na sessão). */
@@ -186,7 +188,7 @@ export const sessions = {
         answers[id] = { ...a, revealed: true };
       } else if (canConfirm(q, a)) {
         const result = gradeAnswer(q, a);
-        study.answer(q.id, result, { selected: q.format === 'mcq' ? a.selected : undefined, guessed: a.guessed });
+        study.answer(q.id, result, { selected: q.format === 'mcq' ? a.selected : undefined, guessed: a.guessed, sure: a.sure });
         answers[id] = { ...a, result, revealed: true };
       } else {
         answers[id] = { ...a, result: 'wrong', blank: true, revealed: true };
@@ -236,7 +238,10 @@ export const sessions = {
     });
   },
   setGuessed(id: string, guessed: boolean) {
-    patchAnswer(id, { guessed });
+    patchAnswer(id, guessed ? { guessed, sure: false } : { guessed });
+  },
+  setSure(id: string, sure: boolean) {
+    patchAnswer(id, sure ? { sure, guessed: false } : { sure });
   },
   setText(id: string, text: string) {
     patchAnswer(id, { text });
@@ -247,7 +252,7 @@ export const sessions = {
     const a = current?.answers[q.id];
     if (!a || a.result || !canConfirm(q, a)) return;
     const result = gradeAnswer(q, a);
-    study.answer(q.id, result, { selected: q.format === 'mcq' ? a.selected : undefined, guessed: a.guessed });
+    study.answer(q.id, result, { selected: q.format === 'mcq' ? a.selected : undefined, guessed: a.guessed, sure: a.sure });
     patchAnswer(q.id, { result, revealed: true });
   },
   /** Mostra o gabarito sem responder (objetiva: conta como erro). */
