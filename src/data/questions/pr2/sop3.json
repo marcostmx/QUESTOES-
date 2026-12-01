@@ -5732,5 +5732,924 @@
     "source": "Estudo dirigido em fisiologia gastrointestinal (SOP III · PR1)",
     "origin": "prova",
     "ref": "AMANDA-113"
+  },
+  {
+    "id": "sop3-0221ff5a",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "tf",
+    "kind": "verdadeiro-falso",
+    "topic": "Sistema digestório",
+    "subtopic": "Digestório integrado · PR1",
+    "stem": "O sistema digestório é composto por diferentes órgãos que atuam em sinergia na digestão e absorção. Avalie as afirmações sobre seu desenvolvimento, estrutura e funcionamento:",
+    "statements": [
+      "A parede inferior da boca é formada por músculos como o milo-hióideo e o gênio-hióideo; o primeiro origina-se na linha milo-hióidea da mandíbula, o segundo na espinha geniana (apófise geni), e ambos se inserem no hioide.",
+      "Os fatores que despolarizam a membrana do músculo liso gastrointestinal incluem distensão do músculo, acetilcolina, nervos parassimpáticos (que liberam acetilcolina) e hormônios gastrointestinais.",
+      "A parede do tubo digestório segue o padrão mucosa, submucosa, muscular e serosa, sem indícios de camada adventícia em nenhum segmento.",
+      "A artéria facial, ramo da carótida interna, irriga os lábios pelas artérias labiais superior e inferior.",
+      "Os fatores que hiperpolarizam a membrana incluem noradrenalina ou adrenalina e a estimulação dos nervos simpáticos."
+    ],
+    "truth": [
+      true,
+      true,
+      false,
+      false,
+      true
+    ],
+    "explanation": "**Gabarito: VVFFV**\n\n3. Onde o tubo não é recoberto por peritônio — **esôfago** (torácico e cervical) e **reto** — a camada externa é **adventícia**. 4. A **artéria facial** é ramo da **carótida externa**.",
+    "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4002)",
+    "origin": "prova",
+    "ref": "AMANDA-114"
+  },
+  {
+    "id": "sop3-0e3648ac",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "tf",
+    "kind": "verdadeiro-falso",
+    "topic": "Sistema digestório",
+    "subtopic": "Digestório integrado · PR1",
+    "stem": "A fisiologia do sistema digestório depende da interação entre estruturas anatômicas, especializações histológicas e desenvolvimento embriológico. Avalie:",
+    "statements": [
+      "A língua origina-se dos arcos faríngeos, com o primeiro e o terceiro arcos formando os dois terços anteriores; a superfície dorsal é lisa e a ventral é irregular pelas papilas linguais.",
+      "O fundo do estômago e a parte superior do corpo são irrigados pelas artérias gástricas curtas e gástrica posterior, sendo a gástrica posterior um ramo da gástrica esquerda.",
+      "Os efeitos dos hormônios gastrointestinais persistem mesmo após a interrupção de todas as conexões nervosas entre o local de liberação e o local de ação.",
+      "A superfície de absorção do intestino grosso é aumentada por pregas circulares, vilosidades e microvilosidades.",
+      "O esôfago é um tubo entre a faringe e o estômago, entre a traqueia e a coluna, com cerca de 25 cm e 2 cm de diâmetro, dividido nas porções cervical, torácica e diafragmática."
+    ],
+    "truth": [
+      false,
+      false,
+      true,
+      false,
+      false
+    ],
+    "explanation": "**Gabarito: FFVFF**\n\n1. Os 2/3 anteriores vêm do **1º arco**; o 1/3 posterior, do **3º** (e 4º). As papilas ficam no **dorso**; a face ventral é lisa. 2. A gástrica posterior é ramo da **esplênica**. 3. Verdadeiro: foi assim que se descobriram os hormônios (secretina). 4. Pregas circulares e vilosidades são do **intestino delgado**; o grosso não tem vilosidades. 5. As porções do esôfago são **cervical, torácica e abdominal**.",
+    "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4002)",
+    "origin": "prova",
+    "ref": "AMANDA-115"
+  },
+  {
+    "id": "sop3-03fb7864",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "mcq",
+    "kind": "multipla-escolha",
+    "topic": "Sistema digestório",
+    "subtopic": "Anatomia do estômago · PR1",
+    "stem": "A respeito da anatomia do estômago, assinale a alternativa correta:",
+    "options": [
+      "O estômago possui quatro regiões principais: a cárdia, o fundo gástrico, o corpo gástrico e a parte pilórica.",
+      "A cárdia circunda a abertura do esôfago; a parte superior arredondada e à direita da cárdia é o fundo gástrico.",
+      "Inferiormente ao fundo gástrico existe uma grande parte central do estômago, denominada parte pilórica.",
+      "A parte pilórica divide-se em antro pilórico, que se une ao corpo, e canal pilórico, ligado ao piloro, que se liga ao jejuno.",
+      "A margem medial côncava do estômago é a curvatura maior; a lateral convexa é a curvatura menor."
+    ],
+    "answerIndex": 0,
+    "explanation": "**Gabarito: A**\n\nO fundo fica **à esquerda** e acima do óstio cárdico; abaixo do fundo está o **corpo**; o piloro se liga ao **duodeno**; a margem medial côncava é a **curvatura menor** e a lateral convexa, a **maior**.",
+    "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4002)",
+    "origin": "prova",
+    "ref": "AMANDA-116"
+  },
+  {
+    "id": "sop3-1db63b6d",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "open",
+    "kind": "discursiva",
+    "topic": "Sistema digestório",
+    "subtopic": "Segmentação hepática · PR1",
+    "stem": "A divisão funcional do fígado em segmentos permite que diferentes áreas funcionem de forma independente, facilitando abordagens cirúrgicas. Explique o que garante essa divisão funcional e, a partir da relação com a divisão anatômica, diga quais segmentos são exclusivos do lobo esquerdo.",
+    "explanation": "**Resposta esperada**\n\n- Cada segmento (Couinaud) tem **pedículo portal próprio** — ramo da **veia porta**, da **artéria hepática própria** e um **ducto biliar** — e as **veias hepáticas** correm entre os segmentos. Por isso cada um pode ser retirado sem comprometer os demais.\n- O plano da vesícula biliar à veia cava inferior (veia hepática média) separa o fígado **direito (V–VIII)** do **esquerdo (II, III e IV)**; o segmento I (caudado) é independente.\n- O **lobo esquerdo anatômico** (à esquerda do ligamento falciforme) contém apenas os segmentos **II e III**: são os exclusivos dele. O segmento IV (lobo quadrado) pertence ao fígado esquerdo funcional, mas fica à direita do ligamento falciforme.",
+    "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4002)",
+    "origin": "prova",
+    "ref": "AMANDA-117"
+  },
+  {
+    "id": "sop3-d2f86da7",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "mcq",
+    "kind": "multipla-escolha",
+    "topic": "Sistema endócrino",
+    "subtopic": "Anatomia das glândulas endócrinas · PR1",
+    "stem": "As glândulas endócrinas produzem e secretam hormônios que regulam diversas funções. Marque a alternativa correta sobre a organização anatômica dessas glândulas:",
+    "options": [
+      "A hipófise localiza-se na sela turca do esfenoide e divide-se em hipófise anterior (neuro-hipófise) e posterior (adeno-hipófise).",
+      "A tireoide tem dois lobos principais, fica profundamente aos músculos esternotireóideo e esterno-hióideo e posteriormente à traqueia e ao esôfago.",
+      "As paratireoides ficam externamente à cápsula tireóidea, na metade medial da face posterior de cada lobo da tireoide.",
+      "A suprarrenal esquerda difere da direita pelo formato e pela posição acima do rim, sendo piramidal e mais apical.",
+      "A suprarrenal direita relaciona-se com o baço, o estômago, o pâncreas e o diafragma."
+    ],
+    "answerIndex": 2,
+    "explanation": "**Gabarito: C**\n\nA: a anterior é a **adeno**-hipófise e a posterior, a **neuro**-hipófise. B: a tireoide fica **anterolateral** à traqueia (e à laringe), não posterior a ela. D: a **direita** é piramidal e mais apical; a esquerda é semilunar. E: baço, estômago e pâncreas relacionam-se com a **esquerda**; a direita, com fígado e veia cava inferior.",
+    "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4002)",
+    "origin": "prova",
+    "ref": "AMANDA-118"
+  },
+  {
+    "id": "sop3-fd0efdad",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "tf",
+    "kind": "verdadeiro-falso",
+    "topic": "Sistema digestório",
+    "subtopic": "Digestório integrado · PR1",
+    "stem": "O sistema digestório transforma os alimentos em nutrientes absorvíveis. Avalie as afirmativas:",
+    "statements": [
+      "Os sinais nervosos (que aumentam a motilidade e a secreção do intestino) são causados, em parte, pela entrada do quimo no duodeno e, em parte, pelo reflexo gastroentérico, iniciado pela distensão do estômago e conduzido principalmente pelo plexo mioentérico.",
+      "O desenvolvimento do estômago envolve crescimento desigual de suas paredes, que contribui para sua rotação: a parede inicialmente dorsal forma a curvatura maior e a ventral, a curvatura menor.",
+      "A cárdia se abre para permitir a passagem de alimentos parcialmente digeridos do estômago para o duodeno.",
+      "A disfunção das células parietais pode causar anemia.",
+      "Os hepatócitos, as células que revestem os ductos biliares e o parênquima pancreático derivam das células mesodérmicas do septo transverso."
+    ],
+    "truth": [
+      true,
+      true,
+      false,
+      true,
+      false
+    ],
+    "explanation": "**Gabarito: VVFVF**\n\n3. Quem regula a passagem para o duodeno é o **piloro**. 4. Verdadeiro: as células parietais produzem o **fator intrínseco**, necessário à absorção da **vitamina B12** no íleo; sua destruição (gastrite autoimune) causa **anemia perniciosa (megaloblástica)**. 5. Hepatócitos, ductos e pâncreas derivam do **endoderma**; o septo transverso (mesoderma) forma o conjuntivo, as células de Kupffer e a cápsula.",
+    "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4002)",
+    "origin": "prova",
+    "ref": "AMANDA-119"
+  },
+  {
+    "id": "sop3-f174dee8",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "tf",
+    "kind": "verdadeiro-falso",
+    "topic": "Sistema digestório",
+    "subtopic": "Digestório integrado · PR1",
+    "stem": "O trato gastrointestinal tem diferentes tipos de epitélio e musculatura. Avalie as afirmativas:",
+    "statements": [
+      "A vesícula biliar é encontrada no quadrante superior direito.",
+      "A ausência da amilase está associada à intolerância à lactose.",
+      "A mucosa do intestino delgado é revestida por epitélio simples pavimentoso, com células caliciformes entre as pavimentosas.",
+      "O íleo terminal localiza-se no quadrante inferior direito, junto ao ceco e ao apêndice.",
+      "O fígado metaboliza fármacos pelas fases 1 e 2."
+    ],
+    "truth": [
+      true,
+      false,
+      false,
+      true,
+      true
+    ],
+    "explanation": "**Gabarito: VFFVV**\n\n2. A intolerância à lactose decorre da falta de **lactase** (dissacaridase da borda em escova). 3. O epitélio do intestino delgado é **simples cilíndrico (colunar)** com borda em escova, com células caliciformes entre os enterócitos.",
+    "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4002)",
+    "origin": "prova",
+    "ref": "AMANDA-120"
+  },
+  {
+    "id": "sop3-8cc1579a",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "multi",
+    "kind": "multipla-escolha",
+    "topic": "Sistema endócrino",
+    "subtopic": "Pâncreas endócrino · PR1",
+    "stem": "O pâncreas é uma glândula mista; sua porção endócrina secreta no sangue hormônios do metabolismo da glicose. Marque as afirmativas CORRETAS:",
+    "options": [
+      "Glicose aumentada leva à liberação de insulina, que promove a captação de glicose em vários tecidos, como fígado, sistema nervoso central e músculo.",
+      "Os ácinos formam a parte endócrina do pâncreas, responsáveis pela secreção de insulina e glucagon diretamente no sangue.",
+      "Insulina e glucagon estão desbalanceados em pacientes diabéticos, já que a doença costuma envolver comprometimento total ou parcial das células alfa e beta do pâncreas.",
+      "A insulina, das células beta, age exclusivamente no fígado; a captação de glicose pelo músculo e pelo tecido adiposo requer outros hormônios, como os glicocorticoides.",
+      "A hipoglicemia leva à secreção de glucagon pelas células alfa, que estimula a quebra do glicogênio e aumenta a glicose no sangue."
+    ],
+    "answerIndices": [
+      2,
+      4
+    ],
+    "explanation": "**Gabarito: C, E**\n\nO gabarito da prova marcou a C (no diabetes há perda ou disfunção das células beta e também desregulação das alfa, com glucagon inapropriadamente alto), mas a **E também está correta**. A: o **sistema nervoso central capta glicose independentemente da insulina** (GLUT1 e GLUT3). B: os **ácinos** são exócrinos; a parte endócrina são as **ilhotas**. D: a insulina age em fígado, **músculo e tecido adiposo** (GLUT4); os glicocorticoides são **hiperglicemiantes**.",
+    "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4002)",
+    "origin": "prova",
+    "ref": "AMANDA-121"
+  },
+  {
+    "id": "sop3-1b5bd71c",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "mcq",
+    "kind": "multipla-escolha",
+    "topic": "Sistema digestório",
+    "subtopic": "Digestão de carboidratos · PR1",
+    "stem": "A intolerância à lactose é a incapacidade de digerir por completo a lactose, que permanece elevada no intestino delgado após a ingestão. Assinale a alternativa CORRETA sobre a digestão e a absorção da glicose no intestino:",
+    "options": [
+      "O amido sofre ação da amilase salivar e pancreática; a absorção de glicose usa transportadores SGLT e GLUT2, que fazem o simporte apical Na⁺-glicose.",
+      "Os carboidratos podem ser absorvidos como monossacarídeos e oligossacarídeos na membrana apical dos enterócitos.",
+      "Os carboidratos absorvidos incluem polímeros de glicose (glicogênio e celulose), dissacarídeos (lactose e maltose) e monossacarídeos (glicose e frutose).",
+      "A lactose, dissacarídeo de glicose e galactose, deve ser digerida antes de ser absorvida, tarefa feita pela enzima da borda em escova sacarase.",
+      "O metabolismo bacteriano e o efeito osmótico da lactose estão associados aos sintomas da intolerância à lactose."
+    ],
+    "answerIndex": 4,
+    "explanation": "**Gabarito: E**\n\nA lactose não digerida **puxa água** para o lúmen (diarreia osmótica) e é **fermentada pelas bactérias do cólon** (gases, distensão, dor). A: o simporte apical é só do **SGLT1**; o **GLUT2** é basolateral. B e C: só **monossacarídeos** são absorvidos; celulose não é digerida. D: a enzima é a **lactase**.",
+    "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4002)",
+    "origin": "prova",
+    "ref": "AMANDA-122"
+  },
+  {
+    "id": "sop3-60f22454",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "mcq",
+    "kind": "multipla-escolha",
+    "topic": "Sistema endócrino",
+    "subtopic": "Eixo hipotálamo-hipófise-gônadas · PR1",
+    "stem": "Mulher, 28 anos, com irregularidade menstrual e dificuldade para engravidar, tem LH e FSH baixos. O médico suspeita de disfunção do eixo hipotálamo-hipófise. Qual hormônio hipotalâmico estimula a liberação de LH e FSH pela adeno-hipófise?",
+    "options": [
+      "Ocitocina",
+      "Prolactina",
+      "GnRH (hormônio liberador de gonadotrofinas)",
+      "ADH (hormônio antidiurético)",
+      "Cortisol"
+    ],
+    "answerIndex": 2,
+    "explanation": "**Gabarito: C**\n\nO **GnRH**, liberado em **pulsos** pelo hipotálamo no sistema porta-hipofisário, estimula os gonadotrofos a secretar **LH e FSH**. LH e FSH baixos com ciclos irregulares sugerem causa central (hipogonadismo hipogonadotrófico).",
+    "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4002)",
+    "origin": "prova",
+    "ref": "AMANDA-123"
+  },
+  {
+    "id": "sop3-515451d0",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "mcq",
+    "kind": "multipla-escolha",
+    "topic": "Sistema endócrino",
+    "subtopic": "Eixo hipotálamo-hipófise · PR1",
+    "stem": "O eixo hipotálamo-hipófise controla crescimento, reprodução, metabolismo e resposta ao estresse por hormônios em cascata. Assinale a alternativa INCORRETA:",
+    "options": [
+      "A vasopressina (ADH) e a ocitocina são produzidas pelo hipotálamo e liberadas pela neuro-hipófise.",
+      "A prolactina, da adeno-hipófise, estimula a produção de leite; a ocitocina estimula a ejeção do leite.",
+      "O ACTH, produzido pela neuro-hipófise, estimula a produção de cortisol pelas adrenais.",
+      "O TSH, produzido pela adeno-hipófise, estimula a produção dos hormônios tireoidianos.",
+      "O GH, da adeno-hipófise, estimula o fígado a produzir somatomedinas, responsáveis pelo efeito estimulante do GH sobre o crescimento."
+    ],
+    "answerIndex": 2,
+    "explanation": "**Gabarito: C**\n\nO **ACTH** é produzido pelos corticotrofos da **adeno-hipófise** (a partir da POMC). A neuro-hipófise só armazena e libera ADH e ocitocina.",
+    "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4002)",
+    "origin": "prova",
+    "ref": "AMANDA-124"
+  },
+  {
+    "id": "sop3-2ea9be11",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "tf",
+    "kind": "verdadeiro-falso",
+    "topic": "Sistema endócrino",
+    "subtopic": "Sistema endócrino integrado · PR1",
+    "stem": "Analise a integração entre anatomia, fisiologia, histologia e embriologia do sistema endócrino:",
+    "statements": [
+      "As células parafoliculares, produtoras de calcitonina, originam-se do ectoderma do terceiro sulco faríngeo, que forma a eminência hipofaríngea.",
+      "Toda a irrigação do pâncreas deriva de artérias que saem do tronco celíaco.",
+      "A aldosterona, das glândulas adrenais, estimula a reabsorção de sódio e a excreção de potássio nos rins, regulando o equilíbrio eletrolítico e a pressão arterial.",
+      "As adrenais têm a medula logo abaixo da cápsula e o córtex na porção central; a medula vem do mesênquima mesodérmico e o córtex, de células da crista neural.",
+      "Toda a drenagem venosa do pâncreas desemboca nas veias esplênica e mesentérica inferior."
+    ],
+    "truth": [
+      false,
+      false,
+      true,
+      false,
+      false
+    ],
+    "explanation": "**Gabarito: FFVFF**\n\n1. Pelo gabarito do curso, as células C vêm da **crista neural** que migra para o corpo ultimobranquial (4ª bolsa). 2. A cabeça do pâncreas também recebe a **pancreaticoduodenal inferior**, ramo da **mesentérica superior**. 4. Está invertido: o **córtex** fica sob a cápsula e vem do **mesoderma**; a **medula** é central e vem da **crista neural**. 5. As veias pancreáticas drenam para a **esplênica** e para a **mesentérica superior** (e daí para a porta).",
+    "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4002)",
+    "origin": "prova",
+    "ref": "AMANDA-125"
+  },
+  {
+    "id": "sop3-58196ac1",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "tf",
+    "kind": "verdadeiro-falso",
+    "topic": "Sistema endócrino",
+    "subtopic": "Sistema endócrino integrado · PR1",
+    "stem": "Analise como as características das glândulas endócrinas contribuem para sintetizar, armazenar e liberar hormônios:",
+    "statements": [
+      "O ADH, produzido pela hipófise posterior, aumenta a permeabilidade dos túbulos renais à água, reduzindo a excreção de água e aumentando a pressão arterial.",
+      "A tireoide é uma glândula exócrina do tipo folicular.",
+      "O pâncreas tem funções endócrinas e exócrinas, é retroperitoneal e fica anteriormente ao estômago, entre o baço à esquerda e o duodeno à direita.",
+      "A adeno-hipófise surge de uma proliferação do ectoderma do estomodeu (divertículo hipofisário): a parede anterior prolifera e forma a adeno-hipófise; a posterior quase não prolifera e origina a parte intermédia."
+    ],
+    "truth": [
+      false,
+      false,
+      false,
+      true
+    ],
+    "explanation": "**Gabarito: FFFV**\n\n1. O ADH é **produzido no hipotálamo** (núcleos supraóptico e paraventricular) e apenas **liberado** pela neuro-hipófise. 2. A tireoide é **endócrina** do tipo folicular (armazena o hormônio no coloide). 3. O pâncreas fica **posterior** ao estômago (atrás da bolsa omental).",
+    "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4002)",
+    "origin": "prova",
+    "ref": "AMANDA-126"
+  },
+  {
+    "id": "sop3-05deecff",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "mcq",
+    "kind": "multipla-escolha",
+    "topic": "Sistema digestório",
+    "subtopic": "Atresia duodenal · PR1",
+    "stem": "RN a termo, mãe primigesta, pré-natal com polidrâmnio no 3º trimestre. Ao nascer, bom vigor (Apgar 8/9) e peso adequado. Nas primeiras horas, vômitos biliosos e dificuldade para mamar; não eliminou mecônio em 24 horas. Diagnóstico: atresia duodenal congênita. Sobre a embriologia e as malformações do duodeno, marque a alternativa INCORRETA:",
+    "options": [
+      "O duodeno origina-se dos intestinos anterior e médio, e suas células epiteliais derivam do endoderma.",
+      "A atresia duodenal ocorre por falha na recanalização do duodeno, que passa por uma fase de oclusão por proliferação celular intensa.",
+      "Normalmente as células epiteliais degeneram formando vacúolos que coalescem, e o duodeno restabelece seu lúmen no fim do período embrionário.",
+      "O polidrâmnio geralmente se associa à atresia duodenal, porque a absorção do líquido amniótico (deglutido pelo feto) fica comprometida.",
+      "Durante o desenvolvimento, o duodeno permanece reto e na linha mediana, sem sofrer rotações nem fixações secundárias ao peritônio."
+    ],
+    "answerIndex": 4,
+    "explanation": "**Gabarito: E**\n\nCom a **rotação do estômago**, o duodeno gira para a direita, assume a **forma de C** e torna-se, em grande parte, **secundariamente retroperitoneal** (fixação do mesoduodeno à parede posterior).",
+    "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4002)",
+    "origin": "prova",
+    "ref": "AMANDA-127"
+  },
+  {
+    "id": "sop3-e52d4e1b",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "mcq",
+    "kind": "multipla-escolha",
+    "topic": "Sistema endócrino",
+    "subtopic": "Embriologia da tireoide · PR1",
+    "stem": "Durante o desenvolvimento, a tireoide origina-se de uma estrutura específica que migra para sua posição definitiva. Marque a alternativa CORRETA:",
+    "options": [
+      "A tireoide se desenvolve a partir da crista neural e migra lateralmente para o pescoço.",
+      "A tireoide origina-se do endoderma do intestino anterior (assoalho da faringe primitiva) e desce pelo ducto tireoglosso até sua posição final.",
+      "A tireoide deriva do mesoderma e se forma na região cervical sem necessidade de migração.",
+      "A tireoide surge do ectoderma da faringe primitiva e se desloca para a linha média do pescoço.",
+      "A tireoide forma-se de um broto epitelial do esôfago e migra caudalmente para a traqueia."
+    ],
+    "answerIndex": 1,
+    "explanation": "**Gabarito: B**\n\nA tireoide surge como um **espessamento endodérmico mediano** no assoalho da faringe primitiva (no **forame cego** da língua) e desce, ligada pelo **ducto tireoglosso**, até a frente da traqueia. Restos do ducto formam cistos do ducto tireoglosso; falha da descida, tireoide lingual.",
+    "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4002)",
+    "origin": "prova",
+    "ref": "AMANDA-128"
+  },
+  {
+    "id": "sop3-f0466bb2",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "open",
+    "kind": "discursiva",
+    "topic": "Sistema digestório",
+    "subtopic": "Histologia do duodeno · PR1",
+    "stem": "O intestino delgado tem três segmentos (duodeno, jejuno e íleo) com muitas características em comum. Uma característica histológica diferencia o duodeno: a presença de glândulas secretoras de muco alcalino, as glândulas duodenais ou de Brunner. Em qual camada da parede do duodeno ficam as glândulas de Brunner e qual a sua função?",
+    "explanation": "**Resposta esperada**\n\n- As glândulas de Brunner ficam na **submucosa** do duodeno (sobretudo na parte proximal) e abrem-se nas criptas.\n- Secretam **muco alcalino rico em bicarbonato**, que **neutraliza o quimo ácido** vindo do estômago e protege a mucosa duodenal; secretam também fator de crescimento epidérmico (urogastrona), que inibe a secreção ácida.\n- São o critério histológico para identificar o duodeno (glândulas na submucosa); o íleo se distingue pelas placas de Peyer.",
+    "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4002)",
+    "origin": "prova",
+    "ref": "AMANDA-129"
+  },
+  {
+    "id": "sop3-33abe4e5",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "open",
+    "kind": "discursiva",
+    "topic": "Sistema endócrino",
+    "subtopic": "Histologia da tireoide · PR1",
+    "stem": "Numa fotomicrografia, vê-se uma glândula endócrina folicular clássica da região cervical, formada por várias unidades esféricas compostas por uma parede de células e um lúmen que armazena uma substância gelatinosa chamada coloide.\n\na) Qual é o órgão?\nb) Qual é a sua unidade funcional e estrutural?",
+    "explanation": "**Resposta esperada**\n\n**a)** **Tireoide**.\n\n**b)** O **folículo tireoidiano**: epitélio **simples** de células foliculares (pavimentoso a cúbico ou colunar conforme a atividade) em torno de um lúmen com **coloide** rico em **tireoglobulina**, onde se armazenam os hormônios T3 e T4. Entre os folículos ficam as **células parafoliculares (C)**, que produzem calcitonina, e capilares fenestrados.\n\n(Na prova, a questão vinha com a fotomicrografia.)",
+    "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4002)",
+    "origin": "prova",
+    "ref": "AMANDA-130"
+  },
+  {
+    "id": "sop3-f88a726a",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "tf",
+    "kind": "verdadeiro-falso",
+    "topic": "Sistema endócrino",
+    "subtopic": "Sistema endócrino integrado · PR1",
+    "stem": "O sistema endócrino está adaptado para garantir a comunicação entre as glândulas e os tecidos-alvo. Avalie:",
+    "statements": [
+      "As artérias suprarrenais superiores são ramos da artéria frênica inferior, que por sua vez é ramo do tronco celíaco.",
+      "O sistema hipotálamo-hipófise é regulado principalmente por feedback positivo, em que o aumento dos hormônios das glândulas-alvo estimula o hipotálamo e a hipófise.",
+      "A neuro-hipófise consiste na pars nervosa e no infundíbulo que a liga ao hipotálamo; origina-se de uma invaginação do neuroectoderma do assoalho do terceiro ventrículo (diencéfalo).",
+      "As veias suprarrenais diferem no destino: a direita desemboca na veia cava inferior e a esquerda, na veia porta hepática.",
+      "O GnRH, produzido pelo hipotálamo, estimula a liberação de FSH e LH pela adeno-hipófise."
+    ],
+    "truth": [
+      false,
+      false,
+      true,
+      false,
+      true
+    ],
+    "explanation": "**Gabarito: FFVFV**\n\n1. As suprarrenais superiores vêm da **frênica inferior**, que em geral nasce da **aorta abdominal** (só às vezes do tronco celíaco). 2. O controle é por **retroalimentação negativa** (o pico de LH do meio do ciclo é exceção). 4. A veia suprarrenal esquerda drena na **veia renal esquerda**.",
+    "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4002)",
+    "origin": "prova",
+    "ref": "AMANDA-131"
+  },
+  {
+    "id": "sop3-1291643c",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "tf",
+    "kind": "verdadeiro-falso",
+    "topic": "Sistema endócrino",
+    "subtopic": "Sistema endócrino integrado · PR1",
+    "stem": "O sistema endócrino controla metabolismo, crescimento e resposta ao estresse por glândulas com estruturas especializadas desde o período embrionário. Avalie:",
+    "statements": [
+      "As paratireoides originam-se da proliferação do ectoderma e do mesoderma dos arcos faríngeos, mais especificamente do terceiro e quarto arcos.",
+      "A artéria tireóidea inferior, ramo do tronco tireocervical, irriga a tireoide e as paratireoides superiores e inferiores.",
+      "O cortisol, liberado no estresse, é derivado de aminoácido, lipofóbico e precisa de receptores na superfície da membrana.",
+      "A pineal origina-se do neuroectoderma, como uma evaginação da linha média do teto do diencéfalo, e forma pinealócitos e células gliais.",
+      "Nas ilhotas de Langerhans, as células alfa produzem insulina e as beta sintetizam glucagon."
+    ],
+    "truth": [
+      false,
+      true,
+      false,
+      true,
+      false
+    ],
+    "explanation": "**Gabarito: FVFVF**\n\n1. As paratireoides vêm do **endoderma das 3ª e 4ª bolsas** faríngeas. 3. O cortisol é um **esteroide** (derivado do colesterol), **lipossolúvel**, que age em **receptores intracelulares**. 5. **Alfa → glucagon; beta → insulina**.",
+    "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4002)",
+    "origin": "prova",
+    "ref": "AMANDA-132"
+  },
+  {
+    "id": "sop3-c886e33d",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "open",
+    "kind": "discursiva",
+    "topic": "Sistema digestório",
+    "subtopic": "Irrigação do pâncreas · PR1",
+    "stem": "Um paciente de 62 anos, com história de aneurisma arterial, apresenta dor abdominal súbita. Os exames de imagem mostram comprometimento da artéria esplênica. Quais porções do pâncreas serão mais afetadas por essa alteração vascular?",
+    "explanation": "**Resposta esperada**\n\n**Corpo e cauda do pâncreas.** A artéria esplênica corre pela margem superior do pâncreas em direção ao baço e emite os **ramos pancreáticos** (artéria pancreática dorsal, pancreática magna e ramos da cauda). A **cabeça** é irrigada principalmente pelas **pancreaticoduodenais superiores** (da gastroduodenal) e **inferiores** (da mesentérica superior), que formam arcadas.",
+    "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4001)",
+    "origin": "prova",
+    "ref": "AMANDA-133"
+  },
+  {
+    "id": "sop3-fbbd8445",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "open",
+    "kind": "discursiva",
+    "topic": "Sistema digestório",
+    "subtopic": "Inervação das glândulas salivares · PR1",
+    "stem": "Uma paciente de 45 anos fez uma cirurgia otológica e evoluiu com lesão do nervo facial. Depois do procedimento, passou a ter diminuição da salivação. Quais glândulas salivares terão sua secreção comprometida?",
+    "explanation": "**Resposta esperada**\n\nAs glândulas **submandibular e sublingual**. Suas fibras parassimpáticas pré-ganglionares saem com o **nervo facial** (núcleo salivatório superior), seguem pela **corda do tímpano**, que atravessa a orelha média, unem-se ao nervo lingual e fazem sinapse no **gânglio submandibular**.\n\nA **parótida não** depende do facial: sua inervação secretora vem do **glossofaríngeo** (núcleo salivatório inferior → nervo timpânico → petroso menor → gânglio ótico → auriculotemporal). O facial apenas atravessa a parótida.",
+    "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4001)",
+    "origin": "prova",
+    "ref": "AMANDA-134"
+  },
+  {
+    "id": "sop3-448dc468",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "mcq",
+    "kind": "multipla-escolha",
+    "topic": "Sistema endócrino",
+    "subtopic": "Eixo hipotálamo-hipófise · PR1",
+    "stem": "A respeito da regulação hormonal pelo eixo hipotálamo-hipófise, assinale a alternativa correta:",
+    "options": [
+      "A hipófise anterior armazena e secreta hormônios produzidos no hipotálamo, como a ocitocina e o hormônio antidiurético (ADH).",
+      "Os hormônios liberadores hipotalâmicos chegam à hipófise anterior pela circulação sistêmica geral.",
+      "A hipófise posterior sintetiza hormônios tróficos que atuam diretamente nas glândulas-alvo periféricas.",
+      "O sistema porta-hipofisário permite que hormônios hipotalâmicos alcancem rapidamente a hipófise anterior.",
+      "O hormônio liberador de tireotropina (TRH) inibe a secreção de TSH pela hipófise anterior."
+    ],
+    "answerIndex": 3,
+    "explanation": "**Gabarito: D**\n\nOs hormônios liberadores e inibidores do hipotálamo chegam à adeno-hipófise em alta concentração pelo **sistema porta hipotálamo-hipofisário** (capilares da eminência mediana → veias porta → sinusoides da adeno-hipófise). Ocitocina e ADH são liberados pela **neuro**-hipófise; os hormônios tróficos vêm da **adeno**-hipófise; o TRH **estimula** o TSH.",
+    "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4001)",
+    "origin": "prova",
+    "ref": "AMANDA-135"
+  },
+  {
+    "id": "sop3-f6566ac5",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "mcq",
+    "kind": "multipla-escolha",
+    "topic": "Sistema endócrino",
+    "subtopic": "Aldosterona · PR1",
+    "stem": "Paciente de 55 anos, hipertenso, com fraqueza muscular e câimbras. Os exames mostram hipocalemia e aldosterona plasmática elevada. Considerando a fisiologia hormonal, assinale a alternativa correta:",
+    "options": [
+      "A aldosterona aumenta a excreção de sódio e a retenção de potássio.",
+      "A secreção de aldosterona é controlada principalmente pelo TSH.",
+      "A aldosterona atua nos túbulos renais aumentando a reabsorção de sódio e a excreção de potássio.",
+      "A hipocalemia estimula diretamente a secreção de aldosterona.",
+      "O principal mecanismo de ação da aldosterona ocorre por receptores de membrana acoplados à proteína G."
+    ],
+    "answerIndex": 2,
+    "explanation": "**Gabarito: C**\n\nNo hiperaldosteronismo há **retenção de sódio** (hipertensão) e **perda de potássio** (hipocalemia, fraqueza e câimbras). A aldosterona é controlada pela **angiotensina II** e pela **hipercalemia** (não pela hipocalemia, nem pelo TSH) e age em **receptores intracelulares** (mineralocorticoides) nas células principais do túbulo distal final e do ducto coletor.",
+    "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4001)",
+    "origin": "prova",
+    "ref": "AMANDA-136"
+  },
+  {
+    "id": "sop3-097e634a",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "mcq",
+    "kind": "multipla-escolha",
+    "topic": "Sistema digestório",
+    "subtopic": "Irrigação do sistema digestório · PR1",
+    "stem": "A irrigação do sistema digestório vem da porção abdominal da aorta, que supre de forma segmentar os diferentes territórios do tubo digestório. Assinale a alternativa correta:",
+    "options": [
+      "A artéria esplênica segue ao longo da borda superior do pâncreas em direção ao baço, emitindo ramos para a curvatura menor e o fundo do estômago.",
+      "As artérias gastromentais percorrem a curvatura maior do estômago e se anastomosam; ambas são ramos da artéria gastroduodenal.",
+      "A artéria hepática comum, ramo do tronco celíaco, segue em direção ao fígado e emite a gástrica esquerda e a hepática própria.",
+      "A artéria mesentérica superior origina-se da aorta abdominal, superiormente ao tronco celíaco, e irriga grande parte dos dois intestinos.",
+      "A artéria mesentérica inferior, ramo direto da aorta abdominal, divide-se em três ramos principais: cólica esquerda, sigmóideas e retal superior."
+    ],
+    "answerIndex": 4,
+    "explanation": "**Gabarito: E**\n\nA: a esplênica emite as **gástricas curtas** (fundo) e a gastromental esquerda — não ramos para a curvatura menor. B: só a gastromental **direita** vem da gastroduodenal; a **esquerda** vem da **esplênica**. C: a hepática comum emite a gastroduodenal e a hepática própria; a **gástrica esquerda** sai do **tronco celíaco** (a gástrica direita costuma vir da hepática própria). D: a mesentérica superior nasce **abaixo** do tronco celíaco (L1).",
+    "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4001)",
+    "origin": "prova",
+    "ref": "AMANDA-137"
+  },
+  {
+    "id": "sop3-fac970ff",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "mcq",
+    "kind": "multipla-escolha",
+    "topic": "Sistema digestório",
+    "subtopic": "AINEs e mucosa gástrica · PR1",
+    "stem": "Sobre os efeitos dos anti-inflamatórios não esteroides (AINEs) na mucosa gástrica, assinale a alternativa correta:",
+    "options": [
+      "Os AINEs aumentam a produção de prostaglandinas gástricas por ativação da COX-1, promovendo maior proteção da mucosa.",
+      "Os AINEs causam lesão gástrica exclusivamente por efeito tópico direto, sem interferir nos mecanismos sistêmicos de proteção.",
+      "A inibição da COX-1 pelos AINEs reduz a síntese de prostaglandinas, levando à diminuição da secreção de muco e bicarbonato.",
+      "Os AINEs aumentam a secreção de bicarbonato pelas células epiteliais gástricas, compensando a redução do muco.",
+      "A lesão gástrica induzida por AINEs ocorre independentemente do ácido gástrico, sem influência do pH intragástrico."
+    ],
+    "answerIndex": 2,
+    "explanation": "**Gabarito: C**\n\nAo inibir a **COX-1**, os AINEs reduzem as prostaglandinas que mantêm **muco, bicarbonato e fluxo sanguíneo** da mucosa. Há também lesão tópica, mas o efeito sistêmico é o principal (lesão ocorre mesmo com AINE injetável). O **ácido** agrava a lesão — por isso IBP protege.",
+    "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4001)",
+    "origin": "prova",
+    "ref": "AMANDA-138"
+  },
+  {
+    "id": "sop3-b090ff10",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "mcq",
+    "kind": "multipla-escolha",
+    "topic": "Sistema endócrino",
+    "subtopic": "Secreção de insulina · PR1",
+    "stem": "Sobre os mecanismos celulares da secreção de insulina pelas células β pancreáticas, assinale a alternativa correta:",
+    "options": [
+      "A glicose entra na célula β principalmente pelo transportador GLUT4, dependente de insulina, iniciando a secreção.",
+      "O aumento da glicose intracelular reduz a relação ATP/ADP, abrindo os canais de K⁺ sensíveis ao ATP e despolarizando a membrana.",
+      "O fechamento dos canais de cálcio voltagem-dependentes é o principal evento que desencadeia a exocitose de insulina.",
+      "O metabolismo da glicose aumenta a relação ATP/ADP, fechando os canais K-ATP, despolarizando a membrana e abrindo os canais de cálcio, o que culmina na liberação de insulina.",
+      "A secreção de insulina independe do influxo de cálcio e é regulada exclusivamente por mecanismos mediados por AMPc."
+    ],
+    "answerIndex": 3,
+    "explanation": "**Gabarito: D**\n\nA glicose entra pelo **GLUT2** (independente de insulina), é metabolizada e **aumenta o ATP**; o ATP **fecha os canais K-ATP**, a membrana **despolariza**, abrem-se os **canais de Ca²⁺** voltagem-dependentes e o Ca²⁺ dispara a **exocitose**. As sulfonilureias agem fechando os canais K-ATP.",
+    "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4001)",
+    "origin": "prova",
+    "ref": "AMANDA-139"
+  },
+  {
+    "id": "sop3-07a853d9",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "mcq",
+    "kind": "multipla-escolha",
+    "topic": "Sistema digestório",
+    "subtopic": "Embriologia do intestino posterior · PR1",
+    "stem": "O intestino posterior origina a porção distal do trato gastrointestinal, e alterações em seu desenvolvimento podem causar malformações congênitas. Assinale a alternativa CORRETA:",
+    "options": [
+      "O intestino posterior origina o terço distal do cólon transverso, o cólon descendente, o sigmoide, o reto e a porção superior do canal anal, separada da porção inferior pela linha pectínea.",
+      "Todo o canal anal deriva do intestino posterior; a linha pectínea é só um marco anatômico, sem relação com origem embrionária.",
+      "O intestino posterior origina o cólon descendente, o sigmoide e o reto, enquanto o canal anal tem origem exclusivamente ectodérmica.",
+      "O intestino posterior forma apenas o reto, e o restante do intestino grosso distal vem do intestino médio.",
+      "A porção distal do intestino grosso deriva do intestino posterior, mas o reto e o canal anal vêm do ectoderma da cloaca."
+    ],
+    "answerIndex": 0,
+    "explanation": "**Gabarito: A**\n\nA **linha pectínea** marca o limite entre a parte superior do canal anal (**endoderma** do intestino posterior; irrigação retal superior, drenagem portal, inervação visceral) e a parte inferior (**ectoderma** do proctodeu; retais média e inferior, drenagem sistêmica, inervação somática pelo pudendo — por isso é dolorosa).",
+    "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4001)",
+    "origin": "prova",
+    "ref": "AMANDA-140"
+  },
+  {
+    "id": "sop3-579d12be",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "mcq",
+    "kind": "multipla-escolha",
+    "topic": "Sistema endócrino",
+    "subtopic": "Histologia do pâncreas endócrino · PR1",
+    "stem": "Na análise histológica do pâncreas, observam-se agrupamentos celulares arredondados, mais claros que o tecido exócrino adjacente, ricamente vascularizados por capilares fenestrados e sem ductos. Diferentes populações celulares distribuem-se de forma heterogênea nessas estruturas. Assinale a alternativa correta:",
+    "options": [
+      "Trata-se da porção exócrina, composta por ácinos serosos que secretam enzimas no duodeno por ductos intercalares e interlobulares.",
+      "As células beta, localizadas predominantemente na periferia dessas estruturas, secretam glucagon e aumentam a glicemia.",
+      "As ilhotas de Langerhans constituem a porção endócrina do pâncreas e liberam hormônios diretamente no sangue, com células beta mais centrais produtoras de insulina.",
+      "As células alfa predominam na região central das ilhotas e secretam insulina em resposta à hiperglicemia.",
+      "A presença de ductos de pequeno calibre associados a essas estruturas confirma sua função endócrina, permitindo o transporte hormonal."
+    ],
+    "answerIndex": 2,
+    "explanation": "**Gabarito: C**\n\nSão as **ilhotas de Langerhans**: glândula endócrina **sem ductos**, com **capilares fenestrados**. No ser humano as **beta** (insulina, ~60–70%) predominam no **centro** e as **alfa** (glucagon) e **delta** (somatostatina) ficam mais na **periferia**.",
+    "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4001)",
+    "origin": "prova",
+    "ref": "AMANDA-141"
+  },
+  {
+    "id": "sop3-363f8099",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "mcq",
+    "kind": "multipla-escolha",
+    "topic": "Sistema digestório",
+    "subtopic": "Histologia do intestino delgado · PR1",
+    "stem": "Uma lâmina mostra mucosa com vilosidades, epitélio simples colunar com borda em escova e células caliciformes. Na submucosa, observam-se glândulas mucosas. Assinale a alternativa correta:",
+    "options": [
+      "Trata-se do jejuno, caracterizado pela ausência de glândulas na submucosa.",
+      "A descrição corresponde ao íleo, onde predominam placas de Peyer na mucosa.",
+      "Trata-se do duodeno, que apresenta glândulas de Brunner na submucosa.",
+      "A presença de vilosidades indica que a estrutura pertence ao cólon.",
+      "O epitélio descrito é estratificado, adaptado à proteção mecânica intensa."
+    ],
+    "answerIndex": 2,
+    "explanation": "**Gabarito: C**\n\nVilosidades + glândulas **mucosas na submucosa** = **duodeno** (glândulas de **Brunner**, muco alcalino). O jejuno não tem glândulas na submucosa; o íleo tem placas de Peyer; o cólon não tem vilosidades.",
+    "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4001)",
+    "origin": "prova",
+    "ref": "AMANDA-142"
+  },
+  {
+    "id": "sop3-8d8ff974",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "mcq",
+    "kind": "multipla-escolha",
+    "topic": "Sistema endócrino",
+    "subtopic": "Embriologia das glândulas endócrinas · PR1",
+    "stem": "O desenvolvimento embrionário das glândulas endócrinas envolve origens germinativas distintas e processos de migração e diferenciação. Sobre a embriologia das suprarrenais, tireoide e paratireoides, assinale a alternativa CORRETA:",
+    "options": [
+      "As paratireoides superiores e inferiores derivam, respectivamente, da terceira e da quarta bolsas faríngeas, e sua posição final resulta da migração associada à tireoide.",
+      "A tireoide origina-se de um espessamento endodérmico no assoalho da faringe primitiva e migra anteriormente ao hioide e às cartilagens laríngeas; falhas nesse processo podem deixar tecido tireoidiano ectópico ao longo do ducto tireoglosso.",
+      "A medula da suprarrenal deriva do mesoderma intermediário e o córtex, da crista neural.",
+      "A tireoide e as paratireoides têm origem embrionária comum na mesma bolsa faríngea.",
+      "As suprarrenais derivam integralmente do mesoderma, e suas malformações decorrem de falhas na migração de células endodérmicas da parede abdominal posterior."
+    ],
+    "answerIndex": 1,
+    "explanation": "**Gabarito: B**\n\nA: está invertido — as **inferiores** vêm da **3ª bolsa** (junto com o timo, que as arrasta para baixo) e as **superiores**, da **4ª**. C: córtex = **mesoderma** (epitélio celômico); medula = **crista neural**. D: a tireoide vem do **assoalho da faringe**, não de uma bolsa.",
+    "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4001)",
+    "origin": "prova",
+    "ref": "AMANDA-143"
+  },
+  {
+    "id": "sop3-929d71a6",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "tf",
+    "kind": "verdadeiro-falso",
+    "topic": "Sistema digestório",
+    "subtopic": "Esfíncteres do tubo digestório · PR1",
+    "stem": "O sistema digestório tem estruturas musculares especializadas que regulam a passagem do conteúdo entre segmentos, garantindo fluxo unidirecional e evitando refluxo. Avalie:",
+    "statements": [
+      "O esfíncter pilórico localiza-se na transição entre o estômago (antro pilórico) e o duodeno (superior) e controla a passagem do conteúdo gástrico para o intestino delgado.",
+      "O esfíncter anal externo é uma estrutura de musculatura lisa que envolve o canal anal, sob controle voluntário, atuando na continência fecal.",
+      "O esfíncter esofágico superior localiza-se na transição entre a faringe e o esôfago e atua na deglutição, impedindo a entrada de ar no tubo digestório durante a respiração.",
+      "A válvula ileocecal fica entre o íleo e o ceco, controla a passagem do conteúdo intestinal e impede o refluxo do intestino delgado para o grosso.",
+      "O esfíncter esofágico inferior é uma zona de pressão funcional na transição esôfago-estômago, que impede o refluxo do conteúdo gástrico para o esôfago."
+    ],
+    "truth": [
+      true,
+      false,
+      true,
+      false,
+      true
+    ],
+    "explanation": "**Gabarito: VFVFV**\n\n2. O esfíncter anal externo é de músculo **estriado esquelético** (voluntário, nervo pudendo); o **interno** é liso. 4. A válvula ileocecal impede o refluxo do **intestino grosso para o delgado** (do ceco para o íleo).",
+    "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4001)",
+    "origin": "prova",
+    "ref": "AMANDA-144"
+  },
+  {
+    "id": "sop3-8c2d0a36",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "tf",
+    "kind": "verdadeiro-falso",
+    "topic": "Sistema digestório",
+    "subtopic": "Digestório integrado · PR1",
+    "stem": "O sistema digestório é composto por diferentes órgãos que atuam em sinergia. Avalie as afirmações sobre seu desenvolvimento, estrutura e funcionamento:",
+    "statements": [
+      "O palato duro é formado pelo processo palatino da maxila e pela lâmina horizontal do osso palatino.",
+      "A CCK estimula a secreção de enzimas pancreáticas pelas células acinares, promove a contração da vesícula biliar e retarda o esvaziamento gástrico.",
+      "Durante o desenvolvimento, o estômago gira cerca de 90° em torno do seu eixo longitudinal, e o crescimento diferencial das paredes contribui para a formação das curvaturas maior e menor.",
+      "O músculo palatoglosso é inervado pelo nervo glossofaríngeo.",
+      "A gastrina reduz a secreção de histamina pelas células ECL, funcionando como mecanismo de controle negativo da secreção ácida."
+    ],
+    "truth": [
+      true,
+      true,
+      true,
+      false,
+      false
+    ],
+    "explanation": "**Gabarito: VVVFF**\n\n4. O palatoglosso é inervado pelo **vago** (plexo faríngeo). 5. A gastrina **estimula** as células **ECL** a liberar histamina — é seu principal modo de aumentar a secreção ácida. O controle negativo é feito pela **somatostatina**.",
+    "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4001)",
+    "origin": "prova",
+    "ref": "AMANDA-145"
+  },
+  {
+    "id": "sop3-88b689bf",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "tf",
+    "kind": "verdadeiro-falso",
+    "topic": "Sistema digestório",
+    "subtopic": "Digestório integrado · PR1",
+    "stem": "Avalie as afirmações sobre o desenvolvimento, a estrutura e o funcionamento do sistema digestório:",
+    "statements": [
+      "As células M do intestino delgado, exclusivas do jejuno, associam-se ao tecido linfoide, captam antígenos da luz intestinal e formam as placas de Peyer.",
+      "A artéria facial contribui para a irrigação da glândula submandibular.",
+      "Paciente com icterícia obstrutiva e cirurgia de vesícula agendada tem tempo de protrombina aumentado, provavelmente pela má absorção da vitamina K.",
+      "O fígado e a vesícula biliar originam-se de um broto endodérmico do intestino médio, o divertículo hepático, que cresce em direção ao mesentério dorsal.",
+      "Os ductos hepáticos direito e esquerdo unem-se para formar o ducto hepático comum."
+    ],
+    "truth": [
+      false,
+      true,
+      true,
+      false,
+      true
+    ],
+    "explanation": "**Gabarito: FVVFV**\n\n1. As células M recobrem os folículos das **placas de Peyer**, que predominam no **íleo**; elas não \"formam\" as placas. 4. O divertículo hepático brota da porção distal do **intestino anterior** e cresce para o **septo transverso** (mesentério **ventral**).",
+    "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4001)",
+    "origin": "prova",
+    "ref": "AMANDA-146"
+  },
+  {
+    "id": "sop3-1cb9981e",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "tf",
+    "kind": "verdadeiro-falso",
+    "topic": "Sistema digestório",
+    "subtopic": "Digestório integrado · PR1",
+    "stem": "Analise as afirmativas sobre o sistema digestório:",
+    "statements": [
+      "A disfunção das células principais pode levar a anemia megaloblástica.",
+      "A herniação fisiológica do intestino médio ocorre temporariamente no cordão umbilical entre a 6ª e a 10ª semana do desenvolvimento.",
+      "O ligamento falciforme divide anatomicamente o fígado em lobos direito e esquerdo.",
+      "As ondas lentas dão ritmicidade às contrações peristálticas, mas sozinhas, em geral, não geram contração, porque não abrem os canais de cálcio voltagem-dependentes como os potenciais em ponta.",
+      "O epitélio do esôfago apresenta queratinização fisiológica em indivíduos saudáveis, como adaptação à abrasão alimentar."
+    ],
+    "truth": [
+      false,
+      true,
+      true,
+      true,
+      false
+    ],
+    "explanation": "**Gabarito: FVVVF**\n\n1. Quem produz o **fator intrínseco** (absorção de B12) são as células **parietais**; as principais produzem pepsinogênio. 4. Verdadeiro (o item foi reescrito com mais clareza). 5. O epitélio esofágico humano é estratificado pavimentoso **não queratinizado**.",
+    "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4001)",
+    "origin": "prova",
+    "ref": "AMANDA-147"
+  },
+  {
+    "id": "sop3-0d840c86",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "tf",
+    "kind": "verdadeiro-falso",
+    "topic": "Sistema digestório",
+    "subtopic": "Digestório integrado · PR1",
+    "stem": "O trato gastrointestinal é composto por órgãos com diferentes tipos de epitélio e musculatura. Analise:",
+    "statements": [
+      "A irrigação da cabeça do pâncreas depende exclusivamente da artéria mesentérica superior.",
+      "O fígado excreta fármacos promovendo seu metabolismo por reações de oxirredução e conjugação, para aumentar a lipofilicidade e facilitar a excreção.",
+      "Os hepatócitos originam-se do endoderma do divertículo hepático, enquanto as células de Kupffer derivam do mesênquima associado ao septo transverso.",
+      "O segmento IV da divisão funcional do fígado pertence ao lobo direito e é denominado segmento medial.",
+      "A secreção pancreática aumenta durante a refeição, principalmente pela secretina e pela colecistocinina: a secretina estimula a secreção de HCO₃⁻; a CCK, a secreção enzimática, a inibição do esvaziamento gástrico (com o GIP) e a saciedade no SNC."
+    ],
+    "truth": [
+      false,
+      false,
+      true,
+      false,
+      true
+    ],
+    "explanation": "**Gabarito: FFVFV**\n\n1. A cabeça recebe as **pancreaticoduodenais superiores** (da gastroduodenal, tronco celíaco) e **inferiores** (da mesentérica superior). 2. O metabolismo hepático **aumenta a hidrossolubilidade** (diminui a lipofilicidade) para excreção. 4. O segmento IV pertence ao **fígado esquerdo** funcional (é o segmento medial esquerdo; anatomicamente, lobo quadrado).",
+    "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4001)",
+    "origin": "prova",
+    "ref": "AMANDA-148"
+  },
+  {
+    "id": "sop3-d90e0bf5",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "tf",
+    "kind": "verdadeiro-falso",
+    "topic": "Sistema endócrino",
+    "subtopic": "Sistema endócrino integrado · PR1",
+    "stem": "Analise a integração entre anatomia, fisiologia e histologia do sistema endócrino:",
+    "statements": [
+      "A adeno-hipófise desenvolve-se de uma evaginação do diencéfalo, enquanto a neuro-hipófise origina-se da bolsa de Rathke, derivada do ectoderma oral.",
+      "A artéria suprarrenal média origina-se diretamente da aorta abdominal e irriga a porção medial das suprarrenais.",
+      "O cortisol exerce seus efeitos principalmente por receptores intracelulares que atuam como fatores de transcrição, modulando a expressão gênica.",
+      "A zona glomerulosa da suprarrenal tem células em cordões longos e paralelos, ricas em lipídios, responsáveis pela secreção de glicocorticoides."
+    ],
+    "truth": [
+      false,
+      true,
+      true,
+      false
+    ],
+    "explanation": "**Gabarito: FVVF**\n\n1. Está invertido: a **adeno**-hipófise vem da **bolsa de Rathke** (ectoderma oral) e a **neuro**-hipófise, do **diencéfalo**. 4. A **glomerulosa** tem células em **arcos/glomérulos** e produz **aldosterona**; os **cordões longos e paralelos** ricos em lipídios (espongiócitos) são da **fasciculada**, que produz glicocorticoides.",
+    "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4001)",
+    "origin": "prova",
+    "ref": "AMANDA-149"
+  },
+  {
+    "id": "sop3-e71b41b5",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "tf",
+    "kind": "verdadeiro-falso",
+    "topic": "Sistema endócrino",
+    "subtopic": "Sistema endócrino integrado · PR1",
+    "stem": "Analise como as características das glândulas endócrinas contribuem para sintetizar, armazenar e liberar hormônios:",
+    "statements": [
+      "Os hormônios lipossolúveis, como esteroides e hormônios tireoidianos, atravessam facilmente a membrana plasmática e atuam principalmente em receptores intracelulares.",
+      "A glândula pineal desenvolve-se de uma invaginação do ectoderma oral, semelhante à adeno-hipófise, conectando-se diretamente com a cavidade estomodeal.",
+      "As paratireoides localizam-se geralmente na face anterior da tireoide, sendo mais comuns dois pares.",
+      "A secreção de cortisol é regulada pelo eixo hipotálamo-hipófise-adrenal (CRH e ACTH) e tem ritmo circadiano sincronizado pelo núcleo supraquiasmático.",
+      "As células da adeno-hipófise classificam-se em acidófilas, basófilas e cromófobas; as basófilas incluem as produtoras de ACTH, TSH e gonadotrofinas."
+    ],
+    "truth": [
+      true,
+      false,
+      false,
+      true,
+      true
+    ],
+    "explanation": "**Gabarito: VFFVV**\n\n2. A pineal vem do **neuroectoderma** do teto do **diencéfalo**. 3. As paratireoides ficam na **face posterior** da tireoide (geralmente dois pares).",
+    "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4001)",
+    "origin": "prova",
+    "ref": "AMANDA-150"
+  },
+  {
+    "id": "sop3-7f1eeafe",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "tf",
+    "kind": "verdadeiro-falso",
+    "topic": "Sistema endócrino",
+    "subtopic": "Sistema endócrino integrado · PR1",
+    "stem": "Analise as afirmativas sobre o sistema endócrino:",
+    "statements": [
+      "O istmo da tireoide localiza-se anteriormente à laringe, geralmente ao nível da cartilagem cricoide.",
+      "A secreção de cortisol segue um ritmo circadiano, com pico nas primeiras horas da manhã.",
+      "As células cromafins da medula suprarrenal têm grânulos secretores com catecolaminas.",
+      "As veias tireóideas inferiores drenam a tireoide e desembocam principalmente na veia braquiocefálica.",
+      "Durante a lactação, a sucção reduz a liberação de dopamina e aumenta a prolactina, além de estimular a liberação de ocitocina."
+    ],
+    "truth": [
+      false,
+      true,
+      true,
+      true,
+      true
+    ],
+    "explanation": "**Gabarito: FVVVV**\n\n1. O istmo fica **anterior à traqueia**, geralmente no nível do **2º e 3º anéis traqueais** (abaixo da cartilagem cricoide).",
+    "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4001)",
+    "origin": "prova",
+    "ref": "AMANDA-151"
+  },
+  {
+    "id": "sop3-8f238488",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "tf",
+    "kind": "verdadeiro-falso",
+    "topic": "Sistema endócrino",
+    "subtopic": "Sistema endócrino integrado · PR1",
+    "stem": "O sistema endócrino controla metabolismo, crescimento e resposta ao estresse por glândulas especializadas desde o período embrionário. Analise:",
+    "statements": [
+      "As células foliculares e as parafoliculares da tireoide originam-se do endoderma do assoalho da faringe primitiva, a partir do divertículo tireoidiano.",
+      "A hipófise localiza-se na sela túrcica do osso etmoide, inferior ao hipotálamo, ao qual está ligada pelo infundíbulo.",
+      "O GH tem efeitos metabólicos que incluem aumento da lipólise, redução da captação de glicose pelos tecidos periféricos e aumento da gliconeogênese hepática.",
+      "Na histogênese das paratireoides, as células principais e as oxífilas diferenciam-se a partir de precursores mesodérmicos do estroma glandular.",
+      "A neuro-hipófise é composta principalmente por células epiteliais glandulares responsáveis pela síntese de ADH e ocitocina."
+    ],
+    "truth": [
+      false,
+      false,
+      true,
+      false,
+      false
+    ],
+    "explanation": "**Gabarito: FFVFF**\n\n1. Só as **foliculares** vêm do divertículo tireoidiano; as **parafoliculares** vêm da crista neural/corpo ultimobranquial (4ª bolsa). 2. A sela turca é do **esfenoide**. 4. As células da paratireoide vêm do **endoderma** das bolsas faríngeas. 5. A neuro-hipófise tem **axônios** dos neurônios hipotalâmicos e **pituícitos** (glia); ADH e ocitocina são **sintetizados no hipotálamo**.",
+    "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4001)",
+    "origin": "prova",
+    "ref": "AMANDA-152"
   }
 ]
