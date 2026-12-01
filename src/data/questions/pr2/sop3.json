@@ -3956,56 +3956,6 @@
     "ref": "AMANDA-027"
   },
   {
-    "id": "sop3-9c74654d",
-    "subject": "sop3",
-    "exam": "PR2",
-    "format": "tf",
-    "kind": "verdadeiro-falso",
-    "topic": "Sistema reprodutor feminino",
-    "subtopic": "Anatomia do sistema reprodutor feminino · PR2",
-    "stem": "Sobre a anatomia do sistema reprodutor feminino, julgue os itens em verdadeiro (V) ou falso (F).",
-    "statements": [
-      "Na profundidade da base de implantação dos lábios menores, de cada lado do vestíbulo da vagina, há uma formação esponjosa chamada bulbo do vestíbulo.",
-      "No vestíbulo da vagina há duas aberturas; a anterior, pequena, é o óstio externo da uretra.",
-      "As glândulas situadas de cada lado do óstio da vagina, em contato com a extremidade posterior do bulbo do vestíbulo, são as glândulas vestibulares maiores.",
-      "O ligamento suspensor do ovário vai da fáscia do músculo psoas maior à extremidade tubária do ovário, e o ligamento próprio do ovário vai da extremidade uterina do ovário à borda lateral do útero, logo abaixo da tuba.",
-      "O ovário é irrigado pela artéria ovárica e por ramos da artéria vaginal."
-    ],
-    "truth": [
-      true,
-      true,
-      true,
-      false,
-      false
-    ],
-    "explanation": "**Gabarito: VVVFF**\n\n4. O ligamento suspensor do ovário (infundibulopélvico) vai da **parede lateral da pelve** (sobre os vasos ilíacos) à extremidade tubária do ovário, levando os vasos ováricos. 5. O ovário recebe a **artéria ovárica** (da aorta) e ramos ováricos da **artéria uterina**, que se anastomosam; a artéria vaginal não irriga o ovário.",
-    "source": "Compilado de provas de SOP III (PR1 e PR2) · Anatomia",
-    "origin": "prova",
-    "ref": "AMANDA-028"
-  },
-  {
-    "id": "sop3-c1441b27",
-    "subject": "sop3",
-    "exam": "PR2",
-    "format": "mcq",
-    "kind": "multipla-escolha",
-    "topic": "Sistema reprodutor feminino",
-    "subtopic": "Anatomia do sistema reprodutor feminino · PR2",
-    "stem": "Sobre o sistema reprodutor feminino, julgue os itens:\n\nI – As mamas são formadas por tecido glandular e fibroso de sustentação numa matriz adiposa, com vasos e nervos; estendem-se transversalmente da margem lateral do esterno à linha axilar média e verticalmente da costela II à VI.\nII – A tuba uterina divide-se em infundíbulo, ampola, istmo e porção intramural; nesta última estão as fímbrias, irrigadas por ramos tubários das artérias ováricas e uterinas.\nIII – O útero tem três camadas: perimétrio, miométrio e endométrio; o endométrio tem uma camada funcional interna e uma basal externa, e a camada que descama na menstruação é denominada endométrio basal.\nIV – A vagina relaciona-se anteriormente com o fundo da bexiga e a uretra e posteriormente com o reto; a região superior é irrigada por ramos da artéria uterina e as porções média e inferior por ramos da artéria ilíaca externa.",
-    "options": [
-      "Apenas o item I está correto",
-      "Apenas o item II está correto",
-      "Apenas o item III está correto",
-      "Os itens III e IV estão corretos",
-      "Todos os itens estão corretos"
-    ],
-    "answerIndex": 0,
-    "explanation": "**Gabarito: A**\n\nII: as **fímbrias** ficam no **infundíbulo**. III: quem descama é a camada **funcional**. IV: as porções média e inferior da vagina recebem ramos da **ilíaca interna** (artéria vaginal, pudenda interna, retal média). Só o **I** está correto.",
-    "source": "Compilado de provas de SOP III (PR1 e PR2) · Anatomia",
-    "origin": "prova",
-    "ref": "AMANDA-029"
-  },
-  {
     "id": "sop3-c985ab46",
     "subject": "sop3",
     "exam": "PR2",
@@ -4017,7 +3967,7 @@
     "explanation": "**Resposta esperada**\n\n**a) Íleo**: é a **porção distal do intestino delgado mesentérico** (cerca de 3/5 do jejunoíleo), que continua o jejuno até a **junção ileocecal**, na fossa ilíaca direita. Em relação ao jejuno, tem parede mais fina, menos pregas circulares, mais gordura no mesentério, várias arcadas arteriais com vasos retos curtos e **placas de Peyer**; é irrigado por ramos ileais da **artéria mesentérica superior** e pela ileocólica. (Não confundir com \"íleo\" no sentido de parada do trânsito intestinal, como no íleo paralítico.)\n\n**b) Sinal de Blumberg**: dor à **descompressão súbita** do abdome após palpação profunda e lenta (classicamente no ponto de McBurney); indica **irritação do peritônio parietal**.\n\n**c) Peritonite**: dor abdominal intensa, que piora com movimento e tosse; **defesa muscular** e abdome em tábua; descompressão dolorosa; distensão e ruídos hidroaéreos diminuídos ou ausentes (íleo paralítico); febre, taquicardia e, na evolução, sinais de sepse.",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Anatomia",
     "origin": "prova",
-    "ref": "AMANDA-030"
+    "ref": "AMANDA-028"
   },
   {
     "id": "sop3-de20f6e4",
@@ -4031,7 +3981,7 @@
     "explanation": "**Resposta esperada**\n\n**a) Inervação da língua**\n- Sensibilidade geral: **2/3 anteriores** pelo **nervo lingual** (ramo do mandibular, V3); **1/3 posterior** pelo **glossofaríngeo (IX)**; pequena área perto da epiglote pelo laríngeo interno (vago).\n- Sensibilidade especial (gustação): 2/3 anteriores pelo **facial (VII)**, via **corda do tímpano**; 1/3 posterior pelo **glossofaríngeo**.\n- Motricidade: todos os músculos pelo **hipoglosso (XII)**, exceto o **palatoglosso** (vago, plexo faríngeo).\n- Para ressecar a lesão da **ponta da língua**, bloqueia-se o **nervo lingual** (sensibilidade dos 2/3 anteriores).\n\n**b) Disfagia**: dificuldade de deglutir (de levar o alimento da boca ao estômago).\n\n**c) Relações anteriores do esôfago torácico**: **traqueia** e **brônquio principal esquerdo** (que o cruza) e, mais abaixo, o **pericárdio e o átrio esquerdo**. Posteriormente: coluna vertebral; à esquerda, a aorta.\n\n**d) Irrigação**: ramos **esofágicos da aorta torácica** e das **artérias brônquicas**; na porção cervical, a tireóidea inferior; na abdominal, a gástrica esquerda e a frênica inferior.\n\n**e) Estreitamentos**: **cervical** (junção faringoesofágica, cartilagem cricóidea, C6), **torácicos** (cruzamento do **arco da aorta** e do **brônquio principal esquerdo**) e **diafragmático** (hiato esofágico, T10).",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Anatomia",
     "origin": "prova",
-    "ref": "AMANDA-031"
+    "ref": "AMANDA-029"
   },
   {
     "id": "sop3-28ad0b26",
@@ -4053,7 +4003,7 @@
     "explanation": "**Gabarito: C**\n\nA **tireóidea superior** é o primeiro ramo da **carótida externa**; só a **tireóidea inferior** vem da subclávia (pelo tronco tireocervical). Às vezes há uma artéria tireóidea ima, do tronco braquiocefálico ou do arco da aorta.",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Anatomia",
     "origin": "prova",
-    "ref": "AMANDA-032"
+    "ref": "AMANDA-030"
   },
   {
     "id": "sop3-f558fa56",
@@ -4078,7 +4028,7 @@
     "explanation": "**Gabarito: A, D**\n\nA e D dizem a mesma coisa: o **cárdia** (junção esofagogástrica) se abre para o bolo passar do esôfago para o estômago e, fechado, **evita o refluxo**. O **piloro** controla a passagem do quimo do estômago para o **duodeno**, abrindo-se para esvaziar o estômago.",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Anatomia",
     "origin": "prova",
-    "ref": "AMANDA-033"
+    "ref": "AMANDA-031"
   },
   {
     "id": "sop3-9a7c280e",
@@ -4100,7 +4050,7 @@
     "explanation": "**Gabarito: D**\n\nA **artéria mesentérica superior** nasce da aorta cerca de 1 cm abaixo do tronco celíaco (L1) e irriga o território do **intestino médio**: duodeno distal à papila, jejuno, íleo, ceco, apêndice, cólon ascendente e os 2/3 proximais do transverso. A mesentérica inferior (L3) irriga o restante do cólon até o reto superior.",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Anatomia",
     "origin": "prova",
-    "ref": "AMANDA-034"
+    "ref": "AMANDA-032"
   },
   {
     "id": "sop3-688ac071",
@@ -4122,7 +4072,7 @@
     "explanation": "**Gabarito: A**\n\nA abertura comum do colédoco e do ducto pancreático principal (ampola hepatopancreática) fica na **papila duodenal maior**; na **menor** abre-se o **ducto pancreático acessório**. As demais afirmativas estão corretas.",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Anatomia",
     "origin": "prova",
-    "ref": "AMANDA-035"
+    "ref": "AMANDA-033"
   },
   {
     "id": "sop3-83d2e7bb",
@@ -4147,7 +4097,7 @@
     "explanation": "**Gabarito: C, E**\n\nC: a linfa vai para os **linfonodos lombares**. E: a veia suprarrenal **direita** drena na veia cava inferior, mas a **esquerda** drena na **veia renal esquerda**.",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Anatomia",
     "origin": "prova",
-    "ref": "AMANDA-036"
+    "ref": "AMANDA-034"
   },
   {
     "id": "sop3-d66afa94",
@@ -4161,7 +4111,7 @@
     "explanation": "**Resposta esperada**\n\n**a)** Na divisão **morfológica**, o ligamento falciforme separa os lobos direito e esquerdo (com os lobos quadrado e caudado na face visceral). Na **funcional** (Couinaud), o plano que passa pela **vesícula biliar e pela veia cava inferior** (linha de Cantlie, com a veia hepática média) divide o fígado em:\n- **Fígado direito**: segmentos **V, VI, VII e VIII**.\n- **Fígado esquerdo**: segmentos **II, III e IV** (o IV corresponde ao lobo quadrado).\n- O **segmento I** (lobo caudado) é independente, com drenagem direta para a cava.\n\n**b)** Cada segmento tem seu **pedículo portal próprio**: ramos da **veia porta**, da **artéria hepática própria** e um **ducto biliar**; as **veias hepáticas** correm entre os segmentos e marcam seus limites. Por isso cada segmento pode ser ressecado isoladamente.",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Anatomia",
     "origin": "prova",
-    "ref": "AMANDA-037"
+    "ref": "AMANDA-035"
   },
   {
     "id": "sop3-ad8789c1",
@@ -4186,7 +4136,7 @@
     "explanation": "**Gabarito: B, E**\n\nO **colédoco** é um ducto da **via biliar** (só passa pela face posterior da cabeça do pâncreas) e a **papila duodenal** é uma estrutura da **mucosa do duodeno**. Cabeça, ducto pancreático e ilhotas são partes do pâncreas. (Na prova original só a alternativa do colédoco era a esperada.)",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Anatomia",
     "origin": "prova",
-    "ref": "AMANDA-038"
+    "ref": "AMANDA-036"
   },
   {
     "id": "sop3-06d103b7",
@@ -4208,7 +4158,7 @@
     "explanation": "**Gabarito: C**\n\nA cabeça do pâncreas fica **alojada na curvatura em C do duodeno**: a porção descendente fica à sua **direita**, a superior acima e a inferior abaixo. A ampola hepatopancreática (de Vater) é a união do colédoco com o ducto pancreático, não uma \"junção\" entre os órgãos.",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Anatomia",
     "origin": "prova",
-    "ref": "AMANDA-039"
+    "ref": "AMANDA-037"
   },
   {
     "id": "sop3-4b82daf7",
@@ -4234,7 +4184,7 @@
     "explanation": "**Gabarito: VVVV**\n\nTodos verdadeiros: o ducto submandibular (de Wharton) abre-se na carúncula sublingual; o palatoglosso é o único músculo da língua inervado pelo vago (plexo faríngeo); o músculo vertical é intrínseco e achata a língua; a dentição decídua tem 20 dentes (incisivos, caninos e molares, sem pré-molares).",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Anatomia",
     "origin": "prova",
-    "ref": "AMANDA-040"
+    "ref": "AMANDA-038"
   },
   {
     "id": "sop3-844a84f8",
@@ -4248,7 +4198,7 @@
     "explanation": "**Resposta esperada**\n\n- **Intrínsecos**: começam e terminam na própria língua; mudam sua **forma** (alongar, encurtar, achatar, arredondar). São o longitudinal superior, o longitudinal inferior, o transverso e o vertical.\n- **Extrínsecos**: originam-se fora da língua (osso ou palato) e inserem-se nela; mudam sua **posição**.\n  - **Genioglosso**: protrai a língua (e deprime sua parte central).\n  - **Hioglosso**: deprime e retrai a língua.\n  - **Estiloglosso**: retrai e eleva a língua.\n  - **Palatoglosso**: eleva a raiz da língua e estreita o istmo das fauces.\n- Todos inervados pelo **hipoglosso**, exceto o palatoglosso (vago, plexo faríngeo).",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Anatomia",
     "origin": "prova",
-    "ref": "AMANDA-041"
+    "ref": "AMANDA-039"
   },
   {
     "id": "sop3-1e08fa94",
@@ -4270,7 +4220,7 @@
     "explanation": "**Gabarito: E**\n\nCerca de **75%** da linfa da mama vai para os **linfonodos axilares**, sobretudo dos quadrantes laterais. A irrigação principal vem da **torácica interna** (ramos perfurantes) e da torácica lateral; as veias drenam para a torácica interna e a axilar. A aréola tem **músculo liso**. São **15 a 20 lobos**, que se dividem em lóbulos e alvéolos.",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Anatomia",
     "origin": "prova",
-    "ref": "AMANDA-042"
+    "ref": "AMANDA-040"
   },
   {
     "id": "sop3-11095252",
@@ -4292,7 +4242,7 @@
     "explanation": "**Gabarito: D**\n\nO **parassimpático** (nervos **esplâncnicos pélvicos, S2–S4**) contrai o **detrusor** e relaxa o esfíncter interno: é o nervo da micção. O simpático (T11/T12–L2, via plexo hipogástrico) relaxa o detrusor e contrai o esfíncter interno. As sinapses simpáticas ocorrem nos gânglios do plexo (as parassimpáticas é que ocorrem perto ou na parede do órgão).",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Anatomia",
     "origin": "prova",
-    "ref": "AMANDA-043"
+    "ref": "AMANDA-041"
   },
   {
     "id": "sop3-3615d0c1",
@@ -4314,7 +4264,7 @@
     "explanation": "**Gabarito: C**\n\nO **II** está errado: o ureter recebe ramos das artérias **renais, gonadais, aorta abdominal, ilíacas comuns/internas e vesicais** — não da suprarrenal nem da aorta torácica. (Rigorosamente, o tubo coletor não pertence ao néfron, mas o item I foi aceito na prova.) As alternativas foram ajustadas porque, na prova original, duas delas eram iguais.",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Anatomia",
     "origin": "prova",
-    "ref": "AMANDA-044"
+    "ref": "AMANDA-042"
   },
   {
     "id": "sop3-1e999a27",
@@ -4336,7 +4286,7 @@
     "explanation": "**Gabarito: C**\n\nFlácido, o pênis é **cilíndrico**; na ereção, o enchimento dos dois corpos cavernosos (dorsais) e do corpo esponjoso (ventral) dá-lhe a forma de um **prisma triangular** de ângulos arredondados.",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Anatomia",
     "origin": "prova",
-    "ref": "AMANDA-045"
+    "ref": "AMANDA-043"
   },
   {
     "id": "sop3-fc907eb1",
@@ -4358,29 +4308,7 @@
     "explanation": "**Gabarito: B**\n\nA próstata produz uma secreção **leitosa, levemente ácida**, com citrato, zinco, enzimas e **PSA** (que liquefaz o coágulo seminal), contribuindo com cerca de 20–30% do sêmen e favorecendo a motilidade. Espermatozoides vêm dos túbulos seminíferos; testosterona, das células de Leydig.",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Anatomia",
     "origin": "prova",
-    "ref": "AMANDA-046"
-  },
-  {
-    "id": "sop3-2fc63320",
-    "subject": "sop3",
-    "exam": "PR2",
-    "format": "mcq",
-    "kind": "multipla-escolha",
-    "topic": "Sistema reprodutor masculino",
-    "subtopic": "Epidídimo · PR2",
-    "stem": "O epidídimo tem por função:\n\nI - Produzir uma camada leitosa e fluida que favorece a mobilidade dos espermatozoides.\nII - Aspirar os espermatozoides do ducto deferente e distribuir o conteúdo em direção à uretra prostática.\nIII - Armazenar e amadurecer os espermatozoides até serem eliminados pela ejaculação.",
-    "options": [
-      "Todas as afirmativas são corretas.",
-      "Apenas a afirmativa I está correta.",
-      "Todas as afirmativas estão erradas.",
-      "Apenas a III está correta.",
-      "Estão corretas II e III."
-    ],
-    "answerIndex": 3,
-    "explanation": "**Gabarito: D**\n\nO epidídimo **armazena** os espermatozoides e é onde eles **amadurecem** (motilidade e capacidade fecundante). A secreção leitosa é da **próstata**.",
-    "source": "Compilado de provas de SOP III (PR1 e PR2) · Anatomia",
-    "origin": "prova",
-    "ref": "AMANDA-047"
+    "ref": "AMANDA-044"
   },
   {
     "id": "sop3-7d62124c",
@@ -4402,7 +4330,7 @@
     "explanation": "**Gabarito: E**\n\n3. **F**: além dos ligamentos suspensor e próprio (útero-ovárico), o ovário é preso pelo **mesovário** ao ligamento largo. 4. **F**: a porção afunilada com **fímbrias** é o **infundíbulo**; a ampola é a porção mais larga e longa (local da fecundação). Sequência: **VVFFV**.",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Anatomia",
     "origin": "prova",
-    "ref": "AMANDA-048"
+    "ref": "AMANDA-045"
   },
   {
     "id": "sop3-2a147cb0",
@@ -4423,7 +4351,7 @@
     "explanation": "**Gabarito: C**\n\n2. **F**: camadas funcional e basal são do **endométrio**, não do miométrio. Os demais estão corretos (o item 4 foi ajustado: na prova original dizia \"apenas\"). Sequência: **VFVVV**.",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Anatomia",
     "origin": "prova",
-    "ref": "AMANDA-049"
+    "ref": "AMANDA-046"
   },
   {
     "id": "sop3-147bcf94",
@@ -4445,7 +4373,7 @@
     "explanation": "**Gabarito: C**\n\nAs **glândulas vestibulares maiores (de Bartholin)**, de cada lado do óstio vaginal, secretam muco que lubrifica o vestíbulo e a vagina durante a excitação sexual. A vagina não tem glândulas próprias. Cowper é sinônimo de bulbouretral (masculina).",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Anatomia",
     "origin": "prova",
-    "ref": "AMANDA-050"
+    "ref": "AMANDA-047"
   },
   {
     "id": "sop3-19179d69",
@@ -4467,7 +4395,7 @@
     "explanation": "**Gabarito: B**\n\nII: o terço posterior vem do **3º arco** (e parte do 4º), pela eminência hipobranquial; o 2º arco é recoberto. IV: a sensibilidade **geral** dos 2/3 anteriores é do **nervo lingual (V3)**; o facial (corda do tímpano) dá a **gustação**. Corretas: **I e III**.",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Histologia e Embriologia",
     "origin": "prova",
-    "ref": "AMANDA-051"
+    "ref": "AMANDA-048"
   },
   {
     "id": "sop3-fccc3bc3",
@@ -4489,7 +4417,7 @@
     "explanation": "**Gabarito: C**\n\nAs glândulas salivares começam como **brotos epiteliais sólidos da cavidade oral primitiva** (6ª–7ª semanas), que se ramificam e se canalizam. A parótida vem do ectoderma oral; submandibulares e sublinguais, do endoderma. A **cápsula e o conjuntivo** vêm do **mesênquima** (com contribuição da crista neural).",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Histologia e Embriologia",
     "origin": "prova",
-    "ref": "AMANDA-052"
+    "ref": "AMANDA-049"
   },
   {
     "id": "sop3-f85cca47",
@@ -4519,7 +4447,7 @@
     "explanation": "**Gabarito: VVVVFV**\n\nO **intestino médio** vai da papila duodenal maior até os **2/3 proximais do cólon transverso**; o **terço distal do transverso** já é do **intestino posterior**, assim como o cólon descendente, o sigmoide, o reto e a parte superior do canal anal. (Por isso a irrigação muda da mesentérica superior para a inferior nesse ponto.)",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Histologia e Embriologia",
     "origin": "prova",
-    "ref": "AMANDA-053"
+    "ref": "AMANDA-050"
   },
   {
     "id": "sop3-d5f4a614",
@@ -4555,7 +4483,7 @@
     "explanation": "**Gabarito: FVFFVFFVF**\n\n1. O hipotálamo vem das paredes do **diencéfalo**. 3. A neuro-hipófise vem do **neuroectoderma do diencéfalo** (infundíbulo). 4. A pineal é um divertículo do **teto do diencéfalo** (epitálamo). 6. Pelo gabarito do curso, as células C vêm da **crista neural** (que migra para o corpo ultimobranquial). 7. A tireoide é uma proliferação **endodérmica mediana** do assoalho da faringe (forame cego). 9. As paratireoides vêm do **endoderma das 3ª e 4ª bolsas faríngeas**.",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Histologia e Embriologia",
     "origin": "prova",
-    "ref": "AMANDA-054"
+    "ref": "AMANDA-051"
   },
   {
     "id": "sop3-fa2c5600",
@@ -4569,7 +4497,7 @@
     "explanation": "**Resposta esperada**\n\n- **Herniação fisiológica** (6ª semana): o intestino médio cresce rápido e, com o fígado e os rins volumosos, não cabe no abdome; a **alça intestinal primária** (com a artéria mesentérica superior como eixo) projeta-se para o **cordão umbilical**.\n- **Rotação**: a alça gira **270° no sentido anti-horário** (vista anterior) em torno da **artéria mesentérica superior** — cerca de 90° durante a herniação e 180° durante o retorno.\n- **Retração (retorno)** (10ª semana): com o abdome maior, as alças voltam à cavidade; o jejuno volta primeiro e fica à esquerda; o ceco volta por último e desce do quadrante superior direito para a fossa ilíaca direita. Depois ocorre a **fixação** dos mesentérios.\n- **Onfalocele**: falha do retorno das alças, que ficam no cordão **cobertas por âmnio** (diferente da gastrosquise, sem membrana e lateral ao umbigo).",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Histologia e Embriologia",
     "origin": "prova",
-    "ref": "AMANDA-055"
+    "ref": "AMANDA-052"
   },
   {
     "id": "sop3-fb96223e",
@@ -4597,7 +4525,7 @@
     "explanation": "**Gabarito: FFVVF**\n\n1. A parótida é **serosa pura**. 2. As pré-enzimas são ativadas no **duodeno** (a enteropeptidase ativa o tripsinogênio). 5. A célula de **Ito** armazena **vitamina A**; quem fagocita é a célula de **Kupffer**, no sinusoide.",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Histologia e Embriologia",
     "origin": "prova",
-    "ref": "AMANDA-056"
+    "ref": "AMANDA-053"
   },
   {
     "id": "sop3-6d4051ad",
@@ -4625,7 +4553,7 @@
     "explanation": "**Gabarito: FFVFV**\n\n1. As papilas ficam no **dorso** (superior) e o epitélio é **estratificado pavimentoso**. 2. Há também células **mucosas do colo** e **enteroendócrinas** (G, D, ECL). 4. Quem contrai a vesícula é a **colecistocinina (CCK)**; a secretina estimula o bicarbonato.",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Histologia e Embriologia",
     "origin": "prova",
-    "ref": "AMANDA-057"
+    "ref": "AMANDA-054"
   },
   {
     "id": "sop3-2ce9cbe2",
@@ -4653,7 +4581,7 @@
     "explanation": "**Gabarito: VFVFV**\n\n2. A pineal é revestida pela **pia-máter**. 4. As **beta** são as mais numerosas (~70%) e secretam **insulina**; as **alfa**, **glucagon**. (A zona reticulada produz principalmente andrógenos, e também um pouco de glicocorticoides.)",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Histologia e Embriologia",
     "origin": "prova",
-    "ref": "AMANDA-058"
+    "ref": "AMANDA-055"
   },
   {
     "id": "sop3-3020f9d8",
@@ -4681,37 +4609,7 @@
     "explanation": "**Gabarito: FFVVV**\n\n1. As células principais da paratireoide secretam **paratormônio**; a calcitonina vem das **células C da tireoide**. 2. **Ácinos** são as unidades **exócrinas**; a porção endócrina são as **ilhotas de Langerhans**.",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Histologia e Embriologia",
     "origin": "prova",
-    "ref": "AMANDA-059"
-  },
-  {
-    "id": "sop3-d0665e78",
-    "subject": "sop3",
-    "exam": "PR2",
-    "format": "tf",
-    "kind": "verdadeiro-falso",
-    "topic": "Sistema urinário",
-    "subtopic": "Histologia do sistema urinário · PR2",
-    "stem": "Sobre a histologia do sistema urinário, julgue:",
-    "statements": [
-      "As células justaglomerulares são células modificadas das arteríolas aferentes que secretam renina.",
-      "O túbulo contorcido proximal tem parede de epitélio simples pavimentoso com borda em escova.",
-      "A alça de Henle tem segmentos estruturalmente iguais, porém funcionalmente diferentes, revestidos por epitélio simples pavimentoso em todo o seu comprimento.",
-      "Os ductos coletores mais delgados são revestidos por epitélio simples cúbico e têm cerca de 40 µm de diâmetro.",
-      "A camada visceral da cápsula de Bowman é composta de epitélio simples colunar, e a parietal contém os podócitos.",
-      "Além das células endoteliais e dos podócitos, os glomérulos contêm células mesangiais, contráteis e com receptores para angiotensina II."
-    ],
-    "truth": [
-      true,
-      false,
-      false,
-      true,
-      false,
-      true
-    ],
-    "explanation": "**Gabarito: VFFVFV**\n\n2. O túbulo proximal tem epitélio **simples cúbico** com borda em escova. 3. A alça tem segmentos **estruturalmente diferentes**: delgados (pavimentoso) e espessos (cúbico). 5. A **visceral** é formada pelos **podócitos**; a **parietal**, por epitélio **simples pavimentoso**.",
-    "source": "Compilado de provas de SOP III (PR1 e PR2) · Histologia e Embriologia",
-    "origin": "prova",
-    "ref": "AMANDA-060"
+    "ref": "AMANDA-056"
   },
   {
     "id": "sop3-267f9c92",
@@ -4737,7 +4635,7 @@
     "explanation": "**Gabarito: C, D, E**\n\nC: está invertido — a **lâmina rara interna** fica junto ao **endotélio** e a **externa**, junto aos **podócitos**. D: a uretra feminina termina com epitélio **estratificado pavimentoso** (não cúbico). E: a **mácula densa** é do **túbulo distal** e é sensor de NaCl; quem secreta renina são as **células justaglomerulares**. (A prova pedia \"duas incorretas\", mas há três.)",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Histologia e Embriologia",
     "origin": "prova",
-    "ref": "AMANDA-061"
+    "ref": "AMANDA-057"
   },
   {
     "id": "sop3-16837f1c",
@@ -4765,56 +4663,7 @@
     "explanation": "**Gabarito: VFFFV**\n\n2. A barreira hematotesticular é feita pelas junções oclusivas das **células de Sertoli**. 3. O epitélio das vesículas seminais é **pseudoestratificado colunar (ou cúbico), sem cílios**. 4. O epidídimo tem epitélio pseudoestratificado **com estereocílios**.",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Histologia e Embriologia",
     "origin": "prova",
-    "ref": "AMANDA-062"
-  },
-  {
-    "id": "sop3-5c182985",
-    "subject": "sop3",
-    "exam": "PR2",
-    "format": "mcq",
-    "kind": "multipla-escolha",
-    "topic": "Sistema reprodutor feminino",
-    "subtopic": "Histologia do útero · PR2",
-    "stem": "Sobre as fases do ciclo endometrial, marque a alternativa INCORRETA:",
-    "options": [
-      "A espessura do endométrio, sua atividade glandular e seu padrão vascular são característicos em cada fase (proliferativa, secretora e menstrual).",
-      "A fase proliferativa é influenciada pelos estrogênios dos folículos em crescimento, que renovam a camada funcional: conjuntivo, epitélio simples colunar e glândulas uterinas.",
-      "A fase menstrual representa a isquemia da camada basal do endométrio, que é eliminada por necrose causada pelo aumento dos níveis de progesterona.",
-      "A fase secretora é influenciada pela progesterona do corpo lúteo, com glândulas uterinas bem desenvolvidas e tortuosas."
-    ],
-    "answerIndex": 2,
-    "explanation": "**Gabarito: C**\n\nNa menstruação, quem sofre isquemia e é eliminada é a camada **funcional**, pela **queda** da progesterona (vasoconstrição das artérias espiraladas). A camada basal permanece e regenera o endométrio.",
-    "source": "Compilado de provas de SOP III (PR1 e PR2) · Histologia e Embriologia",
-    "origin": "prova",
-    "ref": "AMANDA-063"
-  },
-  {
-    "id": "sop3-0214dce6",
-    "subject": "sop3",
-    "exam": "PR2",
-    "format": "tf",
-    "kind": "verdadeiro-falso",
-    "topic": "Sistema reprodutor feminino",
-    "subtopic": "Histologia do sistema reprodutor feminino · PR2",
-    "stem": "O ovário policístico tem aumento bilateral dos ovários com numerosos cistos foliculares. Sobre a histologia do sistema reprodutor feminino, julgue:",
-    "statements": [
-      "No ovário, a região cortical é formada por folículos que contêm os ovócitos, e a medular é tecido conjuntivo frouxo muito vascularizado.",
-      "A mucosa da tuba uterina tem células ciliadas e secretoras, importantes para a condução do ovócito e para a nutrição e ativação do espermatozoide.",
-      "Os folículos primários são formados na vida fetal e constituídos pelo ovócito primário envolvido por células da granulosa pavimentosas.",
-      "A vagina vai do colo uterino ao vestíbulo, é revestida por epitélio estratificado pavimentoso queratinizado e não tem glândulas.",
-      "A camada basal do endométrio é a que sofre as alterações cíclicas nas fases proliferativa, secretora e menstrual."
-    ],
-    "truth": [
-      true,
-      true,
-      false,
-      false,
-      false
-    ],
-    "explanation": "**Gabarito: VVFFF**\n\n3. O folículo com granulosa **pavimentosa** é o **primordial**; no **primário** as células da granulosa são **cúbicas**. 4. O epitélio vaginal é **não queratinizado** (rico em glicogênio). 5. As alterações cíclicas ocorrem na camada **funcional**.",
-    "source": "Compilado de provas de SOP III (PR1 e PR2) · Histologia e Embriologia",
-    "origin": "prova",
-    "ref": "AMANDA-064"
+    "ref": "AMANDA-058"
   },
   {
     "id": "sop3-1a2b2100",
@@ -4844,7 +4693,7 @@
     "explanation": "**Gabarito: VFFVVF**\n\n2. O **pronefro não funciona** (o mesonefro funciona transitoriamente). 3. O rim definitivo é o **metanefro**. 6. No homem, quase toda a uretra é endodérmica; a porção **distal da glande** vem de um cordão de **ectoderma** (placa glandular).",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Histologia e Embriologia",
     "origin": "prova",
-    "ref": "AMANDA-065"
+    "ref": "AMANDA-059"
   },
   {
     "id": "sop3-bf4eaa2f",
@@ -4870,7 +4719,7 @@
     "explanation": "**Gabarito: FFVV**\n\n1. A **próstata** vem do **seio urogenital** (uretra prostática) e as **vesículas seminais**, dos **ductos mesonéfricos**. 2. O mesênquima intersticial forma as **células de Leydig**, que produzem testosterona.",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Histologia e Embriologia",
     "origin": "prova",
-    "ref": "AMANDA-066"
+    "ref": "AMANDA-060"
   },
   {
     "id": "sop3-8bc7a228",
@@ -4891,7 +4740,7 @@
     "explanation": "**Gabarito: B**\n\nSem hormônio antimülleriano, os **ductos paramesonéfricos (de Müller)** formam tubas, útero e a parte superior da vagina. As gônadas ficam indiferenciadas até a 7ª semana. O miométrio vem do **mesênquima** ao redor dos ductos.",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Histologia e Embriologia",
     "origin": "prova",
-    "ref": "AMANDA-067"
+    "ref": "AMANDA-061"
   },
   {
     "id": "sop3-99cc3afe",
@@ -4912,29 +4761,7 @@
     "explanation": "**Gabarito: B**\n\nNo XY, as **saliências labioescrotais** se fundem e formam o **escroto**. A masculinização da genitália externa depende da **di-hidrotestosterona**; o AMH (das células de Sertoli) só faz regredir os ductos de Müller.",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Histologia e Embriologia",
     "origin": "prova",
-    "ref": "AMANDA-068"
-  },
-  {
-    "id": "sop3-0f18cf50",
-    "subject": "sop3",
-    "exam": "PR2",
-    "format": "mcq",
-    "kind": "multipla-escolha",
-    "topic": "Embriologia do sistema reprodutor",
-    "subtopic": "Embriologia do sistema reprodutor masculino · PR2",
-    "stem": "A determinação do sexo cromossômico ocorre na fecundação, mas as características morfológicas não surgem de imediato. Sobre a embriologia do sistema reprodutor masculino, marque a alternativa INCORRETA:",
-    "options": [
-      "Nos embriões XY, a diferenciação sexual normal é determinada pela testosterona, pela di-hidrotestosterona e pelo hormônio antimülleriano.",
-      "No embrião XY, o prepúcio surge de uma invaginação circular de ectoderma na periferia da glande.",
-      "As pregas uretrais fundem-se e dão origem ao escroto nos embriões XY.",
-      "A formação dos canais inguinais no embrião XY fornece o caminho para os testículos chegarem ao escroto.",
-      "A genitália externa no embrião XY desenvolve-se na presença de testosterona produzida pelos testículos fetais."
-    ],
-    "answerIndex": 2,
-    "explanation": "**Gabarito: C**\n\nAs **pregas uretrais** formam a **uretra esponjosa**; o escroto vem das **saliências labioescrotais**.",
-    "source": "Compilado de provas de SOP III (PR1 e PR2) · Histologia e Embriologia",
-    "origin": "prova",
-    "ref": "AMANDA-069"
+    "ref": "AMANDA-062"
   },
   {
     "id": "sop3-2227bb5c",
@@ -4956,7 +4783,7 @@
     "explanation": "**Gabarito: C**\n\nO epitélio da bexiga e da uretra vem do endoderma do seio urogenital, mas o **conjuntivo e o músculo liso** vêm do **mesoderma esplâncnico** adjacente. Os rins vêm do mesoderma intermediário; os **néfrons** vêm do **blastema metanéfrico** (o broto ureteral forma o sistema coletor); quem começa na 5ª semana é o **metanefro**.",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Histologia e Embriologia",
     "origin": "prova",
-    "ref": "AMANDA-070"
+    "ref": "AMANDA-063"
   },
   {
     "id": "sop3-7dcfdb4a",
@@ -4978,57 +4805,7 @@
     "explanation": "**Gabarito: B**\n\nTubas e útero vêm dos ductos **paramesonéfricos (de Müller)**, não dos mesonéfricos (de Wolff).",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Histologia e Embriologia",
     "origin": "prova",
-    "ref": "AMANDA-071"
-  },
-  {
-    "id": "sop3-54d2952f",
-    "subject": "sop3",
-    "exam": "PR2",
-    "format": "mcq",
-    "kind": "multipla-escolha",
-    "topic": "Embriologia do sistema reprodutor",
-    "subtopic": "Insensibilidade androgênica · PR2",
-    "stem": "F.M.M., 16 anos, nunca menstruou e tem poucos pelos pubianos e axilares. Desenvolveu mamas aos 11 anos, de tamanho acima da média. Ao exame, testículos e vagina curta, sem colo uterino, ovários ou útero. Cariótipo XY. Diagnóstico: síndrome da insensibilidade androgênica. Sobre essa condição, marque a alternativa INCORRETA:",
-    "options": [
-      "Geralmente há mutações nos receptores de androgênio.",
-      "As pacientes podem desenvolver ovários mesmo na presença do cromossomo Y.",
-      "Os testículos se desenvolvem, porque o fator determinante do testículo está no cromossomo Y.",
-      "Há falha da masculinização por resistência à ação da testosterona no tubérculo genital e nas pregas labioescrotais e uretrais.",
-      "O desenvolvimento das mamas se explica pela aromatização da testosterona."
-    ],
-    "answerIndex": 1,
-    "explanation": "**Gabarito: B**\n\nCom o **SRY** presente, as gônadas são **testículos**, não ovários. O receptor de androgênio não funciona, então a genitália externa é feminina; o AMH dos testículos impede útero e tubas; a testosterona aromatizada em estradiol desenvolve as mamas.",
-    "source": "Compilado de provas de SOP III (PR1 e PR2) · Histologia e Embriologia",
-    "origin": "prova",
-    "ref": "AMANDA-072"
-  },
-  {
-    "id": "sop3-06ae218e",
-    "subject": "sop3",
-    "exam": "PR2",
-    "format": "tf",
-    "kind": "verdadeiro-falso",
-    "topic": "Embriologia do sistema reprodutor",
-    "subtopic": "Embriologia do sistema reprodutor feminino · PR2",
-    "stem": "Sobre o desenvolvimento do sistema reprodutor feminino, julgue:",
-    "statements": [
-      "As gônadas tornam-se diferenciadas a partir da quinta semana de desenvolvimento intrauterino.",
-      "As gônadas desenvolvem-se a partir de três origens: epitélio mesodérmico da parede abdominal posterior, mesênquima subjacente e células germinativas primordiais.",
-      "As células germinativas primordiais encontram-se inicialmente entre as células do endoderma da vesícula vitelínica e originam as oogônias no embrião feminino.",
-      "Em embriões XX, a medula da gônada indiferenciada forma os folículos primordiais dos ovários.",
-      "Nos embriões XX, o tubérculo genital alonga-se pouco e forma o clitóris."
-    ],
-    "truth": [
-      false,
-      true,
-      true,
-      false,
-      true
-    ],
-    "explanation": "**Gabarito: FVVFV**\n\n1. As gônadas ficam indiferenciadas até a **7ª semana**. 4. No XX, quem forma os folículos é o **córtex** (cordões corticais); a medula regride.",
-    "source": "Compilado de provas de SOP III (PR1 e PR2) · Histologia e Embriologia",
-    "origin": "prova",
-    "ref": "AMANDA-073"
+    "ref": "AMANDA-064"
   },
   {
     "id": "sop3-2d98cca2",
@@ -5042,7 +4819,7 @@
     "explanation": "**Resposta esperada**\n\n- A secreção de insulina depende da **despolarização da célula beta**: a glicose entra pelo GLUT2, é metabolizada, o ATP fecha os **canais de K⁺ sensíveis a ATP (K-ATP)**, a membrana despolariza, abrem-se os **canais de Ca²⁺** e o Ca²⁺ dispara a exocitose da insulina.\n- Na **hipocalemia**, o K⁺ extracelular baixo aumenta o gradiente de saída de K⁺ e **hiperpolariza** a célula beta: fica mais difícil despolarizar e abrir os canais de Ca²⁺, e a **secreção de insulina cai**.\n- Resultado: **intolerância à glicose / hiperglicemia** (efeito conhecido dos diuréticos de alça e tiazídicos). A insulina, por sua vez, coloca K⁺ para dentro das células (Na⁺/K⁺-ATPase), o que pode agravar a hipocalemia se for dada sem reposição.",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Fisiologia",
     "origin": "prova",
-    "ref": "AMANDA-074"
+    "ref": "AMANDA-065"
   },
   {
     "id": "sop3-242865ea",
@@ -5056,7 +4833,7 @@
     "explanation": "**Resposta esperada**\n\n- **Reflexo intrínseco**: as fezes distendem o reto → plexo mioentérico gera ondas peristálticas no cólon descendente, sigmoide e reto e **relaxa o esfíncter anal interno** (reflexo retoesfincteriano).\n- **Reflexo parassimpático de defecação**: aferências da parede retal vão à medula **sacral (S2–S4)**; os **nervos pélvicos** reforçam as contrações e o relaxamento do esfíncter interno (multiplicam o reflexo intrínseco).\n- **Controle voluntário**: o **esfíncter anal externo** (músculo estriado, **nervo pudendo**) fica contraído até o momento oportuno; para evacuar, relaxa-se o externo e aumenta-se a pressão abdominal (manobra de Valsalva, diafragma e músculos abdominais).\n- **Lesão medular acima de S2**: o arco reflexo sacral está preservado, mas sem controle voluntário. A evacuação é programada estimulando o reflexo: **estimulação digital do reto**, supositórios ou enemas, em horários fixos (programa intestinal).\n- **Lesão do cone/sacral**: o reflexo se perde (intestino flácido); usa-se retirada manual e pressão abdominal.",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Fisiologia",
     "origin": "prova",
-    "ref": "AMANDA-075"
+    "ref": "AMANDA-066"
   },
   {
     "id": "sop3-adb3560d",
@@ -5070,7 +4847,7 @@
     "explanation": "**Resposta esperada**\n\n- Os três estímulos são **acetilcolina** (receptor M3, vago), **gastrina** (receptor CCK2, células G) e **histamina** (receptor H2, células ECL). Todos convergem para a **bomba H⁺/K⁺-ATPase** na membrana apical.\n- Bloqueando a **via final comum** com um **inibidor da bomba de prótons** (omeprazol, pantoprazol), inibe-se a secreção de HCl qualquer que seja o estímulo.\n- Outra forma é usar a **somatostatina** (ou análogos como o octreotide), que inibe a liberação de gastrina e de histamina e a própria célula parietal.\n- Bloquear um receptor só (anti-H2 como famotidina, antimuscarínico) reduz apenas parte da secreção.",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Fisiologia",
     "origin": "prova",
-    "ref": "AMANDA-076"
+    "ref": "AMANDA-067"
   },
   {
     "id": "sop3-01923c50",
@@ -5092,7 +4869,7 @@
     "explanation": "**Gabarito: E**\n\nSem bile no intestino, as gorduras e as **vitaminas lipossolúveis (A, D, E, K)** são mal absorvidas. A **vitamina K** é necessária para a carboxilação dos fatores **II, VII, IX e X**; sua falta prolonga o **tempo de protrombina**. Por isso se dá vitamina K parenteral antes da cirurgia.",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Fisiologia",
     "origin": "prova",
-    "ref": "AMANDA-077"
+    "ref": "AMANDA-068"
   },
   {
     "id": "sop3-b551a49b",
@@ -5113,7 +4890,7 @@
     "explanation": "**Gabarito: D**\n\nNormalmente a lactose é digerida pela **lactase da borda em escova** do intestino delgado. Na intolerância (deficiência de lactase), ela chega ao cólon e é **fermentada pelas bactérias**, gerando gases, distensão e **diarreia osmótica**. (As alternativas A e B foram ajustadas: na prova original diziam que o GLUT2 é apical e falavam em \"estereocílios\", que não existem no enterócito.)",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Fisiologia",
     "origin": "prova",
-    "ref": "AMANDA-078"
+    "ref": "AMANDA-069"
   },
   {
     "id": "sop3-4c1d1f39",
@@ -5145,7 +4922,7 @@
     "explanation": "**Gabarito: FVVFFVF**\n\n1. A tireoide faz **T4 e T3**; o paratormônio vem das **paratireoides**. 4. Cortisol: zona **fasciculada** (a glomerulosa faz aldosterona). 5. A melatonina deriva do **triptofano** e é secretada pela **pineal**. 7. Quem estimula a 1α-hidroxilase renal é o **paratormônio**.",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Fisiologia",
     "origin": "prova",
-    "ref": "AMANDA-079"
+    "ref": "AMANDA-070"
   },
   {
     "id": "sop3-0b1c2efb",
@@ -5166,7 +4943,7 @@
     "explanation": "**Gabarito: B**\n\nO **GH** é **diabetogênico**: antagoniza a insulina, estimula a lipólise e a gliconeogênese e aumenta a glicemia. FSH vem da **adeno**-hipófise; ACTH é um **peptídeo** que **estimula** o córtex adrenal; a ocitocina é liberada pela **neuro**-hipófise e contrai as células **mioepiteliais** da mama e o miométrio.",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Fisiologia",
     "origin": "prova",
-    "ref": "AMANDA-080"
+    "ref": "AMANDA-071"
   },
   {
     "id": "sop3-7e1c4a5c",
@@ -5188,7 +4965,7 @@
     "explanation": "**Gabarito: B**\n\nA **vasopressina (ADH)** é produzida por **neurônios** dos núcleos supraóptico e paraventricular e liberada no sangue pelos seus terminais na neuro-hipófise — é um neuro-hormônio, como a ocitocina e os hormônios hipotalâmicos de liberação.",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Fisiologia",
     "origin": "prova",
-    "ref": "AMANDA-081"
+    "ref": "AMANDA-072"
   },
   {
     "id": "sop3-c0770977",
@@ -5210,7 +4987,7 @@
     "explanation": "**Gabarito: C**\n\nHormônios **esteroides** (e tireoidianos) são lipossolúveis e circulam ligados a proteínas: a testosterona vai na **SHBG** e na albumina. Peptídeos (ocitocina, ADH, calcitonina) e catecolaminas são hidrossolúveis e circulam livres.",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Fisiologia",
     "origin": "prova",
-    "ref": "AMANDA-082"
+    "ref": "AMANDA-073"
   },
   {
     "id": "sop3-55b83056",
@@ -5232,7 +5009,7 @@
     "explanation": "**Gabarito: A**\n\nGrande parte do efeito do **GH** no crescimento ósseo e cartilaginoso é mediada pelas **somatomedinas (IGF-1)**, produzidas principalmente no fígado.",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Fisiologia",
     "origin": "prova",
-    "ref": "AMANDA-083"
+    "ref": "AMANDA-074"
   },
   {
     "id": "sop3-bda07490",
@@ -5254,7 +5031,7 @@
     "explanation": "**Gabarito: E**\n\nA **prolactina** é a única da adeno-hipófise controlada principalmente por **inibição**: a **dopamina** hipotalâmica a mantém baixa. Antagonistas dopaminérgicos e lesões da haste causam hiperprolactinemia.",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Fisiologia",
     "origin": "prova",
-    "ref": "AMANDA-084"
+    "ref": "AMANDA-075"
   },
   {
     "id": "sop3-ff3a780a",
@@ -5276,7 +5053,7 @@
     "explanation": "**Gabarito: C**\n\nO eixo **CRH–ACTH–cortisol** tem ritmo circadiano, com pico **no início da manhã** (por volta do despertar) e menores níveis à noite.",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Fisiologia",
     "origin": "prova",
-    "ref": "AMANDA-085"
+    "ref": "AMANDA-076"
   },
   {
     "id": "sop3-c0a7e5cd",
@@ -5290,7 +5067,7 @@
     "explanation": "**Resposta esperada**\n\n- As **células justaglomerulares** têm receptores **β1**: o simpático estimula por eles a liberação de **renina**.\n- Bloqueando β1 → **menos renina** → menos **angiotensina II** → menos **aldosterona**.\n- A aldosterona é o principal estímulo à **secreção de K⁺** pelas células principais do ducto coletor (aumenta ENaC, Na⁺/K⁺-ATPase e canais ROMK). Com menos aldosterona, o rim **excreta menos potássio**.\n- Por isso betabloqueadores podem elevar o K⁺ sérico (risco maior com IECA, BRA ou espironolactona). Em parte, também reduzem a entrada de K⁺ nas células (efeito β2), o que contribui para a hipercalemia.",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Fisiologia",
     "origin": "prova",
-    "ref": "AMANDA-086"
+    "ref": "AMANDA-077"
   },
   {
     "id": "sop3-a5b1c88b",
@@ -5304,7 +5081,7 @@
     "explanation": "**Resposta esperada**\n\n- O rim doente perde a **1α-hidroxilase** → cai o **calcitriol** → menos absorção intestinal de cálcio → **hipocalcemia**.\n- A menor filtração retém **fosfato** (**hiperfosfatemia**), que se liga ao cálcio e estimula o FGF-23 (que inibe ainda mais o calcitriol).\n- Hipocalcemia, hiperfosfatemia e falta de calcitriol estimulam as paratireoides → **hiperparatireoidismo secundário** (PTH alto).\n- O PTH elevado mobiliza cálcio do osso (reabsorção osteoclástica) → **osteodistrofia renal**; pode haver calcificações vasculares.\n- Tratamento: controlar o fosfato (dieta e quelantes), repor vitamina D ativa e, se preciso, calcimiméticos.",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Fisiologia",
     "origin": "prova",
-    "ref": "AMANDA-087"
+    "ref": "AMANDA-078"
   },
   {
     "id": "sop3-dc7d972e",
@@ -5318,7 +5095,7 @@
     "explanation": "**Resposta esperada** (forças de Starling no glomérulo)\n\n- **A favor da filtração**: pressão **hidrostática do capilar glomerular** (~60 mmHg).\n- **Contra a filtração**: pressão **hidrostática na cápsula de Bowman** (~18 mmHg) e pressão **oncótica do plasma** no capilar glomerular (~32 mmHg).\n- A pressão oncótica na cápsula é praticamente zero (quase não há proteína no filtrado).\n- **Pressão efetiva de filtração** ≈ 60 − 18 − 32 ≈ **10 mmHg**. A TFG = Kf × pressão efetiva, em que o **Kf** depende da permeabilidade e da área da membrana (reduzido pela contração das células mesangiais).",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Fisiologia",
     "origin": "prova",
-    "ref": "AMANDA-088"
+    "ref": "AMANDA-079"
   },
   {
     "id": "sop3-310c7918",
@@ -5339,7 +5116,7 @@
     "explanation": "**Gabarito: C**\n\nNa autorregulação, quando a pressão cai, a **aferente dilata** (mecanismo miogênico e feedback tubuloglomerular) e a **eferente contrai** (angiotensina II), o que **mantém a pressão no capilar glomerular**. Contrair a aferente reduziria a TFG; a contração mesangial diminui o Kf.",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Fisiologia",
     "origin": "prova",
-    "ref": "AMANDA-089"
+    "ref": "AMANDA-080"
   },
   {
     "id": "sop3-c8bc0fc8",
@@ -5360,7 +5137,7 @@
     "explanation": "**Gabarito: C**\n\nOs cotransportadores **SGLT** são saturáveis. Acima do **transporte máximo** (limiar ~180–200 mg/dL), todos estão ocupados e o excesso filtrado vai para a urina.",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Fisiologia",
     "origin": "prova",
-    "ref": "AMANDA-090"
+    "ref": "AMANDA-081"
   },
   {
     "id": "sop3-8576c276",
@@ -5381,7 +5158,7 @@
     "explanation": "**Gabarito: A**\n\nO sal **aumenta a osmolalidade** plasmática → osmorreceptores → **ADH** → inserção de **aquaporina-2** nas células principais para reter água. Ao mesmo tempo o volume tende a subir: a renina e a aldosterona caem (menos Na⁺/K⁺-ATPase no coletor) e os **peptídeos natriuréticos aumentam**.",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Fisiologia",
     "origin": "prova",
-    "ref": "AMANDA-091"
+    "ref": "AMANDA-082"
   },
   {
     "id": "sop3-4f1b8078",
@@ -5402,35 +5179,7 @@
     "explanation": "**Gabarito: C**\n\nA queda da pressão **reduz o disparo dos barorreceptores**, o que ativa o **simpático**: ele contrai as arteríolas (a TFG **cai**) e estimula, via β1, as **células granulares** a liberar renina. O ADH **aumenta** (barorreceptores e angiotensina II).",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Fisiologia",
     "origin": "prova",
-    "ref": "AMANDA-092"
-  },
-  {
-    "id": "sop3-8561eed1",
-    "subject": "sop3",
-    "exam": "PR2",
-    "format": "tf",
-    "kind": "verdadeiro-falso",
-    "topic": "Sistema reprodutor masculino",
-    "subtopic": "Fisiologia do sistema reprodutor masculino · PR2",
-    "stem": "Sobre a fisiologia do sistema reprodutor masculino, julgue:",
-    "statements": [
-      "As células de Leydig, entre os túbulos seminíferos, secretam andrógenos quando estimuladas pelo hormônio folículo-estimulante (FSH).",
-      "Glândulas seminais, próstata e bulbouretrais são glândulas anexas que liberam principalmente frutose; ácido cítrico e enzimas; e muco lubrificante, respectivamente.",
-      "Os espermatozoides são produzidos nos túbulos seminíferos e ficam armazenados nos ductos deferentes, onde completam o amadurecimento.",
-      "As células de Sertoli ficam no epidídimo e formam a barreira hematotesticular, fagocitam restos celulares e nutrem a linhagem espermatogênica.",
-      "A proteína SRY permite o desenvolvimento do testículo primitivo, cujas células intersticiais liberam o hormônio antimülleriano, que inibe os ductos de Müller."
-    ],
-    "truth": [
-      false,
-      true,
-      false,
-      false,
-      false
-    ],
-    "explanation": "**Gabarito: FVFFF**\n\n1. Leydig respondem ao **LH**. 3. O amadurecimento e o armazenamento são no **epidídimo**. 4. As Sertoli ficam nos **túbulos seminíferos**. 5. O AMH é produzido pelas **células de Sertoli** (não pelas intersticiais) e faz os ductos de Müller **regredirem**.",
-    "source": "Compilado de provas de SOP III (PR1 e PR2) · Fisiologia",
-    "origin": "prova",
-    "ref": "AMANDA-093"
+    "ref": "AMANDA-083"
   },
   {
     "id": "sop3-714491f5",
@@ -5451,7 +5200,7 @@
     "explanation": "**Gabarito: D**\n\nA ereção é **parassimpática** (nervos esplâncnicos pélvicos): óxido nítrico → GMPc → relaxamento do músculo liso e vasodilatação. O simpático participa da **emissão e da ejaculação** e da detumescência.",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Fisiologia",
     "origin": "prova",
-    "ref": "AMANDA-094"
+    "ref": "AMANDA-084"
   },
   {
     "id": "sop3-9d4a7b5f",
@@ -5479,7 +5228,7 @@
     "explanation": "**Gabarito: VFVVF**\n\n2. O feedback positivo do estradiol produz o **pico de LH**, que desencadeia a ovulação. 5. Os estrogênios vêm da **aromatização** de andrógenos: a **teca** (sob LH) produz androstenediona e a **granulosa** (sob FSH) a converte em estradiol pela **aromatase**. A 5α-redutase converte testosterona em di-hidrotestosterona.",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Fisiologia",
     "origin": "prova",
-    "ref": "AMANDA-095"
+    "ref": "AMANDA-085"
   },
   {
     "id": "sop3-b00271e6",
@@ -5493,7 +5242,7 @@
     "explanation": "**Resposta esperada**\n\n- **Parassimpático (vago)**: é o principal estímulo da **fase cefálica** (visão, cheiro, gosto, pensar na comida) e participa da fase gástrica por **reflexos vagovagais** (distensão).\n  - **Acetilcolina** age direto nas **células parietais** (M3) e estimula as **células ECL** (histamina) e as células principais (pepsinogênio) e mucosas.\n  - O **GRP** (peptídeo liberador de gastrina) dos neurônios vagais estimula as **células G** (gastrina).\n  - A acetilcolina **inibe as células D** (somatostatina), retirando um freio da secreção.\n  - Aumenta a motilidade e o relaxamento receptivo do fundo (via VIP/NO).\n- **Simpático** (plexo celíaco): reduz motilidade e secreção e contrai o esfíncter pilórico.\n- O **sistema nervoso entérico** (plexos mioentérico e submucoso) integra esses sinais localmente.",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Fisiologia",
     "origin": "prova",
-    "ref": "AMANDA-096"
+    "ref": "AMANDA-086"
   },
   {
     "id": "sop3-3179a065",
@@ -5507,7 +5256,7 @@
     "explanation": "**Resposta esperada**\n\n- **Boca**: a **amilase salivar** começa a quebrar o amido (inativada pelo ácido gástrico).\n- **Duodeno**: a **amilase pancreática** hidrolisa o amido em maltose, maltotriose e dextrinas.\n- **Borda em escova**: as dissacaridases (**maltase, sacarase-isomaltase, lactase**) liberam monossacarídeos.\n- **Absorção**: glicose e galactose entram pelo **SGLT1** (cotransporte com Na⁺, mantido pela Na⁺/K⁺-ATPase basolateral); a frutose entra pelo **GLUT5**; todas saem para o sangue pelo **GLUT2** e vão ao fígado pela veia porta.\n- **Condição clínica**: **intolerância à lactose** (deficiência de lactase): a lactose não digerida chega ao cólon, é fermentada pelas bactérias (gases, distensão, dor) e causa **diarreia osmótica**. Outras: diarreia por excesso de sorbitol, má absorção de glicose-galactose (defeito do SGLT1).",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Fisiologia",
     "origin": "prova",
-    "ref": "AMANDA-097"
+    "ref": "AMANDA-087"
   },
   {
     "id": "sop3-a3b1ac55",
@@ -5521,7 +5270,7 @@
     "explanation": "**Resposta esperada**\n\n- **Células intersticiais de Cajal**: marca-passos que geram as **ondas lentas** (oscilações do potencial de membrana do músculo liso).\n- Quando a onda lenta ultrapassa o limiar (com estímulo neural ou hormonal), surgem **potenciais em ponta**: entra **Ca²⁺** (canais tipo L), que ativa a calmodulina e a quinase da cadeia leve da miosina → contração.\n- **Reflexo peristáltico** (sistema nervoso entérico, plexo mioentérico): a **distensão** da parede ativa neurônios sensoriais; **acima** do bolo há contração (acetilcolina, substância P) e **abaixo** há relaxamento (VIP, óxido nítrico) — a onda empurra o conteúdo no sentido oral → anal.\n- **Estímulos**: distensão, **parassimpático** (acetilcolina), hormônios como gastrina, CCK e **motilina** (complexo motor migratório no jejum). O **simpático** (noradrenalina) inibe.",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Fisiologia",
     "origin": "prova",
-    "ref": "AMANDA-098"
+    "ref": "AMANDA-088"
   },
   {
     "id": "sop3-0467986f",
@@ -5535,7 +5284,7 @@
     "explanation": "**Resposta esperada**\n\n- **Estômago**: o HCl desnatura as proteínas e ativa o **pepsinogênio em pepsina** (10–20% da digestão proteica).\n- **Duodeno**: a **enteropeptidase** da borda em escova ativa o **tripsinogênio em tripsina**, que ativa os demais zimogênios pancreáticos (**quimotripsina, elastase, carboxipeptidases**). Resultam oligopeptídeos e aminoácidos.\n- **Borda em escova**: aminopeptidases e dipeptidases quebram os oligopeptídeos.\n- **Absorção**: aminoácidos entram por vários **cotransportadores com Na⁺**; di e tripeptídeos entram pelo **PepT1** (cotransporte com H⁺) e são quebrados por peptidases citoplasmáticas. Os aminoácidos saem pela membrana basolateral para a **veia porta**.",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Fisiologia",
     "origin": "prova",
-    "ref": "AMANDA-099"
+    "ref": "AMANDA-089"
   },
   {
     "id": "sop3-34faa299",
@@ -5549,7 +5298,7 @@
     "explanation": "**Resposta esperada**\n\n| Hormônio | Alvo principal | Controle hipotalâmico |\n| --- | --- | --- |\n| **GH** | fígado (IGF-1), osso, músculo, tecido adiposo | **GHRH** estimula; **somatostatina** inibe |\n| **TSH** | tireoide (T3/T4) | **TRH** estimula |\n| **ACTH** | córtex adrenal (cortisol) | **CRH** estimula |\n| **FSH e LH** | gônadas (gametogênese, esteroides sexuais) | **GnRH** pulsátil estimula |\n| **Prolactina** | mama (produção de leite) | **dopamina** inibe (TRH pode estimular) |\n\nOs neuro-hormônios chegam à adeno-hipófise pelo **sistema porta hipotálamo-hipofisário**. Os hormônios periféricos fazem retroalimentação negativa no hipotálamo e na hipófise.",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Fisiologia",
     "origin": "prova",
-    "ref": "AMANDA-100"
+    "ref": "AMANDA-090"
   },
   {
     "id": "sop3-bfae5270",
@@ -5563,7 +5312,7 @@
     "explanation": "**Resposta esperada**\n\n- Os AINEs inibem a **ciclo-oxigenase**, sobretudo a **COX-1**, e reduzem as **prostaglandinas (PGE2 e PGI2)** da mucosa.\n- As prostaglandinas protegem o estômago: estimulam a secreção de **muco e bicarbonato**, mantêm o **fluxo sanguíneo** da mucosa, favorecem a renovação epitelial e **inibem a secreção ácida**.\n- Sem elas, a barreira mucosa enfraquece e o ácido e a pepsina lesam o epitélio → gastrite erosiva e **úlcera péptica** (e sangramento, piorado pelo efeito antiplaquetário).\n- Há também **lesão tópica direta** (ácidos fracos que se acumulam nas células epiteliais).\n- Prevenção: menor dose, inibidores seletivos da COX-2 em casos selecionados, **IBP** ou misoprostol (análogo da PGE1) em pacientes de risco.",
     "source": "Compilado de provas de SOP III (PR1 e PR2) · Fisiologia",
     "origin": "prova",
-    "ref": "AMANDA-101"
+    "ref": "AMANDA-091"
   },
   {
     "id": "sop3-38a34b4b",
@@ -5577,7 +5326,7 @@
     "explanation": "**Resposta esperada**\n\n- O **parassimpático** é o principal estímulo: núcleos salivatórios do tronco → facial (corda do tímpano, para submandibular e sublingual) e glossofaríngeo (para a parótida). A **acetilcolina** (receptores M3) aumenta muito o volume de saliva **aquosa e rica em enzimas** e causa vasodilatação.\n- O **simpático** (noradrenalina, receptores β e α) produz menor volume de saliva **mais viscosa, rica em mucina e proteínas**.\n- Ao contrário de outros órgãos, os dois sistemas **estimulam** a secreção salivar. Os estímulos são o sabor, o cheiro, a mastigação e reflexos condicionados.",
     "source": "Estudo dirigido em fisiologia gastrointestinal (SOP III · PR1)",
     "origin": "prova",
-    "ref": "AMANDA-102"
+    "ref": "AMANDA-092"
   },
   {
     "id": "sop3-5891badb",
@@ -5591,7 +5340,7 @@
     "explanation": "**Resposta esperada**\n\n- **Peristaltismo primário**: começa com a deglutição; continua a onda faríngea e leva o bolo ao estômago em ~8–10 s. O terço superior do esôfago (músculo **estriado**) é comandado diretamente pelo vago; os dois terços inferiores (músculo **liso**), pelo vago e pelo plexo mioentérico.\n- **Peristaltismo secundário**: gerado pela **distensão** do esôfago por resto de bolo (reflexo entérico e vagovagal).\n- O **esfíncter esofágico inferior** relaxa antes da onda chegar (relaxamento receptivo, VIP e óxido nítrico).\n- **Despolarização**: no músculo liso, a acetilcolina abre canais e a entrada de **Ca²⁺** (canais tipo L) leva à contração; no músculo estriado, potenciais de ação na placa motora.",
     "source": "Estudo dirigido em fisiologia gastrointestinal (SOP III · PR1)",
     "origin": "prova",
-    "ref": "AMANDA-103"
+    "ref": "AMANDA-093"
   },
   {
     "id": "sop3-b34c0cb4",
@@ -5605,7 +5354,7 @@
     "explanation": "**Resposta esperada**\n\n- **Muco e bicarbonato**: **prostaglandinas (PGE2)**, acetilcolina (vago) e o contato com irritantes; formam uma camada de gel aderida com pH próximo do neutro junto ao epitélio.\n- **Ácido clorídrico**: três estímulos sobre a célula parietal — **acetilcolina** (M3, vago), **gastrina** (células G do antro) e **histamina** (células ECL, receptor H2), com potencialização entre eles. A **somatostatina** (células D) inibe.",
     "source": "Estudo dirigido em fisiologia gastrointestinal (SOP III · PR1)",
     "origin": "prova",
-    "ref": "AMANDA-104"
+    "ref": "AMANDA-094"
   },
   {
     "id": "sop3-26f0de1c",
@@ -5619,7 +5368,7 @@
     "explanation": "**Resposta esperada**\n\n- Dentro da célula, a **anidrase carbônica** forma H₂CO₃ a partir de CO₂ e H₂O, que se dissocia em H⁺ e HCO₃⁻.\n- A **H⁺/K⁺-ATPase** (bomba de prótons) apical secreta H⁺ no lúmen em troca de K⁺, gastando ATP.\n- K⁺ e **Cl⁻** saem por canais apicais; o Cl⁻ forma HCl no lúmen.\n- Na membrana **basolateral**, o HCO₃⁻ sai em troca de Cl⁻ → \"**maré alcalina**\" no sangue após as refeições.\n- Estimulada, a célula funde túbulos vesiculares com os canalículos, aumentando o número de bombas na membrana.",
     "source": "Estudo dirigido em fisiologia gastrointestinal (SOP III · PR1)",
     "origin": "prova",
-    "ref": "AMANDA-105"
+    "ref": "AMANDA-095"
   },
   {
     "id": "sop3-599f9757",
@@ -5633,7 +5382,7 @@
     "explanation": "**Resposta esperada**\n\n- Zimogênios (pró-enzimas) são **inativos**, o que evita a **autodigestão** das células que os produzem e dos ductos.\n- São ativados só no **lúmen**: o pepsinogênio vira **pepsina** pelo ácido gástrico; o tripsinogênio vira **tripsina** pela **enteropeptidase** do duodeno, e a tripsina ativa os demais.\n- O pâncreas também secreta o **inibidor da tripsina**. A ativação precoce dentro do pâncreas causa **pancreatite aguda**.",
     "source": "Estudo dirigido em fisiologia gastrointestinal (SOP III · PR1)",
     "origin": "prova",
-    "ref": "AMANDA-106"
+    "ref": "AMANDA-096"
   },
   {
     "id": "sop3-a19b6d80",
@@ -5647,7 +5396,7 @@
     "explanation": "**Resposta esperada**\n\n- **Secretina** (células S, estímulo: ácido no duodeno): bicarbonato pancreático e biliar; inibe a gastrina, a secreção ácida e o esvaziamento gástrico.\n- **Colecistocinina** (células I, estímulo: gordura e aminoácidos): **contração da vesícula** e relaxamento do esfíncter de Oddi; secreção de **enzimas pancreáticas**; retarda o esvaziamento gástrico; saciedade.\n- **Motilina** (células M, no jejum): desencadeia o **complexo motor migratório**, ondas que \"limpam\" estômago e intestino a cada ~90 min (a eritromicina é agonista).",
     "source": "Estudo dirigido em fisiologia gastrointestinal (SOP III · PR1)",
     "origin": "prova",
-    "ref": "AMANDA-107"
+    "ref": "AMANDA-097"
   },
   {
     "id": "sop3-6b0beb55",
@@ -5661,7 +5410,7 @@
     "explanation": "**Resposta esperada**\n\n- **Carboidratos**: amilase pancreática → maltose, maltotriose e dextrinas; dissacaridases da borda em escova → monossacarídeos.\n- **Lipídios**: os **sais biliares** emulsificam as gorduras e formam **micelas**; a **lipase pancreática** (com a **colipase**) hidrolisa triglicerídeos em **2-monoglicerídeos e ácidos graxos**; também fosfolipase A2 e colesterol-esterase.\n- **Proteínas**: tripsina, quimotripsina e elastase (endopeptidases) e carboxipeptidases (exopeptidases) → oligopeptídeos e aminoácidos.",
     "source": "Estudo dirigido em fisiologia gastrointestinal (SOP III · PR1)",
     "origin": "prova",
-    "ref": "AMANDA-108"
+    "ref": "AMANDA-098"
   },
   {
     "id": "sop3-f9d7e7d8",
@@ -5675,7 +5424,7 @@
     "explanation": "**Resposta esperada**\n\n- Na membrana **apical**, o **SGLT1** coloca 2 Na⁺ e 1 glicose (ou galactose) para dentro da célula, a favor do gradiente de Na⁺ (transporte ativo secundário).\n- O gradiente é mantido pela **Na⁺/K⁺-ATPase basolateral**.\n- A glicose sai para o interstício e o sangue pelo **GLUT2** (difusão facilitada, basolateral).\n- A frutose entra pelo **GLUT5** e também sai pelo GLUT2.\n- Por isso a reidratação oral usa **glicose com sódio**: o cotransporte arrasta água junto.",
     "source": "Estudo dirigido em fisiologia gastrointestinal (SOP III · PR1)",
     "origin": "prova",
-    "ref": "AMANDA-109"
+    "ref": "AMANDA-099"
   },
   {
     "id": "sop3-3bcb645f",
@@ -5689,7 +5438,7 @@
     "explanation": "**Resposta esperada**\n\n- O sangue dos capilares do estômago, intestinos, pâncreas e baço vai para a **veia porta** (formada pela mesentérica superior e pela esplênica, que recebe a mesentérica inferior).\n- No fígado, a veia porta (~75% do fluxo) e a **artéria hepática** (~25%, mais oxigênio) se misturam nos **sinusoides**; os hepatócitos captam nutrientes e metabolizam fármacos e toxinas (**efeito de primeira passagem**).\n- O sangue sai pelas **veias centrolobulares → hepáticas → veia cava inferior**.\n- Os lipídios absorvidos vão como quilomícrons pelos **linfáticos** (ducto torácico), sem passar primeiro pelo fígado.",
     "source": "Estudo dirigido em fisiologia gastrointestinal (SOP III · PR1)",
     "origin": "prova",
-    "ref": "AMANDA-110"
+    "ref": "AMANDA-100"
   },
   {
     "id": "sop3-3073e01f",
@@ -5703,7 +5452,7 @@
     "explanation": "**Resposta esperada**\n\n- **Fase I** (funcionalização): oxidação, redução e hidrólise, principalmente pelo **citocromo P450** no retículo endoplasmático liso. Pode ativar pró-fármacos ou gerar metabólitos tóxicos.\n- **Fase II** (conjugação): ligação a grupos polares (**ácido glicurônico**, sulfato, glutationa, acetil, metil) → compostos mais **hidrossolúveis**, eliminados pela bile ou pela urina.\n- Indutores (rifampicina, carbamazepina) e inibidores (cetoconazol, macrolídeos) do P450 explicam muitas interações medicamentosas.",
     "source": "Estudo dirigido em fisiologia gastrointestinal (SOP III · PR1)",
     "origin": "prova",
-    "ref": "AMANDA-111"
+    "ref": "AMANDA-101"
   },
   {
     "id": "sop3-263065e5",
@@ -5717,7 +5466,7 @@
     "explanation": "**Resposta esperada**\n\n- A massa fecal distende o **reto** → receptores de estiramento → reflexo intrínseco (mioentérico) e reflexo **parassimpático sacral (S2–S4)**.\n- O reto e o sigmoide **contraem** e o **esfíncter anal interno (músculo liso) relaxa** de forma involuntária.\n- O **esfíncter anal externo** (estriado, nervo pudendo) é controlado **voluntariamente**: contrai para adiar ou relaxa para evacuar, com aumento da pressão abdominal (Valsalva).",
     "source": "Estudo dirigido em fisiologia gastrointestinal (SOP III · PR1)",
     "origin": "prova",
-    "ref": "AMANDA-112"
+    "ref": "AMANDA-102"
   },
   {
     "id": "sop3-8cc11f00",
@@ -5731,7 +5480,7 @@
     "explanation": "**Resposta esperada**\n\n- Substâncias **não absorvidas** e osmoticamente ativas no lúmen (lactose na deficiência de lactase, lactulose, sorbitol, laxantes com magnésio ou polietilenoglicol) **puxam água** para o intestino.\n- O volume excede a capacidade de absorção do cólon → fezes volumosas e líquidas; a fermentação bacteriana dos açúcares gera gases e ácidos.\n- **Melhora com o jejum** (diferente da diarreia secretora) e tem **gap osmótico fecal elevado** (> 125 mOsm/kg).",
     "source": "Estudo dirigido em fisiologia gastrointestinal (SOP III · PR1)",
     "origin": "prova",
-    "ref": "AMANDA-113"
+    "ref": "AMANDA-103"
   },
   {
     "id": "sop3-0221ff5a",
@@ -5759,7 +5508,7 @@
     "explanation": "**Gabarito: VVFFV**\n\n3. Onde o tubo não é recoberto por peritônio — **esôfago** (torácico e cervical) e **reto** — a camada externa é **adventícia**. 4. A **artéria facial** é ramo da **carótida externa**.",
     "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4002)",
     "origin": "prova",
-    "ref": "AMANDA-114"
+    "ref": "AMANDA-104"
   },
   {
     "id": "sop3-0e3648ac",
@@ -5787,7 +5536,7 @@
     "explanation": "**Gabarito: FFVFF**\n\n1. Os 2/3 anteriores vêm do **1º arco**; o 1/3 posterior, do **3º** (e 4º). As papilas ficam no **dorso**; a face ventral é lisa. 2. A gástrica posterior é ramo da **esplênica**. 3. Verdadeiro: foi assim que se descobriram os hormônios (secretina). 4. Pregas circulares e vilosidades são do **intestino delgado**; o grosso não tem vilosidades. 5. As porções do esôfago são **cervical, torácica e abdominal**.",
     "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4002)",
     "origin": "prova",
-    "ref": "AMANDA-115"
+    "ref": "AMANDA-105"
   },
   {
     "id": "sop3-03fb7864",
@@ -5809,7 +5558,7 @@
     "explanation": "**Gabarito: A**\n\nO fundo fica **à esquerda** e acima do óstio cárdico; abaixo do fundo está o **corpo**; o piloro se liga ao **duodeno**; a margem medial côncava é a **curvatura menor** e a lateral convexa, a **maior**.",
     "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4002)",
     "origin": "prova",
-    "ref": "AMANDA-116"
+    "ref": "AMANDA-106"
   },
   {
     "id": "sop3-1db63b6d",
@@ -5823,7 +5572,7 @@
     "explanation": "**Resposta esperada**\n\n- Cada segmento (Couinaud) tem **pedículo portal próprio** — ramo da **veia porta**, da **artéria hepática própria** e um **ducto biliar** — e as **veias hepáticas** correm entre os segmentos. Por isso cada um pode ser retirado sem comprometer os demais.\n- O plano da vesícula biliar à veia cava inferior (veia hepática média) separa o fígado **direito (V–VIII)** do **esquerdo (II, III e IV)**; o segmento I (caudado) é independente.\n- O **lobo esquerdo anatômico** (à esquerda do ligamento falciforme) contém apenas os segmentos **II e III**: são os exclusivos dele. O segmento IV (lobo quadrado) pertence ao fígado esquerdo funcional, mas fica à direita do ligamento falciforme.",
     "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4002)",
     "origin": "prova",
-    "ref": "AMANDA-117"
+    "ref": "AMANDA-107"
   },
   {
     "id": "sop3-d2f86da7",
@@ -5845,7 +5594,7 @@
     "explanation": "**Gabarito: C**\n\nA: a anterior é a **adeno**-hipófise e a posterior, a **neuro**-hipófise. B: a tireoide fica **anterolateral** à traqueia (e à laringe), não posterior a ela. D: a **direita** é piramidal e mais apical; a esquerda é semilunar. E: baço, estômago e pâncreas relacionam-se com a **esquerda**; a direita, com fígado e veia cava inferior.",
     "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4002)",
     "origin": "prova",
-    "ref": "AMANDA-118"
+    "ref": "AMANDA-108"
   },
   {
     "id": "sop3-fd0efdad",
@@ -5873,7 +5622,7 @@
     "explanation": "**Gabarito: VVFVF**\n\n3. Quem regula a passagem para o duodeno é o **piloro**. 4. Verdadeiro: as células parietais produzem o **fator intrínseco**, necessário à absorção da **vitamina B12** no íleo; sua destruição (gastrite autoimune) causa **anemia perniciosa (megaloblástica)**. 5. Hepatócitos, ductos e pâncreas derivam do **endoderma**; o septo transverso (mesoderma) forma o conjuntivo, as células de Kupffer e a cápsula.",
     "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4002)",
     "origin": "prova",
-    "ref": "AMANDA-119"
+    "ref": "AMANDA-109"
   },
   {
     "id": "sop3-f174dee8",
@@ -5901,7 +5650,7 @@
     "explanation": "**Gabarito: VFFVV**\n\n2. A intolerância à lactose decorre da falta de **lactase** (dissacaridase da borda em escova). 3. O epitélio do intestino delgado é **simples cilíndrico (colunar)** com borda em escova, com células caliciformes entre os enterócitos.",
     "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4002)",
     "origin": "prova",
-    "ref": "AMANDA-120"
+    "ref": "AMANDA-110"
   },
   {
     "id": "sop3-8cc1579a",
@@ -5926,7 +5675,7 @@
     "explanation": "**Gabarito: C, E**\n\nO gabarito da prova marcou a C (no diabetes há perda ou disfunção das células beta e também desregulação das alfa, com glucagon inapropriadamente alto), mas a **E também está correta**. A: o **sistema nervoso central capta glicose independentemente da insulina** (GLUT1 e GLUT3). B: os **ácinos** são exócrinos; a parte endócrina são as **ilhotas**. D: a insulina age em fígado, **músculo e tecido adiposo** (GLUT4); os glicocorticoides são **hiperglicemiantes**.",
     "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4002)",
     "origin": "prova",
-    "ref": "AMANDA-121"
+    "ref": "AMANDA-111"
   },
   {
     "id": "sop3-1b5bd71c",
@@ -5948,7 +5697,7 @@
     "explanation": "**Gabarito: E**\n\nA lactose não digerida **puxa água** para o lúmen (diarreia osmótica) e é **fermentada pelas bactérias do cólon** (gases, distensão, dor). A: o simporte apical é só do **SGLT1**; o **GLUT2** é basolateral. B e C: só **monossacarídeos** são absorvidos; celulose não é digerida. D: a enzima é a **lactase**.",
     "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4002)",
     "origin": "prova",
-    "ref": "AMANDA-122"
+    "ref": "AMANDA-112"
   },
   {
     "id": "sop3-60f22454",
@@ -5970,7 +5719,7 @@
     "explanation": "**Gabarito: C**\n\nO **GnRH**, liberado em **pulsos** pelo hipotálamo no sistema porta-hipofisário, estimula os gonadotrofos a secretar **LH e FSH**. LH e FSH baixos com ciclos irregulares sugerem causa central (hipogonadismo hipogonadotrófico).",
     "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4002)",
     "origin": "prova",
-    "ref": "AMANDA-123"
+    "ref": "AMANDA-113"
   },
   {
     "id": "sop3-515451d0",
@@ -5992,7 +5741,7 @@
     "explanation": "**Gabarito: C**\n\nO **ACTH** é produzido pelos corticotrofos da **adeno-hipófise** (a partir da POMC). A neuro-hipófise só armazena e libera ADH e ocitocina.",
     "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4002)",
     "origin": "prova",
-    "ref": "AMANDA-124"
+    "ref": "AMANDA-114"
   },
   {
     "id": "sop3-2ea9be11",
@@ -6020,7 +5769,7 @@
     "explanation": "**Gabarito: FFVFF**\n\n1. Pelo gabarito do curso, as células C vêm da **crista neural** que migra para o corpo ultimobranquial (4ª bolsa). 2. A cabeça do pâncreas também recebe a **pancreaticoduodenal inferior**, ramo da **mesentérica superior**. 4. Está invertido: o **córtex** fica sob a cápsula e vem do **mesoderma**; a **medula** é central e vem da **crista neural**. 5. As veias pancreáticas drenam para a **esplênica** e para a **mesentérica superior** (e daí para a porta).",
     "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4002)",
     "origin": "prova",
-    "ref": "AMANDA-125"
+    "ref": "AMANDA-115"
   },
   {
     "id": "sop3-58196ac1",
@@ -6046,7 +5795,7 @@
     "explanation": "**Gabarito: FFFV**\n\n1. O ADH é **produzido no hipotálamo** (núcleos supraóptico e paraventricular) e apenas **liberado** pela neuro-hipófise. 2. A tireoide é **endócrina** do tipo folicular (armazena o hormônio no coloide). 3. O pâncreas fica **posterior** ao estômago (atrás da bolsa omental).",
     "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4002)",
     "origin": "prova",
-    "ref": "AMANDA-126"
+    "ref": "AMANDA-116"
   },
   {
     "id": "sop3-05deecff",
@@ -6068,7 +5817,7 @@
     "explanation": "**Gabarito: E**\n\nCom a **rotação do estômago**, o duodeno gira para a direita, assume a **forma de C** e torna-se, em grande parte, **secundariamente retroperitoneal** (fixação do mesoduodeno à parede posterior).",
     "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4002)",
     "origin": "prova",
-    "ref": "AMANDA-127"
+    "ref": "AMANDA-117"
   },
   {
     "id": "sop3-e52d4e1b",
@@ -6090,7 +5839,7 @@
     "explanation": "**Gabarito: B**\n\nA tireoide surge como um **espessamento endodérmico mediano** no assoalho da faringe primitiva (no **forame cego** da língua) e desce, ligada pelo **ducto tireoglosso**, até a frente da traqueia. Restos do ducto formam cistos do ducto tireoglosso; falha da descida, tireoide lingual.",
     "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4002)",
     "origin": "prova",
-    "ref": "AMANDA-128"
+    "ref": "AMANDA-118"
   },
   {
     "id": "sop3-f0466bb2",
@@ -6104,7 +5853,7 @@
     "explanation": "**Resposta esperada**\n\n- As glândulas de Brunner ficam na **submucosa** do duodeno (sobretudo na parte proximal) e abrem-se nas criptas.\n- Secretam **muco alcalino rico em bicarbonato**, que **neutraliza o quimo ácido** vindo do estômago e protege a mucosa duodenal; secretam também fator de crescimento epidérmico (urogastrona), que inibe a secreção ácida.\n- São o critério histológico para identificar o duodeno (glândulas na submucosa); o íleo se distingue pelas placas de Peyer.",
     "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4002)",
     "origin": "prova",
-    "ref": "AMANDA-129"
+    "ref": "AMANDA-119"
   },
   {
     "id": "sop3-33abe4e5",
@@ -6118,7 +5867,7 @@
     "explanation": "**Resposta esperada**\n\n**a)** **Tireoide**.\n\n**b)** O **folículo tireoidiano**: epitélio **simples** de células foliculares (pavimentoso a cúbico ou colunar conforme a atividade) em torno de um lúmen com **coloide** rico em **tireoglobulina**, onde se armazenam os hormônios T3 e T4. Entre os folículos ficam as **células parafoliculares (C)**, que produzem calcitonina, e capilares fenestrados.\n\n(Na prova, a questão vinha com a fotomicrografia.)",
     "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4002)",
     "origin": "prova",
-    "ref": "AMANDA-130"
+    "ref": "AMANDA-120"
   },
   {
     "id": "sop3-f88a726a",
@@ -6146,7 +5895,7 @@
     "explanation": "**Gabarito: FFVFV**\n\n1. As suprarrenais superiores vêm da **frênica inferior**, que em geral nasce da **aorta abdominal** (só às vezes do tronco celíaco). 2. O controle é por **retroalimentação negativa** (o pico de LH do meio do ciclo é exceção). 4. A veia suprarrenal esquerda drena na **veia renal esquerda**.",
     "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4002)",
     "origin": "prova",
-    "ref": "AMANDA-131"
+    "ref": "AMANDA-121"
   },
   {
     "id": "sop3-1291643c",
@@ -6174,7 +5923,7 @@
     "explanation": "**Gabarito: FVFVF**\n\n1. As paratireoides vêm do **endoderma das 3ª e 4ª bolsas** faríngeas. 3. O cortisol é um **esteroide** (derivado do colesterol), **lipossolúvel**, que age em **receptores intracelulares**. 5. **Alfa → glucagon; beta → insulina**.",
     "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4002)",
     "origin": "prova",
-    "ref": "AMANDA-132"
+    "ref": "AMANDA-122"
   },
   {
     "id": "sop3-c886e33d",
@@ -6188,7 +5937,7 @@
     "explanation": "**Resposta esperada**\n\n**Corpo e cauda do pâncreas.** A artéria esplênica corre pela margem superior do pâncreas em direção ao baço e emite os **ramos pancreáticos** (artéria pancreática dorsal, pancreática magna e ramos da cauda). A **cabeça** é irrigada principalmente pelas **pancreaticoduodenais superiores** (da gastroduodenal) e **inferiores** (da mesentérica superior), que formam arcadas.",
     "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4001)",
     "origin": "prova",
-    "ref": "AMANDA-133"
+    "ref": "AMANDA-123"
   },
   {
     "id": "sop3-fbbd8445",
@@ -6202,7 +5951,7 @@
     "explanation": "**Resposta esperada**\n\nAs glândulas **submandibular e sublingual**. Suas fibras parassimpáticas pré-ganglionares saem com o **nervo facial** (núcleo salivatório superior), seguem pela **corda do tímpano**, que atravessa a orelha média, unem-se ao nervo lingual e fazem sinapse no **gânglio submandibular**.\n\nA **parótida não** depende do facial: sua inervação secretora vem do **glossofaríngeo** (núcleo salivatório inferior → nervo timpânico → petroso menor → gânglio ótico → auriculotemporal). O facial apenas atravessa a parótida.",
     "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4001)",
     "origin": "prova",
-    "ref": "AMANDA-134"
+    "ref": "AMANDA-124"
   },
   {
     "id": "sop3-448dc468",
@@ -6224,7 +5973,7 @@
     "explanation": "**Gabarito: D**\n\nOs hormônios liberadores e inibidores do hipotálamo chegam à adeno-hipófise em alta concentração pelo **sistema porta hipotálamo-hipofisário** (capilares da eminência mediana → veias porta → sinusoides da adeno-hipófise). Ocitocina e ADH são liberados pela **neuro**-hipófise; os hormônios tróficos vêm da **adeno**-hipófise; o TRH **estimula** o TSH.",
     "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4001)",
     "origin": "prova",
-    "ref": "AMANDA-135"
+    "ref": "AMANDA-125"
   },
   {
     "id": "sop3-f6566ac5",
@@ -6246,7 +5995,7 @@
     "explanation": "**Gabarito: C**\n\nNo hiperaldosteronismo há **retenção de sódio** (hipertensão) e **perda de potássio** (hipocalemia, fraqueza e câimbras). A aldosterona é controlada pela **angiotensina II** e pela **hipercalemia** (não pela hipocalemia, nem pelo TSH) e age em **receptores intracelulares** (mineralocorticoides) nas células principais do túbulo distal final e do ducto coletor.",
     "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4001)",
     "origin": "prova",
-    "ref": "AMANDA-136"
+    "ref": "AMANDA-126"
   },
   {
     "id": "sop3-097e634a",
@@ -6268,7 +6017,7 @@
     "explanation": "**Gabarito: E**\n\nA: a esplênica emite as **gástricas curtas** (fundo) e a gastromental esquerda — não ramos para a curvatura menor. B: só a gastromental **direita** vem da gastroduodenal; a **esquerda** vem da **esplênica**. C: a hepática comum emite a gastroduodenal e a hepática própria; a **gástrica esquerda** sai do **tronco celíaco** (a gástrica direita costuma vir da hepática própria). D: a mesentérica superior nasce **abaixo** do tronco celíaco (L1).",
     "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4001)",
     "origin": "prova",
-    "ref": "AMANDA-137"
+    "ref": "AMANDA-127"
   },
   {
     "id": "sop3-fac970ff",
@@ -6290,7 +6039,7 @@
     "explanation": "**Gabarito: C**\n\nAo inibir a **COX-1**, os AINEs reduzem as prostaglandinas que mantêm **muco, bicarbonato e fluxo sanguíneo** da mucosa. Há também lesão tópica, mas o efeito sistêmico é o principal (lesão ocorre mesmo com AINE injetável). O **ácido** agrava a lesão — por isso IBP protege.",
     "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4001)",
     "origin": "prova",
-    "ref": "AMANDA-138"
+    "ref": "AMANDA-128"
   },
   {
     "id": "sop3-b090ff10",
@@ -6312,7 +6061,7 @@
     "explanation": "**Gabarito: D**\n\nA glicose entra pelo **GLUT2** (independente de insulina), é metabolizada e **aumenta o ATP**; o ATP **fecha os canais K-ATP**, a membrana **despolariza**, abrem-se os **canais de Ca²⁺** voltagem-dependentes e o Ca²⁺ dispara a **exocitose**. As sulfonilureias agem fechando os canais K-ATP.",
     "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4001)",
     "origin": "prova",
-    "ref": "AMANDA-139"
+    "ref": "AMANDA-129"
   },
   {
     "id": "sop3-07a853d9",
@@ -6334,7 +6083,7 @@
     "explanation": "**Gabarito: A**\n\nA **linha pectínea** marca o limite entre a parte superior do canal anal (**endoderma** do intestino posterior; irrigação retal superior, drenagem portal, inervação visceral) e a parte inferior (**ectoderma** do proctodeu; retais média e inferior, drenagem sistêmica, inervação somática pelo pudendo — por isso é dolorosa).",
     "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4001)",
     "origin": "prova",
-    "ref": "AMANDA-140"
+    "ref": "AMANDA-130"
   },
   {
     "id": "sop3-579d12be",
@@ -6356,7 +6105,7 @@
     "explanation": "**Gabarito: C**\n\nSão as **ilhotas de Langerhans**: glândula endócrina **sem ductos**, com **capilares fenestrados**. No ser humano as **beta** (insulina, ~60–70%) predominam no **centro** e as **alfa** (glucagon) e **delta** (somatostatina) ficam mais na **periferia**.",
     "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4001)",
     "origin": "prova",
-    "ref": "AMANDA-141"
+    "ref": "AMANDA-131"
   },
   {
     "id": "sop3-363f8099",
@@ -6378,7 +6127,7 @@
     "explanation": "**Gabarito: C**\n\nVilosidades + glândulas **mucosas na submucosa** = **duodeno** (glândulas de **Brunner**, muco alcalino). O jejuno não tem glândulas na submucosa; o íleo tem placas de Peyer; o cólon não tem vilosidades.",
     "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4001)",
     "origin": "prova",
-    "ref": "AMANDA-142"
+    "ref": "AMANDA-132"
   },
   {
     "id": "sop3-8d8ff974",
@@ -6400,7 +6149,7 @@
     "explanation": "**Gabarito: B**\n\nA: está invertido — as **inferiores** vêm da **3ª bolsa** (junto com o timo, que as arrasta para baixo) e as **superiores**, da **4ª**. C: córtex = **mesoderma** (epitélio celômico); medula = **crista neural**. D: a tireoide vem do **assoalho da faringe**, não de uma bolsa.",
     "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4001)",
     "origin": "prova",
-    "ref": "AMANDA-143"
+    "ref": "AMANDA-133"
   },
   {
     "id": "sop3-929d71a6",
@@ -6428,7 +6177,7 @@
     "explanation": "**Gabarito: VFVFV**\n\n2. O esfíncter anal externo é de músculo **estriado esquelético** (voluntário, nervo pudendo); o **interno** é liso. 4. A válvula ileocecal impede o refluxo do **intestino grosso para o delgado** (do ceco para o íleo).",
     "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4001)",
     "origin": "prova",
-    "ref": "AMANDA-144"
+    "ref": "AMANDA-134"
   },
   {
     "id": "sop3-8c2d0a36",
@@ -6456,7 +6205,7 @@
     "explanation": "**Gabarito: VVVFF**\n\n4. O palatoglosso é inervado pelo **vago** (plexo faríngeo). 5. A gastrina **estimula** as células **ECL** a liberar histamina — é seu principal modo de aumentar a secreção ácida. O controle negativo é feito pela **somatostatina**.",
     "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4001)",
     "origin": "prova",
-    "ref": "AMANDA-145"
+    "ref": "AMANDA-135"
   },
   {
     "id": "sop3-88b689bf",
@@ -6484,7 +6233,7 @@
     "explanation": "**Gabarito: FVVFV**\n\n1. As células M recobrem os folículos das **placas de Peyer**, que predominam no **íleo**; elas não \"formam\" as placas. 4. O divertículo hepático brota da porção distal do **intestino anterior** e cresce para o **septo transverso** (mesentério **ventral**).",
     "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4001)",
     "origin": "prova",
-    "ref": "AMANDA-146"
+    "ref": "AMANDA-136"
   },
   {
     "id": "sop3-1cb9981e",
@@ -6512,7 +6261,7 @@
     "explanation": "**Gabarito: FVVVF**\n\n1. Quem produz o **fator intrínseco** (absorção de B12) são as células **parietais**; as principais produzem pepsinogênio. 4. Verdadeiro (o item foi reescrito com mais clareza). 5. O epitélio esofágico humano é estratificado pavimentoso **não queratinizado**.",
     "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4001)",
     "origin": "prova",
-    "ref": "AMANDA-147"
+    "ref": "AMANDA-137"
   },
   {
     "id": "sop3-0d840c86",
@@ -6540,7 +6289,7 @@
     "explanation": "**Gabarito: FFVFV**\n\n1. A cabeça recebe as **pancreaticoduodenais superiores** (da gastroduodenal, tronco celíaco) e **inferiores** (da mesentérica superior). 2. O metabolismo hepático **aumenta a hidrossolubilidade** (diminui a lipofilicidade) para excreção. 4. O segmento IV pertence ao **fígado esquerdo** funcional (é o segmento medial esquerdo; anatomicamente, lobo quadrado).",
     "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4001)",
     "origin": "prova",
-    "ref": "AMANDA-148"
+    "ref": "AMANDA-138"
   },
   {
     "id": "sop3-d90e0bf5",
@@ -6566,7 +6315,7 @@
     "explanation": "**Gabarito: FVVF**\n\n1. Está invertido: a **adeno**-hipófise vem da **bolsa de Rathke** (ectoderma oral) e a **neuro**-hipófise, do **diencéfalo**. 4. A **glomerulosa** tem células em **arcos/glomérulos** e produz **aldosterona**; os **cordões longos e paralelos** ricos em lipídios (espongiócitos) são da **fasciculada**, que produz glicocorticoides.",
     "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4001)",
     "origin": "prova",
-    "ref": "AMANDA-149"
+    "ref": "AMANDA-139"
   },
   {
     "id": "sop3-e71b41b5",
@@ -6594,7 +6343,7 @@
     "explanation": "**Gabarito: VFFVV**\n\n2. A pineal vem do **neuroectoderma** do teto do **diencéfalo**. 3. As paratireoides ficam na **face posterior** da tireoide (geralmente dois pares).",
     "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4001)",
     "origin": "prova",
-    "ref": "AMANDA-150"
+    "ref": "AMANDA-140"
   },
   {
     "id": "sop3-7f1eeafe",
@@ -6622,7 +6371,7 @@
     "explanation": "**Gabarito: FVVVV**\n\n1. O istmo fica **anterior à traqueia**, geralmente no nível do **2º e 3º anéis traqueais** (abaixo da cartilagem cricoide).",
     "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4001)",
     "origin": "prova",
-    "ref": "AMANDA-151"
+    "ref": "AMANDA-141"
   },
   {
     "id": "sop3-8f238488",
@@ -6650,7 +6399,7 @@
     "explanation": "**Gabarito: FFVFF**\n\n1. Só as **foliculares** vêm do divertículo tireoidiano; as **parafoliculares** vêm da crista neural/corpo ultimobranquial (4ª bolsa). 2. A sela turca é do **esfenoide**. 4. As células da paratireoide vêm do **endoderma** das bolsas faríngeas. 5. A neuro-hipófise tem **axônios** dos neurônios hipotalâmicos e **pituícitos** (glia); ADH e ocitocina são **sintetizados no hipotálamo**.",
     "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4001)",
     "origin": "prova",
-    "ref": "AMANDA-152"
+    "ref": "AMANDA-142"
   },
   {
     "id": "sop3-c057367b",
@@ -6671,7 +6420,7 @@
     "explanation": "**Gabarito: B**\n\nAs **células de Cajal** geram as **ondas lentas** e funcionam como marca-passo. A: ondas lentas não são potenciais de ação e, em geral, sozinhas não causam contração. C: nos potenciais em ponta abrem-se **canais de cálcio**, não de potássio. D: o plexo mioentérico sofre forte modulação **parassimpática** (estimula) e simpática (inibe).",
     "source": "Prova de SOP III (turma 4001) · Fisiologia",
     "origin": "prova",
-    "ref": "AMANDA-153"
+    "ref": "AMANDA-143"
   },
   {
     "id": "sop3-6f6328c0",
@@ -6685,7 +6434,7 @@
     "explanation": "**Resposta esperada**\n\nUm **inibidor da bomba de prótons** (omeprazol). Acetilcolina (M3), gastrina (CCK2) e histamina (H2) usam vias diferentes, mas todas convergem para a **H⁺/K⁺-ATPase** apical da célula parietal, que é a **via final comum** da secreção de H⁺. Bloqueá-la inibe a secreção qualquer que seja o estímulo. Um anti-H2 (cimetidina) ou um antimuscarínico (atropina) só bloqueariam totalmente a resposta ao seu próprio estímulo (o anti-H2 reduz também, em parte, a resposta à gastrina, que age muito via histamina das células ECL).",
     "source": "Prova de SOP III (turma 4001) · Fisiologia",
     "origin": "prova",
-    "ref": "AMANDA-154"
+    "ref": "AMANDA-144"
   },
   {
     "id": "sop3-40fd2b54",
@@ -6711,7 +6460,7 @@
     "explanation": "**Gabarito: VVFF**\n\n3. Está invertido: a **prolactina** estimula a **produção** de leite; a **ocitocina**, a **ejeção** do leite e as contrações uterinas. 4. O álcool **inibe** a liberação de ADH: menos aquaporinas na membrana e **mais diurese** (por isso se urina mais ao beber).",
     "source": "Prova de SOP III (turma 4001) · Fisiologia",
     "origin": "prova",
-    "ref": "AMANDA-155"
+    "ref": "AMANDA-145"
   },
   {
     "id": "sop3-496a7f55",
@@ -6733,7 +6482,7 @@
     "explanation": "**Gabarito: D**\n\nSem pâncreas: falta **lipase** (esteatorreia), **proteases** (má absorção de aminoácidos), **bicarbonato** e **insulina** (hiperglicemia, risco de cetoacidose → acidose metabólica). A má absorção e o diabetes levam à **perda** de peso, não ao ganho.",
     "source": "Prova de SOP III (turma 4001) · Fisiologia",
     "origin": "prova",
-    "ref": "AMANDA-156"
+    "ref": "AMANDA-146"
   },
   {
     "id": "sop3-8a51d637",
@@ -6754,7 +6503,7 @@
     "explanation": "**Gabarito: B**\n\nO PTH **aumenta** a reabsorção de cálcio no **túbulo distal** e **eleva** a calcemia (e aumenta a excreção de fosfato). Na alternativa C, o efeito intestinal é **indireto**, via ativação da vitamina D (calcitriol) no rim.",
     "source": "Prova de SOP III (turma 4001) · Fisiologia",
     "origin": "prova",
-    "ref": "AMANDA-157"
+    "ref": "AMANDA-147"
   },
   {
     "id": "sop3-0274a856",
@@ -6782,33 +6531,7 @@
     "explanation": "**Gabarito: VVVFV**\n\n3. Verdadeiro: na esteroidogênese adrenal, pregnenolona → **progesterona** → 17-OH-progesterona → 11-desoxicortisol → **cortisol**. 4. A melatonina deriva do **triptofano** e é secretada pela **pineal**.",
     "source": "Prova de SOP III (turma 4001) · Fisiologia",
     "origin": "prova",
-    "ref": "AMANDA-158"
-  },
-  {
-    "id": "sop3-882f71f3",
-    "subject": "sop3",
-    "exam": "PR2",
-    "format": "tf",
-    "kind": "verdadeiro-falso",
-    "topic": "Sistema reprodutor masculino",
-    "subtopic": "Sistema reprodutor masculino · PR2",
-    "stem": "O sistema reprodutor masculino garante a produção e o transporte dos gametas. Avalie:",
-    "statements": [
-      "O escroto, as túnicas do testículo e o epidídimo têm a função conjunta de regular a temperatura dos testículos para que ocorra a espermatogênese.",
-      "No sexo masculino, os ductos mesonéfricos originam os epidídimos, os ductos deferentes, as vesículas seminais e os ductos ejaculatórios, sob a influência da testosterona.",
-      "A túnica vaginal das bolsas escrotais tem origem no peritônio.",
-      "A 5-alfa-redutase converte a testosterona em estradiol, e a aromatase converte a testosterona em di-hidrotestosterona (DHT)."
-    ],
-    "truth": [
-      true,
-      true,
-      true,
-      false
-    ],
-    "explanation": "**Gabarito: VVVF**\n\n3. A túnica vaginal é o restante do **processo vaginal do peritônio**, que acompanha a descida do testículo. 4. Está invertido: a **5α-redutase** forma **DHT** e a **aromatase** forma **estradiol**.",
-    "source": "Prova PR2 de SOP III (Sistemas Orgânicos e Práticas Médicas III)",
-    "origin": "prova",
-    "ref": "AMANDA-159"
+    "ref": "AMANDA-148"
   },
   {
     "id": "sop3-b7ecb596",
@@ -6836,193 +6559,7 @@
     "explanation": "**Gabarito: VFVFV**\n\n2. O pênis é **cilíndrico** quando flácido e **prismático** na ereção. 4. Sem andrógenos (DHT), a genitália externa **não se masculiniza** e fica com aspecto feminino (como na insensibilidade androgênica). 5. Verdadeiro: **epispádia** = meato **dorsal**; **hipospádia** = meato **ventral** (bem mais comum).",
     "source": "Prova PR2 de SOP III (Sistemas Orgânicos e Práticas Médicas III)",
     "origin": "prova",
-    "ref": "AMANDA-160"
-  },
-  {
-    "id": "sop3-ddf2abf5",
-    "subject": "sop3",
-    "exam": "PR2",
-    "format": "mcq",
-    "kind": "multipla-escolha",
-    "topic": "Sistema reprodutor masculino",
-    "subtopic": "Camadas do escroto · PR2",
-    "stem": "A respeito da estratigrafia do escroto, da superfície para o interior, temos as seguintes túnicas:",
-    "options": [
-      "Pele, dartos, espermática interna, cremastérica, espermática externa e vaginal.",
-      "Pele, cremastérica, dartos, espermática externa, vaginal e espermática interna.",
-      "Pele, dartos, espermática externa, cremastérica, espermática interna e vaginal.",
-      "Pele, dartos, cremastérica, espermática externa, vaginal e espermática interna.",
-      "Pele, dartos, espermática externa, espermática interna, cremastérica e vaginal."
-    ],
-    "answerIndex": 2,
-    "explanation": "**Gabarito: C**\n\nDe fora para dentro: **pele → túnica dartos → fáscia espermática externa** (do oblíquo externo) **→ fáscia e músculo cremastéricos** (do oblíquo interno) **→ fáscia espermática interna** (da fáscia transversal) **→ túnica vaginal** (lâminas parietal e visceral, do peritônio).",
-    "source": "Prova PR2 de SOP III (Sistemas Orgânicos e Práticas Médicas III)",
-    "origin": "prova",
-    "ref": "AMANDA-161"
-  },
-  {
-    "id": "sop3-9f9a541e",
-    "subject": "sop3",
-    "exam": "PR2",
-    "format": "mcq",
-    "kind": "multipla-escolha",
-    "topic": "Sistema urinário",
-    "subtopic": "Néfron · PR2",
-    "stem": "O néfron é a unidade funcional do rim, responsável pela filtração do sangue e pela formação da urina. Sobre sua anatomia, assinale a alternativa correta:",
-    "options": [
-      "O túbulo contorcido proximal conecta diretamente o glomérulo ao túbulo coletor.",
-      "A porção descendente da alça do néfron é impermeável à água.",
-      "A alça do néfron está localizada apenas no córtex renal.",
-      "O glomérulo é um emaranhado de capilares localizado dentro da cápsula glomerular (de Bowman).",
-      "O túbulo coletor desemboca diretamente na pelve renal."
-    ],
-    "answerIndex": 3,
-    "explanation": "**Gabarito: D**\n\nA: o túbulo proximal liga a cápsula de Bowman à **alça**. B: impermeável à água é o ramo **ascendente**; o descendente é permeável. C: as alças descem para a **medula** (principalmente as dos néfrons justamedulares). E: os ductos coletores formam os **ductos papilares**, que se abrem nos **cálices menores**. (Na prova original a alternativa D dizia \"cápsula renal\"; o termo correto é cápsula glomerular.)",
-    "source": "Prova PR2 de SOP III (Sistemas Orgânicos e Práticas Médicas III)",
-    "origin": "prova",
-    "ref": "AMANDA-162"
-  },
-  {
-    "id": "sop3-d72715c2",
-    "subject": "sop3",
-    "exam": "PR2",
-    "format": "mcq",
-    "kind": "multipla-escolha",
-    "topic": "Sistema urinário",
-    "subtopic": "Inervação da bexiga · PR2",
-    "stem": "A micção envolve a contração do detrusor e o relaxamento dos esfíncteres uretrais. Com relação à inervação da bexiga, assinale a alternativa CORRETA:",
-    "options": [
-      "O controle voluntário da micção é mediado exclusivamente pelo sistema nervoso parassimpático.",
-      "A estimulação simpática promove a contração do detrusor, facilitando a micção.",
-      "Os nervos parassimpáticos, originados dos segmentos sacrais (S2–S4), estimulam a contração do detrusor durante a micção.",
-      "O nervo pudendo, que controla o esfíncter uretral externo, é de origem autonômica.",
-      "A inervação da bexiga é exclusivamente autônoma, sem participação de vias somáticas."
-    ],
-    "answerIndex": 2,
-    "explanation": "**Gabarito: C**\n\nO **parassimpático sacral (nervos esplâncnicos pélvicos)** contrai o detrusor. O simpático **relaxa** o detrusor (enchimento). O controle voluntário é pelo **nervo pudendo**, **somático**, que inerva o esfíncter externo (estriado).",
-    "source": "Prova PR2 de SOP III (Sistemas Orgânicos e Práticas Médicas III)",
-    "origin": "prova",
-    "ref": "AMANDA-163"
-  },
-  {
-    "id": "sop3-91db7ea6",
-    "subject": "sop3",
-    "exam": "PR2",
-    "format": "mcq",
-    "kind": "multipla-escolha",
-    "topic": "Sistema reprodutor feminino",
-    "subtopic": "Tubas uterinas · PR2",
-    "stem": "Sobre a anatomia do sistema reprodutor feminino, especialmente das tubas uterinas, assinale a alternativa CORRETA:",
-    "options": [
-      "As fímbrias da tuba uterina produzem contrações musculares para transportar o embrião até o útero.",
-      "As fímbrias estimulam a ovulação por estímulos táteis diretos sobre o ovário.",
-      "As fímbrias são projeções móveis do infundíbulo da tuba uterina que captam o ovócito liberado pelo ovário.",
-      "A porção intramural da tuba uterina está localizada entre o istmo e o infundíbulo.",
-      "O istmo é a porção mais dilatada e larga da tuba, principal local de encontro entre ovócito e espermatozoides."
-    ],
-    "answerIndex": 2,
-    "explanation": "**Gabarito: C**\n\nAs **fímbrias** do **infundíbulo** \"varrem\" a superfície do ovário e **captam o ovócito**. O transporte até o útero é feito pelo peristaltismo da tuba e pelos cílios. Ordem da tuba: infundíbulo → **ampola** (mais larga, local da fecundação) → istmo → porção **intramural** (na parede do útero).",
-    "source": "Prova PR2 de SOP III (Sistemas Orgânicos e Práticas Médicas III)",
-    "origin": "prova",
-    "ref": "AMANDA-164"
-  },
-  {
-    "id": "sop3-82c03002",
-    "subject": "sop3",
-    "exam": "PR2",
-    "format": "tf",
-    "kind": "verdadeiro-falso",
-    "topic": "Sistema reprodutor feminino",
-    "subtopic": "Sistema reprodutor feminino · PR2",
-    "stem": "Avalie as afirmações sobre o desenvolvimento, a estrutura e o funcionamento do sistema reprodutor feminino:",
-    "statements": [
-      "Estrogênio e progesterona regulam o ciclo: na fase folicular o estrogênio espessa o endométrio; após a ovulação, a progesterona do corpo lúteo mantém o endométrio e o torna receptivo; sem fecundação, os níveis caem e ocorre a menstruação.",
-      "O epitélio de revestimento do ovário é cúbico/pavimentoso simples (chamado epitélio germinativo); abaixo dele há conjuntivo denso, a túnica albugínea.",
-      "A fase lútea é caracterizada por baixos níveis de progesterona, e o pico de LH ocorre após a ovulação.",
-      "Na formação da genitália externa feminina, as pregas uretrais e as saliências labioescrotais se fundem para formar os grandes e os pequenos lábios, respectivamente."
-    ],
-    "truth": [
-      true,
-      true,
-      false,
-      false
-    ],
-    "explanation": "**Gabarito: VVFF**\n\n3. A fase lútea tem **progesterona alta**, e o **pico de LH vem antes** da ovulação (que ocorre ~10–12 h depois). 4. No sexo feminino as pregas e saliências **não se fundem**: as **pregas uretrais** formam os **pequenos lábios** e as **saliências labioescrotais**, os **grandes lábios**.",
-    "source": "Prova PR2 de SOP III (Sistemas Orgânicos e Práticas Médicas III)",
-    "origin": "prova",
-    "ref": "AMANDA-165"
-  },
-  {
-    "id": "sop3-e999ff64",
-    "subject": "sop3",
-    "exam": "PR2",
-    "format": "tf",
-    "kind": "verdadeiro-falso",
-    "topic": "Sistema reprodutor feminino",
-    "subtopic": "Sistema reprodutor feminino · PR2",
-    "stem": "Analise as afirmações sobre o funcionamento do sistema reprodutor feminino:",
-    "statements": [
-      "O corpo do útero é a porção inferior e mais estreita, que se conecta à vagina pelo colo uterino.",
-      "A ausência de fecundação reduz as concentrações de estrogênio e progesterona, levando à menstruação.",
-      "O útero tem três camadas (endométrio, miométrio e perimétrio); o endométrio tem as camadas basal e funcional, e a funcional se modifica a cada ciclo.",
-      "As artérias radiais penetram no endométrio e se ramificam em artérias retas, que irrigam a camada funcional.",
-      "Todas as divisões meióticas (meiose I e II) da oogênese são completadas antes do nascimento."
-    ],
-    "truth": [
-      false,
-      true,
-      true,
-      false,
-      false
-    ],
-    "explanation": "**Gabarito: FVVFF**\n\n1. O **corpo** é a porção **superior e mais larga**; a inferior e estreita é o **colo**. 4. As radiais dão as **artérias retas (basais)**, que irrigam a camada **basal**, e as **espiraladas**, que irrigam a **funcional** (e sofrem vasoconstrição na menstruação). 5. A meiose I só termina na **ovulação** e a meiose II, na **fecundação**.",
-    "source": "Prova PR2 de SOP III (Sistemas Orgânicos e Práticas Médicas III)",
-    "origin": "prova",
-    "ref": "AMANDA-166"
-  },
-  {
-    "id": "sop3-28d6c948",
-    "subject": "sop3",
-    "exam": "PR2",
-    "format": "mcq",
-    "kind": "multipla-escolha",
-    "topic": "Sistema reprodutor feminino",
-    "subtopic": "Hormônios do ciclo · PR2",
-    "stem": "Maria, 32 anos, quer engravidar e monitora o ciclo para identificar o período fértil. Num gráfico de 28 dias com quatro hormônios: a curva A fica em nível moderado no início do ciclo e cai; a curva B forma um pico agudo e alto no dia 13–14; a curva C (tracejada) sobe na fase folicular e tem pico pouco antes de B, com um segundo pico menor na fase lútea; a curva D (tracejada) só sobe após o dia 14, com pico por volta do dia 21. Julgue:\n\nI) A é o pico de LH.\nII) B representa o pico de FSH.\nIII) O pico de estrogênio é representado por C.\nIV) D representa o pico de progesterona.",
-    "options": [
-      "Apenas I e II estão corretos.",
-      "Apenas III e IV estão corretos.",
-      "Apenas I, III e IV estão corretos.",
-      "Todos os itens estão corretos.",
-      "Todos os itens estão incorretos."
-    ],
-    "answerIndex": 1,
-    "explanation": "**Gabarito: B**\n\nO pico agudo no meio do ciclo (B) é o **LH**; o FSH tem um pico menor junto. C, com pico pré-ovulatório e outro menor na fase lútea, é o **estradiol**; D, que só sobe com o corpo lúteo, é a **progesterona**. A curva A, elevada no início do ciclo, corresponde ao FSH da fase folicular inicial, não ao pico de LH. (Na prova a questão vinha com o gráfico.)",
-    "source": "Prova PR2 de SOP III (Sistemas Orgânicos e Práticas Médicas III)",
-    "origin": "prova",
-    "ref": "AMANDA-167"
-  },
-  {
-    "id": "sop3-56000834",
-    "subject": "sop3",
-    "exam": "PR2",
-    "format": "mcq",
-    "kind": "multipla-escolha",
-    "topic": "Sistema reprodutor masculino",
-    "subtopic": "Testosterona · PR2",
-    "stem": "João, 22 anos, pergunta ao médico sobre as funções da testosterona além das características sexuais visíveis. Qual das funções abaixo está INCORRETAMENTE associada a esse hormônio?",
-    "options": [
-      "Estimula o desenvolvimento e a maturação dos espermatozoides (espermatogênese).",
-      "Contribui para o aumento da massa muscular.",
-      "Aumenta a matriz óssea.",
-      "Promove o aprofundamento da voz e o crescimento de pelos faciais e corporais.",
-      "É responsável pela produção do líquido prostático e pela motilidade dos espermatozoides após a ejaculação."
-    ],
-    "answerIndex": 4,
-    "explanation": "**Gabarito: E**\n\nO líquido prostático é produzido pela **próstata** (e o restante do sêmen, sobretudo pelas **vesículas seminais**); a testosterona mantém essas glândulas, mas não produz o líquido nem dá motilidade. A testosterona é **anabólica** (músculo e osso) e, com a DHT, causa os caracteres sexuais secundários.",
-    "source": "Prova PR2 de SOP III (Sistemas Orgânicos e Práticas Médicas III)",
-    "origin": "prova",
-    "ref": "AMANDA-168"
+    "ref": "AMANDA-149"
   },
   {
     "id": "sop3-5b11db43",
@@ -7050,51 +6587,7 @@
     "explanation": "**Gabarito: VVVFV**\n\n4. Só as **espermatogônias** vêm das células germinativas primordiais; as **células de Sertoli** vêm do **epitélio celômico** (células somáticas dos cordões sexuais).",
     "source": "Lista de questões de SOP III · PR2 (reprodutor e urinário)",
     "origin": "prova",
-    "ref": "AMANDA-169"
-  },
-  {
-    "id": "sop3-d312ad18",
-    "subject": "sop3",
-    "exam": "PR2",
-    "format": "mcq",
-    "kind": "multipla-escolha",
-    "topic": "Sistema urinário",
-    "subtopic": "Inervação da bexiga · PR2",
-    "stem": "A micção depende da coordenação entre uretra e bexiga, sob comando dos sistemas parassimpático, simpático e somático. Assinale a alternativa CORRETA:",
-    "options": [
-      "Os nervos simpáticos da bexiga e da uretra vêm dos segmentos T10–L2; os parassimpáticos, dos segmentos sacrais S2–S4; a inervação somática do esfíncter externo vem do nervo pudendo.",
-      "Os simpáticos vêm de T9–L3; os parassimpáticos, de S2–S4, e são responsáveis pela inervação somática do esfíncter externo.",
-      "Simpáticos e parassimpáticos vêm de L2–L5; a inervação somática do esfíncter externo vem da região lateral da medula, de S1–S4.",
-      "A inervação simpática vem de S2–S4, a parassimpática de T11–L2 e a somática de S2–S4.",
-      "Os nervos simpáticos e somáticos vêm de S2–S4, e a inervação somática vem de T11–L5."
-    ],
-    "answerIndex": 0,
-    "explanation": "**Gabarito: A**\n\n**Simpático**: T10/T11–L2 (nervos hipogástricos) — enchimento. **Parassimpático**: **S2–S4** (nervos esplâncnicos pélvicos) — contração do detrusor. **Somático**: **nervo pudendo** (S2–S4, núcleo de Onuf) — esfíncter uretral externo.",
-    "source": "Lista de questões de SOP III · PR2 (reprodutor e urinário)",
-    "origin": "prova",
-    "ref": "AMANDA-170"
-  },
-  {
-    "id": "sop3-e2e0f0f5",
-    "subject": "sop3",
-    "exam": "PR2",
-    "format": "mcq",
-    "kind": "multipla-escolha",
-    "topic": "Sistema reprodutor feminino",
-    "subtopic": "Ligamentos do ovário · PR2",
-    "stem": "Considerando a anatomia dos ligamentos do ovário, qual alternativa descreve corretamente a relação e a função dos ligamentos suspensor e útero-ovárico na sustentação e na vascularização do ovário?",
-    "options": [
-      "O útero-ovárico conecta o ovário ao útero e contém as principais artérias e veias do ovário; o suspensor apenas o liga à parede pélvica, sem vascularização relevante.",
-      "O suspensor do ovário liga o ovário à parede lateral da pelve e contém vasos sanguíneos e linfáticos; o útero-ovárico o conecta ao útero, sem vasos significativos.",
-      "Ambos contêm os vasos principais, mas só o suspensor conecta o ovário diretamente ao útero.",
-      "O útero-ovárico liga o ovário à parede abdominal e contém os vasos principais; o suspensor conecta o ovário ao útero.",
-      "O suspensor conecta o ovário ao útero e contém os vasos ováricos; o útero-ovárico fixa o ovário à parede lateral da pelve."
-    ],
-    "answerIndex": 1,
-    "explanation": "**Gabarito: B**\n\nO **ligamento suspensor do ovário** (infundibulopélvico) vai da **parede lateral da pelve** ao ovário e conduz os **vasos ováricos**, linfáticos e nervos. O **ligamento útero-ovárico** (próprio do ovário) liga o ovário ao **útero**, logo abaixo da tuba (é resto do gubernáculo).",
-    "source": "Lista de questões de SOP III · PR2 (reprodutor e urinário)",
-    "origin": "prova",
-    "ref": "AMANDA-171"
+    "ref": "AMANDA-150"
   },
   {
     "id": "sop3-895676b6",
@@ -7122,51 +6615,7 @@
     "explanation": "**Gabarito: FVVFF**\n\n1. As escrotais **anteriores** vêm da **pudenda externa** (femoral); as **posteriores**, da **pudenda interna**; a **cremastérica** vem da **epigástrica inferior**. 4. O armazenamento e a maturação ocorrem no **epidídimo**. 5. FSH e testosterona agem nas **células de Sertoli**.",
     "source": "Lista de questões de SOP III · PR2 (reprodutor e urinário)",
     "origin": "prova",
-    "ref": "AMANDA-172"
-  },
-  {
-    "id": "sop3-1b5f4073",
-    "subject": "sop3",
-    "exam": "PR2",
-    "format": "mcq",
-    "kind": "multipla-escolha",
-    "topic": "Sistema urinário",
-    "subtopic": "Anatomia do sistema urinário · PR2",
-    "stem": "Sobre o sistema urinário, assinale a INCORRETA:",
-    "options": [
-      "No transplante renal, a artéria renal do enxerto costuma ser anastomosada à artéria ilíaca externa (ou interna) do receptor, na fossa ilíaca.",
-      "Os ureteres levam a urina do rim à bexiga e são irrigados por ramos das artérias renais, aorta abdominal, gonadais, ilíacas comuns e vesicais inferiores.",
-      "A uretra leva a urina para o meio externo nas mulheres e, nos homens, leva urina e sêmen.",
-      "O rim direito relaciona-se anteriormente com o fígado, o cólon descendente, o jejuno, o pâncreas e a suprarrenal direita; o esquerdo, com o estômago, a cabeça do pâncreas, o cólon transverso, o baço e a suprarrenal esquerda.",
-      "A uretra masculina divide-se em intramural, prostática, membranácea e esponjosa, é maior e curva; a feminina é menor e quase retilínea."
-    ],
-    "answerIndex": 3,
-    "explanation": "**Gabarito: D**\n\nO rim direito relaciona-se com o fígado, o **duodeno** e a **flexura direita do cólon** (cólon ascendente); o esquerdo, com o estômago, o baço, o **corpo/cauda** do pâncreas, o jejuno e a **flexura esquerda/cólon descendente**. (A alternativa A foi ajustada: na prova original citava só a ilíaca interna; hoje a anastomose mais comum é término-lateral na ilíaca externa.)",
-    "source": "Lista de questões de SOP III · PR2 (reprodutor e urinário)",
-    "origin": "prova",
-    "ref": "AMANDA-173"
-  },
-  {
-    "id": "sop3-0efcf325",
-    "subject": "sop3",
-    "exam": "PR2",
-    "format": "mcq",
-    "kind": "multipla-escolha",
-    "topic": "Sistema reprodutor masculino",
-    "subtopic": "Anatomia do sistema reprodutor masculino · PR2",
-    "stem": "Sobre o sistema reprodutor masculino, assinale a CORRETA:",
-    "options": [
-      "O epidídimo tem cerca de 4 cm, curva-se ao longo da margem anterossuperior de cada testículo e, de perfil, tem forma de vírgula.",
-      "A próstata fica inferior à bexiga, circunda parte da uretra e secreta um líquido leitoso que contribui para a motilidade e a viabilidade dos espermatozoides.",
-      "As glândulas seminais são bolsas localizadas na base da bexiga e posteriores a ela, em posição posterior ao reto.",
-      "O corpo do pênis tem uma massa dorsolateral chamada corpo esponjoso e uma ventral média chamada corpo cavernoso.",
-      "Cada ducto ejaculatório é formado pela união do ducto da glândula seminal com a porção inguinal do ducto deferente."
-    ],
-    "answerIndex": 1,
-    "explanation": "**Gabarito: B**\n\nA: o epidídimo fica na margem **posterior** (e superior) do testículo. C: as glândulas seminais ficam entre a bexiga e o **reto** (anteriores a ele). D: está invertido — os **corpos cavernosos** são **dorsolaterais** e o **esponjoso**, ventral e mediano. E: o ducto ejaculatório une o ducto da glândula seminal à **ampola** (porção terminal, pélvica) do ducto deferente.",
-    "source": "Lista de questões de SOP III · PR2 (reprodutor e urinário)",
-    "origin": "prova",
-    "ref": "AMANDA-174"
+    "ref": "AMANDA-151"
   },
   {
     "id": "sop3-13179d7f",
@@ -7194,403 +6643,6 @@
     "explanation": "**Gabarito: FVFVV**\n\n1. O ovário recebe a **artéria ovárica** (da **aorta abdominal**) e ramos da **uterina**; a vaginal não. 3. Os cordões sexuais primitivos vão para a **medula** e formam a **rete ovarii**, rudimentar, que **degenera**; o córtex vem dos cordões **corticais**.",
     "source": "Lista de questões de SOP III · PR2 (reprodutor e urinário)",
     "origin": "prova",
-    "ref": "AMANDA-175"
-  },
-  {
-    "id": "sop3-786d1204",
-    "subject": "sop3",
-    "exam": "PR2",
-    "format": "mcq",
-    "kind": "multipla-escolha",
-    "topic": "Embriologia do sistema reprodutor",
-    "subtopic": "Genitália externa feminina · PR2",
-    "stem": "A diferenciação da genitália externa feminina ocorre na ausência de estímulos masculinizantes. Marque a alternativa que descreve CORRETAMENTE esse processo:",
-    "options": [
-      "Os tubérculos genitais se fundem e alongam para formar o clitóris, e as pregas uretrais tornam-se o prepúcio.",
-      "Sem testosterona (DHT), o tubérculo genital forma o clitóris; as pregas uretrais não se fundem e originam os lábios menores; as saliências labioescrotais formam os lábios maiores.",
-      "Na presença de estrogênio, as pregas uretrais formam os lábios maiores e o tubérculo genital se alonga para formar o clitóris.",
-      "As pregas uretrais formam o clitóris, e as saliências labioescrotais formam a uretra e os lábios menores.",
-      "A genitália externa feminina depende do hormônio antimülleriano, produzido pelos ovários a partir da 8ª semana."
-    ],
-    "answerIndex": 1,
-    "explanation": "**Gabarito: B**\n\nSem DHT, não há fusão: **tubérculo genital → clitóris**, **pregas uretrais → lábios menores**, **saliências labioescrotais → lábios maiores**. O AMH é testicular e atua nos ductos, não na genitália externa.",
-    "source": "Lista de questões de SOP III · PR2 (reprodutor e urinário)",
-    "origin": "prova",
-    "ref": "AMANDA-176"
-  },
-  {
-    "id": "sop3-f0fade0c",
-    "subject": "sop3",
-    "exam": "PR2",
-    "format": "mcq",
-    "kind": "multipla-escolha",
-    "topic": "Sistema reprodutor masculino",
-    "subtopic": "Histologia do sistema reprodutor masculino · PR2",
-    "stem": "A hiperplasia prostática benigna ocorre quase só nas zonas de transição e periuretral, obstruindo parcial ou totalmente a uretra. Sobre a histologia do sistema reprodutor masculino, marque a INCORRETA:",
-    "options": [
-      "O ducto deferente continua a cauda do epidídimo; tem epitélio pseudoestratificado colunar com estereocílios e espessa camada muscular.",
-      "As células de Leydig, entre os túbulos seminíferos, produzem testosterona e outros hormônios que orientam o desenvolvimento e a descida dos testículos.",
-      "Os espermatozoides são produzidos no epitélio germinativo dos túbulos seminíferos, formado pelas células de Sertoli e pelas da linhagem espermatogênica.",
-      "Os tecidos eréteis do pênis têm espaços vasculares que se enchem de sangue na ereção e trabéculas compostas somente de músculo liso."
-    ],
-    "answerIndex": 3,
-    "explanation": "**Gabarito: D**\n\nAs trabéculas dos corpos eréteis têm **músculo liso e tecido conjuntivo** (fibras colágenas e elásticas), não só músculo liso.",
-    "source": "Lista de questões de SOP III · PR2 (reprodutor e urinário)",
-    "origin": "prova",
-    "ref": "AMANDA-177"
-  },
-  {
-    "id": "sop3-3c6734af",
-    "subject": "sop3",
-    "exam": "PR2",
-    "format": "tf",
-    "kind": "verdadeiro-falso",
-    "topic": "Sistema reprodutor feminino",
-    "subtopic": "Sistema reprodutor feminino · PR2",
-    "stem": "Sobre as fases do sistema reprodutor feminino, julgue:",
-    "statements": [
-      "O útero tem perimétrio, miométrio e endométrio; o endométrio, camada mais interna, tem as camadas basal e funcional, irrigadas respectivamente pelas arteríolas retas e espiraladas.",
-      "O útero origina-se das partes caudais fusionadas dos ductos paramesonéfricos, que formam o primórdio uterovaginal.",
-      "Os folículos primários são formados na vida fetal e constituídos pelo ovócito primário envolvido por células da granulosa pavimentosas.",
-      "O estrogênio e a progesterona do corpo lúteo suprimem a secreção hipotalâmica de GnRH e a hipofisária de LH e FSH.",
-      "Os estrogênios são formados pela conversão de andrógenos pela aromatase, dentro das células da granulosa."
-    ],
-    "truth": [
-      true,
-      true,
-      false,
-      true,
-      true
-    ],
-    "explanation": "**Gabarito: VVFVV**\n\n3. Folículo com granulosa **pavimentosa** é o **primordial** (formado na vida fetal); no **primário**, a granulosa é **cúbica**.",
-    "source": "Lista de questões de SOP III · PR2 (reprodutor e urinário)",
-    "origin": "prova",
-    "ref": "AMANDA-178"
-  },
-  {
-    "id": "sop3-76718424",
-    "subject": "sop3",
-    "exam": "PR2",
-    "format": "tf",
-    "kind": "verdadeiro-falso",
-    "topic": "Sistema reprodutor feminino",
-    "subtopic": "Sistema reprodutor feminino · PR2",
-    "stem": "Analise as afirmações sobre o funcionamento do sistema reprodutor feminino:",
-    "statements": [
-      "As glândulas situadas de cada lado do óstio da vagina, em contato com a extremidade posterior do bulbo do vestíbulo, são as glândulas vestibulares maiores.",
-      "Na profundidade da base dos lábios menores, de cada lado da parte mais alta do vestíbulo, há uma formação esponjosa chamada bulbo do vestíbulo.",
-      "As glândulas vestibulares maiores originam-se de protuberâncias do seio urogenital no terço inferior dos grandes lábios; por isso o tecido secretor deriva do ectoderma.",
-      "A vagina desenvolve-se a partir dos ductos mesonéfricos, que proliferam e se fundem no embrião XX.",
-      "Na fase secretora, a progesterona torna as glândulas tortuosas e intensamente secretoras, e o conjuntivo fica muito edemaciado."
-    ],
-    "truth": [
-      true,
-      true,
-      false,
-      false,
-      true
-    ],
-    "explanation": "**Gabarito: VVFFV**\n\n3. Se vêm do **seio urogenital**, o epitélio secretor é **endodérmico**. 4. A vagina vem do **primórdio uterovaginal** (ductos **paramesonéfricos**, parte superior) e dos **bulbos sinovaginais** do seio urogenital (placa vaginal).",
-    "source": "Lista de questões de SOP III · PR2 (reprodutor e urinário)",
-    "origin": "prova",
-    "ref": "AMANDA-179"
-  },
-  {
-    "id": "sop3-d20cf8e2",
-    "subject": "sop3",
-    "exam": "PR2",
-    "format": "mcq",
-    "kind": "multipla-escolha",
-    "topic": "Embriologia do sistema reprodutor",
-    "subtopic": "Derivados embrionários masculinos · PR2",
-    "stem": "Associe as estruturas embrionárias às suas derivações no sistema reprodutor masculino:\n\n1 – Ducto mesonéfrico (de Wolff)\n2 – Tubérculo genital\n3 – Pregas uretrais\n4 – Saliências (protuberâncias) genitais\n\nA. Parte esponjosa da uretra\nB. Escroto\nC. Epidídimo, ducto deferente e vesículas seminais\nD. Pênis (corpos esponjoso e cavernosos)",
-    "options": [
-      "1-A; 2-C; 3-B; 4-D",
-      "1-C; 2-D; 3-A; 4-B",
-      "1-D; 2-A; 3-C; 4-B",
-      "1-C; 2-D; 3-B; 4-A",
-      "1-B; 2-D; 3-A; 4-C"
-    ],
-    "answerIndex": 1,
-    "explanation": "**Gabarito: B**\n\nDucto de **Wolff → epidídimo, deferente, vesícula seminal**; **tubérculo genital → pênis** (glande e corpos eréteis); **pregas uretrais → uretra esponjosa**; **saliências labioescrotais → escroto**.",
-    "source": "Lista de questões de SOP III · PR2 (reprodutor e urinário)",
-    "origin": "prova",
-    "ref": "AMANDA-180"
-  },
-  {
-    "id": "sop3-446ff6a2",
-    "subject": "sop3",
-    "exam": "PR2",
-    "format": "tf",
-    "kind": "verdadeiro-falso",
-    "topic": "Sistema urinário",
-    "subtopic": "Sistema urinário · PR2",
-    "stem": "O sistema urinário regula a eliminação de resíduos e o controle hídrico. Avalie:",
-    "statements": [
-      "O ureter leva a urina do rim à bexiga e tem porções torácica, abdominal e pélvica.",
-      "A membrana basal glomerular tem lâmina rara externa (junto ao endotélio), lâmina rara interna (junto aos podócitos) e lâmina densa entre elas.",
-      "As células do túbulo contorcido proximal formam epitélio simples cúbico ou colunar baixo, com microvilos e muitas mitocôndrias na região basal.",
-      "Os rins liberam renina, que regula hormônios do equilíbrio do sódio e da pressão, causando diminuição da resistência vascular periférica.",
-      "As prostaglandinas liberadas pela mácula densa, quando há pouco Na⁺ no filtrado, inibem a liberação de renina pelas células justaglomerulares."
-    ],
-    "truth": [
-      false,
-      false,
-      true,
-      false,
-      false
-    ],
-    "explanation": "**Gabarito: FFVFF**\n\n1. O ureter tem só porções **abdominal e pélvica**. 2. Está invertido: a rara **interna** fica junto ao **endotélio** e a **externa**, junto aos **podócitos**. 4. A renina leva à angiotensina II, que **aumenta** a resistência vascular. 5. Com pouco NaCl, a mácula densa libera prostaglandinas que **estimulam** a renina.",
-    "source": "Lista de questões de SOP III · PR2 (reprodutor e urinário)",
-    "origin": "prova",
-    "ref": "AMANDA-181"
-  },
-  {
-    "id": "sop3-70ea46e1",
-    "subject": "sop3",
-    "exam": "PR2",
-    "format": "mcq",
-    "kind": "multipla-escolha",
-    "topic": "Sistema reprodutor masculino",
-    "subtopic": "Fisiologia do sistema reprodutor masculino · PR2",
-    "stem": "Sobre a fisiologia do sistema reprodutor masculino, marque a alternativa INCORRETA:",
-    "options": [
-      "A testosterona das células de Leydig fornece altas concentrações intratesticulares, que estimulam a espermatogênese.",
-      "A testosterona atua no trato reprodutor, nas características sexuais e na descida dos testículos; nos tecidos atua também a di-hidrotestosterona, derivada da testosterona pela aromatase.",
-      "A posição dos testículos na bolsa escrotal é importante para a espermatogênese, por manter a temperatura ideal.",
-      "A ereção é desencadeada por estímulos táteis, visuais e psíquicos, que ativam o parassimpático, responsável pela vasodilatação das arteríolas penianas."
-    ],
-    "answerIndex": 1,
-    "explanation": "**Gabarito: B**\n\nA **DHT** é formada pela **5α-redutase**; a **aromatase** converte testosterona em **estradiol**.",
-    "source": "Lista de questões de SOP III · PR2 (reprodutor e urinário)",
-    "origin": "prova",
-    "ref": "AMANDA-182"
-  },
-  {
-    "id": "sop3-457b7052",
-    "subject": "sop3",
-    "exam": "PR2",
-    "format": "tf",
-    "kind": "verdadeiro-falso",
-    "topic": "Sistema urinário",
-    "subtopic": "Sistema urinário · PR2",
-    "stem": "O sistema urinário realiza filtração, reabsorção e excreção. Julgue:",
-    "statements": [
-      "O néfron é formado pelo corpúsculo renal (glomérulo e cápsula glomerular) e por um túbulo que se diferencia em proximal, alça (descendente e ascendente), distal e tubo coletor.",
-      "A bexiga armazena a urina, divide-se em ápice, corpo, fundo e colo, e nela estão o detrusor e o trígono vesical (óstios dos ureteres e óstio interno da uretra).",
-      "A uretra feminina tem 4 a 5 cm e é revestida por epitélio estratificado pavimentoso, com áreas de epitélio pseudoestratificado colunar.",
-      "A mácula densa é formada por células modificadas do túbulo contorcido proximal, com função secretora e epitélio simples colunar.",
-      "A glicosúria do diabetes melito decorre da saturação dos transportadores renais que promovem a secreção de glicose."
-    ],
-    "truth": [
-      true,
-      true,
-      true,
-      false,
-      false
-    ],
-    "explanation": "**Gabarito: VVVFF**\n\n1. Rigorosamente, o tubo coletor não faz parte do néfron, mas o item foi aceito na prova. 4. A mácula densa fica no **túbulo distal** (porção reta, junto às arteríolas do próprio glomérulo) e é um **sensor de NaCl**. 5. A glicose não é secretada: a glicosúria ocorre pela saturação dos transportadores de **reabsorção** (SGLT).",
-    "source": "Lista de questões de SOP III · PR2 (reprodutor e urinário)",
-    "origin": "prova",
-    "ref": "AMANDA-183"
-  },
-  {
-    "id": "sop3-289e80ab",
-    "subject": "sop3",
-    "exam": "PR2",
-    "format": "mcq",
-    "kind": "multipla-escolha",
-    "topic": "Sistema urinário",
-    "subtopic": "Autorregulação renal · PR2",
-    "stem": "Sobre a autorregulação renal, assinale a alternativa CORRETA:",
-    "options": [
-      "O feedback tubuloglomerular tem dois componentes que atuam juntos para controlar a TFG: um mecanismo arteriolar aferente e um mecanismo arteriolar eferente.",
-      "O aumento de NaCl na mácula densa causa dilatação das arteríolas aferentes e aumento da liberação de renina.",
-      "Betabloqueadores estimulam as células justaglomerulares.",
-      "Os AINEs inibem a COX nas células justaglomerulares, favorecendo a liberação de renina.",
-      "O sistema nervoso parassimpático estimula a TFG."
-    ],
-    "answerIndex": 0,
-    "explanation": "**Gabarito: A**\n\nPelo Guyton, o feedback tubuloglomerular atua pela **aferente** (dilata quando chega pouco NaCl) e pela **eferente** (contrai, via renina e angiotensina II). B: muito NaCl **contrai** a aferente e **reduz** a renina. C: betabloqueadores **inibem** a renina. D: os AINEs **reduzem** a renina (as prostaglandinas a estimulam). E: os rins praticamente não têm inervação parassimpática relevante para a TFG.",
-    "source": "Lista de questões de SOP III · PR2 (reprodutor e urinário)",
-    "origin": "prova",
-    "ref": "AMANDA-184"
-  },
-  {
-    "id": "sop3-4e2f72b0",
-    "subject": "sop3",
-    "exam": "PR2",
-    "format": "mcq",
-    "kind": "multipla-escolha",
-    "topic": "Sistema urinário",
-    "subtopic": "Processos renais · PR2",
-    "stem": "Sobre a função renal, assinale a alternativa CORRETA:",
-    "options": [
-      "A maioria das substâncias do plasma, como as proteínas, é filtrada livremente, e sua concentração no filtrado é igual à do plasma.",
-      "Uma substância livremente filtrada e parcialmente reabsorvida tem taxa de excreção urinária menor que a taxa de filtração.",
-      "Para uma substância filtrada, não reabsorvida e também secretada, a excreção é a taxa de filtração menos a taxa de secreção.",
-      "Aminoácidos, glicose e creatinina são filtrados e totalmente reabsorvidos, sem aparecer na urina.",
-      "Em geral, a secreção tubular é quantitativamente mais importante que a reabsorção na formação da urina."
-    ],
-    "answerIndex": 1,
-    "explanation": "**Gabarito: B**\n\nExcreção = filtração − reabsorção + secreção. A: proteínas praticamente **não** são filtradas. C: com secreção, a excreção é filtração **mais** secreção. D: a **creatinina** não é reabsorvida (é até um pouco secretada). E: a **reabsorção** é quantitativamente muito maior (~99% da água e do Na⁺ filtrados).",
-    "source": "Lista de questões de SOP III · PR2 (reprodutor e urinário)",
-    "origin": "prova",
-    "ref": "AMANDA-185"
-  },
-  {
-    "id": "sop3-ac51e4f4",
-    "subject": "sop3",
-    "exam": "PR2",
-    "format": "tf",
-    "kind": "verdadeiro-falso",
-    "topic": "Sistema urinário",
-    "subtopic": "Sistema urinário · PR2",
-    "stem": "Ao longo da vida o sistema urinário passa por fases de desenvolvimento e maturação. Avalie:",
-    "statements": [
-      "A drenagem linfática do períneo vai inicialmente para os linfonodos ilíacos internos e externos e depois para os inguinais superficiais e profundos.",
-      "Os músculos transversos superficial e profundo do períneo fixam o corpo do períneo e resistem ao aumento da pressão intra-abdominal, contribuindo para a continência.",
-      "As células justaglomerulares são células modificadas das arteríolas aferentes que secretam renina.",
-      "Na cápsula de Bowman, a camada visceral é de epitélio simples colunar e a parietal contém os podócitos.",
-      "O peptídeo natriurético atrial é liberado em situações de desidratação."
-    ],
-    "truth": [
-      false,
-      true,
-      true,
-      false,
-      false
-    ],
-    "explanation": "**Gabarito: FVVFF**\n\n1. A linfa do períneo vai **primeiro aos linfonodos inguinais superficiais** e só depois aos profundos e ilíacos. 4. A **visceral** é feita pelos **podócitos**; a **parietal**, por epitélio **simples pavimentoso**. 5. O PNA é liberado pela **distensão atrial** (excesso de volume) e promove natriurese.",
-    "source": "Lista de questões de SOP III · PR2 (reprodutor e urinário)",
-    "origin": "prova",
-    "ref": "AMANDA-186"
-  },
-  {
-    "id": "sop3-680c492d",
-    "subject": "sop3",
-    "exam": "PR2",
-    "format": "tf",
-    "kind": "verdadeiro-falso",
-    "topic": "Sistema reprodutor masculino",
-    "subtopic": "Sistema reprodutor masculino · PR2",
-    "stem": "Avalie as afirmações sobre o desenvolvimento, a estrutura e o funcionamento do sistema reprodutor masculino:",
-    "statements": [
-      "A hipospádia é uma malformação em que a abertura da uretra não fica na ponta do pênis, e sim em algum ponto da face inferior do pênis, do escroto ou, raramente, do períneo.",
-      "A irrigação do escroto e do testículo vem apenas das artérias pudenda interna, cremastérica e pudenda externa.",
-      "O fator determinante do testículo, codificado no cromossomo Y, determina a diferenciação testicular; sob sua influência, os cordões gonadais diferenciam-se em cordões seminíferos.",
-      "O hormônio antimülleriano determina a diferenciação da gônada primitiva em testículo, transformando os cordões corticais em cordões gonadais.",
-      "A testosterona das células de Leydig, junto com LH, FSH, estrogênio e GH, regula a espermatogênese."
-    ],
-    "truth": [
-      true,
-      false,
-      true,
-      false,
-      true
-    ],
-    "explanation": "**Gabarito: VFVFV**\n\n2. O **testículo** é irrigado pela **artéria testicular** (ramo da aorta abdominal); as pudendas e a cremastérica irrigam o escroto e os envoltórios. 4. Quem determina o testículo é o **SRY**; o **AMH** (das Sertoli) faz regredir os ductos de Müller. No testículo se desenvolvem os cordões **medulares**.",
-    "source": "Lista de questões de SOP III · PR2 (reprodutor e urinário)",
-    "origin": "prova",
-    "ref": "AMANDA-187"
-  },
-  {
-    "id": "sop3-6064e47a",
-    "subject": "sop3",
-    "exam": "PR2",
-    "format": "mcq",
-    "kind": "multipla-escolha",
-    "topic": "Sistema urinário",
-    "subtopic": "Anatomia do sistema urinário · PR2",
-    "stem": "Sobre o sistema urinário, analise as alternativas e assinale a CORRETA:",
-    "options": [
-      "O néfron é formado pelo corpúsculo renal (glomérulo e cápsula glomerular) e por um túbulo que se diferencia em proximal, alça (descendente e ascendente), distal e tubo coletor.",
-      "O ureter tem porções abdominal e pélvica e é irrigado por ramos uretéricos das artérias suprarrenal, aorta torácica descendente, gonadais e ilíaca interna.",
-      "A bexiga divide-se em ápice, corpo, fundo e colo; nela estão o detrusor e o trígono vesical, formado pelos óstios dos ureteres e pelo óstio externo da uretra.",
-      "As fibras simpáticas relaxam o esfíncter interno e contraem o detrusor, e as parassimpáticas contraem o esfíncter interno e relaxam o detrusor.",
-      "A drenagem venosa da bexiga ocorre pelo plexo pampiniforme, que leva o sangue à veia ilíaca interna."
-    ],
-    "answerIndex": 0,
-    "explanation": "**Gabarito: A**\n\nB: o ureter não recebe ramos da suprarrenal nem da aorta torácica. C: o trígono é formado pelos óstios dos ureteres e pelo óstio **interno** da uretra. D: está invertido (o **parassimpático** contrai o detrusor). E: a bexiga drena pelo **plexo venoso vesical**; o pampiniforme é do funículo espermático.",
-    "source": "Lista de questões de SOP III · PR2 (reprodutor e urinário)",
-    "origin": "prova",
-    "ref": "AMANDA-188"
-  },
-  {
-    "id": "sop3-23bc754e",
-    "subject": "sop3",
-    "exam": "PR2",
-    "format": "tf",
-    "kind": "verdadeiro-falso",
-    "topic": "Sistema reprodutor masculino",
-    "subtopic": "Sistema reprodutor masculino · PR2",
-    "stem": "Com base nos fatores que regulam o sistema reprodutor masculino, julgue:",
-    "statements": [
-      "Os dúctulos eferentes unem-se ao ducto do epidídimo na cabeça; o corpo é a parte média e a cauda, a inferior, que continua como ducto ejaculatório.",
-      "O ducto deferente sobe pela margem posterior do epidídimo, segue no funículo espermático, atravessa o canal inguinal, cruza o ureter e desce pela face anterior da bexiga.",
-      "O ducto deferente continua a cauda do epidídimo; tem epitélio pseudoestratificado colunar com estereocílios e espessa camada muscular.",
-      "A ereção é desencadeada por estímulos táteis, visuais e psíquicos, que ativam o parassimpático, responsável pela vasodilatação das arteríolas penianas.",
-      "Nos tecidos atua a di-hidrotestosterona, derivada da testosterona pela aromatase."
-    ],
-    "truth": [
-      false,
-      false,
-      true,
-      true,
-      false
-    ],
-    "explanation": "**Gabarito: FFVVF**\n\n1. A cauda do epidídimo continua como **ducto deferente**; o ducto ejaculatório forma-se depois, perto da próstata. 2. Depois de cruzar o ureter, o deferente desce pela face **posterior** da bexiga (onde forma a ampola). 5. A DHT vem da **5α-redutase**.",
-    "source": "Lista de questões de SOP III · PR2 (reprodutor e urinário)",
-    "origin": "prova",
-    "ref": "AMANDA-189"
-  },
-  {
-    "id": "sop3-71520623",
-    "subject": "sop3",
-    "exam": "PR2",
-    "format": "tf",
-    "kind": "verdadeiro-falso",
-    "topic": "Sistema reprodutor feminino",
-    "subtopic": "Sistema reprodutor feminino · PR2",
-    "stem": "Avalie as afirmações sobre o sistema reprodutor feminino:",
-    "statements": [
-      "O ligamento largo, prega de peritônio, fixa-se aos ovários pelo mesovário; o ligamento útero-ovárico ancora os ovários no útero, e o suspensor os prende à parede pélvica.",
-      "Os ovários originam-se dos ductos de Wolff (mesonéfricos), que se diferenciam em gônadas femininas pela ausência de testosterona.",
-      "Os folículos primordiais formam-se após o nascimento, a partir das células germinativas primordiais e de células do mesênquima.",
-      "Na fase secretora, a progesterona torna as glândulas tortuosas e intensamente secretoras, com o conjuntivo edemaciado.",
-      "No meio do ciclo, o estradiol faz feedback positivo sobre o FSH, que desencadeia a ovulação e a luteinização."
-    ],
-    "truth": [
-      true,
-      false,
-      false,
-      true,
-      false
-    ],
-    "explanation": "**Gabarito: VFFVF**\n\n2. Os ovários vêm das **cristas gonadais** (epitélio celômico, mesênquima e células germinativas primordiais); os ductos de Wolff regridem na mulher. 3. Os folículos primordiais formam-se na **vida fetal**. 5. O feedback positivo gera o **pico de LH**.",
-    "source": "Lista de questões de SOP III · PR2 (reprodutor e urinário)",
-    "origin": "prova",
-    "ref": "AMANDA-190"
-  },
-  {
-    "id": "sop3-91482e29",
-    "subject": "sop3",
-    "exam": "PR2",
-    "format": "mcq",
-    "kind": "multipla-escolha",
-    "topic": "Sistema reprodutor feminino",
-    "subtopic": "Histologia do sistema reprodutor feminino · PR2",
-    "stem": "O ovário policístico tem aumento bilateral dos ovários com numerosos cistos foliculares. Sobre a histologia do sistema reprodutor feminino, marque a CORRETA:",
-    "options": [
-      "No ovário, a região medular é formada por folículos com ovócitos, e a cortical por conjuntivo frouxo muito vascularizado.",
-      "O epitélio da tuba uterina tem células ciliadas e secretoras, importantes para conduzir o ovócito e secretar fatores nutritivos, protetores e de ativação do espermatozoide.",
-      "A vagina é revestida por epitélio estratificado pavimentoso queratinizado e contém glândulas mucosas.",
-      "Os folículos primários são formados na vida fetal e constituídos pelo ovócito primário envolvido por células da granulosa pavimentosas."
-    ],
-    "answerIndex": 1,
-    "explanation": "**Gabarito: B**\n\nA: está invertido (folículos no **córtex**; medula de conjuntivo frouxo e vasos). C: o epitélio vaginal é **não queratinizado** e a vagina **não tem glândulas**. D: isso descreve o folículo **primordial**.",
-    "source": "Lista de questões de SOP III · PR2 (reprodutor e urinário)",
-    "origin": "prova",
-    "ref": "AMANDA-191"
+    "ref": "AMANDA-152"
   }
 ]
