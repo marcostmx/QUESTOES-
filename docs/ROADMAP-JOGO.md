@@ -237,3 +237,4 @@ Legenda: `[ ]` a fazer · `[~]` em andamento · `[x]` pronto.
 - 2026-11-28 · Trilha OSCE do 4º período (domínio, revisão espaçada, ritmo até a prova) e teste grátis de 7 dias.
 - 2026-11-28 · Foco em OSCE + 4º período como produto pago: assinatura Mercado Pago, plano grátis × Premium, página de planos e menu com o OSCE em primeiro.
 - 2026-11-28 · 3D refeito: personagens humanos, enfermeira da equipe com rotas e RCP, oclusão de ambiente e câmera para celular.
+- 2026-12-01 · SOP 3 AMANDA: +46 questões (fotos das provas do caderno 7 e roteiro MED Impulso de digestório com respostas esperadas); total de 198 questões AMANDA e 348 na aba. Tabelas Markdown com separador `|---|` e de 3+ colunas corrigidas no celular.

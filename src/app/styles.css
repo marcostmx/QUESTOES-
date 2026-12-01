@@ -263,9 +263,14 @@ button:disabled {
 .prose-q tr:last-child td {
   border-bottom: 0;
 }
-.prose-q td:not(:last-child),
-.prose-q th:not(:last-child) {
+/* só a 1ª coluna (rótulos) fica sem quebra; as demais têm largura mínima para não virarem uma tira estreita no celular */
+.prose-q td:first-child,
+.prose-q th:first-child {
   white-space: nowrap;
+}
+.prose-q table:has(tr > :nth-child(3)) td:not(:first-child),
+.prose-q table:has(tr > :nth-child(3)) th:not(:first-child) {
+  min-width: 9.5em;
 }
 .prose-q td:first-child {
   font-weight: 600;

@@ -32,6 +32,12 @@ describe('renderMarkdown', () => {
     );
   });
 
+  it('entende o separador Markdown sem espaços (|---|---|)', () => {
+    expect(renderMarkdown('| A | B |\n|---|---|\n| 1 | 2 |')).toBe(
+      '<div class="table-wrap"><table><thead><tr><th>A</th><th>B</th></tr></thead><tbody><tr><td>1</td><td>2</td></tr></tbody></table></div>',
+    );
+  });
+
   it('entende tabelas no formato Markdown (| a | b | e :---)', () => {
     expect(renderMarkdown('| | X | Y |\n| :--- | :--- | :--- |\n| VEF1 | baixo | normal |')).toBe(
       '<div class="table-wrap"><table><thead><tr><th></th><th>X</th><th>Y</th></tr></thead><tbody><tr><td>VEF1</td><td>baixo</td><td>normal</td></tr></tbody></table></div>',
