@@ -7023,5 +7023,574 @@
     "source": "Prova PR2 de SOP III (Sistemas Orgânicos e Práticas Médicas III)",
     "origin": "prova",
     "ref": "AMANDA-168"
+  },
+  {
+    "id": "sop3-5b11db43",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "tf",
+    "kind": "verdadeiro-falso",
+    "topic": "Sistema reprodutor masculino",
+    "subtopic": "Sistema reprodutor masculino · PR2",
+    "stem": "O sistema reprodutor masculino garante a produção e o transporte dos gametas. Avalie as afirmações sobre seu desenvolvimento, estrutura e funcionamento:",
+    "statements": [
+      "O músculo cremaster é uma extensão do músculo oblíquo interno do abdome que desce pelo funículo espermático e circunda o testículo.",
+      "A criptorquidia é a falta de descida dos testículos ao escroto; bilateral e não tratada causa esterilidade, pela temperatura mais alta na cavidade abdominal.",
+      "O processo vaginal, evaginação do peritônio, desenvolve-se ventralmente ao gubernáculo e hernia pela parede do abdome ao longo do trajeto desse cordão, possibilitando a descida dos testículos.",
+      "As paredes dos túbulos seminíferos têm células de Sertoli e espermatogônias, e os dois tipos derivam das células germinativas primordiais.",
+      "Glândulas seminais, próstata e glândulas bulbouretrais são glândulas anexas que liberam principalmente frutose; ácido cítrico e enzimas; e muco lubrificante, respectivamente."
+    ],
+    "truth": [
+      true,
+      true,
+      true,
+      false,
+      true
+    ],
+    "explanation": "**Gabarito: VVVFV**\n\n4. Só as **espermatogônias** vêm das células germinativas primordiais; as **células de Sertoli** vêm do **epitélio celômico** (células somáticas dos cordões sexuais).",
+    "source": "Lista de questões de SOP III · PR2 (reprodutor e urinário)",
+    "origin": "prova",
+    "ref": "AMANDA-169"
+  },
+  {
+    "id": "sop3-d312ad18",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "mcq",
+    "kind": "multipla-escolha",
+    "topic": "Sistema urinário",
+    "subtopic": "Inervação da bexiga · PR2",
+    "stem": "A micção depende da coordenação entre uretra e bexiga, sob comando dos sistemas parassimpático, simpático e somático. Assinale a alternativa CORRETA:",
+    "options": [
+      "Os nervos simpáticos da bexiga e da uretra vêm dos segmentos T10–L2; os parassimpáticos, dos segmentos sacrais S2–S4; a inervação somática do esfíncter externo vem do nervo pudendo.",
+      "Os simpáticos vêm de T9–L3; os parassimpáticos, de S2–S4, e são responsáveis pela inervação somática do esfíncter externo.",
+      "Simpáticos e parassimpáticos vêm de L2–L5; a inervação somática do esfíncter externo vem da região lateral da medula, de S1–S4.",
+      "A inervação simpática vem de S2–S4, a parassimpática de T11–L2 e a somática de S2–S4.",
+      "Os nervos simpáticos e somáticos vêm de S2–S4, e a inervação somática vem de T11–L5."
+    ],
+    "answerIndex": 0,
+    "explanation": "**Gabarito: A**\n\n**Simpático**: T10/T11–L2 (nervos hipogástricos) — enchimento. **Parassimpático**: **S2–S4** (nervos esplâncnicos pélvicos) — contração do detrusor. **Somático**: **nervo pudendo** (S2–S4, núcleo de Onuf) — esfíncter uretral externo.",
+    "source": "Lista de questões de SOP III · PR2 (reprodutor e urinário)",
+    "origin": "prova",
+    "ref": "AMANDA-170"
+  },
+  {
+    "id": "sop3-e2e0f0f5",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "mcq",
+    "kind": "multipla-escolha",
+    "topic": "Sistema reprodutor feminino",
+    "subtopic": "Ligamentos do ovário · PR2",
+    "stem": "Considerando a anatomia dos ligamentos do ovário, qual alternativa descreve corretamente a relação e a função dos ligamentos suspensor e útero-ovárico na sustentação e na vascularização do ovário?",
+    "options": [
+      "O útero-ovárico conecta o ovário ao útero e contém as principais artérias e veias do ovário; o suspensor apenas o liga à parede pélvica, sem vascularização relevante.",
+      "O suspensor do ovário liga o ovário à parede lateral da pelve e contém vasos sanguíneos e linfáticos; o útero-ovárico o conecta ao útero, sem vasos significativos.",
+      "Ambos contêm os vasos principais, mas só o suspensor conecta o ovário diretamente ao útero.",
+      "O útero-ovárico liga o ovário à parede abdominal e contém os vasos principais; o suspensor conecta o ovário ao útero.",
+      "O suspensor conecta o ovário ao útero e contém os vasos ováricos; o útero-ovárico fixa o ovário à parede lateral da pelve."
+    ],
+    "answerIndex": 1,
+    "explanation": "**Gabarito: B**\n\nO **ligamento suspensor do ovário** (infundibulopélvico) vai da **parede lateral da pelve** ao ovário e conduz os **vasos ováricos**, linfáticos e nervos. O **ligamento útero-ovárico** (próprio do ovário) liga o ovário ao **útero**, logo abaixo da tuba (é resto do gubernáculo).",
+    "source": "Lista de questões de SOP III · PR2 (reprodutor e urinário)",
+    "origin": "prova",
+    "ref": "AMANDA-171"
+  },
+  {
+    "id": "sop3-895676b6",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "tf",
+    "kind": "verdadeiro-falso",
+    "topic": "Sistema reprodutor masculino",
+    "subtopic": "Sistema reprodutor masculino · PR2",
+    "stem": "Com base nos fatores que regulam o sistema reprodutor masculino, julgue:",
+    "statements": [
+      "O escroto é irrigado pelas artérias escrotais e por ramos das artérias cremastéricas, todas provenientes da artéria pudenda interna.",
+      "O plexo pampiniforme é uma rede de veias do funículo espermático, essencial para regular a temperatura testicular, que drena o testículo e o epidídimo.",
+      "Os espermatozoides são produzidos no epitélio germinativo dos túbulos seminíferos, formado pelas células de Sertoli e pelas células da linhagem espermatogênica.",
+      "Os espermatozoides ficam armazenados nos ductos deferentes, onde completam seu amadurecimento.",
+      "A regulação da espermatogênese pelo FSH e pela testosterona acontece pela ação desses hormônios nas células de Leydig."
+    ],
+    "truth": [
+      false,
+      true,
+      true,
+      false,
+      false
+    ],
+    "explanation": "**Gabarito: FVVFF**\n\n1. As escrotais **anteriores** vêm da **pudenda externa** (femoral); as **posteriores**, da **pudenda interna**; a **cremastérica** vem da **epigástrica inferior**. 4. O armazenamento e a maturação ocorrem no **epidídimo**. 5. FSH e testosterona agem nas **células de Sertoli**.",
+    "source": "Lista de questões de SOP III · PR2 (reprodutor e urinário)",
+    "origin": "prova",
+    "ref": "AMANDA-172"
+  },
+  {
+    "id": "sop3-1b5f4073",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "mcq",
+    "kind": "multipla-escolha",
+    "topic": "Sistema urinário",
+    "subtopic": "Anatomia do sistema urinário · PR2",
+    "stem": "Sobre o sistema urinário, assinale a INCORRETA:",
+    "options": [
+      "No transplante renal, a artéria renal do enxerto costuma ser anastomosada à artéria ilíaca externa (ou interna) do receptor, na fossa ilíaca.",
+      "Os ureteres levam a urina do rim à bexiga e são irrigados por ramos das artérias renais, aorta abdominal, gonadais, ilíacas comuns e vesicais inferiores.",
+      "A uretra leva a urina para o meio externo nas mulheres e, nos homens, leva urina e sêmen.",
+      "O rim direito relaciona-se anteriormente com o fígado, o cólon descendente, o jejuno, o pâncreas e a suprarrenal direita; o esquerdo, com o estômago, a cabeça do pâncreas, o cólon transverso, o baço e a suprarrenal esquerda.",
+      "A uretra masculina divide-se em intramural, prostática, membranácea e esponjosa, é maior e curva; a feminina é menor e quase retilínea."
+    ],
+    "answerIndex": 3,
+    "explanation": "**Gabarito: D**\n\nO rim direito relaciona-se com o fígado, o **duodeno** e a **flexura direita do cólon** (cólon ascendente); o esquerdo, com o estômago, o baço, o **corpo/cauda** do pâncreas, o jejuno e a **flexura esquerda/cólon descendente**. (A alternativa A foi ajustada: na prova original citava só a ilíaca interna; hoje a anastomose mais comum é término-lateral na ilíaca externa.)",
+    "source": "Lista de questões de SOP III · PR2 (reprodutor e urinário)",
+    "origin": "prova",
+    "ref": "AMANDA-173"
+  },
+  {
+    "id": "sop3-0efcf325",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "mcq",
+    "kind": "multipla-escolha",
+    "topic": "Sistema reprodutor masculino",
+    "subtopic": "Anatomia do sistema reprodutor masculino · PR2",
+    "stem": "Sobre o sistema reprodutor masculino, assinale a CORRETA:",
+    "options": [
+      "O epidídimo tem cerca de 4 cm, curva-se ao longo da margem anterossuperior de cada testículo e, de perfil, tem forma de vírgula.",
+      "A próstata fica inferior à bexiga, circunda parte da uretra e secreta um líquido leitoso que contribui para a motilidade e a viabilidade dos espermatozoides.",
+      "As glândulas seminais são bolsas localizadas na base da bexiga e posteriores a ela, em posição posterior ao reto.",
+      "O corpo do pênis tem uma massa dorsolateral chamada corpo esponjoso e uma ventral média chamada corpo cavernoso.",
+      "Cada ducto ejaculatório é formado pela união do ducto da glândula seminal com a porção inguinal do ducto deferente."
+    ],
+    "answerIndex": 1,
+    "explanation": "**Gabarito: B**\n\nA: o epidídimo fica na margem **posterior** (e superior) do testículo. C: as glândulas seminais ficam entre a bexiga e o **reto** (anteriores a ele). D: está invertido — os **corpos cavernosos** são **dorsolaterais** e o **esponjoso**, ventral e mediano. E: o ducto ejaculatório une o ducto da glândula seminal à **ampola** (porção terminal, pélvica) do ducto deferente.",
+    "source": "Lista de questões de SOP III · PR2 (reprodutor e urinário)",
+    "origin": "prova",
+    "ref": "AMANDA-174"
+  },
+  {
+    "id": "sop3-13179d7f",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "tf",
+    "kind": "verdadeiro-falso",
+    "topic": "Sistema reprodutor feminino",
+    "subtopic": "Sistema reprodutor feminino · PR2",
+    "stem": "Avalie as afirmações sobre o desenvolvimento, a estrutura e o funcionamento do sistema reprodutor feminino:",
+    "statements": [
+      "Os ovários são irrigados por ramos ováricos das artérias ováricas e vaginais, provenientes da artéria ilíaca interna.",
+      "No desenvolvimento dos ovários, os cordões corticais estendem-se do epitélio superficial para o mesênquima, incorporam as células germinativas primitivas e depois formam os folículos primordiais.",
+      "Os cordões sexuais primitivos estendem-se e formam a rete ovarii, que compõe o córtex do ovário junto com os folículos primitivos.",
+      "No meio do ciclo, o estradiol faz feedback positivo sobre a secreção de LH, que desencadeia a ovulação e a luteinização dos restos foliculares.",
+      "A oogênese começa antes do nascimento; as oogônias multiplicam-se por mitose no início da fase fetal."
+    ],
+    "truth": [
+      false,
+      true,
+      false,
+      true,
+      true
+    ],
+    "explanation": "**Gabarito: FVFVV**\n\n1. O ovário recebe a **artéria ovárica** (da **aorta abdominal**) e ramos da **uterina**; a vaginal não. 3. Os cordões sexuais primitivos vão para a **medula** e formam a **rete ovarii**, rudimentar, que **degenera**; o córtex vem dos cordões **corticais**.",
+    "source": "Lista de questões de SOP III · PR2 (reprodutor e urinário)",
+    "origin": "prova",
+    "ref": "AMANDA-175"
+  },
+  {
+    "id": "sop3-786d1204",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "mcq",
+    "kind": "multipla-escolha",
+    "topic": "Embriologia do sistema reprodutor",
+    "subtopic": "Genitália externa feminina · PR2",
+    "stem": "A diferenciação da genitália externa feminina ocorre na ausência de estímulos masculinizantes. Marque a alternativa que descreve CORRETAMENTE esse processo:",
+    "options": [
+      "Os tubérculos genitais se fundem e alongam para formar o clitóris, e as pregas uretrais tornam-se o prepúcio.",
+      "Sem testosterona (DHT), o tubérculo genital forma o clitóris; as pregas uretrais não se fundem e originam os lábios menores; as saliências labioescrotais formam os lábios maiores.",
+      "Na presença de estrogênio, as pregas uretrais formam os lábios maiores e o tubérculo genital se alonga para formar o clitóris.",
+      "As pregas uretrais formam o clitóris, e as saliências labioescrotais formam a uretra e os lábios menores.",
+      "A genitália externa feminina depende do hormônio antimülleriano, produzido pelos ovários a partir da 8ª semana."
+    ],
+    "answerIndex": 1,
+    "explanation": "**Gabarito: B**\n\nSem DHT, não há fusão: **tubérculo genital → clitóris**, **pregas uretrais → lábios menores**, **saliências labioescrotais → lábios maiores**. O AMH é testicular e atua nos ductos, não na genitália externa.",
+    "source": "Lista de questões de SOP III · PR2 (reprodutor e urinário)",
+    "origin": "prova",
+    "ref": "AMANDA-176"
+  },
+  {
+    "id": "sop3-f0fade0c",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "mcq",
+    "kind": "multipla-escolha",
+    "topic": "Sistema reprodutor masculino",
+    "subtopic": "Histologia do sistema reprodutor masculino · PR2",
+    "stem": "A hiperplasia prostática benigna ocorre quase só nas zonas de transição e periuretral, obstruindo parcial ou totalmente a uretra. Sobre a histologia do sistema reprodutor masculino, marque a INCORRETA:",
+    "options": [
+      "O ducto deferente continua a cauda do epidídimo; tem epitélio pseudoestratificado colunar com estereocílios e espessa camada muscular.",
+      "As células de Leydig, entre os túbulos seminíferos, produzem testosterona e outros hormônios que orientam o desenvolvimento e a descida dos testículos.",
+      "Os espermatozoides são produzidos no epitélio germinativo dos túbulos seminíferos, formado pelas células de Sertoli e pelas da linhagem espermatogênica.",
+      "Os tecidos eréteis do pênis têm espaços vasculares que se enchem de sangue na ereção e trabéculas compostas somente de músculo liso."
+    ],
+    "answerIndex": 3,
+    "explanation": "**Gabarito: D**\n\nAs trabéculas dos corpos eréteis têm **músculo liso e tecido conjuntivo** (fibras colágenas e elásticas), não só músculo liso.",
+    "source": "Lista de questões de SOP III · PR2 (reprodutor e urinário)",
+    "origin": "prova",
+    "ref": "AMANDA-177"
+  },
+  {
+    "id": "sop3-3c6734af",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "tf",
+    "kind": "verdadeiro-falso",
+    "topic": "Sistema reprodutor feminino",
+    "subtopic": "Sistema reprodutor feminino · PR2",
+    "stem": "Sobre as fases do sistema reprodutor feminino, julgue:",
+    "statements": [
+      "O útero tem perimétrio, miométrio e endométrio; o endométrio, camada mais interna, tem as camadas basal e funcional, irrigadas respectivamente pelas arteríolas retas e espiraladas.",
+      "O útero origina-se das partes caudais fusionadas dos ductos paramesonéfricos, que formam o primórdio uterovaginal.",
+      "Os folículos primários são formados na vida fetal e constituídos pelo ovócito primário envolvido por células da granulosa pavimentosas.",
+      "O estrogênio e a progesterona do corpo lúteo suprimem a secreção hipotalâmica de GnRH e a hipofisária de LH e FSH.",
+      "Os estrogênios são formados pela conversão de andrógenos pela aromatase, dentro das células da granulosa."
+    ],
+    "truth": [
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    "explanation": "**Gabarito: VVFVV**\n\n3. Folículo com granulosa **pavimentosa** é o **primordial** (formado na vida fetal); no **primário**, a granulosa é **cúbica**.",
+    "source": "Lista de questões de SOP III · PR2 (reprodutor e urinário)",
+    "origin": "prova",
+    "ref": "AMANDA-178"
+  },
+  {
+    "id": "sop3-76718424",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "tf",
+    "kind": "verdadeiro-falso",
+    "topic": "Sistema reprodutor feminino",
+    "subtopic": "Sistema reprodutor feminino · PR2",
+    "stem": "Analise as afirmações sobre o funcionamento do sistema reprodutor feminino:",
+    "statements": [
+      "As glândulas situadas de cada lado do óstio da vagina, em contato com a extremidade posterior do bulbo do vestíbulo, são as glândulas vestibulares maiores.",
+      "Na profundidade da base dos lábios menores, de cada lado da parte mais alta do vestíbulo, há uma formação esponjosa chamada bulbo do vestíbulo.",
+      "As glândulas vestibulares maiores originam-se de protuberâncias do seio urogenital no terço inferior dos grandes lábios; por isso o tecido secretor deriva do ectoderma.",
+      "A vagina desenvolve-se a partir dos ductos mesonéfricos, que proliferam e se fundem no embrião XX.",
+      "Na fase secretora, a progesterona torna as glândulas tortuosas e intensamente secretoras, e o conjuntivo fica muito edemaciado."
+    ],
+    "truth": [
+      true,
+      true,
+      false,
+      false,
+      true
+    ],
+    "explanation": "**Gabarito: VVFFV**\n\n3. Se vêm do **seio urogenital**, o epitélio secretor é **endodérmico**. 4. A vagina vem do **primórdio uterovaginal** (ductos **paramesonéfricos**, parte superior) e dos **bulbos sinovaginais** do seio urogenital (placa vaginal).",
+    "source": "Lista de questões de SOP III · PR2 (reprodutor e urinário)",
+    "origin": "prova",
+    "ref": "AMANDA-179"
+  },
+  {
+    "id": "sop3-d20cf8e2",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "mcq",
+    "kind": "multipla-escolha",
+    "topic": "Embriologia do sistema reprodutor",
+    "subtopic": "Derivados embrionários masculinos · PR2",
+    "stem": "Associe as estruturas embrionárias às suas derivações no sistema reprodutor masculino:\n\n1 – Ducto mesonéfrico (de Wolff)\n2 – Tubérculo genital\n3 – Pregas uretrais\n4 – Saliências (protuberâncias) genitais\n\nA. Parte esponjosa da uretra\nB. Escroto\nC. Epidídimo, ducto deferente e vesículas seminais\nD. Pênis (corpos esponjoso e cavernosos)",
+    "options": [
+      "1-A; 2-C; 3-B; 4-D",
+      "1-C; 2-D; 3-A; 4-B",
+      "1-D; 2-A; 3-C; 4-B",
+      "1-C; 2-D; 3-B; 4-A",
+      "1-B; 2-D; 3-A; 4-C"
+    ],
+    "answerIndex": 1,
+    "explanation": "**Gabarito: B**\n\nDucto de **Wolff → epidídimo, deferente, vesícula seminal**; **tubérculo genital → pênis** (glande e corpos eréteis); **pregas uretrais → uretra esponjosa**; **saliências labioescrotais → escroto**.",
+    "source": "Lista de questões de SOP III · PR2 (reprodutor e urinário)",
+    "origin": "prova",
+    "ref": "AMANDA-180"
+  },
+  {
+    "id": "sop3-446ff6a2",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "tf",
+    "kind": "verdadeiro-falso",
+    "topic": "Sistema urinário",
+    "subtopic": "Sistema urinário · PR2",
+    "stem": "O sistema urinário regula a eliminação de resíduos e o controle hídrico. Avalie:",
+    "statements": [
+      "O ureter leva a urina do rim à bexiga e tem porções torácica, abdominal e pélvica.",
+      "A membrana basal glomerular tem lâmina rara externa (junto ao endotélio), lâmina rara interna (junto aos podócitos) e lâmina densa entre elas.",
+      "As células do túbulo contorcido proximal formam epitélio simples cúbico ou colunar baixo, com microvilos e muitas mitocôndrias na região basal.",
+      "Os rins liberam renina, que regula hormônios do equilíbrio do sódio e da pressão, causando diminuição da resistência vascular periférica.",
+      "As prostaglandinas liberadas pela mácula densa, quando há pouco Na⁺ no filtrado, inibem a liberação de renina pelas células justaglomerulares."
+    ],
+    "truth": [
+      false,
+      false,
+      true,
+      false,
+      false
+    ],
+    "explanation": "**Gabarito: FFVFF**\n\n1. O ureter tem só porções **abdominal e pélvica**. 2. Está invertido: a rara **interna** fica junto ao **endotélio** e a **externa**, junto aos **podócitos**. 4. A renina leva à angiotensina II, que **aumenta** a resistência vascular. 5. Com pouco NaCl, a mácula densa libera prostaglandinas que **estimulam** a renina.",
+    "source": "Lista de questões de SOP III · PR2 (reprodutor e urinário)",
+    "origin": "prova",
+    "ref": "AMANDA-181"
+  },
+  {
+    "id": "sop3-70ea46e1",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "mcq",
+    "kind": "multipla-escolha",
+    "topic": "Sistema reprodutor masculino",
+    "subtopic": "Fisiologia do sistema reprodutor masculino · PR2",
+    "stem": "Sobre a fisiologia do sistema reprodutor masculino, marque a alternativa INCORRETA:",
+    "options": [
+      "A testosterona das células de Leydig fornece altas concentrações intratesticulares, que estimulam a espermatogênese.",
+      "A testosterona atua no trato reprodutor, nas características sexuais e na descida dos testículos; nos tecidos atua também a di-hidrotestosterona, derivada da testosterona pela aromatase.",
+      "A posição dos testículos na bolsa escrotal é importante para a espermatogênese, por manter a temperatura ideal.",
+      "A ereção é desencadeada por estímulos táteis, visuais e psíquicos, que ativam o parassimpático, responsável pela vasodilatação das arteríolas penianas."
+    ],
+    "answerIndex": 1,
+    "explanation": "**Gabarito: B**\n\nA **DHT** é formada pela **5α-redutase**; a **aromatase** converte testosterona em **estradiol**.",
+    "source": "Lista de questões de SOP III · PR2 (reprodutor e urinário)",
+    "origin": "prova",
+    "ref": "AMANDA-182"
+  },
+  {
+    "id": "sop3-457b7052",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "tf",
+    "kind": "verdadeiro-falso",
+    "topic": "Sistema urinário",
+    "subtopic": "Sistema urinário · PR2",
+    "stem": "O sistema urinário realiza filtração, reabsorção e excreção. Julgue:",
+    "statements": [
+      "O néfron é formado pelo corpúsculo renal (glomérulo e cápsula glomerular) e por um túbulo que se diferencia em proximal, alça (descendente e ascendente), distal e tubo coletor.",
+      "A bexiga armazena a urina, divide-se em ápice, corpo, fundo e colo, e nela estão o detrusor e o trígono vesical (óstios dos ureteres e óstio interno da uretra).",
+      "A uretra feminina tem 4 a 5 cm e é revestida por epitélio estratificado pavimentoso, com áreas de epitélio pseudoestratificado colunar.",
+      "A mácula densa é formada por células modificadas do túbulo contorcido proximal, com função secretora e epitélio simples colunar.",
+      "A glicosúria do diabetes melito decorre da saturação dos transportadores renais que promovem a secreção de glicose."
+    ],
+    "truth": [
+      true,
+      true,
+      true,
+      false,
+      false
+    ],
+    "explanation": "**Gabarito: VVVFF**\n\n1. Rigorosamente, o tubo coletor não faz parte do néfron, mas o item foi aceito na prova. 4. A mácula densa fica no **túbulo distal** (porção reta, junto às arteríolas do próprio glomérulo) e é um **sensor de NaCl**. 5. A glicose não é secretada: a glicosúria ocorre pela saturação dos transportadores de **reabsorção** (SGLT).",
+    "source": "Lista de questões de SOP III · PR2 (reprodutor e urinário)",
+    "origin": "prova",
+    "ref": "AMANDA-183"
+  },
+  {
+    "id": "sop3-289e80ab",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "mcq",
+    "kind": "multipla-escolha",
+    "topic": "Sistema urinário",
+    "subtopic": "Autorregulação renal · PR2",
+    "stem": "Sobre a autorregulação renal, assinale a alternativa CORRETA:",
+    "options": [
+      "O feedback tubuloglomerular tem dois componentes que atuam juntos para controlar a TFG: um mecanismo arteriolar aferente e um mecanismo arteriolar eferente.",
+      "O aumento de NaCl na mácula densa causa dilatação das arteríolas aferentes e aumento da liberação de renina.",
+      "Betabloqueadores estimulam as células justaglomerulares.",
+      "Os AINEs inibem a COX nas células justaglomerulares, favorecendo a liberação de renina.",
+      "O sistema nervoso parassimpático estimula a TFG."
+    ],
+    "answerIndex": 0,
+    "explanation": "**Gabarito: A**\n\nPelo Guyton, o feedback tubuloglomerular atua pela **aferente** (dilata quando chega pouco NaCl) e pela **eferente** (contrai, via renina e angiotensina II). B: muito NaCl **contrai** a aferente e **reduz** a renina. C: betabloqueadores **inibem** a renina. D: os AINEs **reduzem** a renina (as prostaglandinas a estimulam). E: os rins praticamente não têm inervação parassimpática relevante para a TFG.",
+    "source": "Lista de questões de SOP III · PR2 (reprodutor e urinário)",
+    "origin": "prova",
+    "ref": "AMANDA-184"
+  },
+  {
+    "id": "sop3-4e2f72b0",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "mcq",
+    "kind": "multipla-escolha",
+    "topic": "Sistema urinário",
+    "subtopic": "Processos renais · PR2",
+    "stem": "Sobre a função renal, assinale a alternativa CORRETA:",
+    "options": [
+      "A maioria das substâncias do plasma, como as proteínas, é filtrada livremente, e sua concentração no filtrado é igual à do plasma.",
+      "Uma substância livremente filtrada e parcialmente reabsorvida tem taxa de excreção urinária menor que a taxa de filtração.",
+      "Para uma substância filtrada, não reabsorvida e também secretada, a excreção é a taxa de filtração menos a taxa de secreção.",
+      "Aminoácidos, glicose e creatinina são filtrados e totalmente reabsorvidos, sem aparecer na urina.",
+      "Em geral, a secreção tubular é quantitativamente mais importante que a reabsorção na formação da urina."
+    ],
+    "answerIndex": 1,
+    "explanation": "**Gabarito: B**\n\nExcreção = filtração − reabsorção + secreção. A: proteínas praticamente **não** são filtradas. C: com secreção, a excreção é filtração **mais** secreção. D: a **creatinina** não é reabsorvida (é até um pouco secretada). E: a **reabsorção** é quantitativamente muito maior (~99% da água e do Na⁺ filtrados).",
+    "source": "Lista de questões de SOP III · PR2 (reprodutor e urinário)",
+    "origin": "prova",
+    "ref": "AMANDA-185"
+  },
+  {
+    "id": "sop3-ac51e4f4",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "tf",
+    "kind": "verdadeiro-falso",
+    "topic": "Sistema urinário",
+    "subtopic": "Sistema urinário · PR2",
+    "stem": "Ao longo da vida o sistema urinário passa por fases de desenvolvimento e maturação. Avalie:",
+    "statements": [
+      "A drenagem linfática do períneo vai inicialmente para os linfonodos ilíacos internos e externos e depois para os inguinais superficiais e profundos.",
+      "Os músculos transversos superficial e profundo do períneo fixam o corpo do períneo e resistem ao aumento da pressão intra-abdominal, contribuindo para a continência.",
+      "As células justaglomerulares são células modificadas das arteríolas aferentes que secretam renina.",
+      "Na cápsula de Bowman, a camada visceral é de epitélio simples colunar e a parietal contém os podócitos.",
+      "O peptídeo natriurético atrial é liberado em situações de desidratação."
+    ],
+    "truth": [
+      false,
+      true,
+      true,
+      false,
+      false
+    ],
+    "explanation": "**Gabarito: FVVFF**\n\n1. A linfa do períneo vai **primeiro aos linfonodos inguinais superficiais** e só depois aos profundos e ilíacos. 4. A **visceral** é feita pelos **podócitos**; a **parietal**, por epitélio **simples pavimentoso**. 5. O PNA é liberado pela **distensão atrial** (excesso de volume) e promove natriurese.",
+    "source": "Lista de questões de SOP III · PR2 (reprodutor e urinário)",
+    "origin": "prova",
+    "ref": "AMANDA-186"
+  },
+  {
+    "id": "sop3-680c492d",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "tf",
+    "kind": "verdadeiro-falso",
+    "topic": "Sistema reprodutor masculino",
+    "subtopic": "Sistema reprodutor masculino · PR2",
+    "stem": "Avalie as afirmações sobre o desenvolvimento, a estrutura e o funcionamento do sistema reprodutor masculino:",
+    "statements": [
+      "A hipospádia é uma malformação em que a abertura da uretra não fica na ponta do pênis, e sim em algum ponto da face inferior do pênis, do escroto ou, raramente, do períneo.",
+      "A irrigação do escroto e do testículo vem apenas das artérias pudenda interna, cremastérica e pudenda externa.",
+      "O fator determinante do testículo, codificado no cromossomo Y, determina a diferenciação testicular; sob sua influência, os cordões gonadais diferenciam-se em cordões seminíferos.",
+      "O hormônio antimülleriano determina a diferenciação da gônada primitiva em testículo, transformando os cordões corticais em cordões gonadais.",
+      "A testosterona das células de Leydig, junto com LH, FSH, estrogênio e GH, regula a espermatogênese."
+    ],
+    "truth": [
+      true,
+      false,
+      true,
+      false,
+      true
+    ],
+    "explanation": "**Gabarito: VFVFV**\n\n2. O **testículo** é irrigado pela **artéria testicular** (ramo da aorta abdominal); as pudendas e a cremastérica irrigam o escroto e os envoltórios. 4. Quem determina o testículo é o **SRY**; o **AMH** (das Sertoli) faz regredir os ductos de Müller. No testículo se desenvolvem os cordões **medulares**.",
+    "source": "Lista de questões de SOP III · PR2 (reprodutor e urinário)",
+    "origin": "prova",
+    "ref": "AMANDA-187"
+  },
+  {
+    "id": "sop3-6064e47a",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "mcq",
+    "kind": "multipla-escolha",
+    "topic": "Sistema urinário",
+    "subtopic": "Anatomia do sistema urinário · PR2",
+    "stem": "Sobre o sistema urinário, analise as alternativas e assinale a CORRETA:",
+    "options": [
+      "O néfron é formado pelo corpúsculo renal (glomérulo e cápsula glomerular) e por um túbulo que se diferencia em proximal, alça (descendente e ascendente), distal e tubo coletor.",
+      "O ureter tem porções abdominal e pélvica e é irrigado por ramos uretéricos das artérias suprarrenal, aorta torácica descendente, gonadais e ilíaca interna.",
+      "A bexiga divide-se em ápice, corpo, fundo e colo; nela estão o detrusor e o trígono vesical, formado pelos óstios dos ureteres e pelo óstio externo da uretra.",
+      "As fibras simpáticas relaxam o esfíncter interno e contraem o detrusor, e as parassimpáticas contraem o esfíncter interno e relaxam o detrusor.",
+      "A drenagem venosa da bexiga ocorre pelo plexo pampiniforme, que leva o sangue à veia ilíaca interna."
+    ],
+    "answerIndex": 0,
+    "explanation": "**Gabarito: A**\n\nB: o ureter não recebe ramos da suprarrenal nem da aorta torácica. C: o trígono é formado pelos óstios dos ureteres e pelo óstio **interno** da uretra. D: está invertido (o **parassimpático** contrai o detrusor). E: a bexiga drena pelo **plexo venoso vesical**; o pampiniforme é do funículo espermático.",
+    "source": "Lista de questões de SOP III · PR2 (reprodutor e urinário)",
+    "origin": "prova",
+    "ref": "AMANDA-188"
+  },
+  {
+    "id": "sop3-23bc754e",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "tf",
+    "kind": "verdadeiro-falso",
+    "topic": "Sistema reprodutor masculino",
+    "subtopic": "Sistema reprodutor masculino · PR2",
+    "stem": "Com base nos fatores que regulam o sistema reprodutor masculino, julgue:",
+    "statements": [
+      "Os dúctulos eferentes unem-se ao ducto do epidídimo na cabeça; o corpo é a parte média e a cauda, a inferior, que continua como ducto ejaculatório.",
+      "O ducto deferente sobe pela margem posterior do epidídimo, segue no funículo espermático, atravessa o canal inguinal, cruza o ureter e desce pela face anterior da bexiga.",
+      "O ducto deferente continua a cauda do epidídimo; tem epitélio pseudoestratificado colunar com estereocílios e espessa camada muscular.",
+      "A ereção é desencadeada por estímulos táteis, visuais e psíquicos, que ativam o parassimpático, responsável pela vasodilatação das arteríolas penianas.",
+      "Nos tecidos atua a di-hidrotestosterona, derivada da testosterona pela aromatase."
+    ],
+    "truth": [
+      false,
+      false,
+      true,
+      true,
+      false
+    ],
+    "explanation": "**Gabarito: FFVVF**\n\n1. A cauda do epidídimo continua como **ducto deferente**; o ducto ejaculatório forma-se depois, perto da próstata. 2. Depois de cruzar o ureter, o deferente desce pela face **posterior** da bexiga (onde forma a ampola). 5. A DHT vem da **5α-redutase**.",
+    "source": "Lista de questões de SOP III · PR2 (reprodutor e urinário)",
+    "origin": "prova",
+    "ref": "AMANDA-189"
+  },
+  {
+    "id": "sop3-71520623",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "tf",
+    "kind": "verdadeiro-falso",
+    "topic": "Sistema reprodutor feminino",
+    "subtopic": "Sistema reprodutor feminino · PR2",
+    "stem": "Avalie as afirmações sobre o sistema reprodutor feminino:",
+    "statements": [
+      "O ligamento largo, prega de peritônio, fixa-se aos ovários pelo mesovário; o ligamento útero-ovárico ancora os ovários no útero, e o suspensor os prende à parede pélvica.",
+      "Os ovários originam-se dos ductos de Wolff (mesonéfricos), que se diferenciam em gônadas femininas pela ausência de testosterona.",
+      "Os folículos primordiais formam-se após o nascimento, a partir das células germinativas primordiais e de células do mesênquima.",
+      "Na fase secretora, a progesterona torna as glândulas tortuosas e intensamente secretoras, com o conjuntivo edemaciado.",
+      "No meio do ciclo, o estradiol faz feedback positivo sobre o FSH, que desencadeia a ovulação e a luteinização."
+    ],
+    "truth": [
+      true,
+      false,
+      false,
+      true,
+      false
+    ],
+    "explanation": "**Gabarito: VFFVF**\n\n2. Os ovários vêm das **cristas gonadais** (epitélio celômico, mesênquima e células germinativas primordiais); os ductos de Wolff regridem na mulher. 3. Os folículos primordiais formam-se na **vida fetal**. 5. O feedback positivo gera o **pico de LH**.",
+    "source": "Lista de questões de SOP III · PR2 (reprodutor e urinário)",
+    "origin": "prova",
+    "ref": "AMANDA-190"
+  },
+  {
+    "id": "sop3-91482e29",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "mcq",
+    "kind": "multipla-escolha",
+    "topic": "Sistema reprodutor feminino",
+    "subtopic": "Histologia do sistema reprodutor feminino · PR2",
+    "stem": "O ovário policístico tem aumento bilateral dos ovários com numerosos cistos foliculares. Sobre a histologia do sistema reprodutor feminino, marque a CORRETA:",
+    "options": [
+      "No ovário, a região medular é formada por folículos com ovócitos, e a cortical por conjuntivo frouxo muito vascularizado.",
+      "O epitélio da tuba uterina tem células ciliadas e secretoras, importantes para conduzir o ovócito e secretar fatores nutritivos, protetores e de ativação do espermatozoide.",
+      "A vagina é revestida por epitélio estratificado pavimentoso queratinizado e contém glândulas mucosas.",
+      "Os folículos primários são formados na vida fetal e constituídos pelo ovócito primário envolvido por células da granulosa pavimentosas."
+    ],
+    "answerIndex": 1,
+    "explanation": "**Gabarito: B**\n\nA: está invertido (folículos no **córtex**; medula de conjuntivo frouxo e vasos). C: o epitélio vaginal é **não queratinizado** e a vagina **não tem glândulas**. D: isso descreve o folículo **primordial**.",
+    "source": "Lista de questões de SOP III · PR2 (reprodutor e urinário)",
+    "origin": "prova",
+    "ref": "AMANDA-191"
   }
 ]
