@@ -7,7 +7,7 @@ export function fold(s: string): string {
 const escapeHtml = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-const isRow = (l: string | undefined) => !!l && /\S\s\|\s\S/.test(l) && !/^\s*</.test(l);
+const isRow = (l: string | undefined) => !!l && (/\S\s\|\s\S/.test(l) || /^\s*\|.*\|\s*$/.test(l)) && !/^\s*</.test(l);
 const nextFilled = (lines: string[], i: number) => {
   for (let j = i + 1; j < lines.length; j++) if (lines[j].trim()) return lines[j];
   return undefined;
