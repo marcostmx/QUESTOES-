@@ -6651,5 +6651,377 @@
     "source": "Prova PR1 de SOP III (Sistemas Orgânicos e Práticas Médicas III, turma 4001)",
     "origin": "prova",
     "ref": "AMANDA-152"
+  },
+  {
+    "id": "sop3-c057367b",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "mcq",
+    "kind": "multipla-escolha",
+    "topic": "Sistema digestório",
+    "subtopic": "Motilidade gastrointestinal · PR1",
+    "stem": "O diabetes melito atinge quase todos os sistemas. Mais de um terço das pessoas com diabetes tem gastroparesia (esvaziamento gástrico lento), sem o complexo motor migratório entre as refeições. O movimento que faz o alimento transitar pelo tubo digestório é o peristaltismo. Sobre os processos celulares que comandam o peristaltismo, assinale a alternativa CORRETA:",
+    "options": [
+      "As ondas lentas dão ritmicidade às contrações; seus potenciais de ação são capazes de gerar contração porque não há abertura dos canais de cálcio sensíveis à voltagem.",
+      "As células intersticiais de Cajal funcionam como marca-passo das contrações peristálticas.",
+      "Os potenciais em ponta promovem a contração ao abrir canais de potássio, o que despolariza a célula e permite a entrada de cálcio, que se liga à calmodulina e ativa a MLCK.",
+      "O plexo mioentérico coordena as contrações das camadas circular e longitudinal do trato gastrointestinal, sem influência do sistema nervoso parassimpático."
+    ],
+    "answerIndex": 1,
+    "explanation": "**Gabarito: B**\n\nAs **células de Cajal** geram as **ondas lentas** e funcionam como marca-passo. A: ondas lentas não são potenciais de ação e, em geral, sozinhas não causam contração. C: nos potenciais em ponta abrem-se **canais de cálcio**, não de potássio. D: o plexo mioentérico sofre forte modulação **parassimpática** (estimula) e simpática (inibe).",
+    "source": "Prova de SOP III (turma 4001) · Fisiologia",
+    "origin": "prova",
+    "ref": "AMANDA-153"
+  },
+  {
+    "id": "sop3-6f6328c0",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "open",
+    "kind": "discursiva",
+    "topic": "Sistema digestório",
+    "subtopic": "Secreção ácida · PR1",
+    "stem": "Em um experimento, coelhos recebem por via intravenosa um agonista colinérgico, gastrina ou histamina, e a secreção ácida gástrica é medida. Que tratamento, coadministrado com cada um desses agentes, deve bloquear a secreção ácida produzida por qualquer um dos três estímulos? Explique.",
+    "explanation": "**Resposta esperada**\n\nUm **inibidor da bomba de prótons** (omeprazol). Acetilcolina (M3), gastrina (CCK2) e histamina (H2) usam vias diferentes, mas todas convergem para a **H⁺/K⁺-ATPase** apical da célula parietal, que é a **via final comum** da secreção de H⁺. Bloqueá-la inibe a secreção qualquer que seja o estímulo. Um anti-H2 (cimetidina) ou um antimuscarínico (atropina) só bloqueariam totalmente a resposta ao seu próprio estímulo (o anti-H2 reduz também, em parte, a resposta à gastrina, que age muito via histamina das células ECL).",
+    "source": "Prova de SOP III (turma 4001) · Fisiologia",
+    "origin": "prova",
+    "ref": "AMANDA-154"
+  },
+  {
+    "id": "sop3-40fd2b54",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "tf",
+    "kind": "verdadeiro-falso",
+    "topic": "Sistema endócrino",
+    "subtopic": "Hormônios · PR1",
+    "stem": "Com base no seu conhecimento sobre hormônios, julgue os itens:",
+    "statements": [
+      "As três principais classes de hormônios são peptídeos/proteínas (ex.: prolactina, insulina, glucagon), esteroides (ex.: cortisol) e derivados de aminoácidos (ex.: melatonina, T3 e T4).",
+      "O hipotálamo controla a secreção hipofisária e produz ocitocina e ADH, que são armazenados na hipófise.",
+      "A prolactina estimula a ejeção do leite e as contrações uterinas, enquanto a ocitocina estimula a produção de leite nas glândulas mamárias.",
+      "O ADH aumenta a reabsorção de água e causa vasoconstrição; a cerveja aumenta a produção desse hormônio, reduzindo o volume urinário."
+    ],
+    "truth": [
+      true,
+      true,
+      false,
+      false
+    ],
+    "explanation": "**Gabarito: VVFF**\n\n3. Está invertido: a **prolactina** estimula a **produção** de leite; a **ocitocina**, a **ejeção** do leite e as contrações uterinas. 4. O álcool **inibe** a liberação de ADH: menos aquaporinas na membrana e **mais diurese** (por isso se urina mais ao beber).",
+    "source": "Prova de SOP III (turma 4001) · Fisiologia",
+    "origin": "prova",
+    "ref": "AMANDA-155"
+  },
+  {
+    "id": "sop3-496a7f55",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "mcq",
+    "kind": "multipla-escolha",
+    "topic": "Sistema endócrino",
+    "subtopic": "Pancreatectomia · PR1",
+    "stem": "Uma mulher de 60 anos faz pancreatectomia total por um tumor. Qual dos resultados abaixo NÃO seria esperado após a recuperação da cirurgia?",
+    "options": [
+      "Esteatorreia",
+      "Hiperglicemia",
+      "Acidose metabólica",
+      "Ganho de peso",
+      "Absorção diminuída de aminoácidos"
+    ],
+    "answerIndex": 3,
+    "explanation": "**Gabarito: D**\n\nSem pâncreas: falta **lipase** (esteatorreia), **proteases** (má absorção de aminoácidos), **bicarbonato** e **insulina** (hiperglicemia, risco de cetoacidose → acidose metabólica). A má absorção e o diabetes levam à **perda** de peso, não ao ganho.",
+    "source": "Prova de SOP III (turma 4001) · Fisiologia",
+    "origin": "prova",
+    "ref": "AMANDA-156"
+  },
+  {
+    "id": "sop3-8a51d637",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "mcq",
+    "kind": "multipla-escolha",
+    "topic": "Sistema endócrino",
+    "subtopic": "Controle do cálcio · PR1",
+    "stem": "Como a concentração de cálcio deve ser mantida constante, a carência alimentar causa descalcificação óssea. Sobre os hormônios do controle do cálcio, marque a alternativa INCORRETA:",
+    "options": [
+      "Um dos mecanismos do paratormônio é estimular a atividade osteolítica dos osteoclastos.",
+      "O paratormônio reduz a reabsorção de cálcio nos rins, diminuindo o cálcio no sangue.",
+      "O paratormônio é fundamental para o aumento da absorção intestinal de cálcio.",
+      "Níveis plasmáticos baixos de cálcio estimulam a paratireoide a secretar paratormônio."
+    ],
+    "answerIndex": 1,
+    "explanation": "**Gabarito: B**\n\nO PTH **aumenta** a reabsorção de cálcio no **túbulo distal** e **eleva** a calcemia (e aumenta a excreção de fosfato). Na alternativa C, o efeito intestinal é **indireto**, via ativação da vitamina D (calcitriol) no rim.",
+    "source": "Prova de SOP III (turma 4001) · Fisiologia",
+    "origin": "prova",
+    "ref": "AMANDA-157"
+  },
+  {
+    "id": "sop3-0274a856",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "tf",
+    "kind": "verdadeiro-falso",
+    "topic": "Sistema endócrino",
+    "subtopic": "Fisiologia do sistema endócrino · PR1",
+    "stem": "Sobre o sistema endócrino humano, julgue:",
+    "statements": [
+      "Glucagon e insulina são produzidos pelas ilhotas de Langerhans e controlam a glicemia.",
+      "A hipófise produz vários hormônios, como o ACTH e o TSH, que regulam outras glândulas endócrinas.",
+      "A progesterona é precursora importante na formação do cortisol, hormônio do córtex adrenal com ampla ação sobre carboidratos e proteínas, chamado de anti-inflamatório.",
+      "A melatonina deriva do colesterol, tem potente ação antioxidante, regula o ciclo circadiano e é secretada pela pituitária.",
+      "A aldosterona, do córtex adrenal, é controlada principalmente pelo sistema renina-angiotensina-aldosterona e é fundamental para a pressão arterial."
+    ],
+    "truth": [
+      true,
+      true,
+      true,
+      false,
+      true
+    ],
+    "explanation": "**Gabarito: VVVFV**\n\n3. Verdadeiro: na esteroidogênese adrenal, pregnenolona → **progesterona** → 17-OH-progesterona → 11-desoxicortisol → **cortisol**. 4. A melatonina deriva do **triptofano** e é secretada pela **pineal**.",
+    "source": "Prova de SOP III (turma 4001) · Fisiologia",
+    "origin": "prova",
+    "ref": "AMANDA-158"
+  },
+  {
+    "id": "sop3-882f71f3",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "tf",
+    "kind": "verdadeiro-falso",
+    "topic": "Sistema reprodutor masculino",
+    "subtopic": "Sistema reprodutor masculino · PR2",
+    "stem": "O sistema reprodutor masculino garante a produção e o transporte dos gametas. Avalie:",
+    "statements": [
+      "O escroto, as túnicas do testículo e o epidídimo têm a função conjunta de regular a temperatura dos testículos para que ocorra a espermatogênese.",
+      "No sexo masculino, os ductos mesonéfricos originam os epidídimos, os ductos deferentes, as vesículas seminais e os ductos ejaculatórios, sob a influência da testosterona.",
+      "A túnica vaginal das bolsas escrotais tem origem no peritônio.",
+      "A 5-alfa-redutase converte a testosterona em estradiol, e a aromatase converte a testosterona em di-hidrotestosterona (DHT)."
+    ],
+    "truth": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "explanation": "**Gabarito: VVVF**\n\n3. A túnica vaginal é o restante do **processo vaginal do peritônio**, que acompanha a descida do testículo. 4. Está invertido: a **5α-redutase** forma **DHT** e a **aromatase** forma **estradiol**.",
+    "source": "Prova PR2 de SOP III (Sistemas Orgânicos e Práticas Médicas III)",
+    "origin": "prova",
+    "ref": "AMANDA-159"
+  },
+  {
+    "id": "sop3-b7ecb596",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "tf",
+    "kind": "verdadeiro-falso",
+    "topic": "Sistema reprodutor masculino",
+    "subtopic": "Sistema reprodutor masculino · PR2",
+    "stem": "Com base nos fatores que regulam o sistema reprodutor masculino, avalie:",
+    "statements": [
+      "Os espermatozoides são produzidos no epitélio germinativo dos túbulos seminíferos, formado pelas células de Sertoli e pelas células da linhagem espermatogênica.",
+      "O pênis apresenta-se ligeiramente dilatado no início, tornando-se uniforme no restante de sua extensão.",
+      "O gene SRY, no cromossomo Y, inicia uma cascata de eventos que leva à formação dos testículos e à produção dos hormônios sexuais masculinos.",
+      "No sexo masculino, a ausência de andrógenos durante o desenvolvimento leva à formação normal do pênis e da bolsa escrotal, a partir das pregas uretrais e das saliências labioescrotais.",
+      "Quando a abertura da uretra ocorre no dorso do pênis, chama-se epispádia."
+    ],
+    "truth": [
+      true,
+      false,
+      true,
+      false,
+      true
+    ],
+    "explanation": "**Gabarito: VFVFV**\n\n2. O pênis é **cilíndrico** quando flácido e **prismático** na ereção. 4. Sem andrógenos (DHT), a genitália externa **não se masculiniza** e fica com aspecto feminino (como na insensibilidade androgênica). 5. Verdadeiro: **epispádia** = meato **dorsal**; **hipospádia** = meato **ventral** (bem mais comum).",
+    "source": "Prova PR2 de SOP III (Sistemas Orgânicos e Práticas Médicas III)",
+    "origin": "prova",
+    "ref": "AMANDA-160"
+  },
+  {
+    "id": "sop3-ddf2abf5",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "mcq",
+    "kind": "multipla-escolha",
+    "topic": "Sistema reprodutor masculino",
+    "subtopic": "Camadas do escroto · PR2",
+    "stem": "A respeito da estratigrafia do escroto, da superfície para o interior, temos as seguintes túnicas:",
+    "options": [
+      "Pele, dartos, espermática interna, cremastérica, espermática externa e vaginal.",
+      "Pele, cremastérica, dartos, espermática externa, vaginal e espermática interna.",
+      "Pele, dartos, espermática externa, cremastérica, espermática interna e vaginal.",
+      "Pele, dartos, cremastérica, espermática externa, vaginal e espermática interna.",
+      "Pele, dartos, espermática externa, espermática interna, cremastérica e vaginal."
+    ],
+    "answerIndex": 2,
+    "explanation": "**Gabarito: C**\n\nDe fora para dentro: **pele → túnica dartos → fáscia espermática externa** (do oblíquo externo) **→ fáscia e músculo cremastéricos** (do oblíquo interno) **→ fáscia espermática interna** (da fáscia transversal) **→ túnica vaginal** (lâminas parietal e visceral, do peritônio).",
+    "source": "Prova PR2 de SOP III (Sistemas Orgânicos e Práticas Médicas III)",
+    "origin": "prova",
+    "ref": "AMANDA-161"
+  },
+  {
+    "id": "sop3-9f9a541e",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "mcq",
+    "kind": "multipla-escolha",
+    "topic": "Sistema urinário",
+    "subtopic": "Néfron · PR2",
+    "stem": "O néfron é a unidade funcional do rim, responsável pela filtração do sangue e pela formação da urina. Sobre sua anatomia, assinale a alternativa correta:",
+    "options": [
+      "O túbulo contorcido proximal conecta diretamente o glomérulo ao túbulo coletor.",
+      "A porção descendente da alça do néfron é impermeável à água.",
+      "A alça do néfron está localizada apenas no córtex renal.",
+      "O glomérulo é um emaranhado de capilares localizado dentro da cápsula glomerular (de Bowman).",
+      "O túbulo coletor desemboca diretamente na pelve renal."
+    ],
+    "answerIndex": 3,
+    "explanation": "**Gabarito: D**\n\nA: o túbulo proximal liga a cápsula de Bowman à **alça**. B: impermeável à água é o ramo **ascendente**; o descendente é permeável. C: as alças descem para a **medula** (principalmente as dos néfrons justamedulares). E: os ductos coletores formam os **ductos papilares**, que se abrem nos **cálices menores**. (Na prova original a alternativa D dizia \"cápsula renal\"; o termo correto é cápsula glomerular.)",
+    "source": "Prova PR2 de SOP III (Sistemas Orgânicos e Práticas Médicas III)",
+    "origin": "prova",
+    "ref": "AMANDA-162"
+  },
+  {
+    "id": "sop3-d72715c2",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "mcq",
+    "kind": "multipla-escolha",
+    "topic": "Sistema urinário",
+    "subtopic": "Inervação da bexiga · PR2",
+    "stem": "A micção envolve a contração do detrusor e o relaxamento dos esfíncteres uretrais. Com relação à inervação da bexiga, assinale a alternativa CORRETA:",
+    "options": [
+      "O controle voluntário da micção é mediado exclusivamente pelo sistema nervoso parassimpático.",
+      "A estimulação simpática promove a contração do detrusor, facilitando a micção.",
+      "Os nervos parassimpáticos, originados dos segmentos sacrais (S2–S4), estimulam a contração do detrusor durante a micção.",
+      "O nervo pudendo, que controla o esfíncter uretral externo, é de origem autonômica.",
+      "A inervação da bexiga é exclusivamente autônoma, sem participação de vias somáticas."
+    ],
+    "answerIndex": 2,
+    "explanation": "**Gabarito: C**\n\nO **parassimpático sacral (nervos esplâncnicos pélvicos)** contrai o detrusor. O simpático **relaxa** o detrusor (enchimento). O controle voluntário é pelo **nervo pudendo**, **somático**, que inerva o esfíncter externo (estriado).",
+    "source": "Prova PR2 de SOP III (Sistemas Orgânicos e Práticas Médicas III)",
+    "origin": "prova",
+    "ref": "AMANDA-163"
+  },
+  {
+    "id": "sop3-91db7ea6",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "mcq",
+    "kind": "multipla-escolha",
+    "topic": "Sistema reprodutor feminino",
+    "subtopic": "Tubas uterinas · PR2",
+    "stem": "Sobre a anatomia do sistema reprodutor feminino, especialmente das tubas uterinas, assinale a alternativa CORRETA:",
+    "options": [
+      "As fímbrias da tuba uterina produzem contrações musculares para transportar o embrião até o útero.",
+      "As fímbrias estimulam a ovulação por estímulos táteis diretos sobre o ovário.",
+      "As fímbrias são projeções móveis do infundíbulo da tuba uterina que captam o ovócito liberado pelo ovário.",
+      "A porção intramural da tuba uterina está localizada entre o istmo e o infundíbulo.",
+      "O istmo é a porção mais dilatada e larga da tuba, principal local de encontro entre ovócito e espermatozoides."
+    ],
+    "answerIndex": 2,
+    "explanation": "**Gabarito: C**\n\nAs **fímbrias** do **infundíbulo** \"varrem\" a superfície do ovário e **captam o ovócito**. O transporte até o útero é feito pelo peristaltismo da tuba e pelos cílios. Ordem da tuba: infundíbulo → **ampola** (mais larga, local da fecundação) → istmo → porção **intramural** (na parede do útero).",
+    "source": "Prova PR2 de SOP III (Sistemas Orgânicos e Práticas Médicas III)",
+    "origin": "prova",
+    "ref": "AMANDA-164"
+  },
+  {
+    "id": "sop3-82c03002",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "tf",
+    "kind": "verdadeiro-falso",
+    "topic": "Sistema reprodutor feminino",
+    "subtopic": "Sistema reprodutor feminino · PR2",
+    "stem": "Avalie as afirmações sobre o desenvolvimento, a estrutura e o funcionamento do sistema reprodutor feminino:",
+    "statements": [
+      "Estrogênio e progesterona regulam o ciclo: na fase folicular o estrogênio espessa o endométrio; após a ovulação, a progesterona do corpo lúteo mantém o endométrio e o torna receptivo; sem fecundação, os níveis caem e ocorre a menstruação.",
+      "O epitélio de revestimento do ovário é cúbico/pavimentoso simples (chamado epitélio germinativo); abaixo dele há conjuntivo denso, a túnica albugínea.",
+      "A fase lútea é caracterizada por baixos níveis de progesterona, e o pico de LH ocorre após a ovulação.",
+      "Na formação da genitália externa feminina, as pregas uretrais e as saliências labioescrotais se fundem para formar os grandes e os pequenos lábios, respectivamente."
+    ],
+    "truth": [
+      true,
+      true,
+      false,
+      false
+    ],
+    "explanation": "**Gabarito: VVFF**\n\n3. A fase lútea tem **progesterona alta**, e o **pico de LH vem antes** da ovulação (que ocorre ~10–12 h depois). 4. No sexo feminino as pregas e saliências **não se fundem**: as **pregas uretrais** formam os **pequenos lábios** e as **saliências labioescrotais**, os **grandes lábios**.",
+    "source": "Prova PR2 de SOP III (Sistemas Orgânicos e Práticas Médicas III)",
+    "origin": "prova",
+    "ref": "AMANDA-165"
+  },
+  {
+    "id": "sop3-e999ff64",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "tf",
+    "kind": "verdadeiro-falso",
+    "topic": "Sistema reprodutor feminino",
+    "subtopic": "Sistema reprodutor feminino · PR2",
+    "stem": "Analise as afirmações sobre o funcionamento do sistema reprodutor feminino:",
+    "statements": [
+      "O corpo do útero é a porção inferior e mais estreita, que se conecta à vagina pelo colo uterino.",
+      "A ausência de fecundação reduz as concentrações de estrogênio e progesterona, levando à menstruação.",
+      "O útero tem três camadas (endométrio, miométrio e perimétrio); o endométrio tem as camadas basal e funcional, e a funcional se modifica a cada ciclo.",
+      "As artérias radiais penetram no endométrio e se ramificam em artérias retas, que irrigam a camada funcional.",
+      "Todas as divisões meióticas (meiose I e II) da oogênese são completadas antes do nascimento."
+    ],
+    "truth": [
+      false,
+      true,
+      true,
+      false,
+      false
+    ],
+    "explanation": "**Gabarito: FVVFF**\n\n1. O **corpo** é a porção **superior e mais larga**; a inferior e estreita é o **colo**. 4. As radiais dão as **artérias retas (basais)**, que irrigam a camada **basal**, e as **espiraladas**, que irrigam a **funcional** (e sofrem vasoconstrição na menstruação). 5. A meiose I só termina na **ovulação** e a meiose II, na **fecundação**.",
+    "source": "Prova PR2 de SOP III (Sistemas Orgânicos e Práticas Médicas III)",
+    "origin": "prova",
+    "ref": "AMANDA-166"
+  },
+  {
+    "id": "sop3-28d6c948",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "mcq",
+    "kind": "multipla-escolha",
+    "topic": "Sistema reprodutor feminino",
+    "subtopic": "Hormônios do ciclo · PR2",
+    "stem": "Maria, 32 anos, quer engravidar e monitora o ciclo para identificar o período fértil. Num gráfico de 28 dias com quatro hormônios: a curva A fica em nível moderado no início do ciclo e cai; a curva B forma um pico agudo e alto no dia 13–14; a curva C (tracejada) sobe na fase folicular e tem pico pouco antes de B, com um segundo pico menor na fase lútea; a curva D (tracejada) só sobe após o dia 14, com pico por volta do dia 21. Julgue:\n\nI) A é o pico de LH.\nII) B representa o pico de FSH.\nIII) O pico de estrogênio é representado por C.\nIV) D representa o pico de progesterona.",
+    "options": [
+      "Apenas I e II estão corretos.",
+      "Apenas III e IV estão corretos.",
+      "Apenas I, III e IV estão corretos.",
+      "Todos os itens estão corretos.",
+      "Todos os itens estão incorretos."
+    ],
+    "answerIndex": 1,
+    "explanation": "**Gabarito: B**\n\nO pico agudo no meio do ciclo (B) é o **LH**; o FSH tem um pico menor junto. C, com pico pré-ovulatório e outro menor na fase lútea, é o **estradiol**; D, que só sobe com o corpo lúteo, é a **progesterona**. A curva A, elevada no início do ciclo, corresponde ao FSH da fase folicular inicial, não ao pico de LH. (Na prova a questão vinha com o gráfico.)",
+    "source": "Prova PR2 de SOP III (Sistemas Orgânicos e Práticas Médicas III)",
+    "origin": "prova",
+    "ref": "AMANDA-167"
+  },
+  {
+    "id": "sop3-56000834",
+    "subject": "sop3",
+    "exam": "PR2",
+    "format": "mcq",
+    "kind": "multipla-escolha",
+    "topic": "Sistema reprodutor masculino",
+    "subtopic": "Testosterona · PR2",
+    "stem": "João, 22 anos, pergunta ao médico sobre as funções da testosterona além das características sexuais visíveis. Qual das funções abaixo está INCORRETAMENTE associada a esse hormônio?",
+    "options": [
+      "Estimula o desenvolvimento e a maturação dos espermatozoides (espermatogênese).",
+      "Contribui para o aumento da massa muscular.",
+      "Aumenta a matriz óssea.",
+      "Promove o aprofundamento da voz e o crescimento de pelos faciais e corporais.",
+      "É responsável pela produção do líquido prostático e pela motilidade dos espermatozoides após a ejaculação."
+    ],
+    "answerIndex": 4,
+    "explanation": "**Gabarito: E**\n\nO líquido prostático é produzido pela **próstata** (e o restante do sêmen, sobretudo pelas **vesículas seminais**); a testosterona mantém essas glândulas, mas não produz o líquido nem dá motilidade. A testosterona é **anabólica** (músculo e osso) e, com a DHT, causa os caracteres sexuais secundários.",
+    "source": "Prova PR2 de SOP III (Sistemas Orgânicos e Práticas Médicas III)",
+    "origin": "prova",
+    "ref": "AMANDA-168"
   }
 ]
