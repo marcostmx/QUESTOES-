@@ -23,7 +23,7 @@ self.addEventListener('activate', event => {
 
 const cacheable = url =>
   (url.origin === self.location.origin &&
-    (url.pathname.startsWith('/assets/') || url.pathname.startsWith('/img/') || url.pathname.startsWith('/anatomia/'))) ||
+    (url.pathname.startsWith('/assets/') || url.pathname.startsWith('/img/') || url.pathname.startsWith('/anatomia/') || url.pathname.startsWith('/pessoas/'))) ||
   url.hostname === 'fonts.googleapis.com' ||
   url.hostname === 'fonts.gstatic.com';
 
