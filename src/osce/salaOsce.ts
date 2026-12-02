@@ -234,15 +234,22 @@ interface MP {
   env?: number;
 }
 
+/** Visual "brinquedo": cores mais vivas e superfícies mais lisas/brilhantes (plástico). */
+let BRINQUEDO = false;
+export const salaBrinquedo = (v: boolean) => {
+  BRINQUEDO = v;
+};
+
 function criaMateriais() {
   const cache = new Map<string, THREE.MeshStandardMaterial>();
   const std = (cor: number, p: MP = {}) => {
     const chave = `${cor}|${p.rough ?? 0.7}|${p.metal ?? 0}|${p.map?.uuid ?? ''}|${p.emissive ?? 0}|${p.ei ?? 1}|${p.opacity ?? 1}|${p.side ?? 0}`;
     let m = cache.get(chave);
     if (!m) {
+      const plast = BRINQUEDO && !p.map && (p.metal ?? 0) < 0.5;
       m = new THREE.MeshStandardMaterial({
-        color: cor,
-        roughness: p.rough ?? 0.7,
+        color: plast ? new THREE.Color(cor).offsetHSL(0, 0.12, 0.01) : cor,
+        roughness: plast ? Math.max(0.28, (p.rough ?? 0.7) * 0.62) : p.rough ?? 0.7,
         metalness: p.metal ?? 0,
         map: p.map ?? null,
         roughnessMap: p.roughMap ?? null,
