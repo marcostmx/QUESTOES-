@@ -12,6 +12,8 @@ export interface CareerInput {
   exams: { date: number; grade: number; questions: number }[];
   casos?: { id: string; date: number; nota: number }[];
   ecg?: { date: number; acertos: number; total: number }[];
+  /** rodadas do quiz de anatomia 3D */
+  anatomia?: { date: number; acertos: number; total: number }[];
   /** vitórias contra chefes da Jornada */
   chefes?: { data: number; nivel: number; materia: string }[];
   /** dias sem estudo cobertos por escudo de plantão (contam na sequência) */
@@ -30,6 +32,7 @@ export const XP = {
   desafio: 100,
   casoBase: 30,
   ecgAcerto: 5,
+  anatomiaAcerto: 4,
   /** vitória contra chefe, por nível (1–3) */
   chefe: [0, 60, 120, 220],
 };
@@ -115,6 +118,7 @@ export interface Totais {
   casos: number;
   casoMelhor: number;
   ecgAcertos: number;
+  anatomiaAcertos: number;
   chefes: number;
   chefesNivel3: number;
 }
@@ -146,6 +150,7 @@ export const CONQUISTAS: Conquista[] = [
   { id: 'caso1', titulo: 'Primeiro plantão', descricao: 'Conclua um caso clínico vivo', medir: t => [t.casos, 1] },
   { id: 'caso90', titulo: 'Conduta de livro', descricao: 'Tire 90 ou mais num caso clínico vivo', medir: t => [t.casoMelhor, 90] },
   { id: 'ecg50', titulo: 'Leitor de ECG', descricao: 'Acerte 50 ECGs no treino', medir: t => [t.ecgAcertos, 50] },
+  { id: 'anat100', titulo: 'Anatomista', descricao: 'Acerte 100 estruturas no quiz de anatomia 3D', medir: t => [t.anatomiaAcertos ?? 0, 100] },
   { id: 'chefe1', titulo: 'Primeira batalha vencida', descricao: 'Derrote um chefe da Jornada', medir: t => [t.chefes, 1] },
   { id: 'chefe3', titulo: 'Mestre de ala', descricao: 'Derrote um chefe no nível III', medir: t => [t.chefesNivel3, 1] },
   { id: 'desafio1', titulo: 'Desafio aceito', descricao: 'Complete um desafio do dia', medir: t => [t.desafios, 1] },
@@ -156,7 +161,7 @@ export const CONQUISTAS: Conquista[] = [
 export interface Carreira {
   xp: number;
   xpHoje: number;
-  partes: { questoes: number; osce: number; simulados: number; desafios: number; casos: number; ecg: number };
+  partes: { questoes: number; osce: number; simulados: number; desafios: number; casos: number; ecg: number; anatomia: number };
   rank: ReturnType<typeof rankOf>;
   totais: Totais;
   desafio: { modelo: DesafioModelo; titulo: string; progresso: number; alvo: number; feito: boolean };
@@ -224,6 +229,13 @@ export function carreira(inp: CareerInput): Carreira {
     ecg += x;
     if (toDateKey(new Date(r.date)) === inp.today) xpHoje += x;
   }
+  let anatomia = 0;
+  const la = inp.anatomia ?? [];
+  for (const r of la) {
+    const x = r.acertos * XP.anatomiaAcerto;
+    anatomia += x;
+    if (toDateKey(new Date(r.date)) === inp.today) xpHoje += x;
+  }
   let chefes = 0;
   const lch = inp.chefes ?? [];
   for (const v of lch) {
@@ -231,7 +243,7 @@ export function carreira(inp: CareerInput): Carreira {
     chefes += x;
     if (toDateKey(new Date(v.data)) === inp.today) xpHoje += x;
   }
-  const xp = questoes + osce + simulados + desafios + casos + ecg + chefes;
+  const xp = questoes + osce + simulados + desafios + casos + ecg + anatomia + chefes;
 
   // sequências (dia ativo = respondeu questão ou fez OSCE)
   const cobertos = new Set(inp.cobertos ?? []);
@@ -269,6 +281,7 @@ export function carreira(inp: CareerInput): Carreira {
     casos: lc.length,
     casoMelhor: Math.max(0, ...lc.map(r => r.nota)),
     ecgAcertos: le.reduce((a, r) => a + r.acertos, 0),
+    anatomiaAcertos: la.reduce((a, r) => a + r.acertos, 0),
     chefes: lch.length,
     chefesNivel3: lch.filter(v => v.nivel === 3).length,
   };
@@ -280,7 +293,7 @@ export function carreira(inp: CareerInput): Carreira {
   return {
     xp,
     xpHoje,
-    partes: { questoes, osce, simulados, desafios, casos, ecg },
+    partes: { questoes, osce, simulados, desafios, casos, ecg, anatomia },
     rank: rankOf(xp),
     totais,
     desafio: { modelo, titulo: modelo.titulo(modelo.alvo), progresso, alvo: modelo.alvo, feito: progresso >= modelo.alvo },

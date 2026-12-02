@@ -84,7 +84,7 @@ export const NOMES_BASE: Record<string, string> = {
   lung_r: 'Pulmão direito', reproductive: 'Órgãos genitais masculinos', ovary_l: 'Ovário esquerdo', ovary_r: 'Ovário direito', pancreas: 'Pâncreas',
   pharynx: 'Faringe', pituitary: 'Hipófise', prostate: 'Próstata', salivary_glands: 'Glândulas salivares', small_intestine: 'Intestino delgado',
   spleen: 'Baço', stomach: 'Estômago', thymus: 'Timo', tongue: 'Língua', trachea: 'Traqueia', ureter_l: 'Ureter esquerdo', ureter_r: 'Ureter direito',
-  bladder: 'Bexiga urinária', uterus: 'Útero', vagina: 'Vagina',
+  bladder: 'Bexiga urinária', uterus: 'Útero', vagina: 'Vagina', thyroid: 'Tireoide (esquemática)', parathyroid: 'Paratireoides (esquemáticas)',
   spine_cervical: 'Coluna cervical', clavicle_l: 'Clavícula esquerda', clavicle_r: 'Clavícula direita', foot_l: 'Ossos do pé esquerdo', foot_r: 'Ossos do pé direito',
   forearm_l: 'Rádio e ulna esquerdos', forearm_r: 'Rádio e ulna direitos', hand_l: 'Ossos da mão esquerda', hand_r: 'Ossos da mão direita', mandible: 'Mandíbula',
   patella_l: 'Patela esquerda', patella_r: 'Patela direita', spine_lumbar: 'Coluna lombar', pelvis: 'Pelve (ossos do quadril e sacro)', ribs_l: 'Costelas esquerdas',
@@ -134,7 +134,7 @@ const GRUPOS: Partial<Record<SistemaId, string[]>> = {
   respiratorio: ['lung_l', 'lung_r', 'bronchi', 'trachea', 'larynx', 'pharynx', 'diaphragm'],
   urinario: ['kidney_l', 'kidney_r', 'ureter_l', 'ureter_r', 'bladder'],
   reprodutor: ['reproductive', 'prostate', 'uterus', 'ovary_l', 'ovary_r', 'fallopian_tubes', 'vagina', 'breast_l', 'breast_r'],
-  endocrino: ['adrenal_l', 'adrenal_r', 'pituitary', 'thymus', 'pancreas', 'ovary_l', 'ovary_r'],
+  endocrino: ['adrenal_l', 'adrenal_r', 'pituitary', 'thymus', 'pancreas', 'ovary_l', 'ovary_r', 'thyroid', 'parathyroid'],
   cardiovascular: ['heart'],
   nervoso: ['brain', 'brainstem', 'cerebellum', 'eye_l', 'eye_r', 'cranial_nerves', 'spinal_cord'],
   linfatico: ['spleen', 'thymus'],
@@ -276,4 +276,4 @@ export const acertou = (item: ItemQuiz, tocada: AlvoQuiz, nomeTocado: string) =>
   item.alvos.some(a => a.camada === tocada.camada && a.indice === tocada.indice) || nomeTocado === item.rotulo;
 
 export const CREDITO =
-  'Anatomia: BodyParts3D © The Database Center for Life Science (CC BY 4.0), simplificado pelo human-atlas; corpo feminino: órgãos do Human Reference Atlas (HuBMAP, CC BY 4.0) e corpo do MakeHuman (CC0), adaptados pelo open-anatomy-3d (CC BY 4.0); seleção e nomes em português pelo abussola-med-models (CC BY 4.0). Modificado para o Estudo PR. Para estudo, não para diagnóstico.';
+  'Anatomia: BodyParts3D © The Database Center for Life Science (CC BY 4.0), simplificado pelo human-atlas; corpo feminino: órgãos do Human Reference Atlas (HuBMAP, CC BY 4.0) e corpo do MakeHuman (CC0), adaptados pelo open-anatomy-3d (CC BY 4.0); seleção e nomes em português pelo abussola-med-models (CC BY 4.0). Modificado para o Estudo PR, que acrescentou a tireoide e as paratireoides em forma esquemática (o BodyParts3D não as tem). Para estudo, não para diagnóstico.';

@@ -48,4 +48,12 @@ describe('carreira', () => {
     expect(rankOf(RANKS[3].min).atual.id).toBe(RANKS[3].id);
     expect(rankOf(1e9).prox).toBeNull();
   });
+  it('quiz de anatomia 3D: XP por acerto, conta no dia e na conquista', () => {
+    const hoje = '2026-12-02';
+    const k = carreira({ days: {}, osce: [], exams: [], anatomia: [{ date: new Date(2026, 11, 2, 10).getTime(), acertos: 7, total: 10 }, { date: new Date(2026, 10, 30, 10).getTime(), acertos: 3, total: 3 }], today: hoje });
+    expect(k.partes.anatomia).toBe(10 * XP.anatomiaAcerto);
+    expect(k.xpHoje).toBe(7 * XP.anatomiaAcerto);
+    expect(k.totais.anatomiaAcertos).toBe(10);
+    expect(k.conquistas.find(c => c.c.id === 'anat100')!.atual).toBe(10);
+  });
 });

@@ -16,7 +16,7 @@ import { execFileSync } from 'node:child_process';
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { NodeIO } from '@gltf-transform/core';
+import { Document, NodeIO, type Node as NoGltf } from '@gltf-transform/core';
 import { ALL_EXTENSIONS, EXTMeshoptCompression } from '@gltf-transform/extensions';
 import { prune } from '@gltf-transform/functions';
 import { MeshoptDecoder, MeshoptEncoder } from 'meshoptimizer';
@@ -40,6 +40,54 @@ async function baixar(): Promise<string> {
   writeFileSync(join(dir, 'pacote.tgz'), buf);
   execFileSync('tar', ['xzf', join(dir, 'pacote.tgz'), '-C', dir]);
   return join(dir, 'package');
+}
+
+type Caixa = { min: number[]; max: number[] };
+
+/** Caixas (em metros) das peças de um nó de malha única com _PART, opcionalmente só dos vértices que passam no filtro. */
+function medir(no: NoGltf, partes: number[], filtro?: (v: number[]) => boolean): Caixa[] {
+  const prim = no.getMesh()!.listPrimitives()[0];
+  const pos = prim.getAttribute('POSITION')!;
+  const par = prim.getAttribute('_PART')!;
+  const t = no.getTranslation();
+  const s = no.getScale();
+  const out = partes.map(() => ({ min: [Infinity, Infinity, Infinity], max: [-Infinity, -Infinity, -Infinity] }));
+  const p: number[] = [];
+  const q: number[] = [];
+  for (let i = 0; i < pos.getCount(); i++) {
+    const j = partes.indexOf(par.getElement(i, q)[0]);
+    if (j < 0) continue;
+    pos.getElement(i, p);
+    const v = [t[0] + s[0] * p[0], t[1] + s[1] * p[1], t[2] + s[2] * p[2]];
+    if (filtro && !filtro(v)) continue;
+    for (let e = 0; e < 3; e++) {
+      out[j].min[e] = Math.min(out[j].min[e], v[e]);
+      out[j].max[e] = Math.max(out[j].max[e], v[e]);
+    }
+  }
+  return out;
+}
+
+/** Elipsoide simples: [posições, normais, índices]. */
+function elipsoide(c: number[], r: number[], seg = 18, aneis = 12): number[][] {
+  const pos: number[] = [], nor: number[] = [], ind: number[] = [];
+  for (let a = 0; a <= aneis; a++) {
+    const th = (a / aneis) * Math.PI;
+    for (let g = 0; g <= seg; g++) {
+      const ph = (g / seg) * Math.PI * 2;
+      const u = [Math.sin(th) * Math.cos(ph), Math.cos(th), Math.sin(th) * Math.sin(ph)];
+      pos.push(c[0] + r[0] * u[0], c[1] + r[1] * u[1], c[2] + r[2] * u[2]);
+      const n = [u[0] / r[0], u[1] / r[1], u[2] / r[2]];
+      const l = Math.hypot(n[0], n[1], n[2]);
+      nor.push(n[0] / l, n[1] / l, n[2] / l);
+    }
+  }
+  for (let a = 0; a < aneis; a++)
+    for (let g = 0; g < seg; g++) {
+      const i = a * (seg + 1) + g;
+      ind.push(i, i + seg + 1, i + 1, i + 1, i + seg + 1, i + seg + 2);
+    }
+  return [pos, nor, ind];
 }
 
 async function main() {
@@ -111,6 +159,56 @@ async function main() {
     { k: 'lung_r', pt: 'Pulmão direito', en: 'Right lung', t: 'organ', g: 'lung_r', cor: '#e3a3a6' },
   );
   console.log(`pele ${(bPele / 1e6).toFixed(2)} MB · pulmões ${(bPulm / 1e6).toFixed(2)} MB`);
+
+  // Tireoide e paratireoides ESQUEMÁTICAS (o BodyParts3D não as tem), no lugar medido pela cartilagem cricóidea e pela traqueia.
+  {
+    const orgaos = camadas.orgaos.partes as { k: string; pt: string }[];
+    const doc = await io.read(join(SAIDA, 'orgaos.glb'));
+    const no = doc.getRoot().listNodes()[0];
+    const ordem = (no.getExtras() as { parts: string[] }).parts;
+    const idx = (pt: string) => ordem.indexOf(orgaos.find(p => p.pt === pt)!.k);
+    const caixa = medir(no, [idx('Cartilagem cricóidea'), idx('Traqueia'), idx('Cartilagem tireóidea')]);
+    const [cri, tra] = caixa;
+    const cy = (cri.min[1] + cri.max[1]) / 2;
+    // trecho da traqueia logo abaixo da cricoide: centro e raio
+    const t = medir(no, [idx('Traqueia')], v => v[1] < cri.min[1] && v[1] > cri.min[1] - 0.05)[0];
+    const tx = (t.min[0] + t.max[0]) / 2, tz = (t.min[2] + t.max[2]) / 2, rt = (t.max[0] - t.min[0]) / 2;
+    if (!isFinite(tx) || rt <= 0 || !tra) throw new Error('não achei a traqueia para posicionar a tireoide');
+    const lobo = (lado: 1 | -1) => elipsoide([tx + lado * (rt + 0.009), cy - 0.02, tz + 0.003], [0.011, 0.025, 0.009]);
+    const pecas: [string, string, number[][]][] = [
+      ['thyroid_r', 'Lobo direito da tireoide (esquemático)', [lobo(-1)]],
+      ['thyroid_l', 'Lobo esquerdo da tireoide (esquemático)', [lobo(1)]],
+      ['thyroid_isthmus', 'Istmo da tireoide (esquemático)', [elipsoide([tx, cri.min[1] - 0.013, tz + rt + 0.004], [0.012, 0.007, 0.0035])]],
+      ['parathyroids', 'Glândulas paratireoides (esquemáticas)', [-1, 1].flatMap(l => [-1, 1].map(a => elipsoide([tx + l * (rt + 0.011), cy - 0.02 + a * 0.012, tz - 0.007], [0.003, 0.0035, 0.0025])))],
+    ];
+    const novo = new Document();
+    const buf = novo.createBuffer();
+    const cena = novo.createScene();
+    for (const [k, , malhas] of pecas) {
+      const posicoes: number[] = [];
+      const normais: number[] = [];
+      const indices: number[] = [];
+      for (const m of malhas) {
+        const base = posicoes.length / 3;
+        const [pos, nor, ind] = m as unknown as [number[], number[], number[]];
+        posicoes.push(...pos);
+        normais.push(...nor);
+        indices.push(...ind.map(i => i + base));
+      }
+      const prim = novo.createPrimitive()
+        .setAttribute('POSITION', novo.createAccessor().setType('VEC3').setArray(new Float32Array(posicoes)).setBuffer(buf))
+        .setAttribute('NORMAL', novo.createAccessor().setType('VEC3').setArray(new Float32Array(normais)).setBuffer(buf))
+        .setIndices(novo.createAccessor().setType('SCALAR').setArray(new Uint16Array(indices)).setBuffer(buf));
+      cena.addChild(novo.createNode(k).setMesh(novo.createMesh(k).addPrimitive(prim)));
+    }
+    await io.write(join(SAIDA, 'tireoide.glb'), novo);
+    const b = statSync(join(SAIDA, 'tireoide.glb')).size;
+    camadas.orgaos.arquivos.push('tireoide.glb');
+    camadas.orgaos.bytes += b;
+    for (const [k, pt] of pecas)
+      camadas.orgaos.partes.push({ k, pt, en: k === 'parathyroids' ? 'Parathyroid glands (schematic)' : 'Thyroid gland (schematic)', t: 'organ', g: k === 'parathyroids' ? 'parathyroid' : 'thyroid', cor: k === 'parathyroids' ? '#d9a441' : '#c8606a' });
+    console.log(`tireoide esquemática ${(b / 1e3).toFixed(1)} kB · cricoide y=${cy.toFixed(3)} traqueia x=${tx.toFixed(3)} z=${tz.toFixed(3)} r=${rt.toFixed(3)}`);
+  }
 
   // Corpo feminino (147 estruturas): é ele que traz útero, tubas, ovários, vagina e mamas. Uma camada por sistema.
   const base: { key: string; label: string; system: string; color?: string }[] = JSON.parse(readFileSync(join(pkg, 'catalog.json'), 'utf8'));

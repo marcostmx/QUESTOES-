@@ -1,5 +1,5 @@
 import { memo, useEffect, useMemo, useState } from 'react';
-import { Bookmark, BookmarkCheck, Check, CircleHelp, Eye, EyeOff, Minus, Square as Parar, Volume2, NotebookPen, Square, SquareCheck, Strikethrough, TriangleAlert, X } from 'lucide-react';
+import { Bookmark, BookmarkCheck, Check, CircleHelp, Eye, EyeOff, Minus, PersonStanding, Square as Parar, Volume2, NotebookPen, Square, SquareCheck, Strikethrough, TriangleAlert, X } from 'lucide-react';
 import { optionLabel, type Question } from '../../data/schema';
 import { canConfirm, tfScore, type SessionAnswer } from '../core/session';
 import { ERROR_CAUSES, type QuestionState, type Result } from '../core/study';
@@ -9,6 +9,7 @@ import { KIND_LABEL, subjectMeta } from '../subjects';
 import { Badge, Button, cx, SubjectTag } from '../ui';
 import { TopicSummaryButton } from '../components/TopicSummary';
 import { ReportarErro } from '../components/ReportarErro';
+import { caminhoAnatomia, destinoNoTexto, MATERIAS_3D } from '../../anatomia/termos';
 import { useDistribuicao } from '../core/estatQuestoes';
 import { textoFalado } from './textoFalado';
 import { revisaoBanco } from '../core/revisao';
@@ -78,9 +79,25 @@ function Explanation({ q }: { q: Question }) {
       <div className="mt-3 -ml-2 flex flex-wrap items-center gap-1">
         <TopicSummaryButton exam={q.exam} subject={q.subject} topic={q.topic} />
         <OsceDoTema subject={q.subject} topic={q.topic} />
+        <VerNo3d q={q} />
         <ReportarErro tipo="questao" alvo={q.id} exame={q.exam} />
       </div>
     </section>
+  );
+}
+
+/** "Ver no 3D": quando o enunciado cita um órgão que a Anatomia 3D tem. */
+function VerNo3d({ q }: { q: Question }) {
+  const d = useMemo(() => {
+    const modo = MATERIAS_3D[q.subject];
+    if (!modo) return null;
+    return destinoNoTexto(modo === 'tudo' ? [q.stem, ...(q.options ?? []), ...(q.statements ?? [])].join(' ') : q.stem);
+  }, [q]);
+  if (!d) return null;
+  return (
+    <Button size="sm" variant="ghost" className="text-accent" icon={<PersonStanding className="size-4" />} to={caminhoAnatomia(d)}>
+      Ver no 3D · {d.rotulo}
+    </Button>
   );
 }
 

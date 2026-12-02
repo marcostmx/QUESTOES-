@@ -43,6 +43,7 @@ export default function CareerPage() {
             ['Simulados', k.partes.simulados],
             ['Casos', k.partes.casos],
             ['ECG', k.partes.ecg],
+            ['Anatomia 3D', k.partes.anatomia],
             ['Desafios', k.partes.desafios],
           ].map(([n, v]) => (
             <div key={n} className="rounded-xl bg-surface-2 px-3 py-2.5">
@@ -134,6 +135,7 @@ export default function CareerPage() {
             <li><b className="text-ink">+{XP.desafio}</b> por desafio do dia concluído</li>
             <li><b className="text-ink">+{XP.casoBase}</b> + a nota por caso clínico vivo</li>
             <li><b className="text-ink">+{XP.ecgAcerto}</b> por ECG acertado no treino</li>
+            <li><b className="text-ink">+{XP.anatomiaAcerto}</b> por estrutura acertada no quiz de anatomia 3D</li>
           </ul>
         </Card>
       </Section>
