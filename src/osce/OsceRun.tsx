@@ -34,6 +34,7 @@ import { voz } from './voz';
 import { achadosVisuais, vitais } from './visual';
 import { storage } from '../app/core/store';
 import { Comemoracao } from '../app/components/Comemoracao';
+import { BotaoCompartilhar } from '../app/components/BotaoCompartilhar';
 
 const ESTACOES = indice as unknown as EstacaoIndice[];
 
@@ -1052,6 +1053,10 @@ function Resultado({ chave, e, t, res, log, notas, setNota, onRefazer, onProxima
           <Button variant="primary" icon={<RotateCcw className="size-4" />} onClick={onRefazer}>Refazer</Button>
           <Button onClick={onProxima}>{circuito && !ultimo ? `Próxima do circuito (${circuito.i + 2}/${circuito.ids.length})` : 'Próxima estação'}</Button>
           <Button variant="ghost" to="osce">Todas as estações</Button>
+          {res.pendentes === 0 && (
+            <BotaoCompartilhar variant="ghost" texto={`Tirei ${res.nota} na estação de ${nomeSistema(e.sistema)} do simulador OSCE 🩺`}
+              dados={{ rotulo: 'Simulador OSCE', destaque: String(res.nota), unidade: 'de 100', titulo: `Estação ${e.rotulo} · ${nomeSistema(e.sistema)}`, subtitulo: res.nota >= 85 ? 'Nota de quem está pronto para a prova.' : res.nota >= 70 ? 'Aprovado na estação.' : 'Treinando até acertar tudo.', progresso: res.nota / 100, cor: res.nota >= 70 ? '#3fb37f' : res.nota >= 50 ? '#e0b44c' : '#e5675a' }} />
+          )}
           <ReportarErro tipo="osce" alvo={e.id} className="h-10" />
         </div>}
         {onRefazer && (() => {

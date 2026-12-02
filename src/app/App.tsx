@@ -1,7 +1,7 @@
 import type { SistemaChefe } from './core/rpg';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
-  BarChart3, Bookmark, Crown, Layers, Swords, Gamepad2, Trophy, HeartPulse, PersonStanding, Building2, CalendarClock, ClipboardList, Ellipsis, Home, Library, Moon, NotebookPen, PartyPopper, PenLine, Search, Sun, SunMoon, UserRound, X,
+  BarChart3, Bookmark, Crown, Layers, Swords, Gamepad2, Trophy, HeartPulse, PersonStanding, Building2, CalendarClock, ClipboardList, Ellipsis, Home, Library, Moon, NotebookPen, PartyPopper, PenLine, Search, Stethoscope, Sun, SunMoon, UserRound, X,
 } from 'lucide-react';
 import { EXAMS, type ExamId, type SubjectId } from '../data/schema';
 import { useBank } from './core/bank';
@@ -13,6 +13,7 @@ import { href, useRoute } from './router';
 import { cx, Loading } from './ui';
 import { CareerWatcher } from './components/CareerWatcher';
 import { MaestriaWatcher } from './components/MaestriaWatcher';
+import { LembreteWatcher } from './components/LembreteWatcher';
 import { EscudoWatcher } from './components/EscudoWatcher';
 import { PausaWatcher } from './components/PausaWatcher';
 import { BarraStatus } from './components/BarraStatus';
@@ -27,6 +28,7 @@ const LegalPage = lazy(() => import('./pages/LegalPage'));
 const AdminPage = lazy(() => import('./pages/AdminPage'));
 const ChefeOscePage = lazy(() => import('./pages/ChefeOscePage'));
 const FlashcardsPage = lazy(() => import('./pages/FlashcardsPage'));
+const CasoDoDiaPage = lazy(() => import('./pages/CasoDoDiaPage'));
 const DuplaPage = lazy(() => import('./pages/DuplaPage'));
 const JornadaPage = lazy(() => import('./pages/JornadaPage'));
 const BatalhaPage = lazy(() => import('./pages/BatalhaPage'));
@@ -123,6 +125,7 @@ function useNav(): NavItem[] {
       { path: 'osce', label: 'Simulador OSCE', icon: Gamepad2 },
       { path: 'jornada', label: 'Jornada', icon: Swords },
       { path: 'praticar', label: 'Questões', icon: PenLine },
+      { path: 'caso-do-dia', label: 'Caso do Dia', icon: Stethoscope },
       { path: 'saguao', label: 'Hospital-escola 3D', icon: Building2 },
       { path: 'casos', label: 'Casos clínicos', icon: HeartPulse },
       { path: 'anatomia', label: 'Anatomia 3D', icon: PersonStanding },
@@ -349,6 +352,7 @@ function page(parts: string[]): ReactNode {
     case 'planos': return <PlanosPage />;
     case 'admin': return <AdminPage />;
     case 'flashcards': return <FlashcardsPage />;
+    case 'caso-do-dia': return <CasoDoDiaPage />;
     case 'dupla': return <DuplaPage codigo={arg} />;
     case 'jornada': return <JornadaPage />;
     case 'chefe-osce': return <ChefeOscePage key={arg} sistema={arg as SistemaChefe} />;
@@ -545,6 +549,7 @@ export default function App() {
       <CareerWatcher />
       <MaestriaWatcher />
       <EscudoWatcher />
+      <LembreteWatcher />
       <PausaWatcher />
       <GoalCelebration />
     </div>
