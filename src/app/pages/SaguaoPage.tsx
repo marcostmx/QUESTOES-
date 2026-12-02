@@ -64,7 +64,7 @@ export default function SaguaoPage() {
       )}
 
       <header className="safe-top pointer-events-none absolute inset-x-0 top-0 flex items-start gap-2 px-3 py-2">
-        <a href={href('')} aria-label="Voltar" className="pointer-events-auto flex size-11 shrink-0 items-center justify-center rounded-xl border border-line bg-surface/95 shadow-[0_2px_0_var(--lip)] backdrop-blur">
+        <a href={href('')} aria-label="Voltar" className="pointer-events-auto flex size-11 shrink-0 items-center justify-center rounded-xl border border-line bg-surface/95 shadow-[0_1px_0_var(--lip)] backdrop-blur">
           <ArrowLeft className="size-5" />
         </a>
         <div className="pointer-events-auto min-w-0 flex-1 sm:max-w-[420px]">
@@ -86,7 +86,7 @@ export default function SaguaoPage() {
               <p className="text-[12.5px] text-ink-3">{perto.sub}</p>
             </div>
             <button type="button" onClick={entrar}
-              className="flex h-11 items-center gap-1.5 rounded-xl bg-accent px-4 text-[14.5px] font-semibold text-accent-ink shadow-[0_3px_0_var(--accent-deep)] active:translate-y-[3px] active:shadow-none">
+              className="flex h-11 items-center gap-1.5 rounded-xl bg-accent px-4 text-[14.5px] font-semibold text-accent-ink shadow-[0_1px_0_var(--accent-deep)] active:translate-y-px active:shadow-none">
               <DoorOpen className="size-4" /> Entrar{!toque && <kbd className="ml-1 rounded bg-white/20 px-1 font-mono text-[11px]">E</kbd>}
             </button>
           </div>

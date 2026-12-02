@@ -1,8 +1,7 @@
 /*
- * Resultado em estilo jogo: 1 a 3 estrelas que aparecem uma a uma, confete (com 2+ estrelas) e um som
- * curto. Some no modo foco; sem confete com "reduzir movimento"; o som tem botão para desligar.
+ * Resultado: 1 a 3 estrelas discretas e um som curto opcional (desligado por padrão). Some no modo foco.
  */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Star, Volume2, VolumeX } from 'lucide-react';
 import { storage, usePrefs } from '../core/store';
 import { cx } from '../ui';
@@ -38,60 +37,12 @@ function tocar(estrelas: number) {
   }
 }
 
-function confete(canvas: HTMLCanvasElement) {
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return () => {};
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width = innerWidth * dpr;
-  canvas.height = innerHeight * dpr;
-  ctx.scale(dpr, dpr);
-  const cores = ['#3b4cca', '#1c7c54', '#e8590c', '#f2b705', '#c2417a', '#0891b2'];
-  const ps = Array.from({ length: 130 }, () => ({
-    x: innerWidth / 2 + (Math.random() - 0.5) * 120,
-    y: innerHeight * 0.35,
-    vx: (Math.random() - 0.5) * 11,
-    vy: -6 - Math.random() * 9,
-    r: Math.random() * Math.PI,
-    vr: (Math.random() - 0.5) * 0.3,
-    w: 6 + Math.random() * 6,
-    h: 4 + Math.random() * 4,
-    c: cores[Math.floor(Math.random() * cores.length)],
-  }));
-  let raf = 0;
-  const inicio = performance.now();
-  const passo = (t: number) => {
-    const vida = (t - inicio) / 2600;
-    ctx.clearRect(0, 0, innerWidth, innerHeight);
-    for (const p of ps) {
-      p.vy += 0.28;
-      p.vx *= 0.99;
-      p.x += p.vx;
-      p.y += p.vy;
-      p.r += p.vr;
-      ctx.save();
-      ctx.globalAlpha = Math.max(0, 1 - vida);
-      ctx.translate(p.x, p.y);
-      ctx.rotate(p.r);
-      ctx.fillStyle = p.c;
-      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-      ctx.restore();
-    }
-    if (vida < 1) raf = requestAnimationFrame(passo);
-    else ctx.clearRect(0, 0, innerWidth, innerHeight);
-  };
-  raf = requestAnimationFrame(passo);
-  return () => cancelAnimationFrame(raf);
-}
-
 export function Comemoracao({ estrelas, className }: { estrelas: number; className?: string }) {
   const { modoFoco } = usePrefs();
-  const [som, setSom] = useState(() => storage.read<boolean>(SOM_KEY) !== false);
-  const cv = useRef<HTMLCanvasElement>(null);
-  useEffect(() => {
+  const [som, setSom] = useState(() => storage.read<boolean>(SOM_KEY) === true);
+    useEffect(() => {
     if (modoFoco) return;
     if (som) tocar(estrelas);
-    const calmo = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    if (estrelas >= 2 && !calmo && cv.current) return confete(cv.current);
     // só na entrada
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -101,7 +52,7 @@ export function Comemoracao({ estrelas, className }: { estrelas: number; classNa
       {[0, 1, 2].map(i => (
         <Star
           key={i}
-          className={cx('estrela size-11 drop-shadow-sm sm:size-12', i === 1 && '-translate-y-2', i < estrelas ? 'fill-[#f2b705] text-[#c98f00]' : 'fill-surface-3 text-line-strong')}
+          className={cx('estrela size-7', i < estrelas ? 'fill-[#d4a72c] text-[#b08410]' : 'fill-surface-3 text-line-strong')}
           style={{ animationDelay: `${0.25 + i * 0.32}s` }}
           strokeWidth={1.5}
         />
@@ -118,7 +69,6 @@ export function Comemoracao({ estrelas, className }: { estrelas: number; classNa
       >
         {som ? <Volume2 className="size-4" /> : <VolumeX className="size-4" />}
       </button>
-      <canvas ref={cv} className="pointer-events-none fixed inset-0 z-[60] size-full" aria-hidden />
     </div>
   );
 }
