@@ -15,6 +15,7 @@ import { CareerWatcher } from './components/CareerWatcher';
 import { MaestriaWatcher } from './components/MaestriaWatcher';
 import { EscudoWatcher } from './components/EscudoWatcher';
 import { PausaWatcher } from './components/PausaWatcher';
+import { BarraStatus } from './components/BarraStatus';
 import { Portao } from './components/Premium';
 import { LIMITE_QUESTOES_DIA } from './core/acesso';
 import { useAssinatura } from './core/assinatura';
@@ -219,7 +220,8 @@ function Sidebar({ current }: { current: string }) {
   return (
     <aside className="sticky top-0 hidden h-dvh w-[264px] shrink-0 flex-col border-r border-line bg-bg px-4 py-5 lg:flex">
       <Brand />
-      <div className="mt-6">
+      <BarraStatus className="mt-4" vertical />
+      <div className="mt-4">
         <ExamSwitch />
       </div>
       <a
@@ -520,6 +522,7 @@ export default function App() {
       <Sidebar current={route.path} />
       <div className="min-w-0 flex-1">
         <MobileTop />
+        <BarraStatus className="px-4 pt-3 lg:hidden" />
         <main className="mx-auto w-full max-w-[1120px] px-4 pt-6 pb-28 sm:px-6 lg:px-10 lg:pt-12 lg:pb-16">
           <Suspense fallback={<Loading label="Carregando…" />}>
             <div key={route.path} className="animate-rise">

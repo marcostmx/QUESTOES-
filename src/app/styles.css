@@ -19,6 +19,10 @@
   --accent-hover: #2f3eb0;
   --accent-ink: #ffffff;
   --accent-soft: #e7e9fb;
+  /* borda inferior dos botões "de jogo" (o botão afunda ao tocar) */
+  --accent-deep: #27339a;
+  --good-deep: #135a3c;
+  --lip: #d6cfc1;
   --good: #1c7c54;
   --good-soft: #e1f2e9;
   --bad: #c23b32;
@@ -53,6 +57,9 @@
   --accent-hover: #a6b0ff;
   --accent-ink: #0e1030;
   --accent-soft: #23284d;
+  --accent-deep: #5a66d0;
+  --good-deep: #3a9a6d;
+  --lip: #3a3731;
   --good: #5cc795;
   --good-soft: #15301f;
   --bad: #f07d72;
@@ -95,7 +102,7 @@
   --shadow-card: var(--shadow);
   --shadow-pop: var(--shadow-lg);
   --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-display: "Nunito", ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "SF Mono", monospace;
 }
 
@@ -132,9 +139,8 @@ button:disabled {
 
 .font-display {
   font-family: var(--font-display);
-  font-optical-sizing: auto;
-  font-variation-settings: "SOFT" 50, "WONK" 0;
-  letter-spacing: -0.02em;
+  font-weight: 800;
+  letter-spacing: -0.01em;
 }
 .tabular {
   font-variant-numeric: tabular-nums;
