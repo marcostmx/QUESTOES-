@@ -180,7 +180,7 @@ export class Saguao {
     this.cena.add(this.jogador.root);
     this.yaw = 0.3;
     this.carregarAvatar();
-    void preCarregar(['recepcionista', 'paciente-m', 'paciente-f', 'aluna', 'aluno', 'avaliador'], true);
+    void preCarregar(['recepcionista', 'paciente-f', 'aluna', 'aluno', 'avaliador'], true);
     this.consolidar();
     this.criarNpcs();
 
@@ -500,10 +500,6 @@ export class Saguao {
     add('recepcionista', { alvo: 0, fase: 0, vel: 0 }, P_(-6.6, 5.25), Math.PI);
     add('paciente-f', { alvo: 0, fase: 0, vel: 0 }, P_(-6.4, 3.75), 0);
     add('aluno', { alvo: 0, fase: 0, vel: 0 }, P_(-6.2, 2.85), 0.1);
-    // esperando nas cadeiras (de frente umas para as outras, com a mesa no meio)
-    add('paciente-m', { alvo: 0, fase: 0, vel: 0, sentado: true }, P_(5.4, 1.26), Math.PI);
-    add('aluna', { alvo: 0, fase: 0, vel: 0, sentado: true }, P_(6.6, 1.26), Math.PI);
-    add('paciente-f', { alvo: 0, fase: 0, vel: 0, sentado: true }, P_(6.0, -0.86), 0);
     // dois conversando perto da biblioteca
     add('avaliador', { alvo: 0, fase: 0, vel: 0 }, P_(8.3, 5.1), -2.3);
     add('aluno', { alvo: 0, fase: 0, vel: 0 }, P_(7.6, 4.5), 0.85, 0xf4f4f2);
