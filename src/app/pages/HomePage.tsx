@@ -1,7 +1,7 @@
 import { TrilhaResumo } from '../components/TrilhaOsce';
 import { JornadaResumo } from '../components/JornadaResumo';
 import { useMemo } from 'react';
-import { ArrowRight, CalendarClock, Flame, Gamepad2, History, NotebookPen, Sparkles } from 'lucide-react';
+import { ArrowRight, Building2, CalendarClock, Flame, Gamepad2, History, NotebookPen, Sparkles } from 'lucide-react';
 import { CURRENT_EXAM, EXAMS } from '../../data/schema';
 import { useBank } from '../core/bank';
 import { dueQueue, shuffle } from '../core/session';
@@ -73,6 +73,17 @@ export default function HomePage() {
             Voltar para a {CURRENT_EXAM} <ArrowRight className="size-3.5" />
           </button>
         </div>
+      )}
+
+      {!modoFoco && (
+        <a href={href('saguao')} className="group relative mb-6 flex items-center gap-4 overflow-hidden rounded-2xl border border-line bg-[linear-gradient(120deg,#1e3a5f_0%,#2f6f9f_55%,#5eaaa8_100%)] p-5 text-white shadow-[0_3px_0_var(--lip)] transition active:translate-y-[3px] active:shadow-none">
+          <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-white/15 backdrop-blur"><Building2 className="size-6" /></span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-display text-[18px] leading-tight">Entrar no hospital-escola</span>
+            <span className="block text-[13px] text-white/80">Ande pelo saguão em 3D e escolha a porta: OSCE, questões, emergência, anatomia…</span>
+          </span>
+          <ArrowRight className="size-5 shrink-0 transition group-hover:translate-x-1" />
+        </a>
       )}
 
       <ResumeBanner />
