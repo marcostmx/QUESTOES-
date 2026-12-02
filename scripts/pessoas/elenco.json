@@ -1,0 +1,129 @@
+{
+ "aluno": {
+  "jaleco": true,
+  "gender": 1,
+  "age": 0.1,
+  "caucasian": 0.5,
+  "african": 0.3,
+  "asian": 0.2,
+  "skin": "young_caucasian_male2",
+  "hair": "short02",
+  "hairColor": "#2b1d14",
+  "clothes": [
+   "male_casualsuit06",
+   "shoes03"
+  ],
+  "eyes": "brownlight"
+ },
+ "aluna": {
+  "jaleco": true,
+  "gender": 0,
+  "age": 0.08,
+  "caucasian": 0.4,
+  "african": 0.45,
+  "asian": 0.15,
+  "skin": "young_african_female",
+  "hair": "ponytail01",
+  "hairColor": "#1c130d",
+  "clothes": [
+   "female_casualsuit01",
+   "shoes05"
+  ],
+  "eyes": "brownlight"
+ },
+ "paciente-m": {
+  "gender": 1,
+  "age": 0.45,
+  "weight": 0.62,
+  "caucasian": 0.7,
+  "african": 0.2,
+  "asian": 0.1,
+  "skin": "middleage_caucasian_male",
+  "hair": "culturalibre_hair_02",
+  "hairColor": "#4a4038",
+  "clothes": [
+   "male_casualsuit01",
+   "shoes01"
+  ],
+  "eyes": "brown"
+ },
+ "paciente-f": {
+  "gender": 0,
+  "age": 0.38,
+  "weight": 0.55,
+  "caucasian": 0.55,
+  "african": 0.35,
+  "asian": 0.1,
+  "skin": "middleage_caucasian_female",
+  "hair": "toigo_curled_under_bob",
+  "hairColor": "#3a2a1e",
+  "clothes": [
+   "female_elegantsuit01",
+   "shoes06"
+  ],
+  "eyes": "brownlight"
+ },
+ "avaliador": {
+  "gender": 1,
+  "age": 0.55,
+  "caucasian": 0.3,
+  "african": 0.6,
+  "asian": 0.1,
+  "skin": "middleage_african_male",
+  "hair": "afro01",
+  "hairColor": "#1a1410",
+  "clothes": [
+   "male_elegantsuit01",
+   "shoes04"
+  ],
+  "eyes": "brown"
+ },
+ "recepcionista": {
+  "gender": 0,
+  "age": 0.2,
+  "caucasian": 0.35,
+  "african": 0.15,
+  "asian": 0.5,
+  "skin": "young_asian_female",
+  "hair": "rehmanpolanski_hair_bun_brown",
+  "hairColor": "#1c130d",
+  "clothes": [
+   "toigo_female_double-breasted_suit",
+   "shoes06"
+  ],
+  "eyes": "brown"
+ },
+ "paciente-m-exposto": {
+  "gender": 1,
+  "age": 0.45,
+  "weight": 0.62,
+  "caucasian": 0.7,
+  "african": 0.2,
+  "asian": 0.1,
+  "skin": "middleage_caucasian_male",
+  "hair": "culturalibre_hair_02",
+  "hairColor": "#4a4038",
+  "clothes": [
+   "shoes01"
+  ],
+  "eyes": "brown",
+  "calca": "#56657a"
+ },
+ "paciente-f-exposto": {
+  "gender": 0,
+  "age": 0.38,
+  "weight": 0.55,
+  "caucasian": 0.55,
+  "african": 0.35,
+  "asian": 0.1,
+  "skin": "middleage_caucasian_female",
+  "hair": "toigo_curled_under_bob",
+  "hairColor": "#3a2a1e",
+  "clothes": [
+   "shoes06"
+  ],
+  "eyes": "brownlight",
+  "calca": "#56657a",
+  "top": "#9aa9b8"
+ }
+}
