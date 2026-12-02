@@ -23,7 +23,7 @@ function canvas(w: number, h: number) {
   return c;
 }
 
-function textura(w: number, h: number, desenha: (g: CanvasRenderingContext2D, w: number, h: number) => void, rep?: [number, number], cor = true) {
+export function textura(w: number, h: number, desenha: (g: CanvasRenderingContext2D, w: number, h: number) => void, rep?: [number, number], cor = true) {
   const c = canvas(w, h);
   desenha(c.getContext('2d')!, w, h);
   const t = new THREE.CanvasTexture(c);
@@ -36,7 +36,7 @@ function textura(w: number, h: number, desenha: (g: CanvasRenderingContext2D, w:
   return t;
 }
 
-function repetida(t: THREE.Texture, x: number, y: number) {
+export function repetida(t: THREE.Texture, x: number, y: number) {
   const c = t.clone();
   c.repeat.set(x, y);
   c.needsUpdate = true;
@@ -87,7 +87,7 @@ function rrect(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: 
   g.closePath();
 }
 
-const TEX = {
+export const TEX = {
   piso: () => textura(1024, 1024, (g, w, h) => {
     g.fillStyle = '#d6d0c4';
     g.fillRect(0, 0, w, h);

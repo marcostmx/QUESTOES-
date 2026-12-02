@@ -1,4 +1,4 @@
-/* Cena 3D da página de vendas: o médico (estilo brinquedo) examinando a paciente na maca. Arraste para girar. */
+/* Cena 3D da página de vendas: o médico (personagem estilizado) examinando a paciente na maca. Arraste para girar. */
 import { useEffect, useRef, useState } from 'react';
 
 export default function HeroBrinquedo({ className }: { className?: string }) {
@@ -12,7 +12,9 @@ export default function HeroBrinquedo({ className }: { className?: string }) {
         const THREE = await import('three');
         const { OrbitControls } = await import('three/examples/jsm/controls/OrbitControls.js');
         const { RoundedBoxGeometry } = await import('three/examples/jsm/geometries/RoundedBoxGeometry.js');
-        const { brinquedo, vivo: cor } = await import('../../osce/brinquedo');
+        const { vivo: cor } = await import('../../osce/brinquedo');
+        const { estilizado } = await import('../../osce/estilizado');
+        const { RoomEnvironment } = await import('three/examples/jsm/environments/RoomEnvironment.js');
         const el = host.current;
         if (!vivo || !el) return;
         const r = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -23,6 +25,10 @@ export default function HeroBrinquedo({ className }: { className?: string }) {
         el.appendChild(r.domElement);
         r.domElement.style.touchAction = 'pan-y';
         const cena = new THREE.Scene();
+        const pm = new THREE.PMREMGenerator(r);
+        cena.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+        cena.environmentIntensity = 0.45;
+        pm.dispose();
         cena.add(new THREE.HemisphereLight(0xffffff, 0xd9cfc2, 1.15));
         const sol = new THREE.DirectionalLight(0xffffff, 2.1);
         sol.position.set(2, 4, 3);
@@ -56,13 +62,13 @@ export default function HeroBrinquedo({ className }: { className?: string }) {
         brilhoTela.position.set(0, 0, 0.031);
         tela.add(brilhoTela);
 
-        const paciente = brinquedo({ pele: 0xc68642, cabelo: 0x2b1a10, tronco: 0x9ccbe8, calca: 0x7fb0d0, sapato: 0xeeeeee, longo: true });
+        const paciente = estilizado({ pele: 0xc68642, cabelo: 0x2b1a10, tronco: 0x9ccbe8, calca: 0x7fb0d0, sapato: 0xeeeeee, longo: true });
         paciente.root.position.set(-0.1, 0.78, 0.12);
         paciente.root.rotation.y = 0.15;
         paciente.hipL.rotation.x = paciente.hipR.rotation.x = -Math.PI / 2;
         paciente.kneeL.rotation.x = paciente.kneeR.rotation.x = Math.PI / 2;
         cena.add(paciente.root);
-        const medico = brinquedo({ pele: 0xe0ac69, cabelo: 0x3b2a1e, tronco: 0x2f6f9f, calca: 0x24324a, sapato: 0x222222, jaleco: true });
+        const medico = estilizado({ pele: 0xe0ac69, cabelo: 0x3b2a1e, tronco: 0x2f6f9f, calca: 0x24324a, sapato: 0x222222, jaleco: true });
         medico.root.position.set(0.72, 0.84 * 0.88 + 0.02, 0.5);
         medico.root.rotation.y = -1.25;
         medico.armR.rotation.x = -1.25;
