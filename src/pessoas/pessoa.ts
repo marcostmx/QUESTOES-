@@ -9,19 +9,25 @@ import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.j
 import { clone as clonarEsqueleto } from 'three/examples/jsm/utils/SkeletonUtils.js';
 
 export type NomePessoa = 'aluno' | 'aluna' | 'paciente-m' | 'paciente-f' | 'paciente-m-exposto' | 'paciente-f-exposto' | 'avaliador' | 'recepcionista';
-export const PASTA_PESSOAS = '/pessoas/v1/';
+export const PASTA_PESSOAS = '/pessoas/v2/';
 
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
-const cache = new Map<NomePessoa, Promise<THREE.Group>>();
+const cache = new Map<string, Promise<THREE.Group>>();
 
-function carregarModelo(nome: NomePessoa) {
-  let p = cache.get(nome);
+/** `leve`: versão com ~35% dos triângulos e texturas de 512 px, para quem aparece de longe. */
+function carregarModelo(nome: NomePessoa, leve = false) {
+  const arq = nome + (leve ? '-leve' : '');
+  let p = cache.get(arq);
   if (!p) {
-    p = loader.loadAsync(PASTA_PESSOAS + nome + '.glb').then(g => g.scene);
-    cache.set(nome, p);
+    p = loader.loadAsync(PASTA_PESSOAS + arq + '.glb').then(g => g.scene);
+    cache.set(arq, p);
   }
   return p;
 }
+
+const ESFERA = new THREE.Sphere(new THREE.Vector3(0, 0.9, 0), 1.35);
+const SEM_SOMBRA = /^(eyes|eyebrows|eyelashes|teeth|tongue)-/;
+const _a = new THREE.Quaternion(), _b = new THREE.Quaternion(), _c = new THREE.Quaternion();
 
 type Osso = 'quadril' | 'coluna' | 'coluna2' | 'pescoco' | 'cabeca' | 'bracoE' | 'bracoD' | 'antebracoE' | 'antebracoD' | 'maoE' | 'maoD' | 'coxaE' | 'coxaD' | 'pernaE' | 'pernaD';
 const PADROES: Record<Osso, RegExp> = {
@@ -51,10 +57,16 @@ export class Pessoa {
   readonly raiz = new THREE.Group();
   private ossos = {} as Record<Osso, THREE.Bone>;
   private repouso = new Map<THREE.Bone, THREE.Quaternion>();
-  /** Rotações (no espaço do corpo) aplicadas sobre o repouso a cada quadro. */
-  private giros = new Map<Osso, THREE.Quaternion>();
+  /** Rotações (no espaço do corpo) aplicadas sobre o repouso a cada quadro (pré-alocadas). */
+  private gq = Object.fromEntries(ORDEM.map(k => [k, new THREE.Quaternion()])) as Record<Osso, THREE.Quaternion>;
+  private gTem = new Set<Osso>();
   /** Movimentos de "vida" (respiração, cabeça), refeitos a cada quadro por cima da pose. */
-  private vivo = new Map<Osso, THREE.Quaternion>();
+  private vq = Object.fromEntries(ORDEM.map(k => [k, new THREE.Quaternion()])) as Record<Osso, THREE.Quaternion>;
+  private vTem = new Set<Osso>();
+  /** Todos os ossos, de pai para filho, com o apelido (se tiver) e a orientação no corpo (recalculada a cada quadro). */
+  private cadeia: { b: THREE.Bone; k?: Osso; pai: number; corpo: THREE.Quaternion }[] = [];
+  /** Orientação, no corpo, do pai do osso raiz (constante). */
+  private baseRaiz = new THREE.Quaternion();
   private malhasRosto: THREE.Mesh[] = [];
   private tempo = Math.random() * 10;
   /** Ajuste para os braços descerem da pose em "A" (calculado uma vez). */
@@ -67,9 +79,11 @@ export class Pessoa {
     modelo.traverse(o => {
       const m = o as THREE.SkinnedMesh;
       if (m.isMesh) {
-        m.castShadow = true;
+        m.castShadow = !SEM_SOMBRA.test(m.name);
         m.receiveShadow = true;
-        m.frustumCulled = false;
+        // fora da câmera não desenha (esfera folgada: cobre deitado, sentado e braços abertos)
+        m.frustumCulled = true;
+        if ((m as THREE.SkinnedMesh).isSkinnedMesh) (m as THREE.SkinnedMesh).boundingSphere = ESFERA.clone();
         if (m.morphTargetDictionary && 'eyeBlinkLeft' in m.morphTargetDictionary) this.malhasRosto.push(m);
         const mat = m.material as THREE.MeshStandardMaterial;
         if (mat && 'envMapIntensity' in mat) mat.envMapIntensity = 0.9;
@@ -83,11 +97,16 @@ export class Pessoa {
       }
       const b = o as THREE.Bone;
       if (b.isBone) {
-        for (const k of ORDEM) if (!this.ossos[k] && PADROES[k].test(b.name)) this.ossos[k] = b;
+        let apelido: Osso | undefined;
+        for (const k of ORDEM) if (!this.ossos[k] && PADROES[k].test(b.name)) (this.ossos[k] = b), (apelido = k);
         this.repouso.set(b, b.quaternion.clone());
+        const pai = this.cadeia.findIndex(c => c.b === b.parent);
+        this.cadeia.push({ b, k: apelido, pai, corpo: new THREE.Quaternion() });
       }
     });
     this.raiz.updateMatrixWorld(true);
+    const ossoRaiz = this.cadeia.find(c => c.pai < 0)?.b;
+    if (ossoRaiz?.parent) ossoRaiz.parent.getWorldQuaternion(this.baseRaiz);
     const caixa = new THREE.Box3().setFromObject(modelo);
     this.altura = caixa.max.y - caixa.min.y;
     // braços: do "A" para junto do corpo (eixo e ângulo medidos no próprio modelo)
@@ -102,9 +121,10 @@ export class Pessoa {
       this.baixarBraco[lado].setFromUnitVectors(dir, baixo);
     }
     // com o braço já baixado, alinha o antebraço (a pose em "A" traz o cotovelo dobrado para a frente)
-    this.giros.set('bracoE', this.baixarBraco.E.clone());
-    this.giros.set('bracoD', this.baixarBraco.D.clone());
+    this.definir('bracoE', this.baixarBraco.E);
+    this.definir('bracoD', this.baixarBraco.D);
     this.aplicar();
+    this.raiz.updateMatrixWorld(true);
     for (const lado of ['E', 'D'] as const) {
       const ante = this.ossos[lado === 'E' ? 'antebracoE' : 'antebracoD'];
       const mao = this.ossos[lado === 'E' ? 'maoE' : 'maoD'];
@@ -118,8 +138,8 @@ export class Pessoa {
   }
 
   /** Cria uma pessoa (o modelo é baixado uma vez e clonado a cada uso). */
-  static async criar(nome: NomePessoa, opts: { jaleco?: number } = {}) {
-    const base = await carregarModelo(nome);
+  static async criar(nome: NomePessoa, opts: { jaleco?: number; leve?: boolean } = {}) {
+    const base = await carregarModelo(nome, opts.leve);
     const p = new Pessoa(clonarEsqueleto(base));
     if (opts.jaleco !== undefined) p.tingirJaleco(opts.jaleco);
     return p;
@@ -137,18 +157,26 @@ export class Pessoa {
 
   // ——— poses ———
   private girar(osso: Osso, eixo: THREE.Vector3, ang: number) {
-    const q = new THREE.Quaternion().setFromAxisAngle(eixo, ang);
-    const atual = this.giros.get(osso);
-    this.giros.set(osso, atual ? q.multiply(atual) : q);
+    _a.setFromAxisAngle(eixo, ang);
+    if (this.gTem.has(osso)) this.gq[osso].premultiply(_a);
+    else {
+      this.gq[osso].copy(_a);
+      this.gTem.add(osso);
+    }
+  }
+
+  private definir(osso: Osso, q: THREE.Quaternion) {
+    this.gq[osso].copy(q);
+    this.gTem.add(osso);
   }
 
   /** Volta à pose de pé, braços ao lado do corpo. */
   pose() {
-    this.giros.clear();
-    this.giros.set('bracoE', this.baixarBraco.E.clone());
-    this.giros.set('bracoD', this.baixarBraco.D.clone());
-    this.giros.set('antebracoE', this.alinharAntebraco.E.clone());
-    this.giros.set('antebracoD', this.alinharAntebraco.D.clone());
+    this.gTem.clear();
+    this.definir('bracoE', this.baixarBraco.E);
+    this.definir('bracoD', this.baixarBraco.D);
+    this.definir('antebracoE', this.alinharAntebraco.E);
+    this.definir('antebracoD', this.alinharAntebraco.D);
   }
 
   /** Caminhada: fase em radianos, v de 0 (parado) a 1. */
@@ -185,22 +213,29 @@ export class Pessoa {
    * quadris e joelhos, todas com repouso "em pé, braços ao lado do corpo".
    */
   espelhar(q: { tronco: THREE.Quaternion; cabeca: THREE.Quaternion; bracoE: THREE.Quaternion; bracoD: THREE.Quaternion; coxaE: THREE.Quaternion; coxaD: THREE.Quaternion; joelhoE: THREE.Quaternion; joelhoD: THREE.Quaternion }) {
-    const conj = (a: THREE.Quaternion, b: THREE.Quaternion) => a.clone().multiply(b).multiply(a.clone().invert());
-    this.giros.clear();
+    // conj(a, b) = a · b · a⁻¹, escrito direto no giro do osso
+    const conj = (osso: Osso, a: THREE.Quaternion, b: THREE.Quaternion) => {
+      _c.copy(a).invert();
+      this.gq[osso].copy(a).multiply(b).multiply(_c);
+      this.gTem.add(osso);
+    };
+    this.gTem.clear();
     const T = q.tronco;
-    this.giros.set('coluna', T.clone());
-    this.giros.set('cabeca', conj(T, q.cabeca));
+    this.definir('coluna', T);
+    conj('cabeca', T, q.cabeca);
     for (const lado of ['E', 'D'] as const) {
-      const braco = lado === 'E' ? q.bracoE : q.bracoD;
-      const R = T.clone().multiply(braco);
-      // braço: tronco · rotação do boneco · baixar (tudo no corpo), descontado o tronco que o osso já herda
-      this.giros.set(lado === 'E' ? 'bracoE' : 'bracoD', R.clone().multiply(this.baixarBraco[lado]).multiply(T.clone().invert()));
-      this.giros.set(lado === 'E' ? 'antebracoE' : 'antebracoD', conj(R, this.alinharAntebraco[lado]));
-      const coxa = lado === 'E' ? q.coxaE : q.coxaD;
-      this.giros.set(lado === 'E' ? 'coxaE' : 'coxaD', coxa.clone());
-      this.giros.set(lado === 'E' ? 'pernaE' : 'pernaD', conj(coxa, lado === 'E' ? q.joelhoE : q.joelhoD));
+      const E = lado === 'E';
+      _b.copy(T).multiply(E ? q.bracoE : q.bracoD); // R = tronco · braço do boneco
+      // braço: R · baixar · tronco⁻¹ (o osso já herda o tronco)
+      _c.copy(T).invert();
+      this.gq[E ? 'bracoE' : 'bracoD'].copy(_b).multiply(this.baixarBraco[lado]).multiply(_c);
+      this.gTem.add(E ? 'bracoE' : 'bracoD');
+      conj(E ? 'antebracoE' : 'antebracoD', _b, this.alinharAntebraco[lado]);
+      const coxa = E ? q.coxaE : q.coxaD;
+      this.definir(E ? 'coxaE' : 'coxaD', coxa);
+      conj(E ? 'pernaE' : 'pernaD', coxa, E ? q.joelhoE : q.joelhoD);
     }
-    this.vivo.clear();
+    this.vTem.clear();
     this.aplicar();
   }
 
@@ -266,10 +301,11 @@ export class Pessoa {
   vida(dt: number, parado = true) {
     this.tempo += dt;
     const t = this.tempo;
-    this.vivo.clear();
+    this.vTem.clear();
     if (parado) {
-      this.vivo.set('coluna2', new THREE.Quaternion().setFromAxisAngle(X, Math.sin(t * 1.6) * 0.015));
-      this.vivo.set('cabeca', new THREE.Quaternion().setFromAxisAngle(Y, Math.sin(t * 0.35) * 0.08));
+      this.vq.coluna2.setFromAxisAngle(X, Math.sin(t * 1.6) * 0.015);
+      this.vq.cabeca.setFromAxisAngle(Y, Math.sin(t * 0.35) * 0.08);
+      this.vTem.add('coluna2').add('cabeca');
     }
     const piscando = t % 4.1 < 0.13 ? 1 : 0;
     this.expressao({ eyeBlinkLeft: piscando, eyeBlinkRight: piscando });
@@ -280,35 +316,38 @@ export class Pessoa {
   expressao(pesos: Record<string, number>) {
     for (const m of this.malhasRosto) {
       const d = m.morphTargetDictionary!;
-      for (const [k, w] of Object.entries(pesos)) if (k in d) m.morphTargetInfluences![d[k]] = w;
+      for (const k in pesos) {
+        const i = d[k];
+        if (i !== undefined) m.morphTargetInfluences![i] = pesos[k];
+      }
     }
   }
 
-  /** Aplica repouso + giros, de pai para filho, convertendo o eixo do corpo para o espaço de cada osso. */
+  /**
+   * Aplica repouso + giros numa passada pelo esqueleto, só com quatérnios (sem recalcular matrizes osso a osso):
+   * orientação no corpo = pai · local; com giro G (no corpo): local = pai⁻¹ · G · pai · repouso.
+   */
   private aplicar() {
-    const qCorpo = this.raiz.getWorldQuaternion(new THREE.Quaternion());
-    for (const k of ORDEM) {
-      const b = this.ossos[k];
-      if (!b) continue;
-      b.quaternion.copy(this.repouso.get(b)!);
-      const g0 = this.giros.get(k);
-      const v = this.vivo.get(k);
-      if (!g0 && !v) continue;
-      const g = v ? (g0 ? v.clone().multiply(g0) : v) : g0!;
-      b.updateWorldMatrix(true, false);
-      const pai = b.parent!.getWorldQuaternion(new THREE.Quaternion());
-      // giro no espaço do mundo = qCorpo * g * qCorpo⁻¹ ; no espaço do pai: pai⁻¹ * mundo * pai
-      const mundo = qCorpo.clone().multiply(g).multiply(qCorpo.clone().invert());
-      const local = pai.clone().invert().multiply(mundo).multiply(pai);
-      b.quaternion.premultiply(local);
-      b.updateMatrixWorld(true);
+    for (const c of this.cadeia) {
+      const pai = c.pai < 0 ? this.baseRaiz : this.cadeia[c.pai].corpo;
+      const rep = this.repouso.get(c.b)!;
+      const k = c.k;
+      const temG = k !== undefined && this.gTem.has(k);
+      const temV = k !== undefined && this.vTem.has(k);
+      if (temG || temV) {
+        if (temG && temV) _a.copy(this.vq[k!]).multiply(this.gq[k!]);
+        else _a.copy(temG ? this.gq[k!] : this.vq[k!]);
+        _b.copy(pai).invert();
+        c.b.quaternion.copy(_b).multiply(_a).multiply(pai).multiply(rep);
+      } else if (k !== undefined) c.b.quaternion.copy(rep);
+      c.corpo.copy(pai).multiply(c.b.quaternion);
     }
   }
 }
 
 /** Baixa os modelos antes de precisar (ex.: ao abrir a tela). */
-export function preCarregar(nomes: NomePessoa[]) {
-  return Promise.all(nomes.map(carregarModelo));
+export function preCarregar(nomes: NomePessoa[], leve = false) {
+  return Promise.all(nomes.map(n => carregarModelo(n, leve)));
 }
 
 export { Z };

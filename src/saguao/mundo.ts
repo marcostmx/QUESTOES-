@@ -7,11 +7,11 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { consolidar, manterSeparado } from '../osce/consolidar';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/examples/jsm/postprocessing/GTAOPass.js';
-import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { Pessoa, preCarregar, type NomePessoa } from '../pessoas/pessoa';
 import { TEX, repetida, textura } from '../osce/salaOsce';
@@ -121,6 +121,7 @@ export class Saguao {
   private entrando: { d: Destino; t: number; fim: () => void } | null = null;
   private tempo = 0;
   private parado = false;
+  private quadro = 0;
 
   constructor(
     private canvas: HTMLCanvasElement,
@@ -132,7 +133,10 @@ export class Saguao {
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 0.98;
     this.renderer.shadowMap.enabled = true;
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    // sombra suave só na qualidade alta (no celular a padrão é bem mais barata)
+    this.renderer.shadowMap.type = this.nivel === 'alta' ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
+    // sombras redesenhadas ~20 vezes por segundo (as pessoas andam devagar)
+    this.renderer.shadowMap.autoUpdate = false;
     const pm = new THREE.PMREMGenerator(this.renderer);
     this.cena.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
     pm.dispose();
@@ -156,7 +160,9 @@ export class Saguao {
       this.jogador.root.add(p.raiz);
     });
     this.yaw = 0;
-    void preCarregar(['aluno', 'recepcionista', 'paciente-m', 'paciente-f', 'aluna', 'avaliador']);
+    void preCarregar([a.longo ? 'aluna' : 'aluno']);
+    void preCarregar(['recepcionista', 'paciente-m', 'paciente-f', 'aluna', 'avaliador'], true);
+    this.consolidar();
     this.criarNpcs();
 
     this.seguirCamera(1); // já começa atrás do avatar
@@ -308,6 +314,7 @@ export class Saguao {
       portal.visible = false;
       g.add(portal);
       this.cena.add(g);
+      for (const f of folhas) f.traverse(o => (o.userData.dinamico = true));
       this.portas.push({ d, folhas, portal, abre: 0 });
       this.tapete(d, cor);
     }
@@ -397,6 +404,12 @@ export class Saguao {
     return chao;
   }
 
+  /** Junta as peças estáticas do cenário (ver osce/consolidar). */
+  private consolidar() {
+    manterSeparado(this.chao, this.marca);
+    consolidar(this.cena);
+  }
+
   /** Capacho na frente de cada porta (sóbrio, como os de hospital). */
   private tapete(d: Destino, _cor: THREE.Color) {
     const g = new THREE.Group();
@@ -416,7 +429,7 @@ export class Saguao {
       n.root.rotation.y = ry;
       this.cena.add(n.root);
       this.npcs.push(n);
-      void Pessoa.criar(nome, jaleco === undefined ? {} : { jaleco }).then(p => {
+      void Pessoa.criar(nome, { leve: true, ...(jaleco === undefined ? {} : { jaleco }) }).then(p => {
         if (this.parado) return;
         if (n.sentado) {
           const quadril = p.alturaQuadril; // medido de pé, antes de ir para a cena
@@ -525,6 +538,7 @@ export class Saguao {
     this.moverNpcs(dt);
     this.animarPortas(dt);
     this.seguirCamera(dt);
+    if (++this.quadro % 3 === 0) this.renderer.shadowMap.needsUpdate = true;
     if (this.composer) this.composer.render(dt);
     else this.renderer.render(this.cena, this.camera);
   }
@@ -682,7 +696,6 @@ export class Saguao {
           ao.updateGtaoMaterial({ radius: 0.5, distanceExponent: 1.6, thickness: 1.4, scale: 1.1, samples: 16, distanceFallOff: 1 });
           ao.blendIntensity = 0.85;
           c.addPass(ao);
-          c.addPass(new UnrealBloomPass(new THREE.Vector2(w, h), 0.35, 0.5, 0.92));
           c.addPass(new OutputPass());
           this.composer = c;
         } catch {
