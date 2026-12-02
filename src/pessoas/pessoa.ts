@@ -228,6 +228,35 @@ export class Pessoa {
     });
   }
 
+  /** Osso pelo apelido (para prender pontos de exame). */
+  osso(nome: 'coluna' | 'cabeca' | 'bracoD' | 'antebracoD' | 'maoD' | 'bracoE' | 'antebracoE' | 'maoE' | 'coxaD' | 'pernaD' | 'coxaE' | 'pernaE' | 'pescoco') {
+    return this.ossos[nome];
+  }
+
+  /** Posição no mundo de um osso. */
+  ponto(nome: Parameters<Pessoa['osso']>[0]) {
+    this.raiz.updateMatrixWorld(true);
+    return this.ossos[nome]?.getWorldPosition(new THREE.Vector3()) ?? new THREE.Vector3();
+  }
+
+  /** Primeiro ponto da pele/roupa atingido por um raio (ignora cabelo, cílios e sobrancelhas). */
+  superficie(origem: THREE.Vector3, dir: THREE.Vector3) {
+    const ray = new THREE.Raycaster(origem, dir.clone().normalize(), 0, 2);
+    const alvos: THREE.Object3D[] = [];
+    this.raiz.updateMatrixWorld(true);
+    this.raiz.traverse(o => {
+      if ((o as THREE.Mesh).isMesh && !/^(hair|eyelashes|eyebrows|eyes)-/.test(o.name)) {
+        const sk = o as THREE.SkinnedMesh;
+        if (sk.isSkinnedMesh) {
+          sk.skeleton.update(); // matrizes dos ossos antes do primeiro quadro
+          sk.computeBoundingSphere();
+        }
+        alvos.push(o);
+      }
+    });
+    return ray.intersectObjects(alvos, false)[0]?.point ?? null;
+  }
+
   /** Altura do quadril em pé (para sentar numa superfície). */
   get alturaQuadril() {
     return this.ossos.quadril?.getWorldPosition(new THREE.Vector3()).y ?? 0.95;

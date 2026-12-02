@@ -295,7 +295,7 @@ export class World {
     if (realista && podeRealista(o.achados ?? [])) {
       const exposto = !!(o.expor?.abdome || o.expor?.torax);
       const nome = `paciente-${f ? 'f' : 'm'}${exposto ? '-exposto' : ''}` as const;
-      void CorpoRealista.criar(this.patient, nome, o.achados ?? []).then(c => {
+      void CorpoRealista.criar(this.patient, nome, o.achados ?? [], this.ancoras).then(c => {
         if (!this.disposed) this.corposReais.push(c);
       }).catch(() => {});
     }
