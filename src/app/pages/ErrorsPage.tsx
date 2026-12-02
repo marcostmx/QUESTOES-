@@ -1,11 +1,12 @@
 import { useMemo, useState } from 'react';
-import { Check, NotebookPen, Play, RotateCcw } from 'lucide-react';
+import { Check, Download, NotebookPen, Play, RotateCcw } from 'lucide-react';
+import { baixarAnki, notaDeQuestao } from '../core/anki';
 import type { SubjectId } from '../../data/schema';
 import { useBank } from '../core/bank';
 import { ERROR_CAUSES, erroComCerteza, isOpenError, type ErrorCause } from '../core/study';
 import { study, useStudy } from '../core/store';
 import { QuestionList } from '../question/QuestionList';
-import { activeSubjects } from '../subjects';
+import { activeSubjects, subjectMeta } from '../subjects';
 import { Badge, Button, Chip, Empty, IconButton, Loading, PageHeader, toast } from '../ui';
 import { startSession } from './SessionPage';
 
@@ -38,9 +39,15 @@ export default function ErrorsPage() {
         title="Seus erros"
         actions={
           list.length > 0 && !showResolved ? (
-            <Button variant="primary" icon={<Play className="size-4 fill-current" />} onClick={() => startSession('erros', 'Caderno de erros', list.map(q => q.id))}>
-              Refazer {list.length}
-            </Button>
+            <div className="flex flex-wrap gap-2">
+              <Button variant="primary" icon={<Play className="size-4 fill-current" />} onClick={() => startSession('erros', 'Caderno de erros', list.map(q => q.id))}>
+                Refazer {list.length}
+              </Button>
+              <Button icon={<Download className="size-4" />} onClick={() => {
+                baixarAnki(list.map(q => notaDeQuestao(q, subjectMeta(q.subject)?.name ?? q.subject, `${location.origin}/#/questao/${q.id}`)), 'estudo-pr-caderno-de-erros.txt', 'Estudo PR::Caderno de erros');
+                toast(`${list.length} questões exportadas. No Anki: Arquivo → Importar.`);
+              }}>Anki</Button>
+            </div>
           ) : undefined
         }
       >

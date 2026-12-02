@@ -12,6 +12,7 @@ import { rotasMedias } from './server/medias';
 import { rotasReportes } from './server/reportes';
 import { rotasRespostas } from './server/respostas';
 import { rotasRanking } from './server/ranking';
+import { rotasCasoDoDia } from './server/casoDoDia';
 
 async function startServer() {
   const app = express();
@@ -27,6 +28,7 @@ async function startServer() {
   app.use(rotasReportes());
   app.use(rotasRespostas());
   app.use(rotasRanking());
+  app.use(rotasCasoDoDia());
 
   app.get('/api/health', (_req, res) => {
     res.json({ status: 'ok' });

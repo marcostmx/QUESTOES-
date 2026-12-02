@@ -1,6 +1,6 @@
 /* Página de vendas pública: o que é, para quem, recursos, preço e perguntas frequentes. */
 import { lazy, Suspense, useEffect } from 'react';
-import { Activity, ArrowRight, Layers, BookOpen, CalendarCheck, Check, Crown, Gamepad2, HeartPulse, PersonStanding, Route as RouteIcon, Smartphone, Users } from 'lucide-react';
+import { Activity, ArrowRight, Layers, Stethoscope, BookOpen, CalendarCheck, Check, Crown, Gamepad2, HeartPulse, PersonStanding, Route as RouteIcon, Smartphone, Users } from 'lucide-react';
 import data from '../../data/osce/indice.json';
 import { CASOS } from '../../casos/catalogo';
 import { foraDoMaterial } from '../../osce/indice';
@@ -24,7 +24,8 @@ const RECURSOS = [
   { i: Activity, t: 'ECG, gasometria, RX e RCP', d: 'Exames desenhados no próprio app para interpretar, e RCP com ritmo de compressões e desfibrilação.' },
   { i: Users, t: 'Prova OSCE completa', d: 'Rodízio cronometrado com 1 min de leitura e 5 min por estação, sem dicas, com relatório por sistema no fim.' },
   { i: Users, t: 'Treino em dupla', d: 'Um colega examina de verdade e o outro avalia pelo checklist, cada um no seu celular, conectados por um código de sala.' },
-  { i: Layers, t: 'Flashcards dos seus erros', d: 'Cada questão errada e cada falha no OSCE vira um cartão de revisão que volta no momento certo.' },
+  { i: Stethoscope, t: 'Caso do Dia', d: 'Um caso por dia, o mesmo para toda a turma: adivinhe o diagnóstico com o mínimo de pistas e compartilhe o resultado.' },
+  { i: Layers, t: 'Flashcards dos seus erros', d: 'Cada questão errada e cada falha no OSCE vira um cartão de revisão que volta no momento certo. Exporta para o Anki.' },
   { i: Smartphone, t: 'No celular e no computador', d: 'Tudo jogável por toque. Entre com Google e o progresso sincroniza entre os aparelhos.' },
 ];
 
@@ -77,6 +78,14 @@ export default function ConhecaPage() {
           </Suspense>
           <span className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-surface/90 px-3 py-1 text-[12px] font-semibold text-ink-2 shadow-sm">Arraste para girar</span>
         </div>
+      </section>
+
+      <section className="mx-auto max-w-[1120px] px-4 pb-16 sm:px-6">
+        <h2 className="mb-2 font-display text-[28px] font-semibold">Veja em 30 segundos</h2>
+        <p className="mb-5 text-[15px] text-ink-2">O hospital-escola em 3D, o simulador OSCE, as questões e a anatomia, como estão no app.</p>
+        <video className="aspect-video w-full rounded-[24px] border border-line bg-black shadow-[0_1px_0_var(--lip)]" controls playsInline preload="none" poster="/video/apresentacao.jpg">
+          <source src="/video/apresentacao.mp4" type="video/mp4" />
+        </video>
       </section>
 
       <section className="mx-auto max-w-[1120px] px-4 pb-16 sm:px-6">

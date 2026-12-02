@@ -16,6 +16,8 @@ import { Bar, Card, cx, Loading, Section } from '../ui';
 import { ResumeBanner } from './PracticePage';
 import { WeakSpots } from '../components/WeakSpots';
 import { PlanCard } from '../components/PlanCard';
+import { CasoDoDiaCard } from '../components/CasoDoDiaCard';
+import { InstalarAviso } from '../components/InstalarAviso';
 import { startSession } from './SessionPage';
 import { Selo, useCarreira } from '../components/carreira';
 
@@ -87,6 +89,8 @@ export default function HomePage() {
       )}
 
       <ResumeBanner />
+      {!modoFoco && <CasoDoDiaCard />}
+      <InstalarAviso />
       {bank.exam === CURRENT_EXAM && <PlanCard bank={bank} />}
 
       <CarreiraResumo />

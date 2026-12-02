@@ -6,6 +6,8 @@
  *  - APIs (Firebase, Google Drive) nunca passam pelo cache.
  */
 const VERSION = 'estudo-pr-v1';
+/** resumo salvo pelo app para o lembrete diário (não é apagado ao trocar de versão) */
+const LEMBRETE = 'estudo-pr-lembrete';
 const SHELL = ['/'];
 
 self.addEventListener('install', event => {
@@ -16,7 +18,7 @@ self.addEventListener('activate', event => {
   event.waitUntil(
     caches
       .keys()
-      .then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k !== VERSION && k !== LEMBRETE).map(k => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });
@@ -58,5 +60,46 @@ self.addEventListener('fetch', event => {
           return res;
         }),
     ),
+  );
+});
+
+/* ---------- lembrete diário (Periodic Background Sync, app instalado no Android) ---------- */
+const doisDig = n => String(n).padStart(2, '0');
+const hojeLocal = d => `${d.getFullYear()}-${doisDig(d.getMonth() + 1)}-${doisDig(d.getDate())}`;
+
+async function lembrar() {
+  const c = await caches.open(LEMBRETE);
+  const r = await c.match('/__lembrete.json');
+  if (!r) return;
+  const d = await r.json();
+  const agora = new Date();
+  const hoje = hojeLocal(agora);
+  if (!d.ativo || agora.getHours() < d.hora || d.estudouEm === hoje || d.avisouEm === hoje) return;
+  const corpo = d.revisoes > 0
+    ? `${d.revisoes} ${d.revisoes === 1 ? 'revisão vencida' : 'revisões vencidas'} e o Caso do Dia esperando por você.`
+    : 'O Caso do Dia de hoje está esperando por você.';
+  await self.registration.showNotification('Hora de estudar', {
+    body: corpo,
+    icon: '/icones/icone-192.png',
+    badge: '/icones/icone-192.png',
+    tag: 'lembrete-estudo',
+    data: { url: d.revisoes > 0 ? '/#/revisao' : '/#/caso-do-dia' },
+  });
+  await c.put('/__lembrete.json', new Response(JSON.stringify({ ...d, avisouEm: hoje }), { headers: { 'Content-Type': 'application/json' } }));
+}
+
+self.addEventListener('periodicsync', event => {
+  if (event.tag === 'lembrete-estudo') event.waitUntil(lembrar());
+});
+
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+  const url = (event.notification.data && event.notification.data.url) || '/';
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(lista => {
+      const aberto = lista.find(c => new URL(c.url).origin === self.location.origin);
+      if (aberto) return aberto.focus().then(c => c && c.navigate(url));
+      return self.clients.openWindow(url);
+    }),
   );
 });

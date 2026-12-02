@@ -6,6 +6,7 @@ import { preferences, study, usePrefs, useStudy, type ThemePref } from '../core/
 import { login, logout, syncNow, useSync } from '../core/sync';
 import { activeSubjects } from '../subjects';
 import { Button, Card, cx, Dialog, PageHeader, Section, Spinner, toast } from '../ui';
+import { AppLembretes } from '../components/AppLembretes';
 
 export default function AccountPage() {
   const sync = useSync();
@@ -105,6 +106,10 @@ export default function AccountPage() {
           )}
           {(err || (sync.status === 'error' && sync.error)) && <p className="mt-4 rounded-xl bg-bad-soft px-3 py-2 text-[13px] text-bad">{err ?? sync.error}</p>}
         </Card>
+      </Section>
+
+      <Section title="App e lembretes">
+        <AppLembretes />
       </Section>
 
       <Section title="Aparência">

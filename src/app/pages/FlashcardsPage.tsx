@@ -1,13 +1,14 @@
 /* Flashcards do que o aluno errou (questões e OSCE), com repetição espaçada. */
 import { useEffect, useMemo, useState } from 'react';
-import { Layers, RotateCcw } from 'lucide-react';
+import { Download, Layers, RotateCcw } from 'lucide-react';
 import { loadAllExams, useBank } from '../core/bank';
 import { montarBaralho, vence, flashStore, useFlashEstados, type OrigemCartao } from '../core/flashcards';
 import { useStudy } from '../core/store';
 import { useOsceHistory } from '../../osce/history';
 import { subjectMeta } from '../subjects';
 import { href } from '../router';
-import { Button, Card, Chip, cx, Empty, PageHeader } from '../ui';
+import { Button, Card, Chip, cx, Empty, PageHeader, toast } from '../ui';
+import { baixarAnki, notaDeCartao, notaDeQuestao } from '../core/anki';
 
 type Filtro = 'todos' | OrigemCartao;
 
@@ -38,9 +39,18 @@ export default function FlashcardsPage() {
     setAgora(Date.now());
   };
 
+  const exportar = () => {
+    const notas = doFiltro.map(c => {
+      const q = c.questaoId ? bank.byId.get(c.questaoId) : undefined;
+      return q ? notaDeQuestao(q, subjectMeta(q.subject)?.name ?? q.subject, `${location.origin}/#/questao/${q.id}`) : notaDeCartao(c);
+    });
+    baixarAnki(notas, 'estudo-pr-flashcards.txt', 'Estudo PR::Flashcards');
+    toast(`${notas.length} cartões exportados. No Anki: Arquivo → Importar.`);
+  };
+
   return (
     <div className="mx-auto max-w-2xl">
-      <PageHeader eyebrow="Revisão rápida" title="Flashcards">
+      <PageHeader eyebrow="Revisão rápida" title="Flashcards" actions={doFiltro.length > 0 ? <Button icon={<Download className="size-4" />} onClick={exportar}>Exportar para o Anki</Button> : undefined}>
         Cartões feitos a partir do que você errou nas questões e nas estações de OSCE. Os que você acerta voltam cada vez mais tarde.
       </PageHeader>
       <div className="mb-4 flex flex-wrap gap-2">
