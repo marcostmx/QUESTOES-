@@ -105,12 +105,13 @@ function Palco({ e, worldRef, onAlvo, onHover, onProx, onFail }: {
     let w: World | null = null;
     try {
       w = new World(ref.current, {
-        sexo: e.paciente.sexo, fr: e.paciente.fr, padrao: e.paciente.padrao, postura: e.paciente.postura, numero: e.rotulo, motor: padraoMotor(e), ...visual(e), estilo: storage.read<'estilizado' | 'brinquedo' | 'blocos' | 'clinico'>('pr.v2.osce.visual') ?? 'estilizado',
+        sexo: e.paciente.sexo, fr: e.paciente.fr, padrao: e.paciente.padrao, postura: e.paciente.postura, numero: e.rotulo, motor: padraoMotor(e), ...visual(e), estilo: storage.read<'realista' | 'estilizado' | 'brinquedo' | 'blocos' | 'clinico'>('pr.v2.osce.visual') ?? 'realista',
         onClick: a => cbs.current.onAlvo(a),
         onHover: a => cbs.current.onHover(a),
         onProx: p => cbs.current.onProx(p),
       });
       worldRef.current = w;
+      if (import.meta.env.DEV) Object.assign(ref.current, { __world: w });
     } catch {
       onFail();
     }

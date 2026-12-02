@@ -9,6 +9,7 @@ import type { Achado3d, Vitais } from './visual';
 import { humano } from './humano';
 import { brinquedo, vivo } from './brinquedo';
 import { estilizado } from './estilizado';
+import { CorpoRealista, podeRealista } from './realista';
 import { abaixo, config, Medidor, nivelInicial, type Nivel } from './qualidade';
 import { construirSala, desenhaTelaAvaliador, LUMINARIAS, SALA, salaBrinquedo, type Caixa } from './salaOsce';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
@@ -33,7 +34,7 @@ export interface WorldOpts {
   postura: Postura;
   numero: string;
   motor?: PadraoMotor;
-  estilo?: 'estilizado' | 'brinquedo' | 'blocos' | 'clinico';
+  estilo?: 'realista' | 'estilizado' | 'brinquedo' | 'blocos' | 'clinico';
   achados?: Achado3d[];
   vitais?: Vitais;
   expor?: { abdome: boolean; torax: boolean };
@@ -202,6 +203,8 @@ export class World {
   private lastProx = '';
   private ro: ResizeObserver;
   private disposed = false;
+  /** pessoas realistas que copiam a pose dos bonecos (paciente e avaliador) */
+  private corposReais: CorpoRealista[] = [];
   private ancoras = new Map<string, THREE.Object3D>();
   private ferr: THREE.Group | null = null;
   private anel = marcador();
@@ -217,7 +220,7 @@ export class World {
   constructor(private canvas: HTMLCanvasElement, private o: WorldOpts) {
     CLIN = o.estilo === 'clinico';
     TOY = o.estilo === 'brinquedo';
-    ESTILO = !o.estilo || o.estilo === 'estilizado';
+    ESTILO = !o.estilo || o.estilo === 'estilizado' || o.estilo === 'realista';
     salaBrinquedo(TOY);
     const q = config(this.nivel);
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: q.antialias, powerPreference: 'high-performance' });
@@ -287,6 +290,15 @@ export class World {
     this.scene.add(this.patient.root);
     this.toraxZ = desenhaAchados(this.patient as never, o.achados ?? [], pele, o.expor ?? { abdome: false, torax: false });
     for (const [, ms] of this.patient.parts) for (const m of ms) this.clickables.push(m);
+    // visual realista: a pessoa (MakeHuman) copia a pose do boneco; sem ela (ou com achados desenhados), fica o boneco
+    const realista = !o.estilo || o.estilo === 'realista';
+    if (realista && podeRealista(o.achados ?? [])) {
+      const exposto = !!(o.expor?.abdome || o.expor?.torax);
+      const nome = `paciente-${f ? 'f' : 'm'}${exposto ? '-exposto' : ''}` as const;
+      void CorpoRealista.criar(this.patient, nome, o.achados ?? []).then(c => {
+        if (!this.disposed) this.corposReais.push(c);
+      }).catch(() => {});
+    }
     this.scene.add(this.cortina.grupo);
     this.monitor = new Monitor(o.vitais ?? {});
     this.monitor.grupo.position.set(MACA.x - 1.65, 0, MACA.z - 0.6);
@@ -319,6 +331,10 @@ export class World {
       }
     });
     this.scene.add(this.evaluator.root);
+    if (realista)
+      void CorpoRealista.criar(this.evaluator, 'avaliador').then(c => {
+        if (!this.disposed) this.corposReais.push(c);
+      }).catch(() => {});
 
     canvas.addEventListener('pointermove', this.onMove);
     canvas.addEventListener('pointerdown', this.onDown);
@@ -888,6 +904,7 @@ export class World {
       }
       this.camera.lookAt(this.lookCur);
     }
+    for (const c of this.corposReais) c.sincronizar();
     if (this.composer) this.composer.render(dt);
     else this.renderer.render(this.scene, this.camera);
   };

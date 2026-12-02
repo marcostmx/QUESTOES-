@@ -8,7 +8,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { clone as clonarEsqueleto } from 'three/examples/jsm/utils/SkeletonUtils.js';
 
-export type NomePessoa = 'aluno' | 'aluna' | 'paciente-m' | 'paciente-f' | 'avaliador' | 'recepcionista';
+export type NomePessoa = 'aluno' | 'aluna' | 'paciente-m' | 'paciente-f' | 'paciente-m-exposto' | 'paciente-f-exposto' | 'avaliador' | 'recepcionista';
 export const PASTA_PESSOAS = '/pessoas/v1/';
 
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
@@ -178,6 +178,54 @@ export class Pessoa {
     this.girar('bracoD', X, -0.5);
     this.girar('antebracoE', X, -0.6);
     this.girar('antebracoD', X, -0.6);
+  }
+
+  /**
+   * Copia a pose de um esqueleto simples (o boneco do OSCE): rotações locais do tronco, cabeça, braços,
+   * quadris e joelhos, todas com repouso "em pé, braços ao lado do corpo".
+   */
+  espelhar(q: { tronco: THREE.Quaternion; cabeca: THREE.Quaternion; bracoE: THREE.Quaternion; bracoD: THREE.Quaternion; coxaE: THREE.Quaternion; coxaD: THREE.Quaternion; joelhoE: THREE.Quaternion; joelhoD: THREE.Quaternion }) {
+    const conj = (a: THREE.Quaternion, b: THREE.Quaternion) => a.clone().multiply(b).multiply(a.clone().invert());
+    this.giros.clear();
+    const T = q.tronco;
+    this.giros.set('coluna', T.clone());
+    this.giros.set('cabeca', conj(T, q.cabeca));
+    for (const lado of ['E', 'D'] as const) {
+      const braco = lado === 'E' ? q.bracoE : q.bracoD;
+      const R = T.clone().multiply(braco);
+      // braço: tronco · rotação do boneco · baixar (tudo no corpo), descontado o tronco que o osso já herda
+      this.giros.set(lado === 'E' ? 'bracoE' : 'bracoD', R.clone().multiply(this.baixarBraco[lado]).multiply(T.clone().invert()));
+      this.giros.set(lado === 'E' ? 'antebracoE' : 'antebracoD', conj(R, this.alinharAntebraco[lado]));
+      const coxa = lado === 'E' ? q.coxaE : q.coxaD;
+      this.giros.set(lado === 'E' ? 'coxaE' : 'coxaD', coxa.clone());
+      this.giros.set(lado === 'E' ? 'pernaE' : 'pernaD', conj(coxa, lado === 'E' ? q.joelhoE : q.joelhoD));
+    }
+    this.vivo.clear();
+    this.aplicar();
+  }
+
+  /** Respiração visível: escala do tórax (1 = repouso) aplicada ao osso do peito, sem deformar pescoço e braços. */
+  respirar(sx: number, sz: number) {
+    const b = this.ossos.coluna2;
+    if (!b) return;
+    b.scale.set(sx, 1, sz);
+    for (const f of b.children) if ((f as THREE.Bone).isBone) f.scale.set(1 / sx, 1, 1 / sz);
+  }
+
+  /** Posição do osso da coxa em repouso (para alinhar com outro esqueleto). */
+  get articulacaoQuadril() {
+    return this.ossos.coxaE?.getWorldPosition(new THREE.Vector3()) ?? new THREE.Vector3(0.09, 0.9, 0);
+  }
+
+  /** Multiplica a cor da pele (icterícia, palidez). */
+  tingirPele(cor: number) {
+    this.raiz.traverse(o => {
+      const m = o as THREE.Mesh;
+      if (m.isMesh && m.name === 'body') {
+        m.material = (m.material as THREE.MeshStandardMaterial).clone();
+        (m.material as THREE.MeshStandardMaterial).color.set(cor);
+      }
+    });
   }
 
   /** Altura do quadril em pé (para sentar numa superfície). */

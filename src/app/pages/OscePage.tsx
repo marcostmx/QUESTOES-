@@ -27,7 +27,7 @@ const PRINCIPAIS: Sistema[] = ['abdome', 'cardiovascular', 'respiratorio', 'neur
 type Modo = 'prova' | 'treino';
 const MODO_KEY = 'pr.v2.osce.modo';
 const VISUAL_KEY = 'pr.v2.osce.visual';
-type Visual = 'estilizado' | 'brinquedo' | 'blocos' | 'clinico';
+type Visual = 'realista' | 'estilizado' | 'brinquedo' | 'blocos' | 'clinico';
 
 const sorteia = <T,>(l: T[]) => l[Math.floor(Math.random() * l.length)];
 type Fonte = 'todas' | 'cadernos' | 'material' | 'simulado';
@@ -55,7 +55,7 @@ export default function OscePage() {
     setModoState(m);
     storage.write(MODO_KEY, m);
   };
-  const [visual, setVisualState] = useState<Visual>(() => storage.read<Visual>(VISUAL_KEY) ?? 'estilizado');
+  const [visual, setVisualState] = useState<Visual>(() => storage.read<Visual>(VISUAL_KEY) ?? 'realista');
   const setVisual = (v: Visual) => {
     setVisualState(v);
     storage.write(VISUAL_KEY, v);
@@ -169,7 +169,7 @@ export default function OscePage() {
           </div>
           <div className="mt-4 mb-1 text-[13px] font-semibold text-ink-3 uppercase">Visual</div>
           <div role="radiogroup" className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-            {([['estilizado', 'Estilizado', 'Mais real, ainda de jogo'], ['brinquedo', 'Brinquedo', 'Blocos de plástico, cores vivas'], ['blocos', 'Bonecos', 'Formas arredondadas simples'], ['clinico', 'Clínico', 'Sala hospitalar mais sóbria']] as const).map(([id, nome, desc]) => (
+            {([['realista', 'Realista', 'Pessoas de verdade (baixa ~1 MB por pessoa)'], ['estilizado', 'Estilizado', 'Personagens de jogo, mais leve'], ['brinquedo', 'Brinquedo', 'Blocos de plástico'], ['clinico', 'Clínico', 'Sala hospitalar mais sóbria']] as const).map(([id, nome, desc]) => (
               <button key={id} type="button" role="radio" aria-checked={visual === id} onClick={() => setVisual(id)}
                 className={cx('rounded-xl border p-3 text-left transition', visual === id ? 'border-accent bg-accent-soft' : 'border-line hover:border-line-strong')}>
                 <span className={cx('block text-[14px] font-semibold', visual === id && 'text-accent')}>{nome}</span>
