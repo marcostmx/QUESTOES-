@@ -1,5 +1,6 @@
 /* Pontos do corpo (âncoras) e instrumentos usados nas animações de exame. */
 import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import type { Regiao } from './maneuvers';
 
 export type Ferramenta = 'mao' | 'esteto' | 'martelo' | 'diapasao' | 'lanterna' | 'manguito' | 'abaixador' | 'olhar';
@@ -136,53 +137,107 @@ export function ondeExaminar(id: string, regiao: Regiao): { ancora: string | nul
   return { ancora: PADRAO[regiao], ferramenta: regiao === 'geral' ? 'olhar' : 'mao' };
 }
 
-/* ---------- Instrumentos em blocos ---------- */
+/* ---------- Instrumentos (formas reais, leves) ---------- */
 const mat = (c: number, emissive = 0) => new THREE.MeshStandardMaterial({ color: c, emissive, roughness: 0.45, metalness: c === 0xb8c4cc || c === 0xc9d1d6 ? 0.9 : 0 });
-const bx = (w: number, h: number, d: number, m: THREE.Material, x = 0, y = 0, z = 0) => {
-  const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
+const metal = () => new THREE.MeshStandardMaterial({ color: 0xc9d0d6, roughness: 0.22, metalness: 0.95 });
+const pele = () => new THREE.MeshPhysicalMaterial({ color: 0xd9a77e, roughness: 0.55, sheen: 0.3, sheenColor: new THREE.Color(0xffb090) });
+const cil = (r: number, h: number, m: THREE.Material, x = 0, y = 0, z = 0, eixo: 'x' | 'y' | 'z' = 'z', seg = 20) => {
+  const o = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, seg), m);
+  if (eixo === 'z') o.rotation.x = Math.PI / 2;
+  if (eixo === 'x') o.rotation.z = Math.PI / 2;
+  o.position.set(x, y, z);
+  return o;
+};
+const capsula = (r: number, len: number, m: THREE.Material, x: number, y: number, z: number, rx = Math.PI / 2, rz = 0) => {
+  const o = new THREE.Mesh(new THREE.CapsuleGeometry(r, len, 4, 12), m);
+  o.rotation.set(rx, 0, rz);
   o.position.set(x, y, z);
   return o;
 };
 
+/** Mão do examinador: palma, quatro dedos levemente fletidos e o polegar; pontas dos dedos na origem. */
+function mao(m: THREE.Material, escala = 1) {
+  const g = new THREE.Group();
+  const palma = new THREE.Mesh(new RoundedBoxGeometry(0.084, 0.026, 0.09, 3, 0.012), m);
+  palma.position.set(0, 0.004, 0.1);
+  g.add(palma);
+  [-0.03, -0.01, 0.01, 0.03].forEach((x, i) => {
+    const comp = [0.05, 0.058, 0.055, 0.044][i];
+    const base = capsula(0.0085, comp * 0.55, m, x, 0.002, 0.055 - comp * 0.1);
+    base.rotation.x = Math.PI / 2 + 0.12;
+    g.add(base);
+    const ponta = capsula(0.0078, comp * 0.35, m, x, -0.002, 0.012 + (0.058 - comp) * 0.5);
+    ponta.rotation.x = Math.PI / 2 + 0.35;
+    g.add(ponta);
+  });
+  g.add(capsula(0.0095, 0.04, m, 0.05, 0.002, 0.085, Math.PI / 2, -0.6));
+  g.scale.setScalar(escala);
+  return g;
+}
+
 /** Instrumento com a ponta na origem, apontando para −z (é orientado para a superfície do corpo). */
 export function ferramenta3d(f: Ferramenta): THREE.Group {
   const g = new THREE.Group();
-  g.scale.setScalar(1.25);
+  g.scale.setScalar(1.15);
   switch (f) {
-    case 'mao':
-      g.add(bx(0.09, 0.03, 0.11, mat(0xe0ac69), 0, 0, 0.03));
-      g.add(bx(0.09, 0.025, 0.05, mat(0xe0ac69), 0, 0, 0.1));
-      break;
-    case 'esteto': {
-      const disco = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.018, 12), mat(0xb8c4cc));
-      disco.rotation.x = Math.PI / 2;
-      disco.position.z = 0.01;
-      g.add(disco);
-      g.add(bx(0.012, 0.012, 0.22, mat(0x222222), 0, 0, 0.13));
-      g.add(bx(0.07, 0.025, 0.08, mat(0xe0ac69), 0, 0.02, 0.05));
+    case 'mao': {
+      // mão espalmada sobre a pele (palpação): a palma fica no plano da superfície
+      const h = mao(pele());
+      h.rotation.x = -Math.PI / 2;
+      h.position.set(0, -0.07, 0.018);
+      g.add(h);
       break;
     }
-    case 'martelo':
-      g.add(bx(0.07, 0.03, 0.03, mat(0xd64545), 0, 0, 0.02));
-      g.add(bx(0.015, 0.015, 0.2, mat(0xb8c4cc), 0, 0, 0.13));
+    case 'esteto': {
+      // diafragma metálico com membrana, haste e tubo curvo, segurado pelos dedos
+      g.add(cil(0.022, 0.012, metal(), 0, 0, 0.007, 'z', 32));
+      g.add(cil(0.0215, 0.002, new THREE.MeshStandardMaterial({ color: 0x1e2124, roughness: 0.6 }), 0, 0, 0.0005, 'z', 32));
+      g.add(cil(0.006, 0.03, metal(), 0, 0.0, 0.027, 'z'));
+      const curva = new THREE.CatmullRomCurve3([new THREE.Vector3(0, 0, 0.04), new THREE.Vector3(0.01, 0.03, 0.09), new THREE.Vector3(-0.02, 0.07, 0.16), new THREE.Vector3(-0.05, 0.08, 0.25)]);
+      g.add(new THREE.Mesh(new THREE.TubeGeometry(curva, 24, 0.0045, 8), new THREE.MeshStandardMaterial({ color: 0x23272b, roughness: 0.4 })));
+      const dedos = mao(pele(), 0.75);
+      dedos.position.set(0, 0.02, -0.005);
+      g.add(dedos);
       break;
+    }
+    case 'martelo': {
+      // martelo de Taylor: borracha triangular vermelha e cabo metálico
+      const tri = new THREE.Shape();
+      tri.moveTo(-0.035, 0);
+      tri.quadraticCurveTo(0, -0.012, 0.035, 0);
+      tri.lineTo(0, 0.03);
+      tri.closePath();
+      const borracha = new THREE.Mesh(new THREE.ExtrudeGeometry(tri, { depth: 0.02, bevelEnabled: true, bevelSize: 0.004, bevelThickness: 0.004, bevelSegments: 2 }), new THREE.MeshStandardMaterial({ color: 0xa8322d, roughness: 0.6 }));
+      borracha.rotation.x = Math.PI / 2;
+      borracha.position.set(0, 0.01, 0.004);
+      g.add(borracha);
+      g.add(cil(0.005, 0.2, metal(), 0, 0, 0.13));
+      break;
+    }
     case 'diapasao':
-      g.add(bx(0.012, 0.012, 0.05, mat(0xc9d1d6), 0, 0, 0.03));
-      g.add(bx(0.012, 0.012, 0.1, mat(0xc9d1d6), -0.018, 0, 0.11));
-      g.add(bx(0.012, 0.012, 0.1, mat(0xc9d1d6), 0.018, 0, 0.11));
-      g.add(bx(0.048, 0.012, 0.012, mat(0xc9d1d6), 0, 0, 0.06));
+      g.add(cil(0.004, 0.05, metal(), 0, 0, 0.025));
+      g.add(cil(0.0045, 0.1, metal(), -0.017, 0, 0.11));
+      g.add(cil(0.0045, 0.1, metal(), 0.017, 0, 0.11));
+      g.add(cil(0.005, 0.034, metal(), 0, 0, 0.058, 'x'));
       break;
     case 'lanterna':
-      g.add(bx(0.03, 0.03, 0.14, mat(0x333a40), 0, 0, 0.12));
-      g.add(bx(0.034, 0.034, 0.02, mat(0xfff3a0, 0xfff3a0), 0, 0, 0.05));
+      g.add(cil(0.011, 0.13, new THREE.MeshStandardMaterial({ color: 0x2b3036, roughness: 0.35, metalness: 0.6 }), 0, 0, 0.09));
+      g.add(cil(0.012, 0.012, metal(), 0, 0, 0.02));
+      g.add(cil(0.009, 0.002, new THREE.MeshStandardMaterial({ color: 0xfff6d0, emissive: 0xfff3c0, emissiveIntensity: 2 }), 0, 0, 0.013));
       break;
-    case 'abaixador':
-      g.add(bx(0.03, 0.006, 0.2, mat(0xd8b98a), 0, 0, 0.08));
+    case 'abaixador': {
+      const a = new THREE.Mesh(new RoundedBoxGeometry(0.018, 0.003, 0.15, 2, 0.0015), new THREE.MeshStandardMaterial({ color: 0xd9c19a, roughness: 0.8 }));
+      a.position.z = 0.075;
+      g.add(a);
       break;
-    case 'manguito':
-      g.add(bx(0.17, 0.12, 0.03, mat(0x2f6f9f), 0, 0, 0.0));
-      g.add(bx(0.01, 0.01, 0.25, mat(0x222222), 0.05, -0.05, 0.12));
+    }
+    case 'manguito': {
+      const c = new THREE.Mesh(new RoundedBoxGeometry(0.15, 0.13, 0.022, 3, 0.008), new THREE.MeshStandardMaterial({ color: 0x2c4f73, roughness: 0.85 }));
+      g.add(c);
+      const curva = new THREE.CatmullRomCurve3([new THREE.Vector3(0.04, -0.06, 0.01), new THREE.Vector3(0.05, -0.1, 0.06), new THREE.Vector3(0.02, -0.12, 0.2)]);
+      g.add(new THREE.Mesh(new THREE.TubeGeometry(curva, 16, 0.004, 8), new THREE.MeshStandardMaterial({ color: 0x23272b, roughness: 0.4 })));
       break;
+    }
     case 'olhar':
       break;
   }

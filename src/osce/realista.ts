@@ -7,6 +7,7 @@ import * as THREE from 'three';
 import { Pessoa, type NomePessoa } from '../pessoas/pessoa';
 import type { Boneco } from './scene';
 import type { Achado3d } from './visual';
+import { ANCORAS } from './exame3d';
 
 const S = 0.88; // escala do boneco
 
@@ -23,7 +24,10 @@ export class CorpoRealista {
   private constructor(
     private b: Boneco,
     readonly p: Pessoa,
+    ancoras?: Map<string, THREE.Object3D>,
   ) {
+    // pontos de exame: do boneco para a anatomia da pessoa (antes de ela entrar na cena, em repouso)
+    if (ancoras) for (const [nome, o3] of ancoras) this.reposicionar(nome, o3);
     // esconde o boneco (continua clicável: o raio ignora material.visible)
     b.root.traverse(o => {
       const m = o as THREE.Mesh;
@@ -37,13 +41,77 @@ export class CorpoRealista {
     this.sincronizar();
   }
 
-  static async criar(b: Boneco, nome: NomePessoa, achados: Achado3d[] = []) {
+  static async criar(b: Boneco, nome: NomePessoa, achados: Achado3d[] = [], ancoras?: Map<string, THREE.Object3D>) {
     const p = await Pessoa.criar(nome);
     for (const a of achados) {
       const c = TINTA[a.tipo];
       if (c) p.tingirPele(c);
     }
-    return new CorpoRealista(b, p);
+    return new CorpoRealista(b, p, ancoras);
+  }
+
+  /**
+   * Leva um ponto de exame do boneco para o corpo real: mapeia por proporção entre articulações (quadril,
+   * ombro, pescoço, topo da cabeça, cotovelo, punho, joelho), cola na pele com um raio na direção da normal
+   * e prende no osso correspondente, para acompanhar as posturas.
+   */
+  private reposicionar(nome: string, o3: THREE.Object3D) {
+    const def = ANCORAS[nome];
+    if (!def) return;
+    const p = this.p;
+    const [px, py, pz] = def.p;
+    const n = new THREE.Vector3(...def.n).normalize();
+    const med = (a: THREE.Vector3, b: THREE.Vector3) => a.clone().add(b).multiplyScalar(0.5);
+    const quadril = med(p.ponto('coxaE'), p.ponto('coxaD'));
+    const ombroE = p.ponto('bracoE'), ombroD = p.ponto('bracoD');
+    const ombroY = (ombroE.y + ombroD.y) / 2;
+    const meiaLargura = (Math.abs(ombroE.x) + Math.abs(ombroD.x)) / 2;
+    const pescoco = p.ponto('pescoco');
+    const topo = new THREE.Box3().setFromObject(p.raiz).max.y;
+    // boneco (unidades do frame; repouso): quadril −0,06; ombro 0,59 (x ±0,27); pescoço 0,64; topo ≈ 0,98
+    const lin = (v: number, a0: number, a1: number, b0: number, b1: number) => b0 + ((v - a0) / (a1 - a0)) * (b1 - b0);
+    let alvo: THREE.Vector3;
+    let osso: Parameters<Pessoa['osso']>[0];
+    const lado = def.g === 'armL' ? 'E' : 'D';
+    if (def.g === 'torso' || def.g === 'frame') {
+      const yF = (def.g === 'torso' ? 0.09 : 0) + py;
+      alvo = new THREE.Vector3(px * S * (meiaLargura / (0.27 * S)), lin(yF, -0.06, 0.59, quadril.y, ombroY), quadril.z + pz * S);
+      osso = 'coluna';
+    } else if (def.g === 'head') {
+      alvo = new THREE.Vector3(px * S * 0.8, lin(0.64 + py, 0.64, 0.98, pescoco.y, topo), pescoco.z + pz * S * 0.85);
+      osso = 'cabeca';
+    } else if (def.g === 'armR' || def.g === 'armL') {
+      const ombro = lado === 'E' ? ombroE : ombroD;
+      const cotovelo = p.ponto(lado === 'E' ? 'antebracoE' : 'antebracoD');
+      const punho = p.ponto(lado === 'E' ? 'maoE' : 'maoD');
+      const t = Math.max(0, Math.min(1, -py / 0.6));
+      alvo = t < 0.55 ? ombro.clone().lerp(cotovelo, t / 0.55) : cotovelo.clone().lerp(punho, (t - 0.55) / 0.45);
+      alvo.x += px * S * 0.8;
+      alvo.z += pz * S * 0.8;
+      osso = t < 0.55 ? (lado === 'E' ? 'bracoE' : 'bracoD') : lado === 'E' ? 'antebracoE' : 'antebracoD';
+    } else {
+      // perna direita: quadril → joelho (0,42) → tornozelo (0,84)
+      const coxa = p.ponto('coxaD'), joelho = p.ponto('pernaD');
+      const tornozelo = joelho.clone().add(joelho.clone().sub(coxa).multiplyScalar(0.95));
+      const ao = (def.g === 'kneeR' ? 0.42 : 0) - py;
+      const t = Math.max(0, Math.min(1, ao / 0.84));
+      alvo = t < 0.5 ? coxa.clone().lerp(joelho, t / 0.5) : joelho.clone().lerp(tornozelo, (t - 0.5) / 0.5);
+      alvo.x += px * S * 0.8;
+      alvo.z += pz * S * 0.8;
+      osso = t < 0.5 ? 'coxaD' : 'pernaD';
+    }
+    // cola na pele (ou na roupa) vindo de fora, na direção da normal
+    const pele = p.superficie(alvo.clone().addScaledVector(n, 0.4), n.clone().negate());
+    if (pele) alvo = pele.addScaledVector(n, 0.004);
+    const b = p.osso(osso);
+    if (!b) return;
+    b.updateMatrixWorld(true);
+    const qOsso = b.getWorldQuaternion(new THREE.Quaternion());
+    o3.removeFromParent();
+    b.add(o3);
+    o3.position.copy(b.worldToLocal(alvo.clone()));
+    o3.quaternion.identity();
+    o3.userData.n = n.clone().applyQuaternion(qOsso.invert());
   }
 
   private fase = Math.random() * 4;
