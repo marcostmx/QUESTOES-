@@ -22,15 +22,17 @@ import {
   type SistemaId,
 } from '../../anatomia/catalogo';
 import { E, Visor, type Alvo, type Estado } from '../../anatomia/visor';
-import { href } from '../router';
+import { anatomiaHistory } from '../../anatomia/historico';
+import { XP } from '../core/career';
+import { href, useRoute } from '../router';
 import { cx, Dialog, toast } from '../ui';
 
 const chave = (a: Alvo) => `${a.camada}:${a.indice}`;
 const mb = (b: number) => (b / 1e6).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' MB';
 
 type Quiz =
-  | { modo: 'onde'; item: ItemQuiz; resposta?: Alvo; certo?: boolean; acertos: number; total: number; recentes: string[] }
-  | { modo: 'qual'; item: ItemQuiz; opcoes: string[]; resposta?: string; acertos: number; total: number; recentes: string[] };
+  | { modo: 'onde'; item: ItemQuiz; resposta?: Alvo; certo?: boolean; acertos: number; total: number; recentes: string[]; inicio: number }
+  | { modo: 'qual'; item: ItemQuiz; opcoes: string[]; resposta?: string; acertos: number; total: number; recentes: string[]; inicio: number };
 
 export default function AnatomiaPage() {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -41,7 +43,10 @@ export default function AnatomiaPage() {
   const [prontas, setProntas] = useState<Set<string>>(new Set());
   const [sistema, setSistema] = useState<SistemaId | null>(null);
   const [ocultas, setOcultas] = useState<Set<string>>(new Set());
-  const [isolada, setIsolada] = useState<string | null>(null);
+  const [isolada, setIsolada] = useState<Set<string> | null>(null);
+  /** Vindo de uma questão ("Ver no 3D"): o que está sendo mostrado. */
+  const [mostrando, setMostrando] = useState<string | null>(null);
+  const route = useRoute();
   const [sel, setSel] = useState<Alvo | null>(null);
   const [termo, setTermo] = useState('');
   const [corte, setCorte] = useState<number | null>(null);
@@ -136,7 +141,7 @@ export default function AnatomiaPage() {
       if (m !== undefined) return m;
       if (ocultas.has(k)) return E.oculto;
       if (qual) return camada === 'pele' ? E.oculto : E.fantasma;
-      if (isolada) return k === isolada ? (sel && chave(sel) === k ? E.selecionado : E.normal) : camada === 'pele' ? E.oculto : E.fantasma;
+      if (isolada) return isolada.has(k) ? (sel && chave(sel) === k ? E.selecionado : E.normal) : camada === 'pele' ? E.oculto : E.fantasma;
       if (translucida) return E.fantasma;
       if (sistema && !sistemasPorCamada.get(camada)?.[i]?.includes(sistema)) return E.fantasma;
       if (sel && chave(sel) === k) return E.selecionado;
@@ -146,6 +151,37 @@ export default function AnatomiaPage() {
 
   // corte
   useEffect(() => visor.current?.cortar(corte), [corte]);
+
+  // "Ver no 3D" (vindo de uma questão): ?n=nomes exatos|…&g=grupos,…&s=F&r=rótulo
+  const link = route.query.toString();
+  useEffect(() => {
+    const q = new URLSearchParams(link);
+    const nomes = q.get('n')?.split('|').filter(Boolean) ?? [];
+    const grupos = q.get('g')?.split(',').filter(Boolean) ?? [];
+    if (!nomes.length && !grupos.length) return;
+    const sx: Sexo = q.get('s') === 'F' ? 'F' : 'M';
+    const alvos: Achado[] = [];
+    for (const c of CORPO[sx])
+      c.partes.forEach((p, i) => {
+        if (nomes.includes(p.pt) || (grupos.includes(p.g) && !p.pt.startsWith('Gengiva'))) alvos.push({ camada: c.id, indice: i, peca: p });
+      });
+    if (!alvos.length) return;
+    setSexo(sx);
+    setQuiz(null);
+    setSistema(null);
+    setOcultas(new Set());
+    setLigadas(new Set<CamadaId>(['esqueleto', ...alvos.map(a => a.camada)]));
+    setIsolada(new Set(alvos.map(chave)));
+    setSel(alvos.length === 1 ? alvos[0] : null);
+    setMostrando(q.get('r') ?? alvos[0].peca.pt);
+    let n = 80;
+    const tentar = () => {
+      const v = visor.current;
+      if (v && alvos.every(a => v.carregada(a.camada, sx))) v.focarVarios(alvos);
+      else if (n-- > 0) setTimeout(tentar, 300);
+    };
+    tentar();
+  }, [link]);
 
   // o cartão do quiz cobre o topo da cena: desce o centro da vista
   useLayoutEffect(() => {
@@ -189,7 +225,7 @@ export default function AnatomiaPage() {
         setQuiz(null);
         return;
       }
-      const base = { acertos: anterior?.acertos ?? 0, total: anterior?.total ?? 0, recentes: [item.id, ...(anterior?.recentes ?? [])].slice(0, 15) };
+      const base = { acertos: anterior?.acertos ?? 0, total: anterior?.total ?? 0, recentes: [item.id, ...(anterior?.recentes ?? [])].slice(0, 15), inicio: anterior?.inicio ?? Date.now() };
       setSel(null);
       setIsolada(null);
       if (modo === 'onde') {
@@ -208,6 +244,7 @@ export default function AnatomiaPage() {
     if (q?.modo === 'onde') {
       if (q.resposta || !a) return;
       const certo = acertou(q.item, a, peca(a)?.pt ?? '');
+      anatomiaHistory.registrar(q.inicio, certo);
       setQuiz({ ...q, resposta: a, certo, acertos: q.acertos + (certo ? 1 : 0), total: q.total + 1 });
       if (!certo) visor.current?.focarVarios(q.item.alvos);
       return;
@@ -218,6 +255,7 @@ export default function AnatomiaPage() {
 
   const responderQual = (rotulo: string) => {
     if (quiz?.modo !== 'qual' || quiz.resposta) return;
+    anatomiaHistory.registrar(quiz.inicio, rotulo === quiz.item.rotulo);
     setQuiz({ ...quiz, resposta: rotulo, acertos: quiz.acertos + (rotulo === quiz.item.rotulo ? 1 : 0), total: quiz.total + 1 });
   };
 
@@ -246,7 +284,8 @@ export default function AnatomiaPage() {
     });
     if (sistema && !sistemasPorCamada.get(a.camada)?.[a.indice]?.includes(sistema)) setSistema(null);
     setSel({ camada: a.camada, indice: a.indice });
-    setIsolada(chave(a));
+    setIsolada(new Set([chave(a)]));
+    setMostrando(null);
     const tentar = (n: number) => {
       if (visor.current?.carregada(a.camada)) visor.current.focar(a);
       else if (n > 0) setTimeout(() => tentar(n - 1), 400);
@@ -257,6 +296,7 @@ export default function AnatomiaPage() {
   const mostrarTudo = () => {
     setOcultas(new Set());
     setIsolada(null);
+    setMostrando(null);
     setSistema(null);
     setCorte(null);
   };
@@ -265,7 +305,7 @@ export default function AnatomiaPage() {
   const pecaSel = sel ? peca(sel) : undefined;
   const sisSel = sel ? sistemasPorCamada.get(sel.camada)?.[sel.indice] ?? [] : [];
   const carregandoAlgo = Object.values(progresso).some(v => v !== undefined);
-  const alterado = ocultas.size > 0 || isolada !== null || sistema !== null || corte !== null;
+  const alterado = ocultas.size > 0 || isolada !== null || sistema !== null || corte !== null || mostrando !== null;
 
   return (
     <div className="fixed inset-0 flex flex-col bg-bg text-ink">
@@ -321,6 +361,15 @@ export default function AnatomiaPage() {
           </div>
         )}
 
+        {mostrando && !quiz && !termo && (
+          <div className="absolute inset-x-3 top-[60px] z-10 flex justify-center sm:right-auto sm:w-[360px]">
+            <span className="flex items-center gap-2 rounded-full border border-line bg-surface/95 py-1 pl-3 pr-1 text-[13px] shadow-sm">
+              Mostrando: <b>{mostrando}</b>
+              <button type="button" onClick={mostrarTudo} className="rounded-full bg-surface-2 px-2.5 py-1 text-[12px] font-semibold text-ink-2">Ver tudo</button>
+            </span>
+          </div>
+        )}
+
         {/* vistas */}
         <div className="absolute right-3 top-3 z-10 hidden flex-col gap-1.5 sm:flex">
           {(['frente', 'costas', 'direita', 'esquerda'] as const).map(l => (
@@ -349,7 +398,7 @@ export default function AnatomiaPage() {
                 {!quiz.resposta && <p className="mt-1 text-[12px] text-ink-3">Gire e aproxime à vontade; o toque rápido responde.</p>}
                 {quiz.resposta && (
                   <p className={cx('mt-1.5 text-[13.5px]', quiz.certo ? 'text-good' : 'text-bad')}>
-                    {quiz.certo ? <>Certo! {peca(quiz.resposta)?.pt !== quiz.item.rotulo && <span className="text-ink-3">({peca(quiz.resposta)?.pt})</span>}</> : <>Você tocou em <b>{peca(quiz.resposta)?.pt}</b>. A resposta está em verde.</>}
+                    {quiz.certo ? <>Certo! +{XP.anatomiaAcerto} XP {peca(quiz.resposta)?.pt !== quiz.item.rotulo && <span className="text-ink-3">({peca(quiz.resposta)?.pt})</span>}</> : <>Você tocou em <b>{peca(quiz.resposta)?.pt}</b>. A resposta está em verde.</>}
                   </p>
                 )}
               </>
@@ -389,7 +438,7 @@ export default function AnatomiaPage() {
             </div>
             <div className="mt-2.5 flex flex-wrap gap-1.5">
               <Acao onClick={() => visor.current?.focar(sel)} icone={<Crosshair className="size-3.5" />}>Aproximar</Acao>
-              <Acao onClick={() => { setIsolada(isolada === chave(sel) ? null : chave(sel)); visor.current?.focar(sel); }} icone={<Target className="size-3.5" />}>{isolada === chave(sel) ? 'Ver tudo' : 'Isolar'}</Acao>
+              <Acao onClick={() => { setIsolada(isolada?.has(chave(sel)) ? null : new Set([chave(sel)])); setMostrando(null); visor.current?.focar(sel); }} icone={<Target className="size-3.5" />}>{isolada?.has(chave(sel)) ? 'Ver tudo' : 'Isolar'}</Acao>
               <Acao onClick={() => { setOcultas(o => new Set(o).add(chave(sel))); setSel(null); }} icone={<EyeOff className="size-3.5" />}>Esconder</Acao>
               <a href={href('busca') + '?q=' + encodeURIComponent(termoDeBusca(pecaSel.pt))} className="flex items-center gap-1 rounded-lg bg-surface-2 px-2.5 py-1.5 text-[12.5px] font-semibold text-ink-2 hover:text-ink">
                 <Search className="size-3.5" /> Questões
@@ -456,7 +505,7 @@ export default function AnatomiaPage() {
       <Dialog open={creditos} onClose={() => setCreditos(false)} title="Créditos dos modelos">
         <p className="text-[14px] leading-relaxed text-ink-2">{CREDITO}</p>
         <p className="mt-3 text-[13px] text-ink-3">
-          Licença: <a className="underline" href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" target="_blank" rel="noreferrer">CC BY 4.0</a>. O BodyParts3D é um corpo masculino de referência e não traz todas as estruturas (por exemplo, a tireoide, as paratireoides e os nervos dos membros) nem as variações anatômicas. Os nomes em português seguem a Terminologia Anatômica e podem ter ajustes.
+          Licença: <a className="underline" href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" target="_blank" rel="noreferrer">CC BY 4.0</a>. O BodyParts3D é um corpo masculino de referência e não traz todas as estruturas (por exemplo, os nervos dos membros) nem as variações anatômicas. A tireoide e as paratireoides são esquemáticas: estão no lugar certo, mas a forma é simplificada. Os nomes em português seguem a Terminologia Anatômica e podem ter ajustes.
         </p>
         <p className="mt-3 flex items-center gap-1.5 text-[13px] text-ink-3"><Check className="size-4" /> Mitsuhashi N. et al. BodyParts3D: 3D structure database for anatomical concepts. Nucleic Acids Res. 2009.</p>
       </Dialog>

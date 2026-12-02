@@ -6,6 +6,7 @@ import { today, useStudy } from '../core/store';
 import { useOsceHistory } from '../../osce/history';
 import { useCasoHistory } from '../../casos/history';
 import { useEcgHistory } from '../../casos/ecgHistory';
+import { useAnatomiaHistory } from '../../anatomia/historico';
 import { useRpg } from '../core/rpg';
 
 export function useCarreira() {
@@ -14,10 +15,11 @@ export function useCarreira() {
   const exams = useExamHistory();
   const casos = useCasoHistory();
   const ecg = useEcgHistory();
+  const anatomia = useAnatomiaHistory();
   const rp = useRpg();
   const chefes = rp.vitorias;
   const cobertos = rp.cobertos;
-  return useMemo(() => carreira({ days: data.days, osce, exams, casos, ecg, chefes, cobertos, today: today() }), [data.days, osce, exams, casos, ecg, chefes, cobertos]);
+  return useMemo(() => carreira({ days: data.days, osce, exams, casos, ecg, anatomia, chefes, cobertos, today: today() }), [data.days, osce, exams, casos, ecg, anatomia, chefes, cobertos]);
 }
 
 /** Selo do nível (hexágono com a sigla) */
