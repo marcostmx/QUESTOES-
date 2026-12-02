@@ -374,3 +374,17 @@ article[data-questao] {
 @media (prefers-reduced-motion: reduce) {
   .estrela { animation: none; }
 }
+
+/* Página de vendas: cartões entram deslizando */
+.revelar {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.revelar.visto {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .revelar { opacity: 1; transform: none; transition: none; }
+}
