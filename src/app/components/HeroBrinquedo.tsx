@@ -1,4 +1,4 @@
-/* Cena 3D da página de vendas: o médico (personagem estilizado) examinando a paciente na maca. Arraste para girar. */
+/* Cena 3D da página de vendas: o estudante (pessoa realista, MakeHuman CC0) examinando a paciente na maca. Arraste para girar. */
 import { useEffect, useRef, useState } from 'react';
 
 export default function HeroBrinquedo({ className }: { className?: string }) {
@@ -13,7 +13,7 @@ export default function HeroBrinquedo({ className }: { className?: string }) {
         const { OrbitControls } = await import('three/examples/jsm/controls/OrbitControls.js');
         const { RoundedBoxGeometry } = await import('three/examples/jsm/geometries/RoundedBoxGeometry.js');
         const { vivo: cor } = await import('../../osce/brinquedo');
-        const { estilizado } = await import('../../osce/estilizado');
+        const { Pessoa } = await import('../../pessoas/pessoa');
         const { RoomEnvironment } = await import('three/examples/jsm/environments/RoomEnvironment.js');
         const el = host.current;
         if (!vivo || !el) return;
@@ -62,18 +62,30 @@ export default function HeroBrinquedo({ className }: { className?: string }) {
         brilhoTela.position.set(0, 0, 0.031);
         tela.add(brilhoTela);
 
-        const paciente = estilizado({ pele: 0xc68642, cabelo: 0x2b1a10, tronco: 0x9ccbe8, calca: 0x7fb0d0, sapato: 0xeeeeee, longo: true });
-        paciente.root.position.set(-0.1, 0.78, 0.12);
-        paciente.root.rotation.y = 0.15;
-        paciente.hipL.rotation.x = paciente.hipR.rotation.x = -Math.PI / 2;
-        paciente.kneeL.rotation.x = paciente.kneeR.rotation.x = Math.PI / 2;
-        cena.add(paciente.root);
-        const medico = estilizado({ pele: 0xe0ac69, cabelo: 0x3b2a1e, tronco: 0x2f6f9f, calca: 0x24324a, sapato: 0x222222, jaleco: true });
-        medico.root.position.set(0.72, 0.84 * 0.88 + 0.02, 0.5);
-        medico.root.rotation.y = -1.25;
-        medico.armR.rotation.x = -1.25;
-        medico.armR.rotation.z = 0.25;
-        cena.add(medico.root);
+        const [paciente, medico] = await Promise.all([Pessoa.criar('paciente-f'), Pessoa.criar('aluno')]);
+        if (!vivo) return;
+        const quadril = paciente.alturaQuadril;
+        paciente.sentar();
+        paciente.raiz.position.set(-0.1, 0.74 - (quadril - 0.07), 0.05);
+        paciente.raiz.rotation.y = 0.15;
+        cena.add(paciente.raiz);
+        medico.raiz.position.set(0.62, 0, 0.62);
+        medico.raiz.rotation.y = -1.15;
+        const I = new THREE.Quaternion();
+        const posarMedico = (t: number) =>
+          medico.espelhar({
+            tronco: new THREE.Quaternion().setFromEuler(new THREE.Euler(0.12, 0, 0)),
+            cabeca: new THREE.Quaternion().setFromEuler(new THREE.Euler(0.15, 0, 0)),
+            bracoE: I,
+            bracoD: new THREE.Quaternion().setFromEuler(new THREE.Euler(-1.15 + 0.06 * Math.sin(t * 1.3), 0, 0.3)),
+            coxaE: I,
+            coxaD: I,
+            joelhoE: I,
+            joelhoD: I,
+          });
+        posarMedico(0);
+        cena.add(medico.raiz);
+        for (const p of [paciente, medico]) p.raiz.traverse(o => ((o as unknown as { isMesh?: boolean }).isMesh && ((o.castShadow = true), (o.receiveShadow = true))));
 
         const cam = new THREE.PerspectiveCamera(34, 1, 0.1, 30);
         cam.position.set(1.6, 1.75, 4.0);
@@ -108,10 +120,9 @@ export default function HeroBrinquedo({ className }: { className?: string }) {
           if (!visivel || document.hidden) return;
           const t = (performance.now() - t0) / 1000;
           // respiração da paciente, piscar e o estetoscópio indo e vindo
-          paciente.chest.scale.set(1 + 0.015 * Math.sin(t * 2.2), 1, 1 + 0.03 * Math.sin(t * 2.2));
-          const pisca = t % 3.4 < 0.12 ? 0.15 : 1;
-          for (const o of [...paciente.olhos, ...medico.olhos]) o.scale.y = pisca;
-          medico.armR.rotation.x = -1.25 + 0.08 * Math.sin(t * 1.3);
+          paciente.vida(1 / 60, true);
+          posarMedico(t);
+          medico.expressao({ eyeBlinkLeft: t % 3.7 < 0.12 ? 1 : 0, eyeBlinkRight: t % 3.7 < 0.12 ? 1 : 0 });
           brilhoTela.material.color.setHSL(0.4, 0.7, 0.45 + 0.1 * Math.max(0, Math.sin(t * 7)));
           ctl.update();
           r.render(cena, cam);

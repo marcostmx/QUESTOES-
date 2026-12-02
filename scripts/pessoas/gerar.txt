@@ -1,0 +1,511 @@
+/* Página temporária de geração (não vai para o app): monta pessoas com o humanforge e exporta GLB. */
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { HumanAvatar, loadHumanPackage, type HumanConfig } from './src/human/index';
+import { exportHumanGLB } from './src/human/export';
+
+let pkg: Awaited<ReturnType<typeof loadHumanPackage>> | null = null;
+export async function iniciar(url: string) {
+  pkg = await loadHumanPackage(url);
+  return Object.keys(pkg.manifest).length;
+}
+
+export async function montar(cfg: Partial<HumanConfig> & { jaleco?: boolean; calca?: string; top?: string }) {
+  const a = new HumanAvatar(pkg!);
+  a.textureSize = '1k';
+  const { jaleco, calca, top, ...c } = cfg;
+  await a.setConfig(c);
+  mhDe.set((a as Av).body.geometry, (a as unknown as { mh: Uint16Array }).mh);
+  if (jaleco) vestirJaleco(a as Av);
+  if (calca) vestirCalca(a as Av, calca);
+  if (top) vestirTop(a as Av, top);
+  return a;
+}
+
+export async function previa(canvas: HTMLCanvasElement, cfgs: (Partial<HumanConfig> & { jaleco?: boolean; calca?: string; top?: string })[]) {
+  const r = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+  r.setSize(canvas.width, canvas.height, false);
+  r.toneMapping = THREE.ACESFilmicToneMapping;
+  r.shadowMap.enabled = true;
+  const cena = new THREE.Scene();
+  cena.background = new THREE.Color(0xdfe5ea);
+  const pm = new THREE.PMREMGenerator(r);
+  cena.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+  cena.environmentIntensity = 0.6;
+  const sol = new THREE.DirectionalLight(0xfff2e0, 2.2);
+  sol.position.set(2, 4, 3);
+  cena.add(sol, new THREE.HemisphereLight(0xffffff, 0xb0a090, 0.6));
+  const avs: HumanAvatar[] = [];
+  for (const [i, c] of cfgs.entries()) {
+    const a = await montar(c);
+    // braços para baixo (testa o jaleco acompanhando o esqueleto)
+    a.group.updateMatrixWorld(true);
+    for (const b of a.bones) {
+      if (/LeftArm$/.test(b.name)) girarMundo(b, new THREE.Vector3(0, 0, 1), -0.85);
+      if (/RightArm$/.test(b.name)) girarMundo(b, new THREE.Vector3(0, 0, 1), 0.85);
+    }
+    a.group.position.x = (i - (cfgs.length - 1) / 2) * 0.75;
+    cena.add(a.group);
+    avs.push(a);
+  }
+  const cam = new THREE.PerspectiveCamera(28, canvas.width / canvas.height, 0.1, 20);
+  const fotos: Record<string, () => void> = {
+    corpo: () => { cam.position.set(0, 1.0, 4.4 + cfgs.length * 0.3); cam.lookAt(0, 0.9, 0); },
+    rosto: () => { cam.position.set(avs[0].group.position.x, 1.62, 0.75); cam.lookAt(avs[0].group.position.x, 1.6, 0); },
+  };
+  return (qual: string) => {
+    fotos[qual]();
+    r.render(cena, cam);
+  };
+}
+
+export async function exportar(cfg: Partial<HumanConfig> & { jaleco?: boolean; calca?: string; top?: string }) {
+  const a = await montar(cfg);
+  const glb = await exportHumanGLB(a);
+  let s = '';
+  for (let i = 0; i < glb.length; i += 0x8000) s += String.fromCharCode(...glb.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+
+/** Gira um osso em torno de um eixo do mundo, mantendo a hierarquia. */
+export function girarMundo(b: THREE.Object3D, eixo: THREE.Vector3, ang: number) {
+  const pq = new THREE.Quaternion();
+  b.parent?.getWorldQuaternion(pq);
+  const r = new THREE.Quaternion().setFromAxisAngle(eixo, ang);
+  const loc = pq.clone().invert().multiply(r).multiply(pq);
+  b.quaternion.premultiply(loc);
+  b.updateMatrixWorld(true);
+}
+
+// ———————————————————— jaleco ajustado ao corpo ————————————————————
+type Av = HumanAvatar & { body: THREE.SkinnedMesh };
+
+function ruido(w = 256) {
+  const c = document.createElement('canvas');
+  c.width = c.height = w;
+  const g = c.getContext('2d')!;
+  g.fillStyle = '#f3f3f1';
+  g.fillRect(0, 0, w, w);
+  for (let i = 0; i < 9000; i++) {
+    const v = 232 + Math.floor(Math.random() * 20);
+    g.fillStyle = `rgb(${v},${v},${v - 2})`;
+    g.fillRect(Math.random() * w, Math.random() * w, 1 + Math.random() * 2, 1);
+  }
+  // trama do tecido
+  g.globalAlpha = 0.05;
+  g.fillStyle = '#000';
+  for (let y = 0; y < w; y += 2) g.fillRect(0, y, w, 1);
+  g.globalAlpha = 1;
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.userData.mimeType = 'image/jpeg';
+  return t;
+}
+
+export function vestirJaleco(av: Av, cor = 0xf4f4f2) {
+  const body = av.body;
+  const geo = body.geometry;
+  const P = geo.getAttribute('position') as THREE.BufferAttribute;
+  const SI = geo.getAttribute('skinIndex') as THREE.BufferAttribute;
+  const SW = geo.getAttribute('skinWeight') as THREE.BufferAttribute;
+  const bones = av.bones;
+  const idx = (re: RegExp) => bones.findIndex(b => re.test(b.name));
+  const wp = (re: RegExp) => bones[idx(re)].getWorldPosition(new THREE.Vector3());
+  av.group.updateMatrixWorld(true);
+  const iHips = idx(/Hips$/);
+  const dom = (i: number) => {
+    let m = 0, b = 0;
+    for (let k = 0; k < 4; k++) if (SW.getComponent(i, k) > m) { m = SW.getComponent(i, k); b = SI.getComponent(i, k); }
+    return bones[b].name;
+  };
+  const n = P.count;
+  const nomes: string[] = [];
+  for (let i = 0; i < n; i++) nomes.push(dom(i));
+  const visJ = usados(geo);
+  const ehBraco = (s: string) => /Arm|Hand|Thumb|Index|Middle|Ring|Pinky/.test(s);
+  const ehCabeca = (s: string) => /Head|Neck|Eye|Jaw/.test(s);
+
+  const ombroE = wp(/LeftArm$/), ombroD = wp(/RightArm$/);
+  const yOmbro = (ombroE.y + ombroD.y) / 2;
+  const joelho = wp(/LeftLeg$/);
+  const virilha = wp(/LeftUpLeg$/).y;
+  const yBase = joelho.y + 0.1;
+  const yTopo = yOmbro + 0.03;
+  const yAxila = yOmbro - 0.1;
+  const xOmbro = (Math.abs(ombroE.x) + Math.abs(ombroD.x)) / 2;
+
+  // ——— tronco e saia: anéis medidos do corpo ———
+  const NA = 40, NR = 30;
+  const pos: number[] = [], uv: number[] = [], ind: number[] = [], pele: number[][] = [];
+  const v = new THREE.Vector3();
+  const aneis: number[][] = [];
+  for (let r = 0; r < NR; r++) {
+    const t = r / (NR - 1);
+    const y = yBase + (yTopo - yBase) * t;
+    let cz = 0, cnt = 0;
+    const raios = new Array(NA).fill(0);
+    const pts: [number, number][] = [];
+    for (let i = 0; i < n; i++) {
+      if (!visJ[i]) continue;
+      v.fromBufferAttribute(P, i);
+      if (Math.abs(v.y - y) > 0.025 || ehBraco(nomes[i]) || (ehCabeca(nomes[i]) && y < yOmbro - 0.05)) continue;
+      // acima da axila: só até a articulação do ombro (o deltoide fica para a manga)
+      if (y > yAxila && Math.abs(v.x) > xOmbro - 0.015 * ((y - yAxila) / (yTopo - yAxila))) continue;
+      pts.push([v.x, v.z]);
+      cz += v.z;
+      cnt++;
+    }
+    cz = cnt ? cz / cnt : 0;
+    for (const [x, z] of pts) {
+      const a = Math.atan2(x, z - cz);
+      const k = ((Math.round((a / (Math.PI * 2)) * NA) % NA) + NA) % NA;
+      raios[k] = Math.max(raios[k], Math.hypot(x, z - cz));
+    }
+    // setores vazios (entre as pernas): interpola
+    for (let k = 0; k < NA; k++)
+      if (!raios[k]) {
+        let a = 1, b = 1;
+        while (!raios[(k - a + NA) % NA] && a < NA) a++;
+        while (!raios[(k + b) % NA] && b < NA) b++;
+        raios[k] = (raios[(k - a + NA) % NA] * b + raios[(k + b) % NA] * a) / (a + b) || 0.15;
+      }
+    // suaviza e dá folga (mais embaixo: o jaleco abre)
+    const sm = raios.map((_, k) => (raios[(k - 1 + NA) % NA] + 2 * raios[k] + raios[(k + 1) % NA]) / 4);
+    const folga = 0.022 + (y < virilha ? 0.05 * ((virilha - y) / (virilha - yBase)) : 0) + (t > 0.93 ? -0.01 : 0);
+    aneis.push(sm.map(x => x + folga));
+    for (let k = 0; k <= NA; k++) {
+      const a = (k / NA) * Math.PI * 2;
+      const rr = aneis[r][k % NA];
+      pos.push(Math.sin(a) * rr, y, cz + Math.cos(a) * rr);
+      uv.push((k / NA) * 4, y * 4);
+      pele.push([y]);
+    }
+  }
+  for (let r = 0; r < NR - 1; r++) {
+    const y = yBase + ((yTopo - yBase) * r) / (NR - 1);
+    const abertura = y > yOmbro - 0.28 ? 0.12 + 0.3 * Math.min(1, (y - (yOmbro - 0.28)) / 0.26) : 0.12; // V do decote
+    for (let k = 0; k < NA; k++) {
+      const a = ((k + 0.5) / NA) * Math.PI * 2;
+      const d = Math.min(a, Math.PI * 2 - a); // distância angular da frente
+      if (d < abertura) continue;
+      const i0 = r * (NA + 1) + k, i1 = i0 + 1, i2 = i0 + NA + 1, i3 = i2 + 1;
+      ind.push(i0, i2, i1, i1, i2, i3);
+    }
+  }
+
+  // ——— mangas: tubos ao longo do braço ———
+  const manga = (lado: 'Left' | 'Right') => {
+    const a = wp(new RegExp(lado + 'Arm$')), c = wp(new RegExp(lado + 'ForeArm$')), m = wp(new RegExp(lado + 'Hand$'));
+    const caminho = [a, c, m];
+    const NS = 18, NK = 16;
+    const base = pos.length / 3;
+    const raiosManga: number[] = [];
+    const centros: [THREE.Vector3, THREE.Vector3, THREE.Vector3][] = [];
+    for (let s = 0; s <= NS; s++) {
+      const t = (s / NS) * 1.96; // até o punho
+      const seg = Math.min(1, Math.floor(t));
+      const f = t - seg;
+      const p = caminho[seg].clone().lerp(caminho[seg + 1], f);
+      const dir = caminho[seg + 1].clone().sub(caminho[seg]).normalize();
+      const u = new THREE.Vector3(0, 0, 1).cross(dir).normalize();
+      const w = dir.clone().cross(u).normalize();
+      // raio medido: distância dos vértices do próprio segmento do braço até o eixo, perto deste ponto
+      let rmax = 0.035;
+      const osso = lado + (seg === 0 ? 'Arm' : 'ForeArm');
+      for (let i = 0; i < n; i++) {
+        if (!visJ[i] || !nomes[i].endsWith(osso)) continue;
+        v.fromBufferAttribute(P, i).sub(p);
+        const ax = v.dot(dir);
+        if (Math.abs(ax) > 0.03) continue;
+        rmax = Math.max(rmax, Math.sqrt(Math.max(0, v.lengthSq() - ax * ax)));
+      }
+      raiosManga.push(Math.min(seg === 0 ? 0.062 : 0.05, rmax) + 0.014);
+      centros.push([p, u, w]);
+    }
+    // suaviza os raios ao longo da manga e monta os anéis
+    for (let s = 0; s <= NS; s++) {
+      const t = (s / NS) * 1.96;
+      // afunila sem degrau: do raio do braço (topo) ao do punho
+      const topo = Math.max(...raiosManga.slice(1, 6));
+      const punho = Math.max(...raiosManga.slice(-4)) + 0.004;
+      const f = s / NS;
+      const r = topo + (punho - topo) * (f < 0.15 ? 0 : (f - 0.15) / 0.85) + (s === 0 ? 0.004 : 0);
+      const [p, u, w] = centros[s];
+      for (let k = 0; k <= NK; k++) {
+        const ang = (k / NK) * Math.PI * 2;
+        const q = p.clone().addScaledVector(u, Math.cos(ang) * r).addScaledVector(w, Math.sin(ang) * r);
+        pos.push(q.x, q.y, q.z);
+        uv.push((k / NK) * 2, t);
+        pele.push([q.y]);
+      }
+    }
+    for (let s = 0; s < NS; s++)
+      for (let k = 0; k < NK; k++) {
+        const i0 = base + s * (NK + 1) + k, i1 = i0 + 1, i2 = i0 + NK + 1, i3 = i2 + 1;
+        ind.push(i0, i1, i2, i1, i3, i2);
+      }
+  };
+  manga('Left');
+  manga('Right');
+
+  // ——— pesos: copia do vértice do corpo mais perto (saia: metade no quadril) ———
+  const nv = pos.length / 3;
+  const si = new Uint16Array(nv * 4), sw = new Float32Array(nv * 4);
+  const c = new THREE.Vector3();
+  for (let j = 0; j < nv; j++) {
+    c.set(pos[j * 3], pos[j * 3 + 1], pos[j * 3 + 2]);
+    let best = 0, bd = Infinity;
+    for (let i = 0; i < n; i++) {
+      if (!visJ[i] || ehCabeca(nomes[i])) continue;
+      const dx = P.getX(i) - c.x, dy = P.getY(i) - c.y, dz = P.getZ(i) - c.z;
+      const d = dx * dx + dy * dy + dz * dz;
+      if (d < bd) { bd = d; best = i; }
+    }
+    const m = new Map<number, number>();
+    const saia = c.y < virilha && j < NR * (NA + 1) ? Math.min(0.65, ((virilha - c.y) / (virilha - yBase)) * 0.8 + 0.2) : 0;
+    for (let k = 0; k < 4; k++) {
+      const b = SI.getComponent(best, k), w = SW.getComponent(best, k) * (1 - saia);
+      if (w > 0) m.set(b, (m.get(b) ?? 0) + w);
+    }
+    if (saia) m.set(iHips, (m.get(iHips) ?? 0) + saia);
+    const top = [...m.entries()].sort((x, y) => y[1] - x[1]).slice(0, 4);
+    const tot = top.reduce((s, x) => s + x[1], 0) || 1;
+    top.forEach(([b, w], k) => { si[j * 4 + k] = b; sw[j * 4 + k] = w / tot; });
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(si, 4));
+  g.setAttribute('skinWeight', new THREE.Float32BufferAttribute(sw, 4));
+  g.setIndex(ind);
+  g.computeVertexNormals();
+  const mat = new THREE.MeshStandardMaterial({ color: cor, map: ruido(), roughness: 0.82, side: THREE.DoubleSide });
+  const jaleco = new THREE.SkinnedMesh(g, mat);
+  jaleco.name = 'jaleco';
+  jaleco.frustumCulled = false;
+  jaleco.bind(av['skeleton' as keyof Av] as unknown as THREE.Skeleton, body.bindMatrix);
+  av.group.add(jaleco);
+  return jaleco;
+}
+
+// ———————————————————— calça e top (pacientes expostos para o exame) ————————————————————
+/** Vértices do corpo que estão de fato em algum triângulo desenhado (o MakeHuman tem geometria auxiliar oculta). */
+const mascaras = new WeakMap<THREE.BufferGeometry, Uint8Array>();
+const mhDe = new WeakMap<THREE.BufferGeometry, Uint16Array>();
+function usados(geo: THREE.BufferGeometry) {
+  let m = mascaras.get(geo);
+  if (!m) {
+    // só a pele de verdade: índice MakeHuman dentro de bodyVertexRange (o resto é geometria auxiliar)
+    const mh = mhDe.get(geo);
+    const fim = (pkg!.manifest as unknown as { bodyVertexRange: number[] }).bodyVertexRange[1];
+    const n = geo.getAttribute('position').count;
+    m = new Uint8Array(n);
+    for (let i = 0; i < n; i++) m[i] = !mh || mh[i] <= fim ? 1 : 0;
+    mascaras.set(geo, m);
+  }
+  return m;
+}
+
+function tecido(cor: string) {
+  const c = document.createElement('canvas');
+  c.width = c.height = 128;
+  const g = c.getContext('2d')!;
+  g.fillStyle = cor;
+  g.fillRect(0, 0, 128, 128);
+  for (let i = 0; i < 2500; i++) {
+    g.fillStyle = `rgba(${Math.random() < 0.5 ? '0,0,0' : '255,255,255'},${Math.random() * 0.06})`;
+    g.fillRect(Math.random() * 128, Math.random() * 128, 2, 1);
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.userData.mimeType = 'image/jpeg';
+  return t;
+}
+
+/** Copia os pesos de pele do vértice do corpo mais próximo (roupa justa acompanha o esqueleto). */
+function pesos(av: Av, pos: number[], ignorar: (nome: string) => boolean) {
+  const P = av.body.geometry.getAttribute('position') as THREE.BufferAttribute;
+  const SI = av.body.geometry.getAttribute('skinIndex') as THREE.BufferAttribute;
+  const SW = av.body.geometry.getAttribute('skinWeight') as THREE.BufferAttribute;
+  const bones = av.bones;
+  const dom = (i: number) => { let m = 0, b = 0; for (let k = 0; k < 4; k++) if (SW.getComponent(i, k) > m) { m = SW.getComponent(i, k); b = SI.getComponent(i, k); } return bones[b].name; };
+  const ok: number[] = [];
+  const vis = usados(av.body.geometry);
+  for (let i = 0; i < P.count; i++) if (vis[i] && !ignorar(dom(i))) ok.push(i);
+  const nv = pos.length / 3;
+  const si = new Uint16Array(nv * 4), sw = new Float32Array(nv * 4);
+  for (let j = 0; j < nv; j++) {
+    let best = 0, bd = Infinity;
+    for (const i of ok) {
+      const dx = P.getX(i) - pos[j * 3], dy = P.getY(i) - pos[j * 3 + 1], dz = P.getZ(i) - pos[j * 3 + 2];
+      const d = dx * dx + dy * dy + dz * dz;
+      if (d < bd) { bd = d; best = i; }
+    }
+    for (let k = 0; k < 4; k++) { si[j * 4 + k] = SI.getComponent(best, k); sw[j * 4 + k] = SW.getComponent(best, k); }
+  }
+  return { si, sw };
+}
+
+/** Anéis horizontais em volta do corpo entre yMin e yMax, medidos dos vértices que passam no filtro. */
+function aneisTronco(av: Av, yMin: number, yMax: number, folga: number, filtro: (nome: string, x: number) => boolean, NA = 40, NR = 14, centrarX = false) {
+  const P = av.body.geometry.getAttribute('position') as THREE.BufferAttribute;
+  const SI = av.body.geometry.getAttribute('skinIndex') as THREE.BufferAttribute;
+  const SW = av.body.geometry.getAttribute('skinWeight') as THREE.BufferAttribute;
+  const bones = av.bones;
+  const vis = usados(av.body.geometry);
+  const nomes: string[] = [];
+  for (let i = 0; i < P.count; i++) { let m = 0, b = 0; for (let k = 0; k < 4; k++) if (SW.getComponent(i, k) > m) { m = SW.getComponent(i, k); b = SI.getComponent(i, k); } nomes.push(bones[b].name); }
+  // 1) mede cada anel (centro e raio por direção); anéis com poucos pontos ficam vazios
+  const aneis: ({ cx: number; cz: number; r: number[] } | null)[] = [];
+  for (let r = 0; r < NR; r++) {
+    const y = yMin + ((yMax - yMin) * r) / (NR - 1);
+    const pts: [number, number][] = [];
+    let cz = 0, cx = 0;
+    for (let i = 0; i < P.count; i++) {
+      if (!vis[i] || Math.abs(P.getY(i) - y) > 0.02 || !filtro(nomes[i], P.getX(i))) continue;
+      pts.push([P.getX(i), P.getZ(i)]);
+      cz += P.getZ(i);
+      cx += P.getX(i);
+    }
+    if (pts.length < 10) { aneis.push(null); continue; }
+    cz /= pts.length;
+    cx = centrarX ? cx / pts.length : 0;
+    const raios = new Array(NA).fill(0);
+    for (const [x, z] of pts) {
+      const a = Math.atan2(x - cx, z - cz);
+      const k = ((Math.round((a / (Math.PI * 2)) * NA) % NA) + NA) % NA;
+      raios[k] = Math.max(raios[k], Math.hypot(x - cx, z - cz));
+    }
+    for (let k = 0; k < NA; k++) if (!raios[k]) { let a = 1, b = 1; while (!raios[(k - a + NA) % NA] && a < NA) a++; while (!raios[(k + b) % NA] && b < NA) b++; raios[k] = (raios[(k - a + NA) % NA] * b + raios[(k + b) % NA] * a) / (a + b); }
+    aneis.push({ cx, cz, r: raios.map((_, k) => (raios[(k - 1 + NA) % NA] + 2 * raios[k] + raios[(k + 1) % NA]) / 4) });
+  }
+  // 2) anéis vazios copiam o vizinho válido mais próximo
+  for (let r = 0; r < NR; r++) {
+    if (aneis[r]) continue;
+    for (let d = 1; d < NR; d++) {
+      const v = aneis[r - d] ?? aneis[r + d];
+      if (v) { aneis[r] = v; break; }
+    }
+  }
+  const pos: number[] = [], uv: number[] = [], ind: number[] = [];
+  for (let r = 0; r < NR; r++) {
+    const y = yMin + ((yMax - yMin) * r) / (NR - 1);
+    const a0 = aneis[r] ?? { cx: 0, cz: 0, r: new Array(NA).fill(0.1) };
+    for (let k = 0; k <= NA; k++) {
+      const a = (k / NA) * Math.PI * 2;
+      const rr = a0.r[k % NA] + folga;
+      pos.push(a0.cx + Math.sin(a) * rr, y, a0.cz + Math.cos(a) * rr);
+      uv.push((k / NA) * 3, y * 3);
+    }
+  }
+  for (let r = 0; r < NR - 1; r++) for (let k = 0; k < NA; k++) { const i0 = r * (NA + 1) + k, i1 = i0 + 1, i2 = i0 + NA + 1, i3 = i2 + 1; ind.push(i0, i2, i1, i1, i2, i3); }
+  return { pos, uv, ind };
+}
+
+/** Tubo ao longo de uma cadeia de ossos (perna), com o raio medido dos vértices dela. */
+function tuboOssos(av: Av, cadeia: RegExp[], ate: number, folga: number, osso: RegExp, NS = 20, NK = 16, de = 0) {
+  const P = av.body.geometry.getAttribute('position') as THREE.BufferAttribute;
+  const SI = av.body.geometry.getAttribute('skinIndex') as THREE.BufferAttribute;
+  const SW = av.body.geometry.getAttribute('skinWeight') as THREE.BufferAttribute;
+  const bones = av.bones;
+  const wp = (re: RegExp) => bones.find(b => re.test(b.name))!.getWorldPosition(new THREE.Vector3());
+  const pts = cadeia.map(wp);
+  const nomes: string[] = [];
+  for (let i = 0; i < P.count; i++) { let m = 0, b = 0; for (let k = 0; k < 4; k++) if (SW.getComponent(i, k) > m) { m = SW.getComponent(i, k); b = SI.getComponent(i, k); } nomes.push(bones[b].name); }
+  const pos: number[] = [], uv: number[] = [], ind: number[] = [];
+  const v = new THREE.Vector3();
+  // por seção: centro real da perna (média dos vértices) e raio por direção (contorno da seção)
+  const secoes: { c: THREE.Vector3; u: THREE.Vector3; w: THREE.Vector3; r: number[]; t: number }[] = [];
+  for (let s = 0; s <= NS; s++) {
+    const t = de + (s / NS) * (ate - de);
+    const seg = Math.min(pts.length - 2, Math.floor(t));
+    const f = t - seg;
+    const eixo = pts[seg].clone().lerp(pts[seg + 1], f);
+    const dir = pts[seg + 1].clone().sub(pts[seg]).normalize();
+    const u = new THREE.Vector3(1, 0, 0).cross(dir).normalize();
+    const w = dir.clone().cross(u).normalize();
+    const sel: THREE.Vector3[] = [];
+    for (let i = 0; i < P.count; i++) {
+      if (!osso.test(nomes[i])) continue;
+      v.fromBufferAttribute(P, i);
+      if (Math.abs(v.clone().sub(eixo).dot(dir)) > 0.02) continue;
+      sel.push(v.clone());
+    }
+    const c = sel.length ? sel.reduce((a, b) => a.add(b), new THREE.Vector3()).divideScalar(sel.length) : eixo;
+    const r = new Array(NK).fill(0);
+    for (const q of sel) {
+      const d = q.clone().sub(c);
+      const a = Math.atan2(d.dot(w), d.dot(u));
+      const k = ((Math.round((a / (Math.PI * 2)) * NK) % NK) + NK) % NK;
+      r[k] = Math.max(r[k], Math.hypot(d.dot(u), d.dot(w)));
+    }
+    for (let k = 0; k < NK; k++) if (!r[k]) r[k] = Math.max(...r) || 0.05;
+    secoes.push({ c, u, w, r, t });
+  }
+  // suaviza ao longo da perna (tira as bolhas)
+  for (let s = 0; s <= NS; s++) {
+    const viz = secoes.slice(Math.max(0, s - 2), s + 3);
+    const { c, u, w, t } = secoes[s];
+    for (let k = 0; k <= NK; k++) {
+      const kk = k % NK;
+      const rr = viz.reduce((a, x) => a + (x.r[(kk - 1 + NK) % NK] + 2 * x.r[kk] + x.r[(kk + 1) % NK]) / 4, 0) / viz.length + folga;
+      const a = (k / NK) * Math.PI * 2;
+      const q = c.clone().addScaledVector(u, Math.cos(a) * rr).addScaledVector(w, Math.sin(a) * rr);
+      pos.push(q.x, q.y, q.z);
+      uv.push(k / NK * 2, t * 2);
+    }
+  }
+  for (let s = 0; s < NS; s++) for (let k = 0; k < NK; k++) { const i0 = s * (NK + 1) + k, i1 = i0 + 1, i2 = i0 + NK + 1, i3 = i2 + 1; ind.push(i0, i1, i2, i1, i3, i2); }
+  return { pos, uv, ind };
+}
+
+function juntar(partes: { pos: number[]; uv: number[]; ind: number[] }[]) {
+  const pos: number[] = [], uv: number[] = [], ind: number[] = [];
+  for (const p of partes) { const base = pos.length / 3; pos.push(...p.pos); uv.push(...p.uv); ind.push(...p.ind.map(i => i + base)); }
+  return { pos, uv, ind };
+}
+
+function malhaRoupa(av: Av, nome: string, g0: { pos: number[]; uv: number[]; ind: number[] }, cor: string, ignorar: (n: string) => boolean) {
+  const { si, sw } = pesos(av, g0.pos, ignorar);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(g0.pos, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(g0.uv, 2));
+  g.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(si, 4));
+  g.setAttribute('skinWeight', new THREE.Float32BufferAttribute(sw, 4));
+  g.setIndex(g0.ind);
+  g.computeVertexNormals();
+  const m = new THREE.SkinnedMesh(g, new THREE.MeshStandardMaterial({ map: tecido(cor), roughness: 0.85, side: THREE.DoubleSide }));
+  m.name = nome;
+  m.frustumCulled = false;
+  m.bind(av['skeleton' as keyof Av] as unknown as THREE.Skeleton, av.body.bindMatrix);
+  av.group.add(m);
+}
+
+export function vestirCalca(av: Av, cor = '#5b6b7d') {
+  av.group.updateMatrixWorld(true);
+  const wp = (re: RegExp) => av.bones.find(b => re.test(b.name))!.getWorldPosition(new THREE.Vector3());
+  const cintura = wp(/Spine$/).y + 0.02;
+  const virilha = wp(/LeftUpLeg$/).y - 0.07;
+  const quadril = aneisTronco(av, virilha, cintura, 0.01, n => /Hips|Spine$|UpLeg/.test(n), 40, 8);
+  // a perna começa um pouco acima da virilha (por dentro do quadril, sem degrau)
+  const tornozelo = wp(/LeftFoot$/).y + 0.05;
+  const pernas = (['Left', 'Right'] as const).map(l => {
+    const re = new RegExp(l + '(UpLeg|Leg|Foot)$');
+    const lado = l === 'Left' ? 1 : -1;
+    return aneisTronco(av, tornozelo, virilha + 0.035, 0.01, (n, x) => re.test(n) && x * lado > -0.01, 28, 26, true);
+  });
+  malhaRoupa(av, 'calca', juntar([quadril, ...pernas]), cor, n => /Arm|Hand|Head|Neck/.test(n));
+}
+
+export function vestirTop(av: Av, cor = '#8aa0b4') {
+  av.group.updateMatrixWorld(true);
+  const wp = (re: RegExp) => av.bones.find(b => re.test(b.name))!.getWorldPosition(new THREE.Vector3());
+  const ombro = wp(/LeftArm$/);
+  const xOmbro = Math.abs(ombro.x) - 0.03;
+  const topo = ombro.y - 0.07;
+  const base = wp(/Spine1$/).y - 0.04;
+  const faixa = aneisTronco(av, base, topo, 0.008, (n, x) => !/Arm|Hand|Head|Neck/.test(n) && Math.abs(x) < xOmbro, 40, 10);
+  malhaRoupa(av, 'top', faixa, cor, n => /Arm|Hand|Head|Neck|UpLeg|Leg/.test(n));
+}
