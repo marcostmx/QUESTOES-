@@ -13,9 +13,9 @@ const S = 0.88;
 const PROF = 0.68;
 
 const pele = (c: number) =>
-  new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.5, sheen: 0.35, sheenRoughness: 0.6, sheenColor: new THREE.Color(c).lerp(new THREE.Color(0xff9e80), 0.45) });
+  new THREE.MeshPhysicalMaterial({ color: new THREE.Color(c).offsetHSL(0, -0.12, -0.03), roughness: 0.58, sheen: 0.2, sheenRoughness: 0.7, sheenColor: new THREE.Color(c).lerp(new THREE.Color(0xff9e80), 0.35) });
 const tecido = (c: number, sheen = 0.7) =>
-  new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.82, sheen, sheenRoughness: 0.75, sheenColor: new THREE.Color(c).lerp(new THREE.Color(0xffffff), 0.35) });
+  new THREE.MeshPhysicalMaterial({ color: new THREE.Color(c).offsetHSL(0, -0.1, 0), roughness: 0.88, sheen: sheen * 0.6, sheenRoughness: 0.8, sheenColor: new THREE.Color(c).lerp(new THREE.Color(0xffffff), 0.25) });
 const liso = (c: number, rough = 0.35, metal = 0) => new THREE.MeshStandardMaterial({ color: c, roughness: rough, metalness: metal });
 
 function malha(geo: THREE.BufferGeometry, m: THREE.Material, x = 0, y = 0, z = 0, sx = 1, sy = 1, sz = 1) {
@@ -109,19 +109,19 @@ export function estilizado(o: Aparencia & { esteto?: number; jalecoCor?: number 
   const olhos: THREE.Mesh[] = [];
   const corIris = feminino ? 0x5b3a1e : 0x3d2a17;
   for (const s of [-1, 1]) {
-    const branco = malha(esf(0.025, 20, 14), liso(0xf8f6f1, 0.18), s * 0.044, 0.214, 0.094, 1, 0.95, 0.6);
-    const iris = malha(esf(0.0155, 18, 12), new THREE.MeshPhysicalMaterial({ color: corIris, roughness: 0.15, clearcoat: 1, clearcoatRoughness: 0.05 }), 0, 0, 0.0205, 1, 1, 0.5);
-    iris.add(malha(esf(0.0078, 12, 8), liso(0x0b0b0e, 0.1), 0, 0, 0.005, 1, 1, 0.6));
-    const brilho = new THREE.Mesh(esf(0.0034, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffffff }));
-    brilho.position.set(0.005, 0.005, 0.011);
+    const branco = malha(esf(0.0175, 20, 14), liso(0xf1ede6, 0.22), s * 0.041, 0.214, 0.099, 1.15, 0.72, 0.6);
+    const iris = malha(esf(0.0092, 18, 12), new THREE.MeshPhysicalMaterial({ color: corIris, roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.08 }), 0, 0, 0.0142, 0.87, 1.3, 0.5);
+    iris.add(malha(esf(0.0042, 12, 8), liso(0x0b0b0e, 0.1), 0, 0, 0.004, 1, 1, 0.6));
+    const brilho = new THREE.Mesh(esf(0.0013, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+    brilho.position.set(0.003, 0.003, 0.008);
     iris.add(brilho);
     branco.add(iris);
     head.add(branco);
     olhos.push(branco);
-    const palpebra = malha(new THREE.SphereGeometry(0.0272, 18, 8, 0, Math.PI * 2, 0, Math.PI * 0.3), mPele, s * 0.044, 0.217, 0.093, 1.03, 0.95, 0.64);
+    const palpebra = malha(new THREE.SphereGeometry(0.019, 18, 8, 0, Math.PI * 2, 0, Math.PI * 0.36), mPele, s * 0.041, 0.217, 0.098, 1.2, 0.8, 0.64);
     palpebra.rotation.x = 0.35;
     head.add(palpebra);
-    const sobr = malha(cap(0.0062, 0.04), mCabelo, s * 0.046, 0.252, 0.106);
+    const sobr = malha(cap(0.0038, 0.036), mCabelo, s * 0.044, 0.243, 0.104);
     sobr.rotation.z = Math.PI / 2 - s * 0.08;
     head.add(sobr);
   }

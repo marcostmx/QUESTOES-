@@ -10,7 +10,7 @@ import { href } from '../router';
 
 const HeroBrinquedo = lazy(() => import('../components/HeroBrinquedo'));
 /** Botão "de jogo": borda inferior que some ao tocar. */
-const CTA = 'inline-flex h-12 items-center justify-center gap-2 rounded-2xl px-6 text-[15px] font-semibold transition-[transform,box-shadow] duration-100 active:translate-y-[3px] active:shadow-none';
+const CTA = 'inline-flex h-12 items-center justify-center gap-2 rounded-2xl px-6 text-[15px] font-semibold transition-[transform,box-shadow] duration-100 active:translate-y-px active:shadow-none';
 
 const N_ESTACOES = (data as unknown as { id: string }[]).filter(e => !foraDoMaterial(e.id)).length;
 
@@ -66,8 +66,8 @@ export default function ConhecaPage() {
         <h1 className="mt-2 max-w-3xl font-display text-[38px] leading-[1.08] font-semibold sm:text-[56px]">Treine o OSCE como se já estivesse na sala da prova.</h1>
         <p className="mt-4 max-w-2xl text-[17px] text-ink-2">Estações em 3D com checklist do avaliador, uma trilha que diz o que estudar a cada dia e as questões das provas anteriores e inéditas das 7 matérias do período, num só lugar.</p>
         <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-          <a href={href('osce')} className={`${CTA} bg-accent text-accent-ink shadow-[0_4px_0_var(--accent-deep)] hover:bg-accent-hover`}>Começar grátis <ArrowRight className="size-4" /></a>
-          <a href="#precos" onClick={e => { e.preventDefault(); document.getElementById('precos')?.scrollIntoView({ behavior: 'smooth' }); }} className={`${CTA} border border-line bg-surface shadow-[0_4px_0_var(--lip)] hover:border-line-strong`}>Ver preço</a>
+          <a href={href('osce')} className={`${CTA} bg-accent text-accent-ink shadow-[0_1px_0_var(--accent-deep)] hover:bg-accent-hover`}>Começar grátis <ArrowRight className="size-4" /></a>
+          <a href="#precos" onClick={e => { e.preventDefault(); document.getElementById('precos')?.scrollIntoView({ behavior: 'smooth' }); }} className={`${CTA} border border-line bg-surface shadow-[0_1px_0_var(--lip)] hover:border-line-strong`}>Ver preço</a>
         </div>
         <p className="mt-3 text-[13px] text-ink-3">Sem cartão para o plano grátis · {a.diasTeste ? `${a.diasTeste} dias grátis no Premium` : 'cancele quando quiser'}</p>
         </div>
@@ -76,7 +76,6 @@ export default function ConhecaPage() {
             <HeroBrinquedo className="absolute inset-0" />
           </Suspense>
           <span className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-surface/90 px-3 py-1 text-[12px] font-semibold text-ink-2 shadow-sm">Arraste para girar</span>
-          <span className="pointer-events-none absolute top-3 right-3 rounded-full bg-good px-3 py-1 text-[13px] font-bold text-white shadow-[0_3px_0_var(--good-deep)]">+10 XP</span>
         </div>
       </section>
 
@@ -84,7 +83,7 @@ export default function ConhecaPage() {
         <h2 className="mb-6 font-display text-[28px] font-semibold">O que tem dentro</h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {RECURSOS.map(({ i: I, t, d }) => (
-            <div key={t} className="revelar rounded-2xl border border-line bg-surface p-5 shadow-[0_3px_0_var(--lip)]">
+            <div key={t} className="revelar rounded-2xl border border-line bg-surface p-5 shadow-[0_1px_0_var(--lip)]">
               <span className="mb-3 flex size-10 items-center justify-center rounded-xl bg-accent-soft text-accent"><I className="size-5" /></span>
               <p className="text-[15px] font-semibold">{t}</p>
               <p className="mt-1 text-[13.5px] text-ink-2">{d}</p>
@@ -113,7 +112,7 @@ export default function ConhecaPage() {
             <ul className="mt-4 flex flex-col gap-2 text-[14px] text-ink-2">
               {['2 estações de OSCE por sistema', '2 casos clínicos vivos', 'Amostra de questões inéditas (20 por dia)', 'ECG, gasometria, RX e RCP'].map(x => <li key={x} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-good" />{x}</li>)}
             </ul>
-            <a href={href('osce')} className={`${CTA} mt-6 w-full border border-line bg-surface shadow-[0_4px_0_var(--lip)] hover:border-line-strong`}>Começar grátis</a>
+            <a href={href('osce')} className={`${CTA} mt-6 w-full border border-line bg-surface shadow-[0_1px_0_var(--lip)] hover:border-line-strong`}>Começar grátis</a>
           </div>
           <div className="rounded-3xl border-2 border-accent bg-surface p-6 shadow-pop">
             <p className="flex items-center gap-1.5 text-[15px] font-semibold text-accent"><Crown className="size-4" /> Premium</p>

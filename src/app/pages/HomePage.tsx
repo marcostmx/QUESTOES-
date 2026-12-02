@@ -76,7 +76,7 @@ export default function HomePage() {
       )}
 
       {!modoFoco && (
-        <a href={href('saguao')} className="group relative mb-6 flex items-center gap-4 overflow-hidden rounded-2xl border border-line bg-[linear-gradient(120deg,#1e3a5f_0%,#2f6f9f_55%,#5eaaa8_100%)] p-5 text-white shadow-[0_3px_0_var(--lip)] transition active:translate-y-[3px] active:shadow-none">
+        <a href={href('saguao')} className="group relative mb-6 flex items-center gap-4 overflow-hidden rounded-2xl border border-line bg-[linear-gradient(120deg,#1e3a5f_0%,#2f6f9f_55%,#5eaaa8_100%)] p-5 text-white shadow-[0_1px_0_var(--lip)] transition active:translate-y-px active:shadow-none">
           <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-white/15 backdrop-blur"><Building2 className="size-6" /></span>
           <span className="min-w-0 flex-1">
             <span className="block font-display text-[18px] leading-tight">Entrar no hospital-escola</span>

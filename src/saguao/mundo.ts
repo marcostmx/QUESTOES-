@@ -6,6 +6,7 @@
  */
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
@@ -145,13 +146,13 @@ export class Saguao {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: c.antialias, powerPreference: 'high-performance' });
     this.renderer.setPixelRatio(c.pixelRatio);
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.05;
+    this.renderer.toneMappingExposure = 0.98;
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     const pm = new THREE.PMREMGenerator(this.renderer);
     this.cena.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
     pm.dispose();
-    this.cena.environmentIntensity = 0.5;
+    this.cena.environmentIntensity = 0.62;
     this.cena.background = new THREE.Color(0xdfe7ee);
     this.cena.fog = new THREE.Fog(0xdfe7ee, 22, 45);
 
@@ -254,8 +255,8 @@ export class Saguao {
     this.cena.add(clara);
 
     // luz: céu + sol entrando pela fachada
-    this.cena.add(new THREE.HemisphereLight(0xffffff, 0xd8cfc4, 0.7));
-    const sol = new THREE.DirectionalLight(0xfff1dc, 2.4);
+    this.cena.add(new THREE.HemisphereLight(0xeef4ff, 0xb9ab9a, 0.5));
+    const sol = new THREE.DirectionalLight(0xffe6c4, 2.9);
     sol.position.set(-6, 9, 14);
     sol.target.position.set(0, 0, 0);
     sol.castShadow = true;
@@ -280,7 +281,7 @@ export class Saguao {
       g.position.set(d.x + d.nx * 0.01, 0, d.z + d.nz * 0.01);
       g.rotation.y = Math.atan2(d.nx, d.nz);
       const cor = new THREE.Color(d.cor);
-      const moldura = std(cor.getHex(), 0.35);
+      const moldura = std(0xa7afb7, 0.32, 0.75);
       const add = (o: THREE.Mesh) => (g.add(o), (o.castShadow = o.receiveShadow = true), o);
       add(new THREE.Mesh(new RoundedBoxGeometry(2.3, 0.16, 0.2, 2, 0.03), moldura)).position.set(0, 2.42, 0.05);
       for (const s of [-1, 1]) add(new THREE.Mesh(new RoundedBoxGeometry(0.14, 2.5, 0.2, 2, 0.03), moldura)).position.set(s * 1.08, 1.25, 0.05);
@@ -290,7 +291,7 @@ export class Saguao {
         const f = new THREE.Group();
         const placaPorta = add(new THREE.Mesh(new RoundedBoxGeometry(1.0, 2.32, 0.05, 2, 0.02), madeira));
         placaPorta.position.set(0, 1.17, 0);
-        const visor = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.6), new THREE.MeshPhysicalMaterial({ color: 0xd6ecff, roughness: 0.05, transparent: true, opacity: 0.55, emissive: cor, emissiveIntensity: 0.35 }));
+        const visor = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.6), new THREE.MeshPhysicalMaterial({ color: 0xbfd2de, roughness: 0.06, metalness: 0.1, transparent: true, opacity: 0.6 }));
         visor.position.set(0, 1.45, 0.027);
         const pux = add(new THREE.Mesh(new RoundedBoxGeometry(0.03, 0.42, 0.05, 2, 0.012), std(0xcfd5db, 0.25, 0.9)));
         pux.position.set(-s * 0.38, 1.05, 0.05);
@@ -299,12 +300,16 @@ export class Saguao {
         g.add(f);
         folhas.push(f);
       }
+      // filete na cor da área, sobre a porta
+      const filete = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.04, 0.02), new THREE.MeshStandardMaterial({ color: cor, roughness: 0.5 }));
+      filete.position.set(0, 2.52, 0.16);
+      g.add(filete);
       // fundo escuro atrás da porta (corredor)
       const fundo = new THREE.Mesh(new THREE.PlaneGeometry(2.0, 2.35), new THREE.MeshBasicMaterial({ color: 0x0f1626 }));
       fundo.position.set(0, 1.17, -0.06);
       g.add(fundo);
       // placa luminosa
-      const pl = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.6), new THREE.MeshStandardMaterial({ map: placa(d), emissive: 0xffffff, emissiveMap: placa(d), emissiveIntensity: 0.55, roughness: 0.4 }));
+      const pl = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.6), new THREE.MeshStandardMaterial({ map: placa(d), emissive: 0xffffff, emissiveMap: placa(d), emissiveIntensity: 0.32, roughness: 0.35 }));
       pl.position.set(0, 3.0, 0.12);
       g.add(pl);
       // portal no chão (pulsa quando o avatar chega perto)
@@ -312,6 +317,7 @@ export class Saguao {
       portal.rotation.x = -Math.PI / 2;
       portal.rotation.z = Math.PI;
       portal.position.set(0, 0.012, 0.1);
+      portal.visible = false;
       g.add(portal);
       this.cena.add(g);
       this.portas.push({ d, folhas, portal, abre: 0 });
@@ -326,7 +332,7 @@ export class Saguao {
     this.bloco(3.4, 0.06, 0.85, tampo, -6.6, 1.08, 4.6, 0.02);
     this.bloco(0.85, 0.06, 1.9, tampo, -8.35, 1.08, 3.85, 0.02);
     this.bloco(0.5, 0.32, 0.03, std(0x1f2937, 0.3), -6.4, 1.3, 4.95, 0.01).rotation.y = Math.PI;
-    const faixaRec = new THREE.Mesh(new THREE.PlaneGeometry(3.1, 0.14), new THREE.MeshStandardMaterial({ color: 0x3b82f6, emissive: 0x3b82f6, emissiveIntensity: 0.4 }));
+    const faixaRec = new THREE.Mesh(new THREE.PlaneGeometry(3.1, 0.14), new THREE.MeshStandardMaterial({ color: 0x6b7f93, roughness: 0.4, metalness: 0.3 }));
     faixaRec.position.set(-6.6, 0.8, 4.24);
     faixaRec.rotation.y = Math.PI;
     this.cena.add(faixaRec);
@@ -345,15 +351,38 @@ export class Saguao {
     tronco.position.set(0, 1.6, 0.8);
     tronco.castShadow = true;
     this.cena.add(tronco);
-    const folhagem = std(0x4f9a5a, 0.75);
-    for (const [x, y, z, r] of [[0, 2.9, 0.8, 0.75], [0.45, 2.6, 0.6, 0.5], [-0.45, 2.65, 1.0, 0.55], [0.1, 3.25, 0.95, 0.5], [-0.25, 2.5, 0.45, 0.45]]) {
-      const b = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 2), folhagem);
-      b.position.set(x, y, z);
+    const folhas = [0x2f5e34, 0x3b6e3c, 0x456f35, 0x2c5531].map(c => std(c, 0.92));
+    // copa: muitos tufos pequenos, tons variados e superfície irregular
+    let semente = 7;
+    const rnd = () => ((semente = (semente * 16807) % 2147483647) / 2147483647);
+    const tufo = (r: number) => {
+      const ico = new THREE.IcosahedronGeometry(r, 3);
+      ico.deleteAttribute('uv');
+      ico.deleteAttribute('normal');
+      const g = mergeVertices(ico); // vértices compartilhados: superfície lisa, não facetada
+      const p = g.getAttribute('position');
+      for (let i = 0; i < p.count; i++) {
+        const k = 1 + (rnd() - 0.5) * 0.35;
+        p.setXYZ(i, p.getX(i) * k, p.getY(i) * k * 0.85, p.getZ(i) * k);
+      }
+      g.computeVertexNormals();
+      return g;
+    };
+    for (let i = 0; i < 26; i++) {
+      const a = rnd() * Math.PI * 2, rr = Math.sqrt(rnd()) * 0.85, y = 2.4 + rnd() * 1.0;
+      const b = new THREE.Mesh(tufo(0.22 + rnd() * 0.22), folhas[i % folhas.length]);
+      b.position.set(Math.cos(a) * rr, y, 0.8 + Math.sin(a) * rr);
       b.castShadow = true;
       this.cena.add(b);
     }
+    for (const [ang, alt] of [[0.6, 2.0], [2.4, 2.2], [4.2, 1.9]]) {
+      const galho = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.05, 0.9, 8), std(0x5b402a, 0.9));
+      galho.position.set(Math.cos(ang) * 0.25, alt + 0.3, 0.8 + Math.sin(ang) * 0.25);
+      galho.rotation.set(Math.sin(ang) * 0.7, 0, -Math.cos(ang) * 0.7);
+      this.cena.add(galho);
+    }
     // bancos de espera (sudeste) e vasos
-    const assento = std(0x2f6f9f, 0.5);
+    const assento = new THREE.MeshStandardMaterial({ map: TEX.napa('#4a5561'), roughness: 0.55 });
     const ferro = std(0x9aa3ad, 0.35, 0.7);
     for (const z of [4.2, 5.6]) {
       this.bloco(3.0, 0.08, 0.5, assento, 6.6, 0.46, z, 0.03, true);
@@ -366,9 +395,9 @@ export class Saguao {
       v.position.set(x, 0.3, z);
       v.castShadow = v.receiveShadow = true;
       this.cena.add(v);
-      for (let i = 0; i < 5; i++) {
-        const f = new THREE.Mesh(new THREE.IcosahedronGeometry(0.28, 1), folhagem);
-        f.position.set(x + Math.cos(i * 1.3) * 0.15, 0.8 + (i % 3) * 0.2, z + Math.sin(i * 1.3) * 0.15);
+      for (let i = 0; i < 7; i++) {
+        const f = new THREE.Mesh(tufo(0.16 + rnd() * 0.08), folhas[i % folhas.length]);
+        f.position.set(x + Math.cos(i * 1.3) * 0.17, 0.72 + (i % 3) * 0.17 + rnd() * 0.08, z + Math.sin(i * 1.3) * 0.17);
         f.castShadow = true;
         this.cena.add(f);
       }
@@ -380,27 +409,14 @@ export class Saguao {
     return chao;
   }
 
-  /** Tapete colorido na frente de cada porta, com uma seta apontando para ela. */
-  private tapete(d: Destino, cor: THREE.Color) {
+  /** Capacho na frente de cada porta (sóbrio, como os de hospital). */
+  private tapete(d: Destino, _cor: THREE.Color) {
     const g = new THREE.Group();
-    g.position.set(d.x + d.nx * 1.05, 0.006, d.z + d.nz * 1.05);
+    g.position.set(d.x + d.nx * 0.95, 0.004, d.z + d.nz * 0.95);
     g.rotation.y = Math.atan2(d.nx, d.nz);
-    const base = new THREE.Mesh(new RoundedBoxGeometry(2.2, 0.012, 1.4, 2, 0.006), new THREE.MeshStandardMaterial({ color: cor, roughness: 0.85 }));
+    const base = new THREE.Mesh(new RoundedBoxGeometry(2.0, 0.008, 1.1, 2, 0.004), new THREE.MeshStandardMaterial({ map: TEX.pisoRug(), color: 0x55595e, roughness: 0.95 }));
     base.receiveShadow = true;
     g.add(base);
-    const seta = new THREE.Shape();
-    seta.moveTo(0, -0.38);
-    seta.lineTo(0.3, 0.02);
-    seta.lineTo(0.12, 0.02);
-    seta.lineTo(0.12, 0.38);
-    seta.lineTo(-0.12, 0.38);
-    seta.lineTo(-0.12, 0.02);
-    seta.lineTo(-0.3, 0.02);
-    seta.closePath();
-    const s = new THREE.Mesh(new THREE.ShapeGeometry(seta), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.6, transparent: true, opacity: 0.85 }));
-    s.rotation.x = -Math.PI / 2;
-    s.position.y = 0.008;
-    g.add(s);
     this.cena.add(g);
   }
 
@@ -418,13 +434,13 @@ export class Saguao {
     // recepcionista atrás do balcão
     add({ pele: 0xd9a066, cabelo: 0x1f140c, tronco: 0x4f7fa8, calca: 0x2a3446, sapato: 0x222222, longo: true }, { alvo: 0, fase: 0, vel: 0 }, P_(-6.6, 5.25), Math.PI);
     // pacientes esperando nos bancos
-    for (const [x, z, pele, tronco, longo] of [[5.9, 4.2, 0xc68642, 0xd97757, false], [7.3, 4.2, 0xf1c27d, 0x7c9a5b, true], [6.6, 5.6, 0x8d5524, 0x6b7fb8, false]] as const) {
+    for (const [x, z, pele, tronco, longo] of [[5.9, 4.2, 0xc68642, 0x8c5a4a, false], [7.3, 4.2, 0xe2b48c, 0x5f6e57, true], [6.6, 5.6, 0x8d5524, 0x4f5d78, false]] as const) {
       const b = add({ pele, cabelo: 0x2b1a10, tronco, calca: 0x3d4b5c, sapato: 0x333333, longo }, { alvo: 0, fase: Math.random() * 6, vel: 0, sentado: true }, new THREE.Vector3(x, 0.56, z - 0.05), Math.PI);
       sentar(b);
     }
     // estudantes e enfermeira circulando
     add({ pele: 0xe0ac69, cabelo: 0x5a3d2b, tronco: 0x9ccbe8, calca: 0x24324a, sapato: 0x222222, jaleco: true }, { rota: [P_(-7, -4), P_(-2, -5.5), P_(-2, -2), P_(-7, -1.5)], alvo: 0, fase: 0, vel: 1.1 }, P_(-7, -4));
-    add({ pele: 0xc68642, cabelo: 0x111111, tronco: 0xf2b5c4, calca: 0x2a2a2a, sapato: 0xeeeeee, jaleco: true, longo: true }, { rota: [P_(7, -5), P_(2.5, -5.2), P_(2.5, -1.8), P_(7.5, -1.5)], alvo: 1, fase: 2, vel: 1.0 }, P_(7, -5));
+    add({ pele: 0xc68642, cabelo: 0x111111, tronco: 0xb7c3cf, calca: 0x2a2a2a, sapato: 0x3a3a3a, jaleco: true, longo: true }, { rota: [P_(7, -5), P_(2.5, -5.2), P_(2.5, -1.8), P_(7.5, -1.5)], alvo: 1, fase: 2, vel: 1.0 }, P_(7, -5));
     add({ pele: 0xa66a3f, cabelo: 0x2b1a10, tronco: 0x5eaaa8, calca: 0x5eaaa8, sapato: 0xffffff }, { rota: [P_(-9.2, 1), P_(-9.2, -6.2), P_(-5, -6.6), P_(-5, 2.6)], alvo: 0, fase: 1, vel: 1.25 }, P_(-9.2, 1));
   }
 

@@ -7,7 +7,7 @@ import { cx } from '../ui';
 import { Selo, useCarreira } from './carreira';
 
 const fmt = (n: number) => n.toLocaleString('pt-BR');
-const CAIXA = 'rounded-xl border border-line bg-surface shadow-[0_2px_0_var(--lip)] transition active:translate-y-[2px] active:shadow-none';
+const CAIXA = 'rounded-xl border border-line bg-surface shadow-[0_1px_0_var(--lip)] transition active:translate-y-px active:shadow-none';
 
 /** `vertical`: nível numa linha e sequência/créditos embaixo (barra lateral estreita). */
 export function BarraStatus({ className, vertical }: { className?: string; vertical?: boolean }) {
