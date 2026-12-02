@@ -7,8 +7,9 @@ import { poseMarcha, RITMO, type PadraoMotor } from './motor';
 import { Cortina, desenhaAchados, Monitor } from './sala3d';
 import type { Achado3d, Vitais } from './visual';
 import { humano } from './humano';
+import { brinquedo, vivo } from './brinquedo';
 import { abaixo, config, Medidor, nivelInicial, type Nivel } from './qualidade';
-import { construirSala, desenhaTelaAvaliador, LUMINARIAS, SALA, type Caixa } from './salaOsce';
+import { construirSala, desenhaTelaAvaliador, LUMINARIAS, SALA, salaBrinquedo, type Caixa } from './salaOsce';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/examples/jsm/postprocessing/GTAOPass.js';
@@ -31,7 +32,7 @@ export interface WorldOpts {
   postura: Postura;
   numero: string;
   motor?: PadraoMotor;
-  estilo?: 'blocos' | 'clinico';
+  estilo?: 'brinquedo' | 'blocos' | 'clinico';
   achados?: Achado3d[];
   vitais?: Vitais;
   expor?: { abdome: boolean; torax: boolean };
@@ -46,11 +47,14 @@ const PIA = new THREE.Vector3(3.55, 0, -3.7);
 
 /** Visual "clínico": formas arredondadas, materiais foscos e paleta hospitalar (definido ao criar o mundo). */
 let CLIN = false;
+/** Visual "brinquedo" (padrão): personagens em blocos de plástico e cores mais vivas na sala. */
+let TOY = false;
 const PALETA: Record<number, number> = {
   0xf4efe6: 0xf1f4f7, 0x6aa7c9: 0x9db8cc, 0xe8e1d4: 0xeef1f4, 0x7cc46a: 0xd6dde4, 0xdfe8f0: 0xe9eef2, 0x2f4858: 0x5e6b75,
   0x8a5a3c: 0x7d8790, 0x5b3b28: 0x5e6870, 0xa47148: 0xc9ced3, 0x6d4a2f: 0x8a939b, 0x7a4e2d: 0xb9c3cc,
 };
 const lambert = (color: number | string) => {
+  if (TOY) return new THREE.MeshStandardMaterial({ color: typeof color === 'number' ? vivo(color) : color, roughness: 0.48, metalness: 0 });
   if (!CLIN) return new THREE.MeshStandardMaterial({ color, roughness: 0.72, metalness: 0 });
   const c = typeof color === 'number' ? PALETA[color] ?? color : color;
   return new THREE.MeshStandardMaterial({ color: c, roughness: 0.78, metalness: 0.02 });
@@ -87,7 +91,7 @@ export interface Boneco {
 }
 
 export function boneco(o: { pele: number; cabelo: number; tronco: number; calca: number; sapato: number; jaleco?: boolean; longo?: boolean }): Boneco {
-  return humano(o);
+  return TOY ? brinquedo(o) : humano(o);
 }
 
 /** Boneco antigo em blocos (mantido como referência). */
@@ -209,6 +213,8 @@ export class World {
 
   constructor(private canvas: HTMLCanvasElement, private o: WorldOpts) {
     CLIN = o.estilo === 'clinico';
+    TOY = !o.estilo || o.estilo === 'brinquedo';
+    salaBrinquedo(TOY);
     const q = config(this.nivel);
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: q.antialias, powerPreference: 'high-performance' });
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
