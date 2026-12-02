@@ -1,7 +1,7 @@
 import type { SistemaChefe } from './core/rpg';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
-  BarChart3, Bookmark, Crown, Layers, Swords, Gamepad2, Trophy, HeartPulse, CalendarClock, ClipboardList, Ellipsis, Home, Library, Moon, NotebookPen, PartyPopper, PenLine, Search, Sun, SunMoon, UserRound, X,
+  BarChart3, Bookmark, Crown, Layers, Swords, Gamepad2, Trophy, HeartPulse, PersonStanding, CalendarClock, ClipboardList, Ellipsis, Home, Library, Moon, NotebookPen, PartyPopper, PenLine, Search, Sun, SunMoon, UserRound, X,
 } from 'lucide-react';
 import { EXAMS, type ExamId, type SubjectId } from '../data/schema';
 import { useBank } from './core/bank';
@@ -29,6 +29,7 @@ const FlashcardsPage = lazy(() => import('./pages/FlashcardsPage'));
 const DuplaPage = lazy(() => import('./pages/DuplaPage'));
 const JornadaPage = lazy(() => import('./pages/JornadaPage'));
 const BatalhaPage = lazy(() => import('./pages/BatalhaPage'));
+const AnatomiaPage = lazy(() => import('./pages/AnatomiaPage'));
 const AlaPage = lazy(() => import('./pages/AlaPage'));
 const AnamneseRun = lazy(() => import('../osce/AnamneseRun'));
 const PracticePage = lazy(() => import('./pages/PracticePage'));
@@ -121,6 +122,7 @@ function useNav(): NavItem[] {
       { path: 'jornada', label: 'Jornada', icon: Swords },
       { path: 'praticar', label: 'Questões', icon: PenLine },
       { path: 'casos', label: 'Casos clínicos', icon: HeartPulse },
+      { path: 'anatomia', label: 'Anatomia 3D', icon: PersonStanding },
       { path: 'simulado', label: 'Simulado', icon: ClipboardList },
       { path: 'revisao', label: 'Revisão', icon: CalendarClock, badge: due },
       { path: 'carreira', label: 'Carreira', icon: Trophy },
@@ -488,6 +490,14 @@ export default function App() {
             <OsceRun key={route.path + route.query.toString()} id={route.parts[1]} query={route.query} />
           </Portao>
         )}
+      </Suspense>
+    );
+  }
+
+  if (route.parts[0] === 'anatomia') {
+    return (
+      <Suspense fallback={<Loading label="Abrindo o corpo humano…" />}>
+        <AnatomiaPage />
       </Suspense>
     );
   }

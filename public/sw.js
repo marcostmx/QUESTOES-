@@ -1,7 +1,8 @@
 /*
  * Service worker do Estudo PR: deixa o app funcionando sem internet.
  *  - Páginas: rede primeiro; sem conexão, usa a última versão salva.
- *  - Arquivos do build (/assets, com hash no nome), imagens e fontes: cache primeiro.
+ *  - Arquivos do build (/assets, com hash no nome), imagens, fontes e os modelos da anatomia 3D
+ *    (/anatomia/vN, versionados): cache primeiro.
  *  - APIs (Firebase, Google Drive) nunca passam pelo cache.
  */
 const VERSION = 'estudo-pr-v1';
@@ -21,7 +22,8 @@ self.addEventListener('activate', event => {
 });
 
 const cacheable = url =>
-  (url.origin === self.location.origin && (url.pathname.startsWith('/assets/') || url.pathname.startsWith('/img/'))) ||
+  (url.origin === self.location.origin &&
+    (url.pathname.startsWith('/assets/') || url.pathname.startsWith('/img/') || url.pathname.startsWith('/anatomia/'))) ||
   url.hostname === 'fonts.googleapis.com' ||
   url.hostname === 'fonts.gstatic.com';
 

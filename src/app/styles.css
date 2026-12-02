@@ -213,6 +213,9 @@ button:disabled {
 .safe-bottom {
   padding-bottom: env(safe-area-inset-bottom);
 }
+.safe-top {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}
 
 @keyframes rise {
   from {
