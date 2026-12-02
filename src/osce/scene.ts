@@ -10,6 +10,7 @@ import { humano } from './humano';
 import { brinquedo, vivo } from './brinquedo';
 import { estilizado } from './estilizado';
 import { CorpoRealista, podeRealista } from './realista';
+import { consolidar, manterSeparado } from './consolidar';
 import { abaixo, config, Medidor, nivelInicial, type Nivel } from './qualidade';
 import { construirSala, desenhaTelaAvaliador, LUMINARIAS, SALA, salaBrinquedo, type Caixa } from './salaOsce';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
@@ -205,6 +206,7 @@ export class World {
   private disposed = false;
   /** pessoas realistas que copiam a pose dos bonecos (paciente e avaliador) */
   private corposReais: CorpoRealista[] = [];
+  private quadro = 0;
   private ancoras = new Map<string, THREE.Object3D>();
   private ferr: THREE.Group | null = null;
   private anel = marcador();
@@ -228,7 +230,10 @@ export class World {
     this.renderer.toneMappingExposure = 1.0;
     this.renderer.setPixelRatio(q.pixelRatio);
     this.renderer.shadowMap.enabled = true;
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    // sombra suave só na qualidade alta (no celular a padrão é bem mais barata)
+    this.renderer.shadowMap.type = this.nivel === 'alta' ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
+    this.renderer.shadowMap.autoUpdate = false;
+    this.renderer.shadowMap.needsUpdate = true;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.scene.background = new THREE.Color(0x1d2329);
     this.camera = new THREE.PerspectiveCamera(70, 1, 0.05, 40);
@@ -332,9 +337,13 @@ export class World {
     });
     this.scene.add(this.evaluator.root);
     if (realista)
-      void CorpoRealista.criar(this.evaluator, 'avaliador').then(c => {
+      void CorpoRealista.criar(this.evaluator, 'avaliador', [], undefined, true).then(c => {
         if (!this.disposed) this.corposReais.push(c);
       }).catch(() => {});
+
+    // junta as peças estáticas da sala (centenas de desenhos por quadro viram dezenas)
+    manterSeparado(this.patient.root, this.evaluator.root, this.player.root, this.cortina.grupo, this.monitor.grupo, this.anel, this.ponteiros.min, this.ponteiros.hora, this.ponteiros.seg, ...this.clickables, ...this.floor);
+    consolidar(this.scene);
 
     canvas.addEventListener('pointermove', this.onMove);
     canvas.addEventListener('pointerdown', this.onDown);
@@ -387,6 +396,7 @@ export class World {
   }
 
   setPosture(p: Postura) {
+    this.renderer.shadowMap.needsUpdate = true;
     this.posture = p;
     this.applyPosture(p);
     this.lastProx = '';
@@ -905,6 +915,9 @@ export class World {
       this.camera.lookAt(this.lookCur);
     }
     for (const c of this.corposReais) c.sincronizar();
+    // sombras: a sala é estática; redesenha o mapa ~8 vezes por segundo (e logo após mudanças de postura)
+    this.quadro++;
+    if (this.quadro % 8 === 0) this.renderer.shadowMap.needsUpdate = true;
     if (this.composer) this.composer.render(dt);
     else this.renderer.render(this.scene, this.camera);
   };

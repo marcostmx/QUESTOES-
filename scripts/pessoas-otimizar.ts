@@ -1,6 +1,9 @@
 /*
  * Otimiza os personagens realistas (gerados com o humanforge a partir do MakeHuman/MPFB2, CC0) para o app:
- *   npx tsx scripts/pessoas-otimizar.ts <pasta-com-glb-exportados> public/pessoas/v1
+ *   npx tsx scripts/pessoas-otimizar.ts <pasta-com-glb-exportados> public/pessoas/v2
+ *
+ * Gera duas versões de cada pessoa: <nome>.glb (de perto) e <nome>-leve.glb (~35% dos triângulos,
+ * texturas de 512 px, sem cílios e sobrancelhas em malha), para quem aparece de longe.
  *
  * - tira dentes e língua (não aparecem no jogo);
  * - mantém só as expressões usadas (piscar, abrir a boca, franzir a testa de dor, sorrir);
@@ -11,8 +14,8 @@ import { readdirSync, mkdirSync, statSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { NodeIO, type Document } from '@gltf-transform/core';
 import { ALL_EXTENSIONS, EXTMeshoptCompression } from '@gltf-transform/extensions';
-import { prune, dedup, textureCompress } from '@gltf-transform/functions';
-import { MeshoptDecoder, MeshoptEncoder } from 'meshoptimizer';
+import { prune, dedup, textureCompress, simplify, weld } from '@gltf-transform/functions';
+import { MeshoptDecoder, MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
 import sharp from 'sharp';
 
 const MANTER = ['eyeBlinkLeft', 'eyeBlinkRight', 'jawOpen', 'browDownLeft', 'browDownRight', 'browInnerUp', 'mouthSmileLeft', 'mouthSmileRight'];
@@ -43,9 +46,12 @@ async function main() {
   mkdirSync(saida, { recursive: true });
   await MeshoptDecoder.ready;
   await MeshoptEncoder.ready;
+  await MeshoptSimplifier.ready;
   const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder, 'meshopt.encoder': MeshoptEncoder });
   for (const f of readdirSync(entrada).filter(x => x.endsWith('.glb'))) {
+   for (const leve of [false, true]) {
     const doc = await io.read(join(entrada, f));
+    if (leve) for (const n of doc.getRoot().listNodes()) if (/^(eyelashes|eyebrows)-/.test(n.getName())) n.dispose();
     for (const n of doc.getRoot().listNodes()) if (FORA.test(n.getName())) n.dispose();
     enxugarExpressoes(doc);
     // cabelo e cílios: 512 px bastam; o resto, até 1024
@@ -55,8 +61,10 @@ async function main() {
       if (no && /^(hair|eyelashes|eyebrows)-/.test(no.getName())) t.setExtras({ max: 512 });
     }
     await doc.transform(prune(), dedup());
+    // malhas: roupas, cabelo e sapatos podem perder detalhe sem diferença visível; na versão leve, tudo
+    await doc.transform(weld(), simplify({ simplifier: MeshoptSimplifier, ratio: leve ? 0.35 : 0.75, error: leve ? 0.01 : 0.002, lockBorder: true }));
     await doc.transform(
-      textureCompress({ encoder: sharp, targetFormat: 'webp', resize: [1024, 1024], quality: 82, slots: /.*/ }),
+      textureCompress({ encoder: sharp, targetFormat: 'webp', resize: leve ? [512, 512] : [1024, 1024], quality: 82, slots: /.*/ }),
     );
     for (const t of doc.getRoot().listTextures()) {
       if ((t.getExtras() as { max?: number }).max === 512) {
@@ -73,9 +81,11 @@ async function main() {
       t.setImage(new Uint8Array(img));
     }
     doc.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({ method: EXTMeshoptCompression.EncoderMethod.QUANTIZE });
-    const destino = join(saida, basename(f));
+    const destino = join(saida, basename(f).replace(/\.glb$/, leve ? '-leve.glb' : '.glb'));
     await io.write(destino, doc);
-    console.log(f.padEnd(18), (statSync(join(entrada, f)).size / 1e6).toFixed(2), '→', (statSync(destino).size / 1e6).toFixed(2), 'MB');
+    const tri = doc.getRoot().listMeshes().reduce((a, m) => a + m.listPrimitives().reduce((b, p) => b + (p.getIndices()?.getCount() ?? 0) / 3, 0), 0);
+    console.log(basename(destino).padEnd(26), (statSync(join(entrada, f)).size / 1e6).toFixed(2), '→', (statSync(destino).size / 1e6).toFixed(2), 'MB ·', Math.round(tri / 1000), 'mil triângulos');
+   }
   }
 }
 

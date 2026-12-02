@@ -41,8 +41,8 @@ export class CorpoRealista {
     this.sincronizar();
   }
 
-  static async criar(b: Boneco, nome: NomePessoa, achados: Achado3d[] = [], ancoras?: Map<string, THREE.Object3D>) {
-    const p = await Pessoa.criar(nome);
+  static async criar(b: Boneco, nome: NomePessoa, achados: Achado3d[] = [], ancoras?: Map<string, THREE.Object3D>, leve = false) {
+    const p = await Pessoa.criar(nome, { leve });
     for (const a of achados) {
       const c = TINTA[a.tipo];
       if (c) p.tingirPele(c);
