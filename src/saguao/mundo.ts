@@ -16,6 +16,13 @@ import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { Pessoa, preCarregar, type NomePessoa } from '../pessoas/pessoa';
 import { TEX, repetida, textura } from '../osce/salaOsce';
 import { abaixo, config, Medidor, nivelInicial, type Nivel } from '../osce/qualidade';
+import { decorar, type Decor } from './decor';
+import { storage } from '../app/core/store';
+
+const CHAVE_CAMERA = 'pr.v2.saguao.camera';
+const lerCamera = () => storage.read<'1' | '3'>(CHAVE_CAMERA) !== '3';
+/** altura dos olhos na primeira pessoa */
+const OLHOS = 1.6;
 
 export interface Destino {
   id: string;
@@ -48,7 +55,22 @@ export const DESTINOS: Destino[] = [
 
 interface Caixa { x0: number; x1: number; z0: number; z1: number }
 interface Figura { root: THREE.Group; p: Pessoa | null }
-interface Npc extends Figura { rota?: THREE.Vector3[]; alvo: number; fase: number; vel: number; sentado?: boolean }
+interface Npc extends Figura {
+  rota?: THREE.Vector3[];
+  alvo: number;
+  fase: number;
+  vel: number;
+  sentado?: boolean;
+  nome?: NomePessoa;
+  jaleco?: number;
+  /** versão leve (de longe) e completa (carregada quando o jogador chega perto) */
+  longe?: Pessoa;
+  perto?: Pessoa;
+  pedido?: boolean;
+}
+
+/** a partir de que distância a pessoa troca para a versão completa */
+const PERTO = 4.5;
 
 export interface MundoOpts {
   aparencia: { jaleco: number; esteto: number; pele: number; cabelo: number; longo: boolean };
@@ -56,29 +78,24 @@ export interface MundoOpts {
 }
 
 
+/** Sinalização discreta: painel claro, texto grafite e um filete na cor da área. */
 function placa(d: Destino) {
   return textura(1024, 256, (g, w, h) => {
-    const gr = g.createLinearGradient(0, 0, 0, h);
-    gr.addColorStop(0, '#1d2433');
-    gr.addColorStop(1, '#121826');
-    g.fillStyle = gr;
+    g.fillStyle = '#f5f3ef';
     g.fillRect(0, 0, w, h);
     g.fillStyle = d.cor;
-    g.fillRect(0, 0, 26, h);
+    g.fillRect(0, h - 14, w, 14);
     g.beginPath();
-    g.arc(118, h / 2, 62, 0, Math.PI * 2);
+    g.arc(70, h / 2 - 6, 18, 0, Math.PI * 2);
     g.fill();
-    g.fillStyle = '#fff';
-    g.font = 'bold 74px system-ui, "Segoe UI", Roboto, sans-serif';
-    g.textAlign = 'center';
-    g.textBaseline = 'middle';
-    g.fillText(d.nome.slice(0, 1), 118, h / 2 + 4);
+    g.fillStyle = '#1f2a37';
     g.textAlign = 'left';
-    g.font = 'bold 82px system-ui, "Segoe UI", Roboto, sans-serif';
-    g.fillText(d.nome, 206, h / 2 - 26);
-    g.fillStyle = 'rgba(255,255,255,0.7)';
-    g.font = '500 46px system-ui, "Segoe UI", Roboto, sans-serif';
-    g.fillText(d.sub, 208, h / 2 + 50);
+    g.textBaseline = 'middle';
+    g.font = '600 76px system-ui, "Segoe UI", Roboto, sans-serif';
+    g.fillText(d.nome, 116, h / 2 - 34);
+    g.fillStyle = '#6b7280';
+    g.font = '400 42px system-ui, "Segoe UI", Roboto, sans-serif';
+    g.fillText(d.sub, 118, h / 2 + 40);
   });
 }
 
@@ -107,6 +124,11 @@ export class Saguao {
   private destinoToque: THREE.Vector3 | null = null;
   private marca: THREE.Mesh;
   private chao: THREE.Mesh;
+  private decor!: Decor;
+  /** visão em primeira pessoa (padrão) ou câmera atrás do avatar */
+  private primeira = lerCamera();
+  private olhar = -0.05;
+  private balanco = 0;
   private yaw = 0;
   private pitch = 0.24;
   private dist = 5.4;
@@ -128,8 +150,9 @@ export class Saguao {
     private opts: MundoOpts,
   ) {
     const c = config(this.nivel);
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: c.antialias, powerPreference: 'high-performance' });
-    this.renderer.setPixelRatio(c.pixelRatio);
+    // sempre com antisserrilhado e nunca abaixo de 1,25× (abaixo disso o saguão fica "pixelizado")
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    this.renderer.setPixelRatio(this.resolucao());
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 0.98;
     this.renderer.shadowMap.enabled = true;
@@ -144,24 +167,20 @@ export class Saguao {
     this.cena.background = new THREE.Color(0xdfe7ee);
     this.cena.fog = new THREE.Fog(0xdfe7ee, 22, 45);
 
-    this.chao = this.construir(c.sombra);
+    this.chao = this.construir(Math.min(2048, Math.max(1024, c.sombra * 2)));
     this.marca = new THREE.Mesh(new THREE.RingGeometry(0.22, 0.3, 32), new THREE.MeshBasicMaterial({ color: 0x3b82f6, transparent: true, opacity: 0.8, depthWrite: false }));
     this.marca.rotation.x = -Math.PI / 2;
     this.marca.visible = false;
     this.cena.add(this.marca);
 
     const a = opts.aparencia;
-    this.jogador.root.position.set(0, 0, 3.6);
-    this.jogador.root.rotation.y = Math.PI;
+    // entra pela porta de vidro e vê o saguão inteiro, com a árvore à esquerda
+    this.jogador.root.position.set(2.4, 0, 6.6);
+    this.jogador.root.rotation.y = Math.PI + 0.3;
     this.cena.add(this.jogador.root);
-    void Pessoa.criar(a.longo ? 'aluna' : 'aluno', { jaleco: a.jaleco }).then(p => {
-      if (this.parado) return;
-      this.jogador.p = p;
-      this.jogador.root.add(p.raiz);
-    });
-    this.yaw = 0;
-    void preCarregar([a.longo ? 'aluna' : 'aluno']);
-    void preCarregar(['recepcionista', 'paciente-m', 'paciente-f', 'aluna', 'avaliador'], true);
+    this.yaw = 0.3;
+    this.carregarAvatar();
+    void preCarregar(['recepcionista', 'paciente-m', 'paciente-f', 'aluna', 'aluno', 'avaliador'], true);
     this.consolidar();
     this.criarNpcs();
 
@@ -175,6 +194,40 @@ export class Saguao {
       this.passo(Math.min(0.05, this.relogio.getDelta()));
     };
     laco();
+  }
+
+  private resolucao() {
+    const dpr = typeof devicePixelRatio === 'number' ? devicePixelRatio : 1;
+    return Math.min(dpr, Math.max(1.25, config(this.nivel).pixelRatio));
+  }
+
+  /** O corpo do avatar só é carregado quando aparece (terceira pessoa). */
+  private avatarPedido = false;
+  private carregarAvatar() {
+    if (this.primeira || this.avatarPedido) return;
+    this.avatarPedido = true;
+    const a = this.opts.aparencia;
+    void Pessoa.criar(a.longo ? 'aluna' : 'aluno', { jaleco: a.jaleco }).then(p => {
+      if (this.parado) return;
+      this.jogador.p = p;
+      p.raiz.visible = !this.primeira;
+      this.jogador.root.add(p.raiz);
+    });
+  }
+
+  /** Alterna entre primeira e terceira pessoa; devolve true se ficou em primeira. */
+  alternarCamera() {
+    this.primeira = !this.primeira;
+    storage.write(CHAVE_CAMERA, this.primeira ? '1' : '3');
+    if (this.primeira) this.yaw = this.jogador.root.rotation.y + Math.PI;
+    else this.carregarAvatar();
+    if (this.jogador.p) this.jogador.p.raiz.visible = !this.primeira;
+    this.redimensionar();
+    this.seguirCamera(1);
+    return this.primeira;
+  }
+  get emPrimeiraPessoa() {
+    return this.primeira;
   }
 
   // ——— cenário ———
@@ -198,65 +251,88 @@ export class Saguao {
   }
 
   private construir(tamSombra: number): THREE.Mesh {
-    const std = (cor: number, rough = 0.6, metal = 0) => new THREE.MeshStandardMaterial({ color: cor, roughness: rough, metalness: metal });
-    // piso polido (granilite) que reflete o ambiente
-    const piso = repetida(TEX.piso(), 2 * L / 1.2, 2 * P / 1.2);
-    const chao = new THREE.Mesh(new THREE.PlaneGeometry(2 * L, 2 * P), new THREE.MeshStandardMaterial({ map: piso, roughness: 0.26, metalness: 0.05, color: 0xe2dccf }));
-    chao.rotation.x = -Math.PI / 2;
-    chao.receiveShadow = true;
-    this.cena.add(chao);
-    // paredes, rodapé de lambri com corrimão, forro
-    const pintura = new THREE.MeshStandardMaterial({ map: repetida(TEX.pintura(), 6, 2), roughness: 0.85, color: 0xf4f1ec });
-    const lambri = new THREE.MeshStandardMaterial({ map: repetida(TEX.lambri(), 6, 1), roughness: 0.55 });
-    const corrimao = std(0xc9ced4, 0.3, 0.6);
-    const parede = (w: number, x: number, z: number, ry: number) => {
+    const mats = new Map<string, THREE.MeshStandardMaterial>();
+    const std = (cor: number, rough = 0.6, metal = 0) => {
+      const k = `${cor}|${rough}|${metal}`;
+      let m = mats.get(k);
+      if (!m) mats.set(k, (m = new THREE.MeshStandardMaterial({ color: cor, roughness: rough, metalness: metal })));
+      return m;
+    };
+    // piso, móveis, quadros, plantas, TV, relógio (ver decor.ts)
+    this.decor = decorar(this.cena, L, P, ALT, this.renderer.capabilities.getMaxAnisotropy());
+    this.caixas.push(...this.decor.caixas);
+    const chao = this.decor.piso;
+    // paredes brancas lisas com rodapé de pedra; a parede norte é toda revestida de madeira clara
+    const pintura = new THREE.MeshStandardMaterial({ map: repetida(TEX.pintura(), 6, 2), roughness: 0.8, color: 0xfbfaf7 });
+    const revest = TEX.madeira('#cfa982', '#a98058', true);
+    revest.wrapS = revest.wrapT = THREE.RepeatWrapping;
+    revest.repeat.set(2 * L / 0.9, 1);
+    const madeiraParede = new THREE.MeshStandardMaterial({ map: revest, roughness: 0.55 });
+    const rodape = std(0xbdb6aa, 0.3);
+    const parede = (w: number, x: number, z: number, ry: number, mat: THREE.Material = pintura) => {
       const g = new THREE.Group();
-      const p = new THREE.Mesh(new THREE.PlaneGeometry(w, ALT), pintura);
+      const p = new THREE.Mesh(new THREE.PlaneGeometry(w, ALT), mat);
       p.position.y = ALT / 2;
       p.receiveShadow = true;
-      const lb = new THREE.Mesh(new THREE.PlaneGeometry(w, 1.05), lambri);
-      lb.position.set(0, 0.525, 0.005);
-      const cr = new THREE.Mesh(new THREE.BoxGeometry(w, 0.05, 0.06), corrimao);
-      cr.position.set(0, 0.95, 0.04);
-      g.add(p, lb, cr);
+      const rd = new THREE.Mesh(new THREE.BoxGeometry(w, 0.1, 0.02), rodape);
+      rd.position.set(0, 0.05, 0.01);
+      rd.receiveShadow = true;
+      g.add(p, rd);
       g.position.set(x, 0, z);
       g.rotation.y = ry;
       this.cena.add(g);
     };
-    parede(2 * L, 0, -P, 0);
+    parede(2 * L, 0, -P, 0, madeiraParede);
+    // juntas verticais do revestimento (sombra fina entre os painéis)
+    const junta = std(0x6e5236, 0.8);
+    for (let x = -L + 0.9; x < L; x += 0.9) this.bloco(0.012, ALT, 0.004, junta, x, ALT / 2, -P + 0.003, 0);
     parede(2 * P, -L, 0, Math.PI / 2);
     parede(2 * P, L, 0, -Math.PI / 2);
     // fundo (sul): fachada de vidro com caixilhos e luz do dia
-    const vidro = new THREE.MeshPhysicalMaterial({ color: 0xcfe8ff, roughness: 0.05, transmission: 0, transparent: true, opacity: 0.35, emissive: 0xbfe0ff, emissiveIntensity: 0.9 });
+    const vidro = new THREE.MeshPhysicalMaterial({ color: 0xdcecf5, roughness: 0.04, metalness: 0.1, transparent: true, opacity: 0.14, depthWrite: false });
     const fach = new THREE.Mesh(new THREE.PlaneGeometry(2 * L, ALT), vidro);
     fach.position.set(0, ALT / 2, P);
     fach.rotation.y = Math.PI;
     this.cena.add(fach);
     const caix = std(0x5b6673, 0.35, 0.5);
-    for (let x = -L; x <= L + 0.01; x += 2.2) this.bloco(0.08, ALT, 0.12, caix, x, ALT / 2, P - 0.04, 0);
+    for (let x = -L; x <= L + 0.01; x += 2.2) if (Math.abs(x) > 1.3) this.bloco(0.08, ALT, 0.12, caix, x, ALT / 2, P - 0.04, 0);
     this.bloco(2 * L, 0.08, 0.12, caix, 0, 2.7, P - 0.04, 0);
     this.caixas.push({ x0: -L - 1, x1: L + 1, z0: P - 0.3, z1: P + 1 }, { x0: -L - 1, x1: L + 1, z0: -P - 1, z1: -P + 0.3 }, { x0: -L - 1, x1: -L + 0.3, z0: -P, z1: P }, { x0: L - 0.3, x1: L + 1, z0: -P, z1: P });
-    const forro = new THREE.Mesh(new THREE.PlaneGeometry(2 * L, 2 * P), new THREE.MeshStandardMaterial({ map: repetida(TEX.forro(), 2 * L / 1.25, 2 * P / 1.25), roughness: 0.9 }));
+    // forro de gesso liso (sem placas), com spots embutidos
+    const forro = new THREE.Mesh(new THREE.PlaneGeometry(2 * L, 2 * P), std(0xf6f5f2, 0.92));
     forro.rotation.x = Math.PI / 2;
     forro.position.y = ALT;
     this.cena.add(forro);
     // luminárias embutidas e claraboia
     const luz = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xfff6e8, emissiveIntensity: 1.6 });
-    for (let x = -8; x <= 8; x += 4) for (let z = -5; z <= 5; z += 5) this.bloco(1.2, 0.03, 0.6, luz, x, ALT - 0.02, z, 0);
+    // (a faixa norte do forro é de ripas de madeira; as luminárias ficam no resto)
+    for (let x = -9; x <= 9.01; x += 2) {
+      for (let z = -0.6; z <= 7; z += 1.6) {
+        if (Math.hypot(x, z - 1) < 2.6) continue; // claraboia
+        const spot = new THREE.Mesh(new THREE.CircleGeometry(0.07, 16), luz);
+        spot.rotation.x = Math.PI / 2;
+        spot.position.set(x, ALT - 0.005, z);
+        this.cena.add(spot);
+        const aro = new THREE.Mesh(new THREE.RingGeometry(0.07, 0.095, 16), std(0xd8d6d0, 0.4, 0.5));
+        aro.rotation.x = Math.PI / 2;
+        aro.position.set(x, ALT - 0.004, z);
+        this.cena.add(aro);
+      }
+    }
     const clara = new THREE.Mesh(new THREE.CircleGeometry(2.2, 48), new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xd8ecff, emissiveIntensity: 1.3 }));
     clara.rotation.x = Math.PI / 2;
     clara.position.set(0, ALT - 0.01, 1);
     this.cena.add(clara);
 
     // luz: céu + sol entrando pela fachada
-    this.cena.add(new THREE.HemisphereLight(0xeef4ff, 0xb9ab9a, 0.5));
+    this.cena.add(new THREE.HemisphereLight(0xfff8ee, 0xd6ccbd, 0.62));
     const sol = new THREE.DirectionalLight(0xffe6c4, 2.9);
     sol.position.set(-6, 9, 14);
     sol.target.position.set(0, 0, 0);
     sol.castShadow = true;
     sol.shadow.mapSize.set(tamSombra, tamSombra);
-    sol.shadow.bias = -0.0004;
-    sol.shadow.normalBias = 0.02;
+    sol.shadow.bias = -0.0006;
+    sol.shadow.normalBias = 0.05;
     Object.assign(sol.shadow.camera, { left: -14, right: 14, top: 12, bottom: -12, near: 1, far: 40 });
     this.cena.add(sol, sol.target);
 
@@ -303,7 +379,7 @@ export class Saguao {
       fundo.position.set(0, 1.17, -0.06);
       g.add(fundo);
       // placa luminosa
-      const pl = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.6), new THREE.MeshStandardMaterial({ map: placa(d), emissive: 0xffffff, emissiveMap: placa(d), emissiveIntensity: 0.32, roughness: 0.35 }));
+      const pl = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.6), new THREE.MeshStandardMaterial({ map: placa(d), emissive: 0xffffff, emissiveMap: placa(d), emissiveIntensity: 0.12, roughness: 0.4 }));
       pl.position.set(0, 3.0, 0.12);
       g.add(pl);
       // portal no chão (pulsa quando o avatar chega perto)
@@ -320,13 +396,12 @@ export class Saguao {
     }
 
     // recepção (canto sudoeste), com computador e balcão
-    const balcao = std(0xf4f6f8, 0.4);
-    const tampo = new THREE.MeshStandardMaterial({ map: TEX.madeira('#b98a5e', '#8a6038'), roughness: 0.35 });
+    const balcao = std(0xf2f0ec, 0.3);
+    const tampo = std(0xfbfbf9, 0.16);
     this.bloco(3.2, 1.05, 0.7, balcao, -6.6, 0.525, 4.6, 0.05, true);
     this.bloco(0.7, 1.05, 1.8, balcao, -8.35, 0.525, 3.85, 0.05, true);
     this.bloco(3.4, 0.06, 0.85, tampo, -6.6, 1.08, 4.6, 0.02);
     this.bloco(0.85, 0.06, 1.9, tampo, -8.35, 1.08, 3.85, 0.02);
-    this.bloco(0.5, 0.32, 0.03, std(0x1f2937, 0.3), -6.4, 1.3, 4.95, 0.01).rotation.y = Math.PI;
     const faixaRec = new THREE.Mesh(new THREE.PlaneGeometry(3.1, 0.14), new THREE.MeshStandardMaterial({ color: 0x6b7f93, roughness: 0.4, metalness: 0.3 }));
     faixaRec.position.set(-6.6, 0.8, 4.24);
     faixaRec.rotation.y = Math.PI;
@@ -376,31 +451,21 @@ export class Saguao {
       galho.rotation.set(Math.sin(ang) * 0.7, 0, -Math.cos(ang) * 0.7);
       this.cena.add(galho);
     }
-    // bancos de espera (sudeste) e vasos
-    const assento = new THREE.MeshStandardMaterial({ map: TEX.napa('#4a5561'), roughness: 0.55 });
-    const ferro = std(0x9aa3ad, 0.35, 0.7);
-    for (const z of [4.2, 5.6]) {
-      this.bloco(3.0, 0.08, 0.5, assento, 6.6, 0.46, z, 0.03, true);
-      this.bloco(3.0, 0.42, 0.07, assento, 6.6, 0.72, z + 0.24, 0.03);
-      for (const x of [5.3, 7.9]) this.bloco(0.06, 0.44, 0.44, ferro, x, 0.22, z, 0.01);
-    }
-    const vaso = std(0xe8e2d6, 0.5);
-    for (const [x, z] of [[-9.8, -6.8], [9.8, -6.8], [-3.2, -6.9], [3.2, -6.9], [9.8, 6.9]]) {
-      const v = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.25, 0.6, 20), vaso);
-      v.position.set(x, 0.3, z);
-      v.castShadow = v.receiveShadow = true;
-      this.cena.add(v);
-      for (let i = 0; i < 7; i++) {
-        const f = new THREE.Mesh(tufo(0.16 + rnd() * 0.08), folhas[i % folhas.length]);
-        f.position.set(x + Math.cos(i * 1.3) * 0.17, 0.72 + (i % 3) * 0.17 + rnd() * 0.08, z + Math.sin(i * 1.3) * 0.17);
-        f.castShadow = true;
-        this.cena.add(f);
-      }
-      this.caixas.push({ x0: x - 0.35, x1: x + 0.35, z0: z - 0.35, z1: z + 0.35 });
-    }
     // colunas
-    const coluna = std(0xeceae5, 0.55);
-    for (const [x, z] of [[-4, -3.6], [4, -3.6], [-4, 4.6], [4, 4.6]]) this.bloco(0.6, ALT, 0.6, coluna, x, ALT / 2, z, 0.08, true);
+    // colunas redondas revestidas de pedra clara, com anel de madeira na base
+    const coluna = std(0xf1efea, 0.32);
+    const anelCol = new THREE.MeshStandardMaterial({ map: TEX.madeira('#b98a5e', '#8a6038'), roughness: 0.45 });
+    for (const [x, z] of [[-4, -3.6], [4, -3.6], [-4, 4.6], [4, 4.6]]) {
+      const c = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, ALT, 32), coluna);
+      c.position.set(x, ALT / 2, z);
+      c.castShadow = c.receiveShadow = true;
+      this.cena.add(c);
+      const b = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.5, 32), anelCol);
+      b.position.set(x, 0.25, z);
+      b.castShadow = b.receiveShadow = true;
+      this.cena.add(b);
+      this.caixas.push({ x0: x - 0.36, x1: x + 0.36, z0: z - 0.36, z1: z + 0.36 });
+    }
     return chao;
   }
 
@@ -415,7 +480,7 @@ export class Saguao {
     const g = new THREE.Group();
     g.position.set(d.x + d.nx * 0.95, 0.004, d.z + d.nz * 0.95);
     g.rotation.y = Math.atan2(d.nx, d.nz);
-    const base = new THREE.Mesh(new RoundedBoxGeometry(2.0, 0.008, 1.1, 2, 0.004), new THREE.MeshStandardMaterial({ map: TEX.pisoRug(), color: 0x55595e, roughness: 0.95 }));
+    const base = new THREE.Mesh(new RoundedBoxGeometry(2.0, 0.008, 1.1, 2, 0.004), new THREE.MeshStandardMaterial({ map: TEX.pisoRug(), color: 0x9a968f, roughness: 0.95 }));
     base.receiveShadow = true;
     g.add(base);
     this.cena.add(g);
@@ -424,31 +489,61 @@ export class Saguao {
   private criarNpcs() {
     const P_ = (x: number, z: number) => new THREE.Vector3(x, 0, z);
     const add = (nome: NomePessoa, npc: Omit<Npc, 'root' | 'p'>, pos: THREE.Vector3, ry = 0, jaleco?: number) => {
-      const n: Npc = { root: new THREE.Group(), p: null, ...npc };
+      const n: Npc = { root: new THREE.Group(), p: null, nome, jaleco, ...npc };
       n.root.position.copy(pos);
       n.root.rotation.y = ry;
       this.cena.add(n.root);
       this.npcs.push(n);
-      void Pessoa.criar(nome, { leve: true, ...(jaleco === undefined ? {} : { jaleco }) }).then(p => {
-        if (this.parado) return;
-        if (n.sentado) {
-          const quadril = p.alturaQuadril; // medido de pé, antes de ir para a cena
-          p.sentar();
-          n.root.position.y = ASSENTO - (quadril - 0.07);
-        }
-        p.vida(0.01, true);
-        n.p = p;
-        n.root.add(p.raiz);
-      });
+      void this.carregarNpc(n, true);
     };
-    // recepcionista atrás do balcão
+    // recepcionista atrás do balcão e duas pessoas na fila
     add('recepcionista', { alvo: 0, fase: 0, vel: 0 }, P_(-6.6, 5.25), Math.PI);
-    // pacientes esperando nos bancos
-    add('paciente-m', { alvo: 0, fase: 0, vel: 0, sentado: true }, P_(5.9, 4.15), Math.PI);
-    add('paciente-f', { alvo: 0, fase: 0, vel: 0, sentado: true }, P_(7.3, 5.55), Math.PI);
-    // aluna e o professor circulando
-    add('aluna', { rota: [P_(7, -5), P_(2.5, -5.2), P_(2.5, -1.8), P_(7.5, -1.5)], alvo: 1, fase: 2, vel: 1.0 }, P_(7, -5), 0, 0xf4f4f2);
+    add('paciente-f', { alvo: 0, fase: 0, vel: 0 }, P_(-6.4, 3.75), 0);
+    add('aluno', { alvo: 0, fase: 0, vel: 0 }, P_(-6.2, 2.85), 0.1);
+    // esperando nas cadeiras (de frente umas para as outras, com a mesa no meio)
+    add('paciente-m', { alvo: 0, fase: 0, vel: 0, sentado: true }, P_(5.4, 1.26), Math.PI);
+    add('aluna', { alvo: 0, fase: 0, vel: 0, sentado: true }, P_(6.6, 1.26), Math.PI);
+    add('paciente-f', { alvo: 0, fase: 0, vel: 0, sentado: true }, P_(6.0, -0.86), 0);
+    // dois conversando perto da biblioteca
+    add('avaliador', { alvo: 0, fase: 0, vel: 0 }, P_(8.3, 5.1), -2.3);
+    add('aluno', { alvo: 0, fase: 0, vel: 0 }, P_(7.6, 4.5), 0.85, 0xf4f4f2);
+    // circulando
+    add('aluna', { rota: [P_(7, -5), P_(2.5, -5.2), P_(2.5, -1.8), P_(7.5, -1.6)], alvo: 1, fase: 2, vel: 1.0 }, P_(7, -5), 0, 0xf4f4f2);
     add('avaliador', { rota: [P_(-7, -4), P_(-2, -5.5), P_(-2, -2), P_(-7, -1.5)], alvo: 0, fase: 0, vel: 1.05 }, P_(-7, -4));
+    add('aluno', { rota: [P_(-2.6, 5.4), P_(2.7, 5.4), P_(2.7, -1.0), P_(-2.7, -1.0)], alvo: 1, fase: 1, vel: 1.1 }, P_(-2.6, 5.4), 0, 0xf4f4f2);
+  }
+
+  private async carregarNpc(n: Npc, leve: boolean) {
+    const p = await Pessoa.criar(n.nome!, { leve, ...(n.jaleco === undefined ? {} : { jaleco: n.jaleco }) });
+    if (this.parado) return;
+    if (n.sentado) {
+      const quadril = p.alturaQuadril; // medido de pé, antes de ir para a cena
+      p.sentar();
+      n.root.position.y = ASSENTO - (quadril - 0.07);
+    }
+    p.vida(0.01, true);
+    if (leve) n.longe = p;
+    else n.perto = p;
+    p.raiz.visible = false;
+    n.root.add(p.raiz);
+    this.lodNpc(n);
+  }
+
+  /** Mostra a versão completa de quem está perto (de longe, a leve basta). */
+  private lodNpc(n: Npc) {
+    const j = this.jogador.root.position;
+    const d = Math.hypot(n.root.position.x - j.x, n.root.position.z - j.z);
+    if (d < PERTO && !n.pedido) {
+      n.pedido = true;
+      void this.carregarNpc(n, false);
+    }
+    // histerese para não ficar trocando na fronteira
+    const usarPerto = n.perto && (d < PERTO || (n.p === n.perto && d < PERTO + 1.5));
+    const alvo = (usarPerto ? n.perto : n.longe) ?? n.longe ?? n.perto ?? null;
+    if (alvo === n.p) return;
+    if (n.p) n.p.raiz.visible = false;
+    if (alvo) alvo.raiz.visible = true;
+    n.p = alvo;
   }
 
   // ——— entrada (teclado, toque, arrasto) ———
@@ -471,8 +566,14 @@ export class Saguao {
       const dx = e.clientX - a.x, dy = e.clientY - a.y;
       if (Math.hypot(dx, dy) > 4) a.moveu = true;
       if (!a.moveu) return;
-      this.yaw -= dx * 0.006;
-      this.pitch = THREE.MathUtils.clamp(this.pitch + dy * 0.004, 0.12, 1.05);
+      if (this.primeira) {
+        // olhar em volta: arrastar para a direita vira para a direita; para cima, olha para cima
+        this.yaw -= dx * 0.005;
+        this.olhar = THREE.MathUtils.clamp(this.olhar - dy * 0.004, -1.1, 1.0);
+      } else {
+        this.yaw -= dx * 0.006;
+        this.pitch = THREE.MathUtils.clamp(this.pitch + dy * 0.004, 0.12, 1.05);
+      }
       a.x = e.clientX;
       a.y = e.clientY;
     });
@@ -492,6 +593,7 @@ export class Saguao {
       }
     });
     c.addEventListener('wheel', e => {
+      if (this.primeira) return;
       this.dist = THREE.MathUtils.clamp(this.dist + e.deltaY * 0.004, 3, 10);
       e.preventDefault();
     }, { passive: false });
@@ -526,7 +628,7 @@ export class Saguao {
       const n = abaixo(this.nivel);
       if (n) {
         this.nivel = n;
-        this.renderer.setPixelRatio(config(n).pixelRatio);
+        this.renderer.setPixelRatio(this.resolucao());
         if (!config(n).posProcesso) {
           this.composer?.dispose();
           this.composer = null;
@@ -538,6 +640,7 @@ export class Saguao {
     this.moverNpcs(dt);
     this.animarPortas(dt);
     this.seguirCamera(dt);
+    this.decor.passo(this.tempo);
     if (++this.quadro % 3 === 0) this.renderer.shadowMap.needsUpdate = true;
     if (this.composer) this.composer.render(dt);
     else this.renderer.render(this.cena, this.camera);
@@ -551,6 +654,13 @@ export class Saguao {
       const d = this.entrando.d;
       this.entrando.t += dt;
       dir.set(d.x - pos.x, 0, d.z - pos.z);
+      if (this.primeira && dir.lengthSq() > 0.01) {
+        // vira a cabeça para a porta
+        let dy = Math.atan2(-dir.x, -dir.z) - this.yaw;
+        dy = Math.atan2(Math.sin(dy), Math.cos(dy));
+        this.yaw += dy * Math.min(1, dt * 5);
+        this.olhar += (0 - this.olhar) * Math.min(1, dt * 4);
+      }
       if (this.entrando.t > 1.1) {
         const f = this.entrando.fim;
         this.entrando = null;
@@ -584,16 +694,28 @@ export class Saguao {
       const novo = pos.clone().addScaledVector(dir, vel);
       if (!this.colide(novo.x, pos.z)) pos.x = novo.x;
       if (!this.colide(pos.x, novo.z)) pos.z = novo.z;
-      const alvoRot = Math.atan2(dir.x, dir.z);
+      const alvoRot = this.primeira && !this.destinoToque && !this.entrando ? this.yaw + Math.PI : Math.atan2(dir.x, dir.z);
       let dr = alvoRot - b.root.rotation.y;
       dr = Math.atan2(Math.sin(dr), Math.cos(dr));
       b.root.rotation.y += dr * Math.min(1, dt * 12);
+      if (this.primeira && this.destinoToque && !this.entrando) {
+        // andando até o ponto tocado: o olhar acompanha o caminho
+        let dy = Math.atan2(-dir.x, -dir.z) - this.yaw;
+        dy = Math.atan2(Math.sin(dy), Math.cos(dy));
+        this.yaw += dy * Math.min(1, dt * 4);
+      }
       this.fase += dt * (correndo ? 9.5 : 7.2) * v;
-      b.p?.andar(this.fase, v);
-      b.p?.vida(dt, false);
+      this.balanco = Math.min(1, this.balanco + dt * 4) * v;
+      if (!this.primeira) {
+        b.p?.andar(this.fase, v);
+        b.p?.vida(dt, false);
+      }
     } else {
-      b.p?.pose();
-      b.p?.vida(dt, true);
+      this.balanco = Math.max(0, this.balanco - dt * 4);
+      if (!this.primeira) {
+        b.p?.pose();
+        b.p?.vida(dt, true);
+      }
     }
     // porta mais próxima
     let melhor: Destino | null = null;
@@ -613,11 +735,14 @@ export class Saguao {
 
   private colide(x: number, z: number) {
     const r = 0.3;
-    return this.caixas.some(c => x + r > c.x0 && x - r < c.x1 && z + r > c.z0 && z - r < c.z1);
+    if (this.caixas.some(c => x + r > c.x0 && x - r < c.x1 && z + r > c.z0 && z - r < c.z1)) return true;
+    // não atravessa as pessoas
+    return this.npcs.some(n => Math.hypot(n.root.position.x - x, n.root.position.z - z) < 0.5);
   }
 
   private moverNpcs(dt: number) {
     this.npcs.forEach(n => {
+      this.lodNpc(n);
       if (!n.p) return;
       if (n.sentado || !n.rota) {
         if (!n.sentado) n.p.pose();
@@ -663,6 +788,15 @@ export class Saguao {
   }
 
   private seguirCamera(dt: number) {
+    if (this.primeira) {
+      const p = this.jogador.root.position;
+      // balanço leve da cabeça ao andar
+      const bob = Math.abs(Math.sin(this.fase)) * 0.035 * this.balanco;
+      const lado = Math.sin(this.fase) * 0.012 * this.balanco;
+      this.camera.position.set(p.x + Math.cos(this.yaw) * lado, OLHOS + bob, p.z - Math.sin(this.yaw) * lado);
+      this.camera.rotation.set(this.olhar, this.yaw, 0, 'YXZ');
+      return;
+    }
     const alvo = this.jogador.root.position.clone();
     alvo.y = 1.65;
     const dist = this.entrando ? this.dist * 0.6 : this.dist;
@@ -684,7 +818,7 @@ export class Saguao {
     if (!w || !h) return;
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
-    this.camera.fov = w < h ? 62 : 50;
+    this.camera.fov = this.primeira ? (w < h ? 72 : 62) : w < h ? 62 : 50;
     this.camera.updateProjectionMatrix();
     if (config(this.nivel).posProcesso && this.renderer.capabilities.isWebGL2) {
       if (!this.composer) {

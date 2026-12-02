@@ -1,6 +1,6 @@
 /* Saguão 3D do hospital-escola: ande com o seu avatar até a porta da área que quer abrir. Tela cheia. */
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, DoorOpen } from 'lucide-react';
+import { ArrowLeft, DoorOpen, Eye, PersonStanding } from 'lucide-react';
 import { Joystick } from '../../osce/Joystick';
 import { Saguao, type Destino } from '../../saguao/mundo';
 import { itemVisual, useRpg } from '../core/rpg';
@@ -18,6 +18,7 @@ export default function SaguaoPage() {
   const [erro, setErro] = useState(false);
   const [toque] = useState(() => typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches);
   const [dica, setDica] = useState(true);
+  const [primeira, setPrimeira] = useState(true);
 
   useEffect(() => {
     if (!canvas.current) return;
@@ -33,6 +34,7 @@ export default function SaguaoPage() {
         },
         onPerto: setPerto,
       });
+      setPrimeira(mundo.current.emPrimeiraPessoa);
       if (import.meta.env.DEV) Object.assign(canvas.current, { __mundo: mundo.current });
     } catch {
       setErro(true);
@@ -70,11 +72,17 @@ export default function SaguaoPage() {
         <div className="pointer-events-auto min-w-0 flex-1 sm:max-w-[420px]">
           <BarraStatus />
         </div>
+        <button type="button" onClick={() => mundo.current && setPrimeira(mundo.current.alternarCamera())}
+          aria-label={primeira ? 'Ver o avatar (terceira pessoa)' : 'Ver pelos olhos do avatar (primeira pessoa)'}
+          className="pointer-events-auto ml-auto flex h-11 shrink-0 items-center gap-1.5 rounded-xl border border-line bg-surface/95 px-3 text-[13px] font-semibold shadow-[0_1px_0_var(--lip)] backdrop-blur">
+          {primeira ? <PersonStanding className="size-5" /> : <Eye className="size-5" />}
+          <span className="hidden sm:inline">{primeira ? '3ª pessoa' : '1ª pessoa'}</span>
+        </button>
       </header>
 
       {dica && !perto && (
         <p className="pointer-events-none absolute inset-x-0 top-[72px] mx-auto w-fit max-w-[92%] rounded-full bg-ink/75 px-4 py-2 text-center text-[12.5px] text-white backdrop-blur">
-          {toque ? 'Use o joystick para andar · arraste a tela para girar · toque no chão para ir até lá' : 'WASD ou setas para andar · Shift corre · arraste para girar · clique no chão para ir até lá'}
+          {toque ? 'Joystick para andar · arraste a tela para olhar em volta · toque no chão para ir até lá' : 'WASD ou setas para andar · Shift corre · arraste para olhar · clique no chão para ir até lá'}
         </p>
       )}
 
