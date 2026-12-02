@@ -13,8 +13,7 @@ import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/examples/jsm/postprocessing/GTAOPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
-import { estilizado } from '../osce/estilizado';
-import type { Boneco } from '../osce/scene';
+import { Pessoa, preCarregar, type NomePessoa } from '../pessoas/pessoa';
 import { TEX, repetida, textura } from '../osce/salaOsce';
 import { abaixo, config, Medidor, nivelInicial, type Nivel } from '../osce/qualidade';
 
@@ -31,6 +30,8 @@ export interface Destino {
   nz: number;
 }
 
+/** altura do assento dos bancos de espera */
+const ASSENTO = 0.5;
 const L = 11; // meia-largura (x)
 const P = 8; // meia-profundidade (z)
 const ALT = 4.2;
@@ -46,32 +47,14 @@ export const DESTINOS: Destino[] = [
 ];
 
 interface Caixa { x0: number; x1: number; z0: number; z1: number }
-interface Npc { b: Boneco; rota?: THREE.Vector3[]; alvo: number; fase: number; vel: number; sentado?: boolean }
+interface Figura { root: THREE.Group; p: Pessoa | null }
+interface Npc extends Figura { rota?: THREE.Vector3[]; alvo: number; fase: number; vel: number; sentado?: boolean }
 
 export interface MundoOpts {
   aparencia: { jaleco: number; esteto: number; pele: number; cabelo: number; longo: boolean };
   onPerto: (d: Destino | null) => void;
 }
 
-const S = 0.88;
-const EM_PE = 0.92 * S + 0.03;
-
-function animarAndar(b: Boneco, fase: number, v: number) {
-  const a = Math.sin(fase) * 0.62 * v;
-  b.hipL.rotation.x = a;
-  b.hipR.rotation.x = -a;
-  b.kneeL.rotation.x = Math.max(0, -Math.sin(fase)) * 0.9 * v;
-  b.kneeR.rotation.x = Math.max(0, Math.sin(fase)) * 0.9 * v;
-  b.armL.rotation.x = -a * 0.75;
-  b.armR.rotation.x = a * 0.75;
-  b.frame.position.y = Math.abs(Math.cos(fase)) * 0.025 * v;
-}
-
-function sentar(b: Boneco) {
-  b.hipL.rotation.x = b.hipR.rotation.x = -Math.PI / 2;
-  b.kneeL.rotation.x = b.kneeR.rotation.x = Math.PI / 2;
-  b.armL.rotation.x = b.armR.rotation.x = -0.45;
-}
 
 function placa(d: Destino) {
   return textura(1024, 256, (g, w, h) => {
@@ -116,7 +99,7 @@ export class Saguao {
   private camera = new THREE.PerspectiveCamera(50, 1, 0.05, 80);
   private relogio = new THREE.Clock();
   private raf = 0;
-  private jogador: Boneco;
+  private jogador: Figura = { root: new THREE.Group(), p: null };
   private npcs: Npc[] = [];
   private caixas: Caixa[] = [];
   private teclas = new Set<string>();
@@ -137,6 +120,7 @@ export class Saguao {
   private arrasto: { x: number; y: number; id: number; moveu: boolean } | null = null;
   private entrando: { d: Destino; t: number; fim: () => void } | null = null;
   private tempo = 0;
+  private parado = false;
 
   constructor(
     private canvas: HTMLCanvasElement,
@@ -163,12 +147,16 @@ export class Saguao {
     this.cena.add(this.marca);
 
     const a = opts.aparencia;
-    this.jogador = estilizado({ pele: a.pele, cabelo: a.cabelo, tronco: 0x7fa7c9, calca: 0x24324a, sapato: 0x222222, jaleco: true, longo: a.longo, jalecoCor: a.jaleco, esteto: a.esteto });
-    this.jogador.root.position.set(0, EM_PE, 3.6);
+    this.jogador.root.position.set(0, 0, 3.6);
     this.jogador.root.rotation.y = Math.PI;
-    this.sombrear(this.jogador.root);
     this.cena.add(this.jogador.root);
+    void Pessoa.criar(a.longo ? 'aluna' : 'aluno', { jaleco: a.jaleco }).then(p => {
+      if (this.parado) return;
+      this.jogador.p = p;
+      this.jogador.root.add(p.raiz);
+    });
     this.yaw = 0;
+    void preCarregar(['aluno', 'recepcionista', 'paciente-m', 'paciente-f', 'aluna', 'avaliador']);
     this.criarNpcs();
 
     this.seguirCamera(1); // já começa atrás do avatar
@@ -421,27 +409,33 @@ export class Saguao {
   }
 
   private criarNpcs() {
-    const P_ = (x: number, z: number) => new THREE.Vector3(x, EM_PE, z);
-    const add = (o: Parameters<typeof estilizado>[0], npc: Omit<Npc, 'b'>, pos: THREE.Vector3, ry = 0) => {
-      const b = estilizado(o);
-      b.root.position.copy(pos);
-      b.root.rotation.y = ry;
-      this.sombrear(b.root);
-      this.cena.add(b.root);
-      this.npcs.push({ b, ...npc });
-      return b;
+    const P_ = (x: number, z: number) => new THREE.Vector3(x, 0, z);
+    const add = (nome: NomePessoa, npc: Omit<Npc, 'root' | 'p'>, pos: THREE.Vector3, ry = 0, jaleco?: number) => {
+      const n: Npc = { root: new THREE.Group(), p: null, ...npc };
+      n.root.position.copy(pos);
+      n.root.rotation.y = ry;
+      this.cena.add(n.root);
+      this.npcs.push(n);
+      void Pessoa.criar(nome, jaleco === undefined ? {} : { jaleco }).then(p => {
+        if (this.parado) return;
+        if (n.sentado) {
+          const quadril = p.alturaQuadril; // medido de pé, antes de ir para a cena
+          p.sentar();
+          n.root.position.y = ASSENTO - (quadril - 0.07);
+        }
+        p.vida(0.01, true);
+        n.p = p;
+        n.root.add(p.raiz);
+      });
     };
     // recepcionista atrás do balcão
-    add({ pele: 0xd9a066, cabelo: 0x1f140c, tronco: 0x4f7fa8, calca: 0x2a3446, sapato: 0x222222, longo: true }, { alvo: 0, fase: 0, vel: 0 }, P_(-6.6, 5.25), Math.PI);
+    add('recepcionista', { alvo: 0, fase: 0, vel: 0 }, P_(-6.6, 5.25), Math.PI);
     // pacientes esperando nos bancos
-    for (const [x, z, pele, tronco, longo] of [[5.9, 4.2, 0xc68642, 0x8c5a4a, false], [7.3, 4.2, 0xe2b48c, 0x5f6e57, true], [6.6, 5.6, 0x8d5524, 0x4f5d78, false]] as const) {
-      const b = add({ pele, cabelo: 0x2b1a10, tronco, calca: 0x3d4b5c, sapato: 0x333333, longo }, { alvo: 0, fase: Math.random() * 6, vel: 0, sentado: true }, new THREE.Vector3(x, 0.56, z - 0.05), Math.PI);
-      sentar(b);
-    }
-    // estudantes e enfermeira circulando
-    add({ pele: 0xe0ac69, cabelo: 0x5a3d2b, tronco: 0x9ccbe8, calca: 0x24324a, sapato: 0x222222, jaleco: true }, { rota: [P_(-7, -4), P_(-2, -5.5), P_(-2, -2), P_(-7, -1.5)], alvo: 0, fase: 0, vel: 1.1 }, P_(-7, -4));
-    add({ pele: 0xc68642, cabelo: 0x111111, tronco: 0xb7c3cf, calca: 0x2a2a2a, sapato: 0x3a3a3a, jaleco: true, longo: true }, { rota: [P_(7, -5), P_(2.5, -5.2), P_(2.5, -1.8), P_(7.5, -1.5)], alvo: 1, fase: 2, vel: 1.0 }, P_(7, -5));
-    add({ pele: 0xa66a3f, cabelo: 0x2b1a10, tronco: 0x5eaaa8, calca: 0x5eaaa8, sapato: 0xffffff }, { rota: [P_(-9.2, 1), P_(-9.2, -6.2), P_(-5, -6.6), P_(-5, 2.6)], alvo: 0, fase: 1, vel: 1.25 }, P_(-9.2, 1));
+    add('paciente-m', { alvo: 0, fase: 0, vel: 0, sentado: true }, P_(5.9, 4.15), Math.PI);
+    add('paciente-f', { alvo: 0, fase: 0, vel: 0, sentado: true }, P_(7.3, 5.55), Math.PI);
+    // aluna e o professor circulando
+    add('aluna', { rota: [P_(7, -5), P_(2.5, -5.2), P_(2.5, -1.8), P_(7.5, -1.5)], alvo: 1, fase: 2, vel: 1.0 }, P_(7, -5), 0, 0xf4f4f2);
+    add('avaliador', { rota: [P_(-7, -4), P_(-2, -5.5), P_(-2, -2), P_(-7, -1.5)], alvo: 0, fase: 0, vel: 1.05 }, P_(-7, -4));
   }
 
   // ——— entrada (teclado, toque, arrasto) ———
@@ -497,7 +491,7 @@ export class Saguao {
 
   /** Só para testes: põe o avatar num ponto. */
   teleportar(x: number, z: number) {
-    this.jogador.root.position.set(x, EM_PE, z);
+    this.jogador.root.position.set(x, 0, z);
   }
 
   /** Joystick do celular (x para os lados, y para trás/frente; -1..1). */
@@ -580,13 +574,13 @@ export class Saguao {
       let dr = alvoRot - b.root.rotation.y;
       dr = Math.atan2(Math.sin(dr), Math.cos(dr));
       b.root.rotation.y += dr * Math.min(1, dt * 12);
-      this.fase += dt * (correndo ? 11 : 8.5) * v;
-      animarAndar(b, this.fase, v);
+      this.fase += dt * (correndo ? 9.5 : 7.2) * v;
+      b.p?.andar(this.fase, v);
+      b.p?.vida(dt, false);
     } else {
-      animarAndar(b, this.fase, 0);
-      b.chest.scale.set(1 + 0.012 * Math.sin(this.tempo * 2), 1, 1 + 0.02 * Math.sin(this.tempo * 2));
+      b.p?.pose();
+      b.p?.vida(dt, true);
     }
-    this.piscar(b, 0);
     // porta mais próxima
     let melhor: Destino | null = null;
     let md = 2.6;
@@ -603,24 +597,20 @@ export class Saguao {
     }
   }
 
-  private piscar(b: Boneco, semente: number) {
-    const t = (this.tempo + semente) % 3.7;
-    for (const o of b.olhos) o.scale.y = t < 0.12 ? 0.15 : 1;
-  }
-
   private colide(x: number, z: number) {
     const r = 0.3;
     return this.caixas.some(c => x + r > c.x0 && x - r < c.x1 && z + r > c.z0 && z - r < c.z1);
   }
 
   private moverNpcs(dt: number) {
-    this.npcs.forEach((n, i) => {
-      this.piscar(n.b, i * 1.3);
+    this.npcs.forEach(n => {
+      if (!n.p) return;
       if (n.sentado || !n.rota) {
-        n.b.chest.scale.set(1 + 0.012 * Math.sin(this.tempo * 2 + i), 1, 1 + 0.02 * Math.sin(this.tempo * 2 + i));
+        if (!n.sentado) n.p.pose();
+        n.p.vida(dt, true);
         return;
       }
-      const p = n.b.root.position;
+      const p = n.root.position;
       const alvo = n.rota[n.alvo];
       const d = new THREE.Vector3(alvo.x - p.x, 0, alvo.z - p.z);
       if (d.length() < 0.2) {
@@ -630,13 +620,18 @@ export class Saguao {
       d.normalize();
       // desvia do jogador
       const j = this.jogador.root.position;
-      if (Math.hypot(j.x - p.x, j.z - p.z) < 0.9) return animarAndar(n.b, n.fase, 0);
+      if (Math.hypot(j.x - p.x, j.z - p.z) < 0.9) {
+        n.p.pose();
+        n.p.vida(dt, true);
+        return;
+      }
       p.addScaledVector(d, n.vel * dt);
-      let dr = Math.atan2(d.x, d.z) - n.b.root.rotation.y;
+      let dr = Math.atan2(d.x, d.z) - n.root.rotation.y;
       dr = Math.atan2(Math.sin(dr), Math.cos(dr));
-      n.b.root.rotation.y += dr * Math.min(1, dt * 6);
-      n.fase += dt * 7.5 * n.vel;
-      animarAndar(n.b, n.fase, 0.85);
+      n.root.rotation.y += dr * Math.min(1, dt * 6);
+      n.fase += dt * 6.6 * n.vel;
+      n.p.andar(n.fase, 0.85);
+      n.p.vida(dt, false);
     });
   }
 
@@ -655,7 +650,7 @@ export class Saguao {
 
   private seguirCamera(dt: number) {
     const alvo = this.jogador.root.position.clone();
-    alvo.y = 1.75;
+    alvo.y = 1.65;
     const dist = this.entrando ? this.dist * 0.6 : this.dist;
     const pos = new THREE.Vector3(
       alvo.x + Math.sin(this.yaw) * Math.cos(this.pitch) * dist,
@@ -700,6 +695,7 @@ export class Saguao {
   }
 
   destruir() {
+    this.parado = true;
     cancelAnimationFrame(this.raf);
     this.ro.disconnect();
     this.desligarTeclas();
