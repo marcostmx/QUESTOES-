@@ -10,6 +10,7 @@ import { Bar, Button, cx, Dialog, Empty, IconButton, Loading, Ring } from '../ui
 import { excerpt, plural } from '../core/text';
 import { subjectMeta } from '../subjects';
 import { examHistory } from '../core/exams';
+import { Comemoracao, estrelasDe } from '../components/Comemoracao';
 
 const RETURN_TO: Record<SessionKind, string> = { pratica: 'praticar', revisao: 'revisao', erros: 'erros', favoritos: 'favoritos', avulsa: '', simulado: 'simulado' };
 
@@ -477,6 +478,7 @@ function Summary({ session }: { session: Session }) {
         <p className="mb-2 text-[13px] font-medium text-ink-3">
           {session.exam} · {session.title}
         </p>
+        {s.answered > 0 && <Comemoracao estrelas={estrelasDe(rate)} className="mb-4 w-fit" />}
         <h1 className="font-display mb-8 text-4xl font-semibold sm:text-5xl">{verdict}</h1>
 
         <div className="mb-8 flex flex-col items-center gap-6 rounded-3xl border border-line bg-surface p-6 sm:flex-row sm:p-8">
