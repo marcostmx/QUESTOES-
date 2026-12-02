@@ -33,6 +33,7 @@ import { AuscultaCard } from './AuscultaCard';
 import { voz } from './voz';
 import { achadosVisuais, vitais } from './visual';
 import { storage } from '../app/core/store';
+import { Comemoracao } from '../app/components/Comemoracao';
 
 const ESTACOES = indice as unknown as EstacaoIndice[];
 
@@ -1009,6 +1010,7 @@ function Resultado({ chave, e, t, res, log, notas, setNota, onRefazer, onProxima
   return (
     <div className={embutido ? '' : 'absolute inset-0 z-50 overflow-y-auto bg-bg'}>
       <div className={embutido ? '' : 'mx-auto max-w-3xl px-4 pt-20 pb-16'}>
+        {!embutido && res.pendentes === 0 && <Comemoracao estrelas={res.nota >= 85 ? 3 : res.nota >= 70 ? 2 : res.nota >= 50 ? 1 : 0} className="mb-3 w-fit" />}
         <div className="mb-6 flex items-center gap-5">
           <Ring value={res.nota} size={92} stroke={8} color={cor}>
             <span className="font-display text-[26px] font-semibold">{res.nota}</span>
