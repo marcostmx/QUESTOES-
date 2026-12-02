@@ -9,14 +9,16 @@ export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Bool
 /* ---------- Botões ---------- */
 
 type Variant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'good';
+/** Botões "de jogo": borda inferior grossa que some quando o botão afunda ao tocar. */
+const AFUNDA = 'active:translate-y-[3px] active:shadow-none disabled:active:translate-y-0';
 const variants: Record<Variant, string> = {
-  primary: 'bg-accent text-accent-ink hover:bg-accent-hover shadow-card',
-  secondary: 'bg-surface text-ink border border-line hover:border-line-strong hover:bg-surface-2',
-  ghost: 'text-ink-2 hover:text-ink hover:bg-surface-2',
-  danger: 'bg-bad-soft text-bad hover:brightness-95',
-  good: 'bg-good text-white hover:brightness-110 shadow-card',
+  primary: `bg-accent text-accent-ink hover:bg-accent-hover shadow-[0_3px_0_var(--accent-deep)] ${AFUNDA}`,
+  secondary: `bg-surface text-ink border border-line hover:border-line-strong hover:bg-surface-2 shadow-[0_3px_0_var(--lip)] ${AFUNDA}`,
+  ghost: 'text-ink-2 hover:text-ink hover:bg-surface-2 active:scale-[0.98]',
+  danger: 'bg-bad-soft text-bad hover:brightness-95 active:scale-[0.98]',
+  good: `bg-good text-white hover:brightness-110 shadow-[0_3px_0_var(--good-deep)] ${AFUNDA}`,
 };
-const sizes = { sm: 'h-8 px-3 text-[13px] gap-1.5 rounded-lg', md: 'h-10 px-4 text-sm gap-2 rounded-xl', lg: 'h-12 px-5 text-[15px] gap-2 rounded-xl' };
+const sizes = { sm: 'h-8 px-3 text-[13px] gap-1.5 rounded-lg', md: 'h-10 px-4 text-sm gap-2 rounded-xl', lg: 'h-12 px-5 text-[15px] gap-2 rounded-2xl' };
 
 interface BtnProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: Variant;
@@ -27,7 +29,7 @@ interface BtnProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 export function Button({ variant = 'secondary', size = 'md', icon, to, className, children, ...rest }: BtnProps) {
   const cls = cx(
-    'inline-flex items-center justify-center font-medium whitespace-nowrap select-none transition-[background,border,color,filter,transform] active:scale-[0.98] disabled:opacity-45 disabled:active:scale-100',
+    'inline-flex items-center justify-center font-semibold whitespace-nowrap select-none transition-[background,border,color,filter,transform,box-shadow] duration-100 disabled:opacity-45 disabled:active:scale-100',
     variants[variant],
     sizes[size],
     className,
