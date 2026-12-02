@@ -24,7 +24,8 @@ export function consolidar(cena: THREE.Object3D) {
     for (let p: THREE.Object3D | null = m; p; p = p.parent) if (!p.visible) return;
     const g = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone();
     g.applyMatrix4(m.matrixWorld);
-    const chave = mat.uuid + '|' + Object.keys(g.attributes).sort().join(',');
+    // quem projeta sombra não se junta com quem não projeta (senão ripas e enfeites passam a fazer sombra)
+    const chave = mat.uuid + '|' + (m.castShadow ? 's' : '-') + '|' + Object.keys(g.attributes).sort().join(',');
     const e = grupos.get(chave) ?? { mat, geos: [], sombra: false, recebe: false, malhas: [] };
     e.geos.push(g);
     e.sombra ||= m.castShadow;
