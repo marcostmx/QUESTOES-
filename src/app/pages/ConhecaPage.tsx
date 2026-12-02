@@ -1,11 +1,16 @@
 /* Página de vendas pública: o que é, para quem, recursos, preço e perguntas frequentes. */
-import { Activity, ArrowRight, Layers, BookOpen, CalendarCheck, Check, Crown, Gamepad2, HeartPulse, Route as RouteIcon, Smartphone, Users } from 'lucide-react';
+import { lazy, Suspense, useEffect } from 'react';
+import { Activity, ArrowRight, Layers, BookOpen, CalendarCheck, Check, Crown, Gamepad2, HeartPulse, PersonStanding, Route as RouteIcon, Smartphone, Users } from 'lucide-react';
 import data from '../../data/osce/indice.json';
 import { CASOS } from '../../casos/catalogo';
 import { foraDoMaterial } from '../../osce/indice';
 import { precoBRL, useAssinatura } from '../core/assinatura';
 import { BotaoAssinar } from '../components/Premium';
 import { href } from '../router';
+
+const HeroBrinquedo = lazy(() => import('../components/HeroBrinquedo'));
+/** Botão "de jogo": borda inferior que some ao tocar. */
+const CTA = 'inline-flex h-12 items-center justify-center gap-2 rounded-2xl px-6 text-[15px] font-semibold transition-[transform,box-shadow] duration-100 active:translate-y-[3px] active:shadow-none';
 
 const N_ESTACOES = (data as unknown as { id: string }[]).filter(e => !foraDoMaterial(e.id)).length;
 
@@ -15,6 +20,7 @@ const RECURSOS = [
   { i: CalendarCheck, t: 'Ritmo até a prova', d: 'Informe a data do OSCE e o app calcula quantas estações treinar por dia. Estações dominadas voltam para revisão depois de 14 dias.' },
   { i: HeartPulse, t: `${CASOS.length} casos clínicos vivos`, d: 'Paciente com sinais vitais que mudam com o tempo e com as suas condutas, numa sala de emergência 3D com monitor e equipe.' },
   { i: BookOpen, t: 'Questões das provas + inéditas', d: 'Questões de provas anteriores e inéditas de Propedêutica, Fisiopatologia, Farmacologia, Bases Cirúrgicas, GIS2, HMP-IV e SOP3, com gabarito comentado, simulados e caderno de erros.' },
+  { i: PersonStanding, t: 'Anatomia 3D do corpo inteiro', d: 'Mais de 1.600 estruturas em camadas (esqueleto, músculos, órgãos, vasos, nervos), com busca, corte, quiz e um botão "Ver no 3D" nas questões.' },
   { i: Activity, t: 'ECG, gasometria, RX e RCP', d: 'Exames desenhados no próprio app para interpretar, e RCP com ritmo de compressões e desfibrilação.' },
   { i: Users, t: 'Prova OSCE completa', d: 'Rodízio cronometrado com 1 min de leitura e 5 min por estação, sem dicas, com relatório por sistema no fim.' },
   { i: Users, t: 'Treino em dupla', d: 'Um colega examina de verdade e o outro avalia pelo checklist, cada um no seu celular, conectados por um código de sala.' },
@@ -30,8 +36,23 @@ const FAQ = [
   ['Substitui as aulas práticas?', 'Não. É treino para fixar a sequência do exame e o raciocínio; a prática com pacientes e professores continua essencial.'],
 ];
 
+/** Mostra os cartões com um leve deslize quando entram na tela. */
+function useRevelar() {
+  useEffect(() => {
+    const els = [...document.querySelectorAll('.revelar')];
+    if (!('IntersectionObserver' in window)) return els.forEach(e => e.classList.add('visto'));
+    const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && (e.target.classList.add('visto'), io.unobserve(e.target))), { rootMargin: '0px 0px -8% 0px' });
+    els.forEach((e, i) => {
+      (e as HTMLElement).style.transitionDelay = `${(i % 4) * 70}ms`;
+      io.observe(e);
+    });
+    return () => io.disconnect();
+  }, []);
+}
+
 export default function ConhecaPage() {
   const a = useAssinatura();
+  useRevelar();
   return (
     <div className="min-h-dvh bg-bg">
       <header className="mx-auto flex max-w-[1120px] items-center justify-between px-4 py-4 sm:px-6">
@@ -39,22 +60,31 @@ export default function ConhecaPage() {
         <a href={href('')} className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-line bg-surface px-4 text-[14px] font-semibold hover:border-line-strong">Abrir o app <ArrowRight className="size-4" /></a>
       </header>
 
-      <section className="mx-auto max-w-[1120px] px-4 pt-8 pb-14 sm:px-6 sm:pt-16">
+      <section className="mx-auto grid max-w-[1120px] items-center gap-6 px-4 pt-8 pb-14 sm:px-6 sm:pt-14 lg:grid-cols-[1.1fr_1fr]">
+        <div>
         <p className="text-[13px] font-semibold tracking-wide text-accent uppercase">OSCE e 4º período de Medicina</p>
         <h1 className="mt-2 max-w-3xl font-display text-[38px] leading-[1.08] font-semibold sm:text-[56px]">Treine o OSCE como se já estivesse na sala da prova.</h1>
         <p className="mt-4 max-w-2xl text-[17px] text-ink-2">Estações em 3D com checklist do avaliador, uma trilha que diz o que estudar a cada dia e as questões das provas anteriores e inéditas das 7 matérias do período, num só lugar.</p>
         <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-          <a href={href('osce')} className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-accent px-6 text-[15px] font-semibold text-accent-ink shadow-card hover:bg-accent-hover">Começar grátis <ArrowRight className="size-4" /></a>
-          <a href="#precos" onClick={e => { e.preventDefault(); document.getElementById('precos')?.scrollIntoView({ behavior: 'smooth' }); }} className="inline-flex h-12 items-center justify-center rounded-xl border border-line bg-surface px-6 text-[15px] font-semibold hover:border-line-strong">Ver preço</a>
+          <a href={href('osce')} className={`${CTA} bg-accent text-accent-ink shadow-[0_4px_0_var(--accent-deep)] hover:bg-accent-hover`}>Começar grátis <ArrowRight className="size-4" /></a>
+          <a href="#precos" onClick={e => { e.preventDefault(); document.getElementById('precos')?.scrollIntoView({ behavior: 'smooth' }); }} className={`${CTA} border border-line bg-surface shadow-[0_4px_0_var(--lip)] hover:border-line-strong`}>Ver preço</a>
         </div>
         <p className="mt-3 text-[13px] text-ink-3">Sem cartão para o plano grátis · {a.diasTeste ? `${a.diasTeste} dias grátis no Premium` : 'cancele quando quiser'}</p>
+        </div>
+        <div className="relative h-[300px] overflow-hidden rounded-[28px] border border-line bg-[radial-gradient(ellipse_at_50%_30%,var(--surface)_0%,var(--accent-soft)_100%)] sm:h-[380px] lg:h-[420px]">
+          <Suspense fallback={null}>
+            <HeroBrinquedo className="absolute inset-0" />
+          </Suspense>
+          <span className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-surface/90 px-3 py-1 text-[12px] font-semibold text-ink-2 shadow-sm">Arraste para girar</span>
+          <span className="pointer-events-none absolute top-3 right-3 rounded-full bg-good px-3 py-1 text-[13px] font-bold text-white shadow-[0_3px_0_var(--good-deep)]">+10 XP</span>
+        </div>
       </section>
 
       <section className="mx-auto max-w-[1120px] px-4 pb-16 sm:px-6">
         <h2 className="mb-6 font-display text-[28px] font-semibold">O que tem dentro</h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {RECURSOS.map(({ i: I, t, d }) => (
-            <div key={t} className="rounded-2xl border border-line bg-surface p-5">
+            <div key={t} className="revelar rounded-2xl border border-line bg-surface p-5 shadow-[0_3px_0_var(--lip)]">
               <span className="mb-3 flex size-10 items-center justify-center rounded-xl bg-accent-soft text-accent"><I className="size-5" /></span>
               <p className="text-[15px] font-semibold">{t}</p>
               <p className="mt-1 text-[13.5px] text-ink-2">{d}</p>
@@ -66,7 +96,7 @@ export default function ConhecaPage() {
       <section className="border-y border-line bg-surface">
         <div className="mx-auto grid max-w-[1120px] gap-6 px-4 py-14 sm:px-6 md:grid-cols-3">
           {[['1', 'Marque a data do OSCE', 'A trilha calcula o ritmo diário até a prova.'], ['2', 'Treine a estação do dia', 'Na sala 3D, em modo treino com dicas ou em modo prova cronometrado.'], ['3', 'Domine e revise', 'Duas notas ≥ 70% dominam a estação; depois de 14 dias ela volta para revisão.']].map(([n, t, d]) => (
-            <div key={n} className="flex gap-4">
+            <div key={n} className="revelar flex gap-4">
               <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-ink font-semibold text-bg">{n}</span>
               <div><p className="text-[16px] font-semibold">{t}</p><p className="text-[14px] text-ink-2">{d}</p></div>
             </div>
@@ -83,7 +113,7 @@ export default function ConhecaPage() {
             <ul className="mt-4 flex flex-col gap-2 text-[14px] text-ink-2">
               {['2 estações de OSCE por sistema', '2 casos clínicos vivos', 'Amostra de questões inéditas (20 por dia)', 'ECG, gasometria, RX e RCP'].map(x => <li key={x} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-good" />{x}</li>)}
             </ul>
-            <a href={href('osce')} className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-xl border border-line text-[15px] font-semibold hover:border-line-strong">Começar grátis</a>
+            <a href={href('osce')} className={`${CTA} mt-6 w-full border border-line bg-surface shadow-[0_4px_0_var(--lip)] hover:border-line-strong`}>Começar grátis</a>
           </div>
           <div className="rounded-3xl border-2 border-accent bg-surface p-6 shadow-pop">
             <p className="flex items-center gap-1.5 text-[15px] font-semibold text-accent"><Crown className="size-4" /> Premium</p>
