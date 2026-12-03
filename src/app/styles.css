@@ -396,3 +396,23 @@ article[data-questao] {
 @media (prefers-reduced-motion: reduce) {
   .revelar { opacity: 1; transform: none; transition: none; }
 }
+
+/* ---------- Mascotes Tum e Tá: batem "tum-tá" de leve ---------- */
+.mascote-vivo .mascote-tum,
+.mascote-vivo .mascote-ta {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: tum-ta 2.4s cubic-bezier(.3, .7, .4, 1) infinite;
+}
+.mascote-vivo .mascote-ta { animation-delay: .24s; }
+.mascote-vivo .mascote-confete { animation: confete-mascote 1.6s ease-in-out infinite alternate; }
+@keyframes tum-ta {
+  0%, 22%, 100% { transform: translateY(0) scale(1, 1); }
+  5% { transform: translateY(0) scale(1.04, .93); }
+  11% { transform: translateY(-4%) scale(.98, 1.03); }
+  17% { transform: translateY(0) scale(1.01, .99); }
+}
+@keyframes confete-mascote { from { transform: translateY(0); opacity: .7; } to { transform: translateY(-3px); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .mascote-vivo .mascote-tum, .mascote-vivo .mascote-ta, .mascote-vivo .mascote-confete { animation: none; }
+}
