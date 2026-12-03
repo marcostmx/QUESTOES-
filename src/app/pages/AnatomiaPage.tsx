@@ -1,6 +1,6 @@
 /* Anatomia 3D: o corpo inteiro em camadas (BodyParts3D), com busca, sistemas de estudo e quiz. Tela cheia. */
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, Check, Crosshair, EyeOff, Info, RotateCcw, Scissors, Search, Target, X } from 'lucide-react';
+import { ArrowLeft, Check, Crosshair, EyeOff, Info, RotateCcw, Scissors, Search, Target, Trophy, X } from 'lucide-react';
 import {
   acertou,
   alternativas,
@@ -23,6 +23,8 @@ import {
 } from '../../anatomia/catalogo';
 import { E, Visor, type Alvo, type Estado } from '../../anatomia/visor';
 import { anatomiaHistory } from '../../anatomia/historico';
+import { desafios, FASES, liberada, montarRodada, opcoesDaFase, PERGUNTAS, resolverFase, type Fase, type ItemDesafio } from '../../anatomia/desafios';
+import { CartaoDesafio, ResultadoDesafio, SeletorFases } from '../components/DesafioAnatomia';
 import { XP } from '../core/career';
 import { href, useRoute } from '../router';
 import { cx, Dialog, toast } from '../ui';
@@ -33,6 +35,34 @@ const mb = (b: number) => (b / 1e6).toLocaleString('pt-BR', { maximumFractionDig
 type Quiz =
   | { modo: 'onde'; item: ItemQuiz; resposta?: Alvo; certo?: boolean; acertos: number; total: number; recentes: string[]; inicio: number }
   | { modo: 'qual'; item: ItemQuiz; opcoes: string[]; resposta?: string; acertos: number; total: number; recentes: string[]; inicio: number };
+
+/** Rodada do desafio "aponte a estrutura" */
+interface Jogo {
+  fase: Fase;
+  itens: ItemDesafio[];
+  /** peças das estruturas da fase (no palco 'itens', só elas ficam opacas) */
+  palco: Set<string>;
+  /** o que a câmera enquadra nas perguntas "onde fica?" */
+  quadro: Alvo[];
+  rodada: ItemDesafio[];
+  i: number;
+  modo?: 'onde' | 'qual';
+  opcoes: string[];
+  removidas: string[];
+  dica: boolean;
+  resposta?: { certo: boolean; nome: string; tocado?: Alvo };
+  pontos: number;
+  erros: { item: ItemDesafio; resposta: string }[];
+  inicio: number;
+  fim?: { nota: number; recorde: boolean; liberou?: Fase };
+}
+
+/** peças da estrutura que a câmera deve mostrar (só as do lado enquadrado, quando a fase escolhe um lado) */
+function doQuadro(fase: Fase, alvos: Alvo[]): Alvo[] {
+  if (!fase.enquadrar) return alvos;
+  const f = alvos.filter(a => fase.enquadrar!.includes(CORPO.M.find(c => c.id === a.camada)?.partes[a.indice]?.g ?? ''));
+  return f.length ? f : alvos;
+}
 
 export default function AnatomiaPage() {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -54,6 +84,8 @@ export default function AnatomiaPage() {
   const [creditos, setCreditos] = useState(false);
   const [painel, setPainel] = useState(true);
   const [erro3d, setErro3d] = useState<string | null>(null);
+  const [jogo, setJogo] = useState<Jogo | null>(null);
+  const [fasesAbertas, setFasesAbertas] = useState(false);
 
   const camadas = CORPO[sexo];
   const ligadasRef = useRef(ligadas);
@@ -61,6 +93,7 @@ export default function AnatomiaPage() {
   const cartaoQuiz = useRef<HTMLDivElement>(null);
   const defDe = useCallback((id: CamadaId) => camadas.find(c => c.id === id), [camadas]);
   const peca = useCallback((a: Alvo): Peca | undefined => defDe(a.camada)?.partes[a.indice], [defDe]);
+  if (import.meta.env.DEV) Object.assign(window, { __nome: (a: Alvo) => peca(a)?.pt });
 
   // sistemas de cada peça, por camada (do sexo atual)
   const sistemasPorCamada = useMemo(() => {
@@ -72,6 +105,8 @@ export default function AnatomiaPage() {
   // ——— visor ———
   const quizRef = useRef(quiz);
   quizRef.current = quiz;
+  const jogoRef = useRef(jogo);
+  jogoRef.current = jogo;
   const aoSelecionar = useRef<(a: Alvo | null) => void>(() => {});
   useEffect(() => {
     if (!canvas.current) return;
@@ -127,6 +162,31 @@ export default function AnatomiaPage() {
   useEffect(() => {
     const v = visor.current;
     if (!v) return;
+    if (jogo) {
+      const { fase } = jogo;
+      const item = jogo.rodada[jogo.i];
+      const marcas = new Map<string, Estado>();
+      if (!jogo.fim && item && jogo.modo === 'qual')
+        for (const a of item.alvos) marcas.set(chave(a), jogo.resposta ? (jogo.resposta.certo ? E.certo : E.errado) : E.selecionado);
+      if (!jogo.fim && item && jogo.modo === 'onde' && jogo.resposta) {
+        for (const a of item.alvos) marcas.set(chave(a), E.certo);
+        if (jogo.resposta.tocado) marcas.set(chave(jogo.resposta.tocado), jogo.resposta.certo ? E.certo : E.errado);
+      }
+      const qual = !jogo.fim && jogo.modo === 'qual';
+      v.aplicar((camada, i) => {
+        const k = camada + ':' + i;
+        const m = marcas.get(k);
+        if (m !== undefined) return m;
+        if (camada === 'pele') return E.oculto;
+        const naFase = fase.camadas.includes(camada);
+        if (!naFase && !fase.contexto?.includes(camada)) return E.oculto;
+        if (qual || !naFase) return E.fantasma;
+        // vasos e nervos fora da fase somem (em contorno, viram um emaranhado); órgãos e ossos ficam de referência
+        if (fase.palco === 'itens' && !jogo.palco.has(k)) return camada === 'vasos' || camada === 'nervos' ? E.oculto : E.fantasma;
+        return E.normal;
+      });
+      return;
+    }
     const marcas = new Map<string, Estado>();
     if (quiz?.modo === 'onde' && quiz.resposta) {
       for (const a of quiz.item.alvos) marcas.set(chave(a), E.certo);
@@ -147,7 +207,21 @@ export default function AnatomiaPage() {
       if (sel && chave(sel) === k) return E.selecionado;
       return E.normal;
     });
-  }, [prontas, ocultas, isolada, sel, sistema, sistemasPorCamada, quiz, sexo]);
+  }, [prontas, ocultas, isolada, sel, sistema, sistemasPorCamada, quiz, sexo, jogo]);
+
+  // desafio: com as camadas prontas e o palco aplicado (efeito acima), decide como perguntar
+  const prontoJogo = !!jogo && sexo === 'M' && [...jogo.fase.camadas, ...(jogo.fase.contexto ?? [])].every(c => prontas.has('M:' + c));
+  useEffect(() => {
+    const v = visor.current;
+    if (!v || !jogo || jogo.fim || jogo.modo || !prontoJogo) return;
+    const item = jogo.rodada[jogo.i];
+    // "onde fica?" só se dá para ver a estrutura de algum lado; senão, "qual é?" com ela destacada
+    const podeOnde = item.alvos.slice(0, 8).some(a => v.alcancavel(a));
+    const modo = podeOnde && (jogo.i === 0 || Math.random() < 0.6) ? 'onde' : 'qual';
+    setJogo({ ...jogo, modo, opcoes: modo === 'qual' ? opcoesDaFase(item, jogo.itens) : [] });
+    if (modo === 'onde') v.focarVarios(jogo.quadro);
+    else v.focarVarios(doQuadro(jogo.fase, item.alvos));
+  }, [jogo, prontoJogo]);
 
   // corte
   useEffect(() => visor.current?.cortar(corte), [corte]);
@@ -184,9 +258,10 @@ export default function AnatomiaPage() {
   }, [link]);
 
   // o cartão do quiz cobre o topo da cena: desce o centro da vista
+  const cartaoNoTopo = !!quiz || (!!jogo && !jogo.fim);
   useLayoutEffect(() => {
-    visor.current?.folgaTopo(quiz && cartaoQuiz.current ? cartaoQuiz.current.offsetHeight + 16 : 0);
-  }, [quiz]);
+    visor.current?.folgaTopo(cartaoNoTopo && cartaoQuiz.current ? cartaoQuiz.current.offsetHeight + 16 : 0);
+  }, [cartaoNoTopo, jogo?.modo, jogo?.resposta]);
 
   // ——— quiz ———
   const candidatas = useCallback(() => {
@@ -240,6 +315,15 @@ export default function AnatomiaPage() {
   );
 
   aoSelecionar.current = a => {
+    const j = jogoRef.current;
+    if (j) {
+      // só valem peças das camadas da fase (as outras estão escondidas ou em contorno)
+      if (j.modo === 'onde' && !j.resposta && !j.fim && a && j.fase.camadas.includes(a.camada)) {
+        const item = j.rodada[j.i];
+        responderJogo(j, item.alvos.some(x => x.camada === a.camada && x.indice === a.indice), peca(a)?.pt ?? '', a);
+      }
+      return;
+    }
     const q = quizRef.current;
     if (q?.modo === 'onde') {
       if (q.resposta || !a) return;
@@ -257,6 +341,79 @@ export default function AnatomiaPage() {
     if (quiz?.modo !== 'qual' || quiz.resposta) return;
     anatomiaHistory.registrar(quiz.inicio, rotulo === quiz.item.rotulo);
     setQuiz({ ...quiz, resposta: rotulo, acertos: quiz.acertos + (rotulo === quiz.item.rotulo ? 1 : 0), total: quiz.total + 1 });
+  };
+
+  // ——— desafio ———
+  const comecarFase = (fase: Fase) => {
+    const itens = resolverFase(fase, CORPO.M);
+    setFasesAbertas(false);
+    setQuiz(null);
+    setSexo('M');
+    setSel(null);
+    setIsolada(null);
+    setOcultas(new Set());
+    setSistema(null);
+    setCorte(null);
+    setMostrando(null);
+    setTermo('');
+    setLigadas(new Set<CamadaId>([...fase.camadas, ...(fase.contexto ?? [])]));
+    const todos = itens.flatMap(i => i.alvos);
+    setJogo({
+      fase, itens, palco: new Set(todos.map(chave)), quadro: doQuadro(fase, todos), rodada: montarRodada(itens, desafios.get().dominio),
+      i: 0, opcoes: [], removidas: [], dica: false, pontos: 0, erros: [], inicio: Date.now(),
+    });
+  };
+
+  function responderJogo(j: Jogo, certo: boolean, nome: string, tocado?: Alvo) {
+    const item = j.rodada[j.i];
+    anatomiaHistory.registrar(j.inicio, certo);
+    if (certo && !j.dica) desafios.acertou(item.id);
+    setJogo({
+      ...j, resposta: { certo, nome, tocado }, pontos: j.pontos + (certo ? (j.dica ? 0.5 : 1) : 0),
+      erros: certo ? j.erros : [...j.erros, { item, resposta: nome || '—' }],
+    });
+    if (!certo && j.modo === 'onde') visor.current?.focarVarios(doQuadro(j.fase, item.alvos));
+  }
+
+  const dicaJogo = () => {
+    if (!jogo || jogo.resposta || jogo.dica) return;
+    const item = jogo.rodada[jogo.i];
+    if (jogo.modo === 'onde') {
+      visor.current?.aproximarDe(doQuadro(jogo.fase, item.alvos).slice(0, 1));
+      setJogo({ ...jogo, dica: true });
+    } else {
+      const erradas = jogo.opcoes.filter(o => o !== item.rotulo).sort(() => Math.random() - 0.5).slice(0, 2);
+      setJogo({ ...jogo, dica: true, removidas: erradas });
+    }
+  };
+
+  const proximaJogo = () => {
+    if (!jogo?.resposta) return;
+    if (jogo.i + 1 < jogo.rodada.length) {
+      setJogo({ ...jogo, i: jogo.i + 1, modo: undefined, opcoes: [], removidas: [], dica: false, resposta: undefined });
+      return;
+    }
+    const nota = Math.round((jogo.pontos * 10 * 2) / Math.max(PERGUNTAS, jogo.rodada.length)) / 2;
+    const antes = desafios.get().melhor;
+    const recorde = desafios.terminar(jogo.fase.id, nota);
+    const depois = desafios.get().melhor;
+    const liberou = FASES.find(f => f.trilha === jogo.fase.trilha && f.nivel === jogo.fase.nivel + 1 && !liberada(f, antes) && liberada(f, depois));
+    setJogo({ ...jogo, fim: { nota, recorde, liberou } });
+    visor.current?.focarVarios(jogo.quadro);
+  };
+
+  const sairJogo = () => {
+    setJogo(null);
+    visor.current?.enquadrarCorpo();
+  };
+
+  const revisarErro = (item: ItemDesafio) => {
+    const fase = jogo?.fase;
+    setJogo(null);
+    setIsolada(new Set(item.alvos.map(chave)));
+    setSel(item.alvos.length === 1 ? item.alvos[0] : null);
+    setMostrando(item.rotulo);
+    visor.current?.focarVarios(fase ? doQuadro(fase, item.alvos) : item.alvos);
   };
 
   // ——— ações ———
@@ -317,15 +474,15 @@ export default function AnatomiaPage() {
         <h1 className="min-w-0 flex-1 truncate font-display text-[19px]">Anatomia 3D</h1>
         <div className="flex rounded-xl bg-surface-2 p-0.5 text-[13px] font-semibold" role="group" aria-label="Corpo">
           {(['M', 'F'] as Sexo[]).map(s => (
-            <button key={s} type="button" onClick={() => { setSexo(s); setSel(null); setIsolada(null); setOcultas(new Set()); setQuiz(null); }}
+            <button key={s} type="button" onClick={() => { setSexo(s); setSel(null); setIsolada(null); setOcultas(new Set()); setQuiz(null); setJogo(null); }}
               className={cx('rounded-[10px] px-3 py-1.5', sexo === s ? 'bg-surface text-ink shadow-sm' : 'text-ink-3')} aria-pressed={sexo === s}>
               {s === 'M' ? <>Masc<span className="hidden sm:inline">ulino</span></> : <>Fem<span className="hidden sm:inline">inino</span></>}
             </button>
           ))}
         </div>
-        <button type="button" onClick={() => (quiz ? setQuiz(null) : novaPergunta('onde'))} aria-label="Quiz" aria-pressed={!!quiz}
-          className={cx('flex h-10 items-center gap-1.5 rounded-xl px-3 text-[13.5px] font-semibold', quiz ? 'bg-accent text-white' : 'bg-surface-2 text-ink')}>
-          <Target className="size-4" /> <span className="hidden sm:inline">Quiz</span>
+        <button type="button" onClick={() => setFasesAbertas(true)} aria-haspopup="dialog"
+          className={cx('flex h-10 items-center gap-1.5 rounded-xl px-3 text-[13.5px] font-semibold', quiz || jogo ? 'bg-accent text-white' : 'bg-accent-soft text-accent')}>
+          <Trophy className="size-4" /> Desafio
         </button>
       </header>
 
@@ -337,7 +494,7 @@ export default function AnatomiaPage() {
         {erro3d && <p className="absolute inset-x-4 top-4 rounded-xl border border-bad/30 bg-bad-soft p-3 text-[14px]">{erro3d}</p>}
 
         {/* busca */}
-        {!quiz && (
+        {!quiz && !jogo && (
           <div className="absolute inset-x-3 top-3 z-10 sm:right-auto sm:w-[360px]">
             <label className="flex h-11 items-center gap-2 rounded-xl border border-line bg-surface/95 px-3 shadow-sm backdrop-blur">
               <Search className="size-4 shrink-0 text-ink-3" />
@@ -361,7 +518,7 @@ export default function AnatomiaPage() {
           </div>
         )}
 
-        {mostrando && !quiz && !termo && (
+        {mostrando && !quiz && !jogo && !termo && (
           <div className="absolute inset-x-3 top-[60px] z-10 flex justify-center sm:right-auto sm:w-[360px]">
             <span className="flex items-center gap-2 rounded-full border border-line bg-surface/95 py-1 pl-3 pr-1 text-[13px] shadow-sm">
               Mostrando: <b>{mostrando}</b>
@@ -371,12 +528,44 @@ export default function AnatomiaPage() {
         )}
 
         {/* vistas */}
-        <div className="absolute right-3 top-3 z-10 hidden flex-col gap-1.5 sm:flex">
+        <div className={cx('absolute right-3 top-3 z-10 hidden flex-col gap-1.5', !jogo && 'sm:flex')}>
           {(['frente', 'costas', 'direita', 'esquerda'] as const).map(l => (
             <button key={l} type="button" onClick={() => visor.current?.vista(l)} className="rounded-lg border border-line bg-surface/90 px-2.5 py-1.5 text-[12px] font-semibold capitalize text-ink-2 hover:text-ink">{l}</button>
           ))}
           <button type="button" onClick={() => visor.current?.enquadrarCorpo()} className="flex items-center justify-center rounded-lg border border-line bg-surface/90 py-1.5 text-ink-2" aria-label="Recentralizar"><Crosshair className="size-4" /></button>
         </div>
+
+        {/* desafio */}
+        {jogo && !jogo.fim && (
+          <div ref={cartaoQuiz} className="absolute inset-x-3 top-3 z-10 mx-auto max-w-md rounded-2xl border border-line bg-surface/95 p-3.5 shadow-lg backdrop-blur">
+            <CartaoDesafio
+              p={{ ...jogo, item: jogo.rodada[jogo.i], ultima: jogo.i + 1 >= jogo.rodada.length }}
+              onDica={dicaJogo}
+              onOpcao={o => jogo.modo === 'qual' && !jogo.resposta && responderJogo(jogo, o === jogo.rodada[jogo.i].rotulo, o)}
+              onProxima={proximaJogo}
+              onSair={sairJogo}
+            />
+            {!prontoJogo && <p className="mt-1.5 text-[12px] text-ink-3">Baixando o modelo… {Object.values(progresso).filter(v => v !== undefined).map(v => Math.round((v ?? 0) * 100) + '%').join(' · ')}</p>}
+          </div>
+        )}
+        {jogo?.fim && (
+          <div className="absolute inset-x-3 bottom-3 z-10 mx-auto max-h-[calc(100%-24px)] max-w-md overflow-y-auto rounded-2xl border border-line bg-surface/95 p-4 shadow-lg backdrop-blur">
+            <ResultadoDesafio fase={jogo.fase} nota={jogo.fim.nota} recorde={jogo.fim.recorde} liberou={jogo.fim.liberou} erros={jogo.erros}
+              onRevisar={revisarErro} onDeNovo={() => comecarFase(jogo.fase)} onFase={comecarFase} onFases={() => setFasesAbertas(true)} onSair={sairJogo} />
+          </div>
+        )}
+
+        {/* vistas no celular (embaixo, à direita, sem cobrir a busca) */}
+        {!quiz && !jogo && !sel && !erro3d && (
+          <div className="absolute bottom-3 right-3 z-10 flex gap-1 sm:hidden">
+            {(['frente', 'costas', 'direita'] as const).map(l => (
+              <button key={l} type="button" onClick={() => visor.current?.vista(l)} className="rounded-lg border border-line bg-surface/90 px-2.5 py-1.5 text-[12px] font-semibold text-ink-2">
+                {l === 'direita' ? 'Lado' : l === 'frente' ? 'Frente' : 'Costas'}
+              </button>
+            ))}
+            <button type="button" onClick={() => visor.current?.enquadrarCorpo()} className="flex items-center justify-center rounded-lg border border-line bg-surface/90 px-2 text-ink-2" aria-label="Recentralizar"><Crosshair className="size-4" /></button>
+          </div>
+        )}
 
         {/* quiz */}
         {quiz && (
@@ -427,7 +616,7 @@ export default function AnatomiaPage() {
         )}
 
         {/* peça selecionada */}
-        {pecaSel && sel && !quiz && (
+        {pecaSel && sel && !quiz && !jogo && (
           <div className="absolute inset-x-3 bottom-3 z-10 mx-auto max-w-md rounded-2xl border border-line bg-surface/95 p-3.5 shadow-lg backdrop-blur sm:left-auto sm:right-3 sm:mx-0 sm:w-[360px]">
             <div className="flex items-start gap-2">
               <div className="min-w-0 flex-1">
@@ -449,7 +638,7 @@ export default function AnatomiaPage() {
       </div>
 
       {/* painel de baixo */}
-      <section className="safe-bottom z-20 border-t border-line bg-bg/95 backdrop-blur-lg" aria-label="Camadas e sistemas">
+      <section className={cx('safe-bottom z-20 border-t border-line bg-bg/95 backdrop-blur-lg', jogo && 'hidden')} aria-label="Camadas e sistemas">
         <button type="button" onClick={() => setPainel(p => !p)} className="mx-auto block w-full py-1.5" aria-label={painel ? 'Recolher painel' : 'Abrir painel'}>
           <span className="mx-auto block h-1 w-10 rounded-full bg-line" />
         </button>
@@ -501,6 +690,10 @@ export default function AnatomiaPage() {
           </div>
         )}
       </section>
+
+      <Dialog open={fasesAbertas} onClose={() => setFasesAbertas(false)} title="Desafio: aponte a estrutura">
+        <SeletorFases onFase={comecarFase} onLivre={() => { setFasesAbertas(false); setJogo(null); novaPergunta('onde'); }} />
+      </Dialog>
 
       <Dialog open={creditos} onClose={() => setCreditos(false)} title="Créditos dos modelos">
         <p className="text-[14px] leading-relaxed text-ink-2">{CREDITO}</p>
