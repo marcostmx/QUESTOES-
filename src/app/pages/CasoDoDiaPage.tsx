@@ -1,5 +1,5 @@
 /* Caso do Dia: um caso por dia, igual para todos; cada erro revela uma pista. */
-import { MascoteFala } from '../components/Mascote';
+import { MascoteFala, Mascotes, type Humor } from '../components/Mascote';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Check, Lightbulb, Share2, SkipForward, Stethoscope, X } from 'lucide-react';
 import {
@@ -14,6 +14,17 @@ import { Badge, Button, Card, cx, Empty, Loading, PageHeader, toast } from '../u
 const CHAVE = 'pr.v2.casoDoDia';
 const CHAVE_CASO = 'pr.v2.casoDoDia.caso';
 type Partidas = Record<string, Partida>;
+
+/** texto da pista sem o rótulo (a Tá já apresenta); o sistema entra no meio da frase, em minúscula */
+const corpoPista = (p: string) =>
+  p.startsWith('Sistema:') ? p.replace(/^Sistema:\s*(.)/, (_, c: string) => c.toLowerCase()) : p.replace(/^Exame:\s*/, '');
+
+/** como a Tá apresenta cada pista */
+function introPista(p: string, i: number) {
+  if (p.startsWith('Sistema:')) return 'Última pista, vou facilitar: o sistema é';
+  if (p.startsWith('Exame:')) return 'No exame físico, eu achei:';
+  return i === 0 ? 'Paciente novo chegando!' : 'Mais da história:';
+}
 
 export const lerPartidas = () => storage.read<Partidas>(CHAVE) ?? {};
 
@@ -101,7 +112,6 @@ export default function CasoDoDiaPage() {
     setPartidas(todas);
     setTexto('');
     if (nova.fim === 'ganhou') toast('Diagnóstico certo!');
-    else if (!nova.fim && 'diag' in p) toast(sistemaDe.get(p.diag) === caso.sistema ? 'Quase: mesmo sistema. Nova pista liberada.' : 'Não é esse. Nova pista liberada.');
     entrada.current?.focus();
   };
 
@@ -111,19 +121,36 @@ export default function CasoDoDiaPage() {
   return (
     <div className="mx-auto max-w-2xl">
       <PageHeader eyebrow={`Jogo diário · #${caso.numero}`} title="Caso do Dia">
-        Um caso por dia, o mesmo para toda a turma, tirado das estações de OSCE dos materiais. Cada palpite errado libera uma pista nova. Você tem {MAX_PALPITES} chances.
+        Um caso por dia, o mesmo para toda a turma, tirado das estações de OSCE dos materiais. A cada palpite errado, a Tá libera uma pista nova; no fim, o Tum explica o caso. Você tem {MAX_PALPITES} chances.
       </PageHeader>
 
-      <ol className="mb-4 space-y-2">
-        {caso.pistas.slice(0, visiveis).map((p, i) => (
-          <li key={i} className="flex gap-3 rounded-2xl border border-line bg-surface p-4 text-[15px] leading-relaxed text-ink">
-            <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-accent/10 text-[12px] font-semibold text-accent">{i + 1}</span>
-            <span>{p}</span>
-          </li>
-        ))}
+      <ol className="mb-4 space-y-3" aria-label="Pistas">
+        {caso.pistas.slice(0, visiveis).map((p, i) => {
+          // reação ao palpite que liberou esta pista (o palpite certo não libera pista)
+          const anterior = partida.palpites[i - 1];
+          const antes = anterior && !('diag' in anterior && anterior.diag === caso.resposta) ? anterior : undefined;
+          const reacao = !antes ? null : 'pulou' in antes ? 'Pulou? Tudo bem.' : sistemaDe.get(antes.diag) === caso.sistema ? 'Quase! É do mesmo sistema.' : 'Não é esse.';
+          const humor: Humor = !antes || 'pulou' in antes ? 'feliz' : sistemaDe.get(antes.diag) === caso.sistema ? 'surpreso' : 'pensando';
+          const nova = i === visiveis - 1 && !partida.fim;
+          return (
+            <li key={i} className={cx('flex items-end gap-2', nova && 'animate-rise')}>
+              <Mascotes so="ta" humor={humor} tamanho={46} parado={!nova} className="mb-1" />
+              <div className="min-w-0 flex-1 rounded-2xl rounded-bl-md border border-line bg-surface p-4 shadow-[var(--shadow)]">
+                <p className="mb-1 text-[12.5px] font-semibold text-ink-3">
+                  <span className="text-[var(--bulha-2-texto)]">Tá</span> · pista {i + 1} de {caso.pistas.length}
+                </p>
+                {reacao && <p className="mb-1 text-[14px] font-semibold text-ink">{reacao}</p>}
+                <p className="text-[15px] leading-relaxed text-ink">
+                  <span className="text-ink-2">{introPista(p, i)} </span>
+                  {corpoPista(p)}
+                </p>
+              </div>
+            </li>
+          );
+        })}
         {!partida.fim && visiveis < caso.pistas.length && (
           <li className="flex items-center gap-2 rounded-2xl border border-dashed border-line p-4 text-[13px] text-ink-3">
-            <Lightbulb className="size-4" /> Mais {caso.pistas.length - visiveis} {caso.pistas.length - visiveis === 1 ? 'pista' : 'pistas'} a cada erro
+            <Lightbulb className="size-4" /> A Tá libera mais {caso.pistas.length - visiveis} {caso.pistas.length - visiveis === 1 ? 'pista' : 'pistas'}, uma a cada erro
           </li>
         )}
       </ol>
@@ -185,8 +212,16 @@ export default function CasoDoDiaPage() {
           </div>
           <p className="text-[13px] font-medium uppercase tracking-wide text-ink-3">Diagnóstico</p>
           <p className="mb-3 text-[19px] font-semibold text-ink">{caso.resposta}</p>
-          {caso.justificativa && <p className="mb-2 text-[15px] leading-relaxed text-ink-2">{caso.justificativa}</p>}
-          {caso.pontoChave && <p className="mb-4 rounded-xl bg-surface-2 p-3 text-[14px] leading-relaxed text-ink-2"><b className="text-ink">Ponto-chave:</b> {caso.pontoChave}</p>}
+          {(caso.justificativa || caso.pontoChave) && (
+            <div className="mb-4 flex items-end gap-2">
+              <Mascotes so="tum" humor="feliz" tamanho={56} className="mb-1" />
+              <div className="min-w-0 flex-1 rounded-2xl rounded-bl-md border border-line bg-surface-2 p-4">
+                <p className="mb-1 text-[12.5px] font-semibold text-[var(--bulha-1)]">Tum explica</p>
+                {caso.justificativa && <p className="text-[15px] leading-relaxed text-ink">{caso.justificativa}</p>}
+                {caso.pontoChave && <p className={cx('text-[14px] leading-relaxed text-ink-2', caso.justificativa && 'mt-2')}><b className="text-ink">Ponto-chave:</b> {caso.pontoChave}</p>}
+              </div>
+            </div>
+          )}
           <div className="flex flex-wrap gap-2">
             <Button variant="primary" icon={<Share2 className="size-4" />} onClick={() => compartilharTexto(textoCompartilhar(partida, caso, url))}>Compartilhar</Button>
             <BotaoCompartilhar rotulo="Imagem" texto={textoCompartilhar(partida, caso, url)}
