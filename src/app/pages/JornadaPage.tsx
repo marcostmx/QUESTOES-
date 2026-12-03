@@ -1,4 +1,5 @@
 /* Jornada do Residente: ficha, missões do dia, atributos (maestria), mapa dos chefes, loja e troféus. */
+import { MascoteFala } from '../components/Mascote';
 import { useEffect, useMemo } from 'react';
 import { CalendarClock, Coffee, Coins, Crown, DoorOpen, Gamepad2, Gift, Lightbulb, Lock, Package, Shield, ShieldCheck, Star, Swords, Trophy } from 'lucide-react';
 import { CHEFE_SEMANA, CHEFES, CHEFES_OSCE, SISTEMAS_CHEFE, NIVEL_OSCE, NOTA_CHEFE_OSCE, creditos, DIAS_PARA_BAU, diasAtivosNaSemana, semanaDe, GUARDA_ROUPA, inventario, VISUAL_PADRAO, type Slot, NIVEL_SEMANA, semanaVencida, temasConquistados, LOJA, maestria, melhorNivel, missoesDoDia, nivelLiberado, NIVEIS, progressoMissao, rpg, useRpg, type Item } from '../core/rpg';
@@ -45,6 +46,10 @@ export default function JornadaPage() {
       <PageHeader eyebrow="RPG de estudo" title="Jornada do Residente">
         Cada questão acertada fortalece um atributo. Cumpra missões, junte créditos e derrote os chefes de cada ala do hospital-escola.
       </PageHeader>
+
+      <MascoteFala className="mb-5" humor={prox ? 'feliz' : 'comemorando'} tamanho={76}>
+        {prox ? <>Faltam <b>{fmt(prox.min - k.xp)} XP</b> para {prox.nome}. Bora enfrentar um chefe hoje?</> : 'Você chegou ao topo da carreira. Tum-tá!'}
+      </MascoteFala>
 
       {/* ficha */}
       <Card className="mb-6 flex flex-col gap-5 p-5 sm:flex-row sm:items-center">

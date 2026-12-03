@@ -1,3 +1,4 @@
+import { MascoteFala } from '../components/Mascote';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ClipboardCheck, Flame, Grid3x3, Keyboard, RotateCcw, Timer, Trophy, X } from 'lucide-react';
 import type { ExamId } from '../../data/schema';
@@ -479,7 +480,12 @@ function Summary({ session }: { session: Session }) {
           {session.exam} · {session.title}
         </p>
         {s.answered > 0 && <Comemoracao estrelas={estrelasDe(rate)} className="mb-4 w-fit" />}
-        <h1 className="font-display mb-8 text-4xl font-semibold sm:text-5xl">{verdict}</h1>
+        <h1 className="font-display mb-5 text-4xl font-semibold sm:text-5xl">{verdict}</h1>
+        {s.answered > 0 && (
+          <MascoteFala className="mb-8" humor={rate >= 0.85 ? 'comemorando' : rate >= 0.65 ? 'feliz' : rate >= 0.4 ? 'pensando' : 'triste'}>
+            {rate >= 0.85 ? 'Tum-tá! Mandou muito bem.' : rate >= 0.65 ? 'Bom treino. Revise as erradas e o ritmo sobe.' : rate >= 0.4 ? 'Quase lá. Os erros já foram para o caderno: revisa com a gente?' : 'Acontece. Comece pelas erradas, uma de cada vez.'}
+          </MascoteFala>
+        )}
 
         <div className="mb-8 flex flex-col items-center gap-6 rounded-3xl border border-line bg-surface p-6 sm:flex-row sm:p-8">
           <Ring value={rate} size={128} stroke={10} color={rate >= 0.65 ? 'var(--good)' : rate >= 0.4 ? 'var(--warn)' : 'var(--bad)'}>

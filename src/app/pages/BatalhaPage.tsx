@@ -1,6 +1,7 @@
 /* Batalha contra o chefe de uma ala: questões da matéria, vida do chefe, corações, combo e itens. */
+import { Mascotes } from '../components/Mascote';
 import { useEffect, useState } from 'react';
-import { ArrowLeft, Coffee, Coins, Crown, Heart, Lightbulb, Shield, Skull, Swords, Trophy, Volume2, VolumeX, Zap } from 'lucide-react';
+import { ArrowLeft, Coffee, Coins, Crown, Heart, Lightbulb, Shield, Swords, Trophy, Volume2, VolumeX, Zap } from 'lucide-react';
 import { ligarSom, somLigado, somRpg } from '../core/somRpg';
 import type { Question, SubjectId } from '../../data/schema';
 import { useBank } from '../core/bank';
@@ -156,11 +157,12 @@ export default function BatalhaPage({ modo }: { modo: ModoBatalha }) {
                 <h1 className="font-display text-[28px] font-semibold">Vitória!</h1>
                 <p className="mt-1 text-[14px] text-ink-2"><b>{ch.nome}:</b> “{ch.derrota}”</p>
                 <p className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-warn-soft px-3 py-2 text-[15px] font-semibold text-warn"><Coins className="size-4" /> +{premio ?? 0} créditos · +{n.xp} XP</p>
+                <div className="mt-3 flex justify-center"><Mascotes humor="comemorando" tamanho={80} /></div>
                 <p className="mt-2 text-[13px] text-ink-3">{b.acertos} acertos em {b.respondidas} questões.{modo.tipo === 'chefe' ? (modo.nivel < 3 ? ` O nível ${ROMANO[modo.nivel + 1]} foi liberado.` : ' Ala dominada!') : modo.tipo === 'masmorra' ? ' Tema conquistado!' : ' Plantão da semana vencido!'}</p>
               </>
             ) : (
               <>
-                <Skull className="mx-auto mb-2 size-12 text-bad" />
+                <div className="mb-2 flex justify-center"><Mascotes humor="triste" tamanho={88} /></div>
                 <h1 className="font-display text-[28px] font-semibold">Derrota… por enquanto</h1>
                 <p className="mt-1 text-[14px] text-ink-2">{b.acertos} acertos em {b.respondidas} questões. As questões erradas foram para o caderno de erros e para os flashcards.</p>
               </>

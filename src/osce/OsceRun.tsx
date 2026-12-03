@@ -35,6 +35,7 @@ import { achadosVisuais, vitais } from './visual';
 import { storage } from '../app/core/store';
 import { Comemoracao } from '../app/components/Comemoracao';
 import { BotaoCompartilhar } from '../app/components/BotaoCompartilhar';
+import { MascoteFala } from '../app/components/Mascote';
 
 const ESTACOES = indice as unknown as EstacaoIndice[];
 
@@ -1013,6 +1014,11 @@ function Resultado({ chave, e, t, res, log, notas, setNota, onRefazer, onProxima
     <div className={embutido ? '' : 'absolute inset-0 z-50 overflow-y-auto bg-bg'}>
       <div className={embutido ? '' : 'mx-auto max-w-3xl px-4 pt-20 pb-16'}>
         {!embutido && res.pendentes === 0 && <Comemoracao estrelas={res.nota >= 85 ? 3 : res.nota >= 70 ? 2 : res.nota >= 50 ? 1 : 0} className="mb-3 w-fit" />}
+        {!embutido && res.pendentes === 0 && (
+          <MascoteFala className="mb-5" humor={res.nota >= 85 ? 'comemorando' : res.nota >= 70 ? 'feliz' : res.nota >= 50 ? 'pensando' : 'triste'}>
+            {res.nota >= 85 ? 'Tum-tá! Estação de aprovação.' : res.nota >= 70 ? 'Passou. Veja abaixo os itens que faltaram.' : res.nota >= 50 ? 'Perto do corte. Os itens que faltaram estão logo abaixo.' : 'Essa pede mais um treino. Refaça com o checklist aberto.'}
+          </MascoteFala>
+        )}
         <div className="mb-6 flex items-center gap-5">
           <Ring value={res.nota} size={92} stroke={8} color={cor}>
             <span className="font-display text-[26px] font-semibold">{res.nota}</span>

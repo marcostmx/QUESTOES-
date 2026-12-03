@@ -1,4 +1,5 @@
 /* Caso do Dia: um caso por dia, igual para todos; cada erro revela uma pista. */
+import { MascoteFala } from '../components/Mascote';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Check, Lightbulb, Share2, SkipForward, Stethoscope, X } from 'lucide-react';
 import {
@@ -173,6 +174,11 @@ export default function CasoDoDiaPage() {
         </Card></div>
       ) : (
         <Card className="p-5">
+          <MascoteFala className="mb-4" humor={partida.fim === 'ganhou' ? (partida.palpites.length <= 2 ? 'comemorando' : 'feliz') : 'triste'}>
+            {partida.fim === 'ganhou'
+              ? partida.palpites.length === 1 ? 'De primeira! Tum-tá!' : `Acertou com ${partida.palpites.length} pistas. Amanhã tenta com menos?`
+              : 'Esse foi difícil. Leia o ponto-chave e volte amanhã.'}
+          </MascoteFala>
           <div className="mb-3 flex items-center gap-2">
             <Badge tone={partida.fim === 'ganhou' ? 'good' : 'bad'}>{partida.fim === 'ganhou' ? `Acertou em ${partida.palpites.length}/${MAX_PALPITES}` : 'Não foi desta vez'}</Badge>
             <span className="text-[20px] tracking-wider">{quadrados(partida, caso)}</span>
