@@ -45,6 +45,7 @@
   --bulha-1: #4338ca;
   --bulha-2: #f97362;
   --bulha-palavra: #1e1b4b;
+  --bulha-2-texto: #c2412f;
 }
 
 :root[data-theme="dark"] {
@@ -52,6 +53,7 @@
   --bulha-1: #a5b4fc;
   --bulha-2: #fb8b7c;
   --bulha-palavra: #eef0ff;
+  --bulha-2-texto: #fb8b7c;
   --bg: #131210;
   --surface: #1c1b18;
   --surface-2: #24221e;
