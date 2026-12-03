@@ -67,7 +67,7 @@ describe('caso do dia', () => {
     expect(p.fim).toBe('ganhou');
     expect(jogar(p, { diag: 'Pleurite' }, caso.resposta)).toBe(p);
     expect(quadrados(p, caso)).toBe('🟥⬛🟨🟩');
-    expect(textoCompartilhar(p, caso, 'https://x/#/caso-do-dia')).toBe('Caso do Dia #7 · Estudo PR\n🩺 🟥⬛🟨🟩 4/6\nhttps://x/#/caso-do-dia');
+    expect(textoCompartilhar(p, caso, 'https://x/#/caso-do-dia')).toBe('Caso do Dia #7 · Bulha\n🩺 🟥⬛🟨🟩 4/6\nhttps://x/#/caso-do-dia');
     let q: Partida = { palpites: [] };
     for (let i = 0; i < MAX_PALPITES; i++) q = jogar(q, { pulou: true }, caso.resposta);
     expect(q.fim).toBe('perdeu');

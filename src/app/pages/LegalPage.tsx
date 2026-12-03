@@ -11,7 +11,7 @@ const H = ({ children }: { children: string }) => <h2 className="mt-7 mb-2 text-
 function Termos() {
   return (
     <>
-      <p>Estes termos regulam o uso do Estudo PR (o "app"), oferecido por {RESPONSAVEL.nome}, {RESPONSAVEL.documento}. Ao usar o app você concorda com eles.</p>
+      <p>Estes termos regulam o uso do Bulha (o "app"), oferecido por {RESPONSAVEL.nome}, {RESPONSAVEL.documento}. Ao usar o app você concorda com eles.</p>
       <H>1. O que é o app</H>
       <p>Plataforma educacional para estudantes de Medicina, com simulador de OSCE, casos clínicos simulados e questões. O conteúdo é de estudo: não é orientação médica, não substitui aulas, professores, diretrizes oficiais nem a conduta clínica real.</p>
       <H>2. Conta</H>
@@ -35,7 +35,7 @@ function Termos() {
 function Privacidade() {
   return (
     <>
-      <p>Esta política explica como o Estudo PR trata seus dados pessoais, conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018). Controlador: {RESPONSAVEL.nome}, {RESPONSAVEL.documento}, contato {RESPONSAVEL.contato}.</p>
+      <p>Esta política explica como o Bulha trata seus dados pessoais, conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018). Controlador: {RESPONSAVEL.nome}, {RESPONSAVEL.documento}, contato {RESPONSAVEL.contato}.</p>
       <H>1. Dados que coletamos</H>
       <ul className="list-disc pl-5">
         <li><b>Conta:</b> nome, e-mail e foto da sua conta Google, quando você entra.</li>

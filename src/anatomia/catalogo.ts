@@ -276,4 +276,4 @@ export const acertou = (item: ItemQuiz, tocada: AlvoQuiz, nomeTocado: string) =>
   item.alvos.some(a => a.camada === tocada.camada && a.indice === tocada.indice) || nomeTocado === item.rotulo;
 
 export const CREDITO =
-  'Anatomia: BodyParts3D © The Database Center for Life Science (CC BY 4.0), simplificado pelo human-atlas; corpo feminino: órgãos do Human Reference Atlas (HuBMAP, CC BY 4.0) e corpo do MakeHuman (CC0), adaptados pelo open-anatomy-3d (CC BY 4.0); seleção e nomes em português pelo abussola-med-models (CC BY 4.0). Modificado para o Estudo PR, que acrescentou a tireoide e as paratireoides em forma esquemática (o BodyParts3D não as tem). Para estudo, não para diagnóstico.';
+  'Anatomia: BodyParts3D © The Database Center for Life Science (CC BY 4.0), simplificado pelo human-atlas; corpo feminino: órgãos do Human Reference Atlas (HuBMAP, CC BY 4.0) e corpo do MakeHuman (CC0), adaptados pelo open-anatomy-3d (CC BY 4.0); seleção e nomes em português pelo abussola-med-models (CC BY 4.0). Modificado para o Bulha, que acrescentou a tireoide e as paratireoides em forma esquemática (o BodyParts3D não as tem). Para estudo, não para diagnóstico.';

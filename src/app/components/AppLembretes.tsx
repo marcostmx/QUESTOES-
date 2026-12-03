@@ -35,11 +35,11 @@ export function AppLembretes() {
     <Card className="p-5 sm:p-6">
       <p className="mb-1 text-[14px] font-semibold">Instalar o app</p>
       {inst === 'instalado' ? (
-        <p className="text-[13px] text-good">O Estudo PR já está instalado neste aparelho.</p>
+        <p className="text-[13px] text-good">O Bulha já está instalado neste aparelho.</p>
       ) : inst === 'pronto' ? (
         <>
           <p className="mb-3 text-[13px] text-ink-3">Abre em tela cheia, com ícone na tela inicial e funcionando sem internet.</p>
-          <Button variant="primary" icon={<Download className="size-4" />} onClick={async () => { if (await instalar()) toast('App instalado!'); }}>Instalar Estudo PR</Button>
+          <Button variant="primary" icon={<Download className="size-4" />} onClick={async () => { if (await instalar()) toast('App instalado!'); }}>Instalar Bulha</Button>
         </>
       ) : inst === 'ios' ? (
         <>

@@ -16,7 +16,7 @@ export function InstalarAviso() {
   return (
     <div className="mb-6 flex items-center gap-3 rounded-2xl border border-line bg-surface p-3 pl-4">
       <Download className="size-5 shrink-0 text-accent" />
-      <p className="min-w-0 flex-1 text-[13.5px] text-ink-2"><b className="text-ink">Instale o Estudo PR</b> e abra direto da tela inicial, mesmo sem internet.</p>
+      <p className="min-w-0 flex-1 text-[13.5px] text-ink-2"><b className="text-ink">Instale o Bulha</b> e abra direto da tela inicial, mesmo sem internet.</p>
       {inst === 'pronto' ? (
         <button type="button" onClick={async () => { if (await instalar()) { toast('App instalado!'); fechar(); } }} className="h-9 shrink-0 rounded-lg bg-accent px-3 text-[13px] font-semibold text-accent-ink">Instalar</button>
       ) : (

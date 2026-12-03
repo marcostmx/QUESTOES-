@@ -42,7 +42,7 @@ export default function PlanosPage() {
 
   return (
     <div>
-      <PageHeader eyebrow="Planos" title="Estudo PR Premium">
+      <PageHeader eyebrow="Planos" title="Bulha Premium">
         Treino completo para o OSCE e para as provas do 4º período, num só lugar.
       </PageHeader>
 
@@ -114,7 +114,7 @@ export default function PlanosPage() {
       <p className="mt-4 text-[12px] text-ink-3">
         Conteúdo educacional para estudantes de Medicina; não substitui a orientação de professores nem a conduta clínica real. Ao assinar, você concorda com os{' '}
         <a className="underline" href={href('termos')}>termos de uso</a> e a <a className="underline" href={href('privacidade')}>política de privacidade</a>.{' '}
-        <a className="font-semibold text-accent" href={href('conheca')}>Conheça o Estudo PR</a>
+        <a className="font-semibold text-accent" href={href('conheca')}>Conheça o Bulha</a>
       </p>
     </div>
   );

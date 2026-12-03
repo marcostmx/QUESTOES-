@@ -159,7 +159,7 @@ export function quadrados(p: Partida, caso: Pick<CasoDoDia, 'resposta' | 'sistem
 
 export function textoCompartilhar(p: Partida, caso: Pick<CasoDoDia, 'numero' | 'resposta' | 'sistema' | 'opcoes'>, url: string) {
   const nota = p.fim === 'ganhou' ? `${p.palpites.length}/${MAX_PALPITES}` : `X/${MAX_PALPITES}`;
-  return `Caso do Dia #${caso.numero} · Estudo PR\n🩺 ${quadrados(p, caso)} ${nota}\n${url}`;
+  return `Caso do Dia #${caso.numero} · Bulha\n🩺 ${quadrados(p, caso)} ${nota}\n${url}`;
 }
 
 export interface Placar { jogos: number; vitorias: number; sequencia: number; melhor: number; distribuicao: number[] }

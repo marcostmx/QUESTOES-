@@ -112,20 +112,20 @@ export function calendarioIcs(hora: number, url: string, agora = new Date()) {
   return [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Estudo PR//Lembrete//PT-BR',
+    'PRODID:-//Bulha//Lembrete//PT-BR',
     'CALSCALE:GREGORIAN',
     'BEGIN:VEVENT',
-    `UID:lembrete-${d}-${hora}@estudo-pr`,
+    `UID:lembrete-${d}-${hora}@bulha`,
     `DTSTAMP:${carimbo}`,
     `DTSTART:${d}T${dois(hora)}0000`,
     `DTEND:${d}T${dois(hora)}2000`,
     'RRULE:FREQ=DAILY',
-    'SUMMARY:Estudo PR: revisão do dia e Caso do Dia',
+    'SUMMARY:Bulha: revisão do dia e Caso do Dia',
     `DESCRIPTION:20 minutos: revisões vencidas\\, Caso do Dia e uma estação de OSCE. ${url}`,
     `URL:${url}`,
     'BEGIN:VALARM',
     'ACTION:DISPLAY',
-    'DESCRIPTION:Hora de estudar no Estudo PR',
+    'DESCRIPTION:Hora de estudar no Bulha',
     'TRIGGER:PT0M',
     'END:VALARM',
     'END:VEVENT',
@@ -139,7 +139,7 @@ export function baixarCalendario(hora: number) {
   const blob = new Blob([calendarioIcs(hora, url)], { type: 'text/calendar;charset=utf-8' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'lembrete-estudo-pr.ics';
+  a.download = 'lembrete-bulha.ics';
   document.body.appendChild(a);
   a.click();
   a.remove();

@@ -26,7 +26,7 @@ export default function JornadaPage() {
   const { user } = useSync();
   const osce = useOsceHistory();
   useEffect(() => {
-    document.title = 'Jornada · Estudo PR';
+    document.title = 'Jornada · Bulha';
   }, []);
   const materias = activeSubjects(bank);
   const dia = today();

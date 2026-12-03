@@ -44,7 +44,7 @@ export default function FlashcardsPage() {
       const q = c.questaoId ? bank.byId.get(c.questaoId) : undefined;
       return q ? notaDeQuestao(q, subjectMeta(q.subject)?.name ?? q.subject, `${location.origin}/#/questao/${q.id}`) : notaDeCartao(c);
     });
-    baixarAnki(notas, 'estudo-pr-flashcards.txt', 'Estudo PR::Flashcards');
+    baixarAnki(notas, 'bulha-flashcards.txt', 'Bulha::Flashcards');
     toast(`${notas.length} cartões exportados. No Anki: Arquivo → Importar.`);
   };
 

@@ -44,7 +44,7 @@ export default function ErrorsPage() {
                 Refazer {list.length}
               </Button>
               <Button icon={<Download className="size-4" />} onClick={() => {
-                baixarAnki(list.map(q => notaDeQuestao(q, subjectMeta(q.subject)?.name ?? q.subject, `${location.origin}/#/questao/${q.id}`)), 'estudo-pr-caderno-de-erros.txt', 'Estudo PR::Caderno de erros');
+                baixarAnki(list.map(q => notaDeQuestao(q, subjectMeta(q.subject)?.name ?? q.subject, `${location.origin}/#/questao/${q.id}`)), 'bulha-caderno-de-erros.txt', 'Bulha::Caderno de erros');
                 toast(`${list.length} questões exportadas. No Anki: Arquivo → Importar.`);
               }}>Anki</Button>
             </div>

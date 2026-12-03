@@ -1,4 +1,4 @@
-# Estudo PR
+# Bulha
 
 Banco de questões da PR2 (prova atual) e da PR1 (já realizada), com revisão espaçada, caderno de erros, estatísticas e biblioteca de materiais do semestre.
 

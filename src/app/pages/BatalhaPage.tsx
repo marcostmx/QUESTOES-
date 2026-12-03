@@ -169,7 +169,7 @@ export default function BatalhaPage({ modo }: { modo: ModoBatalha }) {
               <Button variant="primary" to="jornada">Voltar à Jornada</Button>
               <Button to="flashcards">Revisar nos flashcards</Button>
               {b.fim === 'vitoria' && (
-                <BotaoCompartilhar texto={`Derrotei ${ch.nome} no Estudo PR ⚔️`}
+                <BotaoCompartilhar texto={`Derrotei ${ch.nome} no Bulha ⚔️`}
                   dados={{ rotulo: ch.titulo ?? 'Jornada do Residente', destaque: `${b.acertos}/${b.respondidas}`, unidade: 'acertos', titulo: `${ch.nome} derrotado!`, subtitulo: `“${ch.derrota}”`, progresso: b.respondidas ? b.acertos / b.respondidas : 0, cor: '#e0b44c' }} />
               )}
             </div>

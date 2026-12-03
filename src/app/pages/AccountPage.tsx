@@ -237,7 +237,7 @@ export default function AccountPage() {
       </Section>
 
       <p className="text-[12.5px] text-ink-3">
-        Estudo PR · {bank.exam}: {bank.all.length} questões em {activeSubjects(bank).length} disciplinas.
+        Bulha · {bank.exam}: {bank.all.length} questões em {activeSubjects(bank).length} disciplinas.
       </p>
 
       <Dialog open={!!confirm} onClose={() => setConfirm(null)} title="Zerar progresso?">

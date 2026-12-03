@@ -18,19 +18,19 @@ const etiqueta = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').repla
 
 export function notaDeQuestao(q: Question, materia: string, link: string): NotaAnki {
   const partes = [`<div style="font-size:12px;opacity:.6">${esc(materia)}${q.topic ? ' · ' + esc(q.topic) : ''}</div>`, `<p>${html(q.stem)}</p>`];
-  if (q.image) partes.push(`<p><i>(questão com imagem: <a href="${link}">abrir no Estudo PR</a>)</i></p>`);
+  if (q.image) partes.push(`<p><i>(questão com imagem: <a href="${link}">abrir no Bulha</a>)</i></p>`);
   if (q.format === 'tf' && q.statements) partes.push('<ol>' + q.statements.map(s => `<li>${html(s)}</li>`).join('') + '</ol>');
   else if (q.options?.length) partes.push(q.options.map((o, i) => `${esc(optionLabel(q, i))}) ${html(o)}`).join('<br>'));
   const certa = respostaCerta(q);
   const verso = [certa && `<p><b>${html(certa)}</b></p>`, q.explanation && `<p>${html(q.explanation)}</p>`].filter(Boolean).join('');
-  return { frente: partes.join(''), verso: verso || '<p>(sem gabarito em texto)</p>', etiquetas: ['EstudoPR', 'questao', etiqueta(materia), q.topic ? etiqueta(q.topic) : ''].filter(Boolean) };
+  return { frente: partes.join(''), verso: verso || '<p>(sem gabarito em texto)</p>', etiquetas: ['Bulha', 'questao', etiqueta(materia), q.topic ? etiqueta(q.topic) : ''].filter(Boolean) };
 }
 
 export function notaDeCartao(c: Cartao): NotaAnki {
   return {
     frente: `<div style="font-size:12px;opacity:.6">${esc(c.titulo)}</div><p>${html(c.frente)}</p>`,
     verso: `<p><b>${html(c.verso)}</b></p>${c.extra ? `<p>${html(c.extra)}</p>` : ''}`,
-    etiquetas: ['EstudoPR', c.origem, etiqueta(c.titulo.split('·')[0].trim())].filter(Boolean),
+    etiquetas: ['Bulha', c.origem, etiqueta(c.titulo.split('·')[0].trim())].filter(Boolean),
   };
 }
 
@@ -40,7 +40,7 @@ const campo = (s: string) => {
   return /[\n\r"]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t;
 };
 
-export function arquivoAnki(notas: NotaAnki[], baralho = 'Estudo PR') {
+export function arquivoAnki(notas: NotaAnki[], baralho = 'Bulha') {
   const cab = ['#separator:tab', '#html:true', '#notetype:Basic', `#deck:${baralho}`, '#tags column:3'];
   return cab.concat(notas.map(n => [campo(n.frente), campo(n.verso), n.etiquetas.join(' ')].join('\t'))).join('\n') + '\n';
 }
