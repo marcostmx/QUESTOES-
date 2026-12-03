@@ -225,8 +225,8 @@ export class Visor {
     return THREE.MathUtils.clamp((raio / Math.sin(Math.min(v, h) / 2)) * 1.15, 0.2, 4.5);
   }
 
-  /** Enquadra várias peças juntas (um órgão inteiro). */
-  focarVarios(alvos: Alvo[]) {
+  /** Enquadra várias peças juntas (um órgão inteiro). `folga` > 1 afasta a câmera (mostra a região em volta). */
+  focarVarios(alvos: Alvo[], folga = 1) {
     const caixa = new THREE.Box3();
     for (const a of alvos) {
       const c = this.camadas.get(this.chave(a.camada));
@@ -240,7 +240,25 @@ export class Visor {
     const centro = caixa.getCenter(new THREE.Vector3());
     const raio = Math.max(caixa.getSize(new THREE.Vector3()).length() / 2 / Math.sqrt(3), 0.03);
     const dir = this.camera.position.clone().sub(this.controles.target).normalize();
-    this.voar(centro.clone().addScaledVector(dir, this.distanciaPara(raio)), centro);
+    this.voar(centro.clone().addScaledVector(dir, Math.min(4.5, this.distanciaPara(raio) * folga)), centro);
+  }
+
+  /** Dica: leva a câmera para perto da região das peças (sempre mais perto do que está agora). */
+  aproximarDe(alvos: Alvo[]) {
+    const caixa = new THREE.Box3();
+    for (const a of alvos) {
+      const c = this.camadas.get(this.chave(a.camada));
+      if (!c) continue;
+      const i = a.indice * 4;
+      caixa.expandByPoint(new THREE.Vector3(c.esferas[i], c.esferas[i + 1], c.esferas[i + 2]));
+    }
+    if (caixa.isEmpty()) return;
+    const centro = caixa.getCenter(new THREE.Vector3());
+    const atual = this.camera.position.distanceTo(this.controles.target);
+    const raio = Math.max(caixa.getSize(new THREE.Vector3()).length() / 2, 0.03);
+    const d = Math.max(0.2, Math.min(this.distanciaPara(raio) * 3, atual * 0.7));
+    const dir = this.camera.position.clone().sub(this.controles.target).normalize();
+    this.voar(centro.clone().addScaledVector(dir, d), centro);
   }
 
   private voar(para: THREE.Vector3, alvoPara: THREE.Vector3) {
