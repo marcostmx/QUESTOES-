@@ -1,5 +1,5 @@
 /*
- * Service worker do Estudo PR: deixa o app funcionando sem internet.
+ * Service worker do Bulha: deixa o app funcionando sem internet.
  *  - Páginas: rede primeiro; sem conexão, usa a última versão salva.
  *  - Arquivos do build (/assets, com hash no nome), imagens, fontes e os modelos da anatomia 3D
  *    (/anatomia/vN, versionados): cache primeiro.

@@ -82,7 +82,7 @@ export default function CareerPage() {
             <span className="ml-auto text-[12px] text-ink-3">recorde: {k.totais.melhorSequencia}</span>
           </div>
           {k.totais.sequencia >= 2 && (
-            <BotaoCompartilhar className="mt-3" rotulo="Compartilhar sequência" texto={`${k.totais.sequencia} dias seguidos estudando no Estudo PR 🔥`}
+            <BotaoCompartilhar className="mt-3" rotulo="Compartilhar sequência" texto={`${k.totais.sequencia} dias seguidos estudando no Bulha 🔥`}
               dados={{ rotulo: 'Sequência de estudo', destaque: `${k.totais.sequencia}`, unidade: k.totais.sequencia === 1 ? 'dia seguido' : 'dias seguidos', titulo: 'Constância é o que aprova.', subtitulo: `Recorde: ${k.totais.melhorSequencia} dias` }} />
           )}
           <div className="mt-4 grid gap-1" style={{ gridTemplateColumns: 'repeat(14, minmax(0, 1fr))' }}>

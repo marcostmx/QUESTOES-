@@ -229,7 +229,7 @@ export function rotasAssinatura() {
       const p = await mp<Preapproval>('/preapproval', {
         method: 'POST',
         body: JSON.stringify({
-          reason: 'Estudo PR Premium — OSCE e 4º período',
+          reason: 'Bulha Premium — OSCE e 4º período',
           external_reference: u.uid,
           payer_email: u.email,
           back_url: `${base}/#/planos?retorno=1`,

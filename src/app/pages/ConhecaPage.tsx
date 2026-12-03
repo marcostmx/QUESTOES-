@@ -1,4 +1,5 @@
 /* Página de vendas pública: o que é, para quem, recursos, preço e perguntas frequentes. */
+import { Logo } from '../components/Logo';
 import { lazy, Suspense, useEffect } from 'react';
 import { Activity, ArrowRight, Layers, Stethoscope, BookOpen, CalendarCheck, Check, Crown, Gamepad2, HeartPulse, PersonStanding, Route as RouteIcon, Smartphone, Users } from 'lucide-react';
 import data from '../../data/osce/indice.json';
@@ -57,7 +58,7 @@ export default function ConhecaPage() {
   return (
     <div className="min-h-dvh bg-bg">
       <header className="mx-auto flex max-w-[1120px] items-center justify-between px-4 py-4 sm:px-6">
-        <span className="flex items-center gap-2 font-display text-[20px] font-semibold"><span className="flex size-8 items-center justify-center rounded-lg bg-ink font-display text-bg italic">P</span>Estudo PR</span>
+        <Logo tamanho={34} />
         <a href={href('')} className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-line bg-surface px-4 text-[14px] font-semibold hover:border-line-strong">Abrir o app <ArrowRight className="size-4" /></a>
       </header>
 

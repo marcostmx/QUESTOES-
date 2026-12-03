@@ -40,10 +40,18 @@
   --s-hmp-iv: #4d7c0f;
   --s-sop3: #0891b2;
   --s-gis2: #c2417a;
+
+  /* marca Bulha */
+  --bulha-1: #4338ca;
+  --bulha-2: #f97362;
+  --bulha-palavra: #1e1b4b;
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
+  --bulha-1: #a5b4fc;
+  --bulha-2: #fb8b7c;
+  --bulha-palavra: #eef0ff;
   --bg: #131210;
   --surface: #1c1b18;
   --surface-2: #24221e;

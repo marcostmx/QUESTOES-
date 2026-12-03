@@ -2,6 +2,8 @@
  * Cartão de resultado em imagem (1080×1350, bom para WhatsApp, feed e story) desenhado em canvas.
  * Compartilha pelo menu do celular quando dá; senão, baixa o PNG.
  */
+import { B1, B2, CORES, PALAVRA, PALAVRA_CAIXA } from './marca';
+
 export interface DadosCartao {
   /** linha pequena no topo, ex.: "SIMULADOR OSCE" */
   rotulo: string;
@@ -18,7 +20,31 @@ export interface DadosCartao {
 }
 
 const W = 1080, H = 1350;
-const OURO = '#d9bb84';
+/** lilás da marca para rótulo, divisória e anel */
+const OURO = CORES.b1Escuro;
+
+/** logo Bulha (bulhas + nome em vetor) centrado em (cx, cy), com o nome em `alt` px de altura */
+function desenharLogo(ctx: CanvasRenderingContext2D, cx: number, cy: number, alt: number) {
+  const esc = alt / PALAVRA_CAIXA.h;
+  const largPalavra = PALAVRA_CAIXA.w * esc;
+  const lado = alt * 1.25, vao = alt * 0.35;
+  const x0 = cx - (lado + vao + largPalavra) / 2;
+  const k = lado / 64;
+  const barra = (b: typeof B1, cor: string) => {
+    ctx.fillStyle = cor;
+    ctx.beginPath();
+    ctx.roundRect(x0 + b.x * k, cy - lado / 2 + b.y * k, b.w * k, b.h * k, (b.w * k) / 2);
+    ctx.fill();
+  };
+  barra(B1, '#ffffff');
+  barra(B2, CORES.b2Escuro);
+  ctx.save();
+  ctx.translate(x0 + lado + vao - PALAVRA_CAIXA.x * esc, cy + alt / 2 - (PALAVRA_CAIXA.y + PALAVRA_CAIXA.h) * esc);
+  ctx.scale(esc, esc);
+  ctx.fillStyle = '#fbf8f2';
+  ctx.fill(new Path2D(PALAVRA));
+  ctx.restore();
+}
 
 function quebrar(ctx: CanvasRenderingContext2D, texto: string, largura: number) {
   const linhas: string[] = [];
@@ -47,13 +73,13 @@ export async function desenharCartao(d: DadosCartao): Promise<HTMLCanvasElement>
   const ctx = c.getContext('2d')!;
   // fundo escuro com brilho quente
   const g = ctx.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, '#11151c');
-  g.addColorStop(1, '#1c2330');
+  g.addColorStop(0, '#13112e');
+  g.addColorStop(1, '#25206a');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, W, H);
   const brilho = ctx.createRadialGradient(W / 2, 560, 40, W / 2, 560, 620);
-  brilho.addColorStop(0, 'rgba(201,160,96,0.28)');
-  brilho.addColorStop(1, 'rgba(201,160,96,0)');
+  brilho.addColorStop(0, 'rgba(251,139,124,0.22)');
+  brilho.addColorStop(1, 'rgba(251,139,124,0)');
   ctx.fillStyle = brilho;
   ctx.fillRect(0, 0, W, H);
 
@@ -112,13 +138,11 @@ export async function desenharCartao(d: DadosCartao): Promise<HTMLCanvasElement>
   // rodapé
   ctx.fillStyle = 'rgba(255,255,255,0.08)';
   ctx.fillRect(120, H - 170, W - 240, 2);
-  ctx.fillStyle = '#fbf8f2';
-  ctx.font = `700 40px ${fonte}`;
-  ctx.fillText('Estudo PR', W / 2, H - 95);
-  ctx.fillStyle = OURO;
+  desenharLogo(ctx, W / 2, H - 112, 52);
+  ctx.fillStyle = CORES.b2Escuro;
   ctx.font = `500 26px ${fonte}`;
   ctx.letterSpacing = '5px';
-  ctx.fillText('OSCE · QUESTÕES · ANATOMIA 3D', W / 2, H - 52);
+  ctx.fillText('OSCE · QUESTÕES · ANATOMIA 3D', W / 2, H - 46);
   ctx.letterSpacing = '0px';
   return c;
 }
@@ -128,7 +152,7 @@ export async function compartilharCartao(d: DadosCartao, texto?: string): Promis
   const c = await desenharCartao(d);
   const blob = await new Promise<Blob | null>(ok => c.toBlob(ok, 'image/png'));
   if (!blob) return 'cancelou';
-  const arquivo = new File([blob], 'estudo-pr.png', { type: 'image/png' });
+  const arquivo = new File([blob], 'bulha.png', { type: 'image/png' });
   const url = `${location.origin}${location.pathname}`;
   try {
     if (navigator.canShare?.({ files: [arquivo] })) {
@@ -140,7 +164,7 @@ export async function compartilharCartao(d: DadosCartao, texto?: string): Promis
   }
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'estudo-pr.png';
+  a.download = 'bulha.png';
   document.body.appendChild(a);
   a.click();
   a.remove();

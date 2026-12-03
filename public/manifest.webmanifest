@@ -1,6 +1,6 @@
 {
-  "name": "Estudo PR",
-  "short_name": "Estudo PR",
+  "name": "Bulha",
+  "short_name": "Bulha",
   "description": "OSCE pela voz, questões do 4º período com revisão espaçada, Caso do Dia e anatomia 3D.",
   "lang": "pt-BR",
   "start_url": "/",
@@ -8,7 +8,7 @@
   "display": "standalone",
   "orientation": "any",
   "background_color": "#f6f4ef",
-  "theme_color": "#1b1a17",
+  "theme_color": "#312e81",
   "icons": [
     { "src": "/icones/icone-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/icones/icone-512.png", "sizes": "512x512", "type": "image/png" },

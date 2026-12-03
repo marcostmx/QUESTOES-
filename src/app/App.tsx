@@ -1,4 +1,5 @@
 import type { SistemaChefe } from './core/rpg';
+import { Logo } from './components/Logo';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   BarChart3, Bookmark, Crown, Layers, Swords, Gamepad2, Trophy, HeartPulse, PersonStanding, Building2, CalendarClock, ClipboardList, Ellipsis, Home, Library, Moon, NotebookPen, PartyPopper, PenLine, Search, Stethoscope, Sun, SunMoon, UserRound, X,
@@ -145,12 +146,8 @@ const isActive = (current: string, path: string) => (path === '' ? current === '
 
 function Brand() {
   return (
-    <a href={href('')} className="flex items-center gap-2.5 px-1">
-      <span className="font-display flex size-9 items-center justify-center rounded-[11px] bg-ink text-[19px] font-semibold text-bg italic">P</span>
-      <span className="leading-tight">
-        <span className="font-display block text-[19px] font-semibold">Estudo PR</span>
-        <span className="block text-[11.5px] text-ink-3">banco de questões</span>
-      </span>
+    <a href={href('')} className="flex items-center px-1" aria-label="Bulha, início">
+      <Logo tamanho={36} slogan />
     </a>
   );
 }
