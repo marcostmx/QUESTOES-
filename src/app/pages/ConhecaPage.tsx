@@ -1,5 +1,6 @@
 /* Página de vendas pública: o que é, para quem, recursos, preço e perguntas frequentes. */
 import { Logo } from '../components/Logo';
+import { MascoteFala, Mascotes } from '../components/Mascote';
 import { lazy, Suspense, useEffect } from 'react';
 import { Activity, ArrowRight, Layers, Stethoscope, BookOpen, CalendarCheck, Check, Crown, Gamepad2, HeartPulse, PersonStanding, Route as RouteIcon, Smartphone, Users } from 'lucide-react';
 import data from '../../data/osce/indice.json';
@@ -72,6 +73,7 @@ export default function ConhecaPage() {
           <a href="#precos" onClick={e => { e.preventDefault(); document.getElementById('precos')?.scrollIntoView({ behavior: 'smooth' }); }} className={`${CTA} border border-line bg-surface shadow-[0_1px_0_var(--lip)] hover:border-line-strong`}>Ver preço</a>
         </div>
         <p className="mt-3 text-[13px] text-ink-3">Sem cartão para o plano grátis · {a.diasTeste ? `${a.diasTeste} dias grátis no Premium` : 'cancele quando quiser'}</p>
+        <MascoteFala className="mt-6" tamanho={78}>Oi! Somos o <b>Tum</b> e a <b>Tá</b>. A gente te acompanha da primeira estação até o dia da prova.</MascoteFala>
         </div>
         <div className="relative h-[300px] overflow-hidden rounded-[28px] border border-line bg-[radial-gradient(ellipse_at_50%_30%,var(--surface)_0%,var(--accent-soft)_100%)] sm:h-[380px] lg:h-[420px]">
           <Suspense fallback={null}>
@@ -144,6 +146,15 @@ export default function ConhecaPage() {
               <p className="mt-2 text-[14px] text-ink-2">{r}</p>
             </details>
           ))}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-3xl px-4 pb-20 sm:px-6">
+        <div className="revelar flex flex-col items-center rounded-[28px] border border-line bg-[radial-gradient(ellipse_at_50%_0%,var(--accent-soft)_0%,var(--surface)_70%)] px-6 py-10 text-center shadow-[0_1px_0_var(--lip)]">
+          <Mascotes humor="comemorando" tamanho={120} />
+          <h2 className="mt-3 font-display text-[28px] leading-tight font-semibold sm:text-[34px]">Bora treinar? Tum-tá.</h2>
+          <p className="mt-2 max-w-md text-[15px] text-ink-2">Comece pela estação do dia e veja na hora o que o avaliador cobraria.</p>
+          <a href={href('osce')} className={`${CTA} mt-6 bg-accent text-accent-ink shadow-[0_1px_0_var(--accent-deep)] hover:bg-accent-hover`}>Começar grátis <ArrowRight className="size-4" /></a>
         </div>
       </section>
 
