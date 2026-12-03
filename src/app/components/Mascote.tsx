@@ -71,15 +71,16 @@ const BRACOS_TA: Record<Humor, string> = {
   surpreso: 'M69 86L61 82M111 86L119 82',
 };
 
-export function Mascotes({ humor = 'feliz', tamanho = 96, parado = false, className }: { humor?: Humor; tamanho?: number; parado?: boolean; className?: string }) {
+/** `so` desenha só um dos dois (para animar separado, figurinhas etc.); a caixa acompanha o personagem */
+export function Mascotes({ humor = 'feliz', tamanho = 96, parado = false, so, className }: { humor?: Humor; tamanho?: number; parado?: boolean; so?: 'tum' | 'ta'; className?: string }) {
   const id = 'm' + useId().replace(/[^a-zA-Z0-9]/g, '');
   return (
-    <svg viewBox="0 0 120 120" width={tamanho} height={tamanho} className={cx('shrink-0 overflow-visible', !parado && 'mascote-vivo', className)} role="img" aria-label="Tum e Tá, os mascotes do Bulha">
+    <svg viewBox={so === 'tum' ? '0 0 64 120' : so === 'ta' ? '56 0 64 120' : '0 0 120 120'} width={so ? (tamanho * 64) / 120 : tamanho} height={tamanho} className={cx('shrink-0 overflow-visible', !parado && 'mascote-vivo', className)} role="img" aria-label="Tum e Tá, os mascotes do Bulha">
       <defs>
         <clipPath id={`${id}-tum`}><rect x="8" y="16" width="46" height="95" rx="23" /></clipPath>
         <clipPath id={`${id}-ta`}><rect x="68" y="46" width="44" height="65" rx="22" /></clipPath>
       </defs>
-      {humor === 'comemorando' && (
+      {humor === 'comemorando' && !so && (
         <g className="mascote-confete">
           <rect x="2" y="14" width="4" height="4" rx="1" fill="#facc15" transform="rotate(20 4 16)" />
           <rect x="60" y="8" width="4" height="4" rx="1" fill="#34d399" transform="rotate(-15 62 10)" />
@@ -88,10 +89,10 @@ export function Mascotes({ humor = 'feliz', tamanho = 96, parado = false, classN
           <circle cx="116" cy="14" r="2" fill="#facc15" />
         </g>
       )}
-      {humor === 'pensando' && <text x="104" y="44" fontSize="16" fontWeight="800" fill={TA.sombra} fontFamily="system-ui, sans-serif">?</text>}
+      {humor === 'pensando' && so !== 'tum' && <text x="104" y="44" fontSize="16" fontWeight="800" fill={TA.sombra} fontFamily="system-ui, sans-serif">?</text>}
 
       {/* Tum */}
-      <g className="mascote-tum">
+      {so !== 'ta' && <g className="mascote-tum">
         <ellipse cx="23" cy="112" rx="8" ry="3.6" fill={TUM.pe} />
         <ellipse cx="39" cy="112" rx="8" ry="3.6" fill={TUM.pe} />
         <path d={BRACOS_TUM[humor]} stroke={TUM.braco} strokeWidth="5.5" strokeLinecap="round" fill="none" />
@@ -114,10 +115,10 @@ export function Mascotes({ humor = 'feliz', tamanho = 96, parado = false, classN
         <Boca x={31} y={57} humor={humor} />
         {FRENTE_TUM[humor] && <path d={FRENTE_TUM[humor]} stroke={TUM.braco} strokeWidth="5.5" strokeLinecap="round" fill="none" />}
         {humor === 'pensando' && <circle cx="37" cy="64" r="3.6" fill={TUM.braco} />}
-      </g>
+      </g>}
 
       {/* Tá */}
-      <g className="mascote-ta">
+      {so !== 'tum' && <g className="mascote-ta">
         <ellipse cx="81" cy="112" rx="7.5" ry="3.4" fill={TA.pe} />
         <ellipse cx="99" cy="112" rx="7.5" ry="3.4" fill={TA.pe} />
         <path d={BRACOS_TA[humor]} stroke={TA.braco} strokeWidth="5.5" strokeLinecap="round" fill="none" />
@@ -137,7 +138,7 @@ export function Mascotes({ humor = 'feliz', tamanho = 96, parado = false, classN
         <Boca x={90} y={83} humor={humor} />
         {FRENTE_TA[humor] && <path d={FRENTE_TA[humor]} stroke={TA.braco} strokeWidth="5.5" strokeLinecap="round" fill="none" />}
         {humor === 'pensando' && <circle cx="104" cy="58" r="3.6" fill={TA.braco} />}
-      </g>
+      </g>}
     </svg>
   );
 }
