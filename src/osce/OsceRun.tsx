@@ -263,8 +263,10 @@ function Run({ e, modo, circuito }: { e: Estacao; modo: Modo; circuito: Circuito
       const p = worldRef.current?.headScreen();
       if (bubble.current) {
         if (p) {
-          bubble.current.style.left = `${p.x}px`;
-          bubble.current.style.top = `${p.y}px`;
+          // presa dentro da tela: com a cabeça na borda (paciente deitado) o texto não sai cortado
+          const meia = bubble.current.offsetWidth / 2 + 8;
+          bubble.current.style.left = `${Math.min(window.innerWidth - meia, Math.max(meia, p.x))}px`;
+          bubble.current.style.top = `${Math.max(bubble.current.offsetHeight + 80, p.y)}px`;
         } else {
           bubble.current.style.left = '50%';
           bubble.current.style.top = '30%';
