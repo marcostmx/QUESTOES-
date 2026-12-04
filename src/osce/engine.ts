@@ -35,6 +35,8 @@ export interface Estacao {
   achadosPorManobra?: Record<string, string>;
   pa?: CenarioPA;
   falas?: { tema: string; resposta: string }[];
+  /** Respostas do paciente em 1ª pessoa e linguagem leiga, por id da pergunta (e 'dor'); substituem as tiradas do caso. */
+  falasPaciente?: Record<string, string>;
   pacienteSimulado?: string;
   vitais?: string;
   nivel?: string;
@@ -354,6 +356,7 @@ export function fala(e: Estacao, acao: Abertura | Fechamento | 'queixa'): string
     case 'consentimento': return 'Pode sim, fique à vontade.';
     case 'privacidade': return 'Obrigado(a) por fechar a cortina.';
     case 'dor': {
+      if (e.falasPaciente?.dor) return e.falasPaciente.dor;
       if (!p.dor) return 'Agora não estou sentindo dor.';
       const m = e.caso.match(/dor (?:abdominal )?(?:intensa |contínua |irradiada )?(?:em|no|na|nas|nos) ([^,.;]+)/i);
       return m ? `Sim, sinto dor ${m[0].replace(/^dor /i, '').replace(/ há .*$/, '')}. Por favor, deixe essa parte por último.` : 'Sim, estou com um pouco de dor. Vá com cuidado, por favor.';
@@ -394,8 +397,14 @@ function limpa(f: string): string {
 
 export interface Pergunta { id: string; pergunta: string; resposta: string }
 
-/** Respostas do paciente, tiradas só do caso (quando o caso não traz a informação, ele diz que não sabe). */
+/** Respostas do paciente: as reescritas da estação (falasPaciente) ou, sem elas, as tiradas do caso (quando o caso não traz a informação, ele diz que não sabe). */
 export function anamnese(e: Estacao): Pergunta[] {
+  const f = e.falasPaciente;
+  return f ? anamneseDoCaso(e).map(q => ({ ...q, resposta: f[q.id] ?? q.resposta })) : anamneseDoCaso(e);
+}
+
+/** Respostas tiradas do texto do caso (base para as falas reescritas em `falasPaciente`). */
+export function anamneseDoCaso(e: Estacao): Pergunta[] {
   if (e.falas?.length) {
     const cs0 = clausulas(e.caso);
     return [

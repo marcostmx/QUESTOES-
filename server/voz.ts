@@ -16,7 +16,7 @@ import { admin } from './assinatura';
 const OSCE = process.env.CONTEUDO_OSCE || path.join(process.cwd(), 'src/data/osce/stations.json');
 const ANAMNESE = process.env.CONTEUDO_ANAMNESE || path.join(process.cwd(), 'src/data/osce/anamnese.json');
 const MAX_TEXTO = 900;
-const ACOES = ['apresentar', 'explicar', 'consentimento', 'privacidade', 'dor', 'queixa', 'agradecer'] as const;
+const ACOES = ['apresentar', 'explicar', 'consentimento', 'privacidade', 'dor', 'agradecer'] as const;
 
 export const chaveVoz = (voz: string, ritmo: string, texto: string) => `${voz}|${ritmo}|${texto}`;
 
