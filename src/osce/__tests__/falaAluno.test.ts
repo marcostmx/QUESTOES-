@@ -32,6 +32,10 @@ describe('OSCE pela fala do aluno', () => {
     expect(ver('ABD-07', 'Vou percutir o espaço de Traube')).toEqual(['abd-traube']);
     expect(ver('CV-01', 'vou palpar o ictus')).toEqual(['cv-ictus']);
     expect(ver('CV-01', 'vou auscultar o foco aórtico')).toEqual(['cv-ao']);
+    expect(ver('CV-01', 'vou auscultar o foco pulmonar')).toEqual(['cv-pulm']);
+    // na dor torácica não há manobra por foco: os focos (inclusive o "pulmonar") são ausculta do precórdio
+    expect(ver('DT-T2', 'Vou auscultar o foco mitral, o foco tricúspide, o foco aórtico e o foco pulmonar')).toEqual(['dt-ausc-precordio']);
+    expect(ver('DT-T2', 'vou fazer a ausculta pulmonar comparativa')).toEqual(['dt-ausc-pulm']);
   });
   it('achado e hipótese viram resposta, sem repetir a manobra', () => {
     expect(ver('ABD-07', 'O sinal de Murphy é positivo, sugere colecistite')).toEqual(['resp:1']);
