@@ -133,7 +133,7 @@ export class MembroReal {
         // e do meio do braço para baixo: perto do ombro a manga e a axila rasgam quando o braço sobe
         m.getVertexPosition(i, v).applyMatrix4(m.matrixWorld);
         // a pele coberta pela manga sai (no cotovelo bem dobrado ela furaria o jaleco)
-        const visivel = pele ? v.clone().sub(pontos[1]).dot(radio) > 0.72 : v.clone().sub(pontos[0]).dot(umero) > 0.3;
+        const visivel = pele ? v.clone().sub(pontos[1]).dot(radio) > 0.72 : v.clone().sub(pontos[0]).dot(umero) > 0.1;
         ok[i] = s > 0.5 && eixo.distanceToPoint(v) < 0.095 && visivel ? 1 : 0;
       }
       const idx = g.index;
@@ -178,9 +178,55 @@ export class MembroReal {
         // o braço termina aberto no ombro: por dentro, a manga aparece como tecido, não vazada
         m.material = (m.material as THREE.Material).clone();
         (m.material as THREE.Material).side = THREE.DoubleSide;
+        this.tampar(m, fica, pontos[0], umero, m.material as THREE.Material);
       }
     }
     p.raiz.visible = false;
+  }
+
+  /**
+   * Tampa a manga onde o braço foi cortado (perto do ombro): sem ela, de alguns ângulos aparece o tubo
+   * vazado. Uma calota de tecido presa ao úmero, do tamanho da borda cortada, lê como o ombro arredondado.
+   */
+  private tampar(m: THREE.SkinnedMesh, fica: number[], ombro: THREE.Vector3, umero: THREE.Vector3, mat: THREE.Material) {
+    // arestas de borda (de um só triângulo) junto do corte
+    const arestas = new Map<string, number>();
+    for (let i = 0; i < fica.length; i += 3)
+      for (const [a, b] of [[fica[i], fica[i + 1]], [fica[i + 1], fica[i + 2]], [fica[i + 2], fica[i]]]) {
+        const k = a < b ? `${a},${b}` : `${b},${a}`;
+        arestas.set(k, (arestas.get(k) ?? 0) + 1);
+      }
+    const v = new THREE.Vector3();
+    const borda: THREE.Vector3[] = [];
+    const vistos = new Set<number>();
+    for (const [k, n] of arestas) {
+      if (n !== 1) continue;
+      for (const i of k.split(',').map(Number)) {
+        if (vistos.has(i)) continue;
+        vistos.add(i);
+        m.getVertexPosition(i, v).applyMatrix4(m.matrixWorld);
+        if (v.clone().sub(ombro).dot(umero) < 0.22) borda.push(v.clone());
+      }
+    }
+    if (borda.length < 6) return;
+    const dir = umero.clone().normalize();
+    const c = borda.reduce((a, b) => a.add(b), new THREE.Vector3()).divideScalar(borda.length);
+    // raio pela distância ao eixo do úmero que passa pelo centro
+    const r = borda.reduce((s, b) => s + b.clone().sub(c).addScaledVector(dir, -b.clone().sub(c).dot(dir)).length(), 0) / borda.length;
+    const tampa = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), mat);
+    tampa.scale.set(1, 0.4, 1);
+    tampa.name = 'tampa-manga';
+    tampa.frustumCulled = false;
+    // a calota aponta para o ombro (−úmero) e entra um pouco no tubo
+    const pos = c.clone().addScaledVector(dir, 0.006);
+    const qMundo = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().negate());
+    this.arm.updateMatrixWorld(true);
+    tampa.position.copy(this.arm.worldToLocal(pos));
+    tampa.quaternion.copy(this.arm.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(qMundo));
+    // escala do osso (o modelo pode vir escalado): compensa para manter o tamanho em metros
+    const esc = this.arm.getWorldScale(new THREE.Vector3());
+    tampa.scale.multiply(new THREE.Vector3(1 / esc.x, 1 / esc.y, 1 / esc.z));
+    this.arm.add(tampa);
   }
 
   static async criar(lado: Lado, punho: THREE.Vector3) {

@@ -122,7 +122,7 @@ const MAPA: [RegExp, string | null, Ferramenta][] = [
   [/^cp-(otoscopia|weber|rinne)/, 'orelha', 'diapasao'],
   [/^pa-(braco|circunferencia|manguito|outro-braco)/, 'braco-d', 'manguito'],
   [/^pa-(esteto|insuflar|ausculta|ortostatica)/, 'braco-d', 'esteto'],
-  [/^pa-panturrilha|^ur-(edema|panturrilha)/, 'canela-d', 'mao'],
+  [/^pa-panturrilha|^ur-(edema|panturrilha)|^cv-(godet|homans)/, 'canela-d', 'mao'],
   [/^ur-(hidratacao)/, 'boca', 'olhar'],
   [/^ur-jugulares|^dt-traqueia/, 'pescoco', 'olhar'],
   [/^ur-macicez|^abd-(perc|palp|smith|piparote|macicez|skoda)|^aa-(perc|palp)/, 'umbigo', 'mao'],
