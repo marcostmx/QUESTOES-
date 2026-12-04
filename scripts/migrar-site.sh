@@ -69,7 +69,7 @@ done
 PASSO="criar o serviço do Cloud Run"
 echo "→ Criando o serviço $SERVICE (provisório; o GitHub publica o site de verdade em seguida)…"
 ARGS=(--region "$REGION" --quiet
-  --update-env-vars "^@^ADMIN_EMAILS=$ADMIN_EMAILS@APP_URL=$APP_URL@PRECO_MENSAL=$PRECO_MENSAL@DIAS_TESTE=$DIAS_TESTE")
+  --update-env-vars "^|^ADMIN_EMAILS=$ADMIN_EMAILS|APP_URL=$APP_URL|PRECO_MENSAL=$PRECO_MENSAL|DIAS_TESTE=$DIAS_TESTE")
 if [ "${#SEGREDOS[@]}" -gt 0 ]; then ARGS+=(--update-secrets "$(IFS=,; echo "${SEGREDOS[*]}")"); fi
 if gcloud run services describe "$SERVICE" --region "$REGION" >/dev/null 2>&1; then
   gcloud run services update "$SERVICE" "${ARGS[@]}" >/dev/null
