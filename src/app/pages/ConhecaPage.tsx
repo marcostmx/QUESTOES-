@@ -85,7 +85,7 @@ export default function ConhecaPage() {
 
       <section className="mx-auto max-w-[1120px] px-4 pb-16 sm:px-6">
         <h2 className="mb-2 font-display text-[28px] font-semibold">Veja em 30 segundos</h2>
-        <p className="mb-5 text-[15px] text-ink-2">O hospital-escola em 3D, o simulador OSCE, as questões e a anatomia, como estão no app.</p>
+        <p className="mb-5 text-[15px] text-ink-2">O simulador OSCE, as questões e a anatomia, como estão no app.</p>
         <video className="aspect-video w-full rounded-[24px] border border-line bg-black shadow-[0_1px_0_var(--lip)]" controls playsInline preload="none" poster="/video/apresentacao.jpg">
           <source src="/video/apresentacao.mp4" type="video/mp4" />
         </video>
