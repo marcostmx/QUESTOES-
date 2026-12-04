@@ -33,15 +33,19 @@ case " $PAPEIS " in
   *) echo "⚠️  Sua conta não aparece como Proprietário (Owner) deste projeto; alguns passos podem ser recusados." ;;
 esac
 
-PASSO="listar os serviços do Cloud Run"
-echo "→ Serviços do Cloud Run no projeto $PROJECT:"
-mapfile -t SERVICOS < <(gcloud run services list --format="value(metadata.name,metadata.labels.'cloud.googleapis.com/location')" 2>/dev/null)
-if [ "${#SERVICOS[@]}" -eq 0 ]; then
-  echo "Nenhum serviço encontrado. Confira se é o projeto certo (o do app publicado pelo AI Studio)."; exit 1
+PASSO="achar o serviço do Cloud Run"
+if [ -z "${SERVICE:-}" ] || [ -z "${REGION:-}" ]; then
+  echo "→ Serviços do Cloud Run no projeto $PROJECT:"
+  LISTA=$(gcloud run services list --quiet --format="value(metadata.name,metadata.labels.'cloud.googleapis.com/location')") || {
+    echo "Não consegui listar (erro acima). Rode de novo informando o serviço: SERVICE=nome REGION=regiao bash <(curl …)"; exit 1; }
+  mapfile -t SERVICOS <<<"$LISTA"
+  if [ -z "$LISTA" ]; then
+    echo "Nenhum serviço encontrado. Confira se é o projeto certo (o do app publicado pelo AI Studio)."; exit 1
+  fi
+  i=1; for s in "${SERVICOS[@]}"; do echo "  $i) $s"; i=$((i+1)); done
+  if [ "${#SERVICOS[@]}" -eq 1 ]; then ESC=1; else read -rp "Qual é o app? (número): " ESC; fi
+  read -r SERVICE REGION <<<"${SERVICOS[$((ESC-1))]}"
 fi
-i=1; for s in "${SERVICOS[@]}"; do echo "  $i) $s"; i=$((i+1)); done
-if [ "${#SERVICOS[@]}" -eq 1 ]; then ESC=1; else read -rp "Qual é o Estudo PR? (número): " ESC; fi
-read -r SERVICE REGION <<<"${SERVICOS[$((ESC-1))]}"
 URL=$(gcloud run services describe "$SERVICE" --region "$REGION" --format="value(status.url)")
 echo "→ Serviço: $SERVICE ($REGION) — $URL"
 
