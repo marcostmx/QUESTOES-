@@ -86,8 +86,8 @@ const normalizar = (s: string) =>
     .replace(/[̀-ͯ]/g, '')
     .toLowerCase();
 
-/** Matérias com o botão "Ver no 3D": em SOP 3 vale o texto todo; nas clínicas, só o enunciado. */
-export const MATERIAS_3D: Record<string, 'tudo' | 'enunciado'> = { sop3: 'tudo', fisiopatologia: 'enunciado', propedeutica: 'enunciado', 'bases-cirurgicas': 'enunciado' };
+/** Matérias com o botão "Ver no 3D" (nas clínicas, só o enunciado). */
+export const MATERIAS_3D: Record<string, 'tudo' | 'enunciado'> = { fisiopatologia: 'enunciado', propedeutica: 'enunciado', 'bases-cirurgicas': 'enunciado' };
 
 /** O primeiro termo anatômico do texto que dá para mostrar no 3D (ou nada). */
 export function destinoNoTexto(texto: string): Destino | null {

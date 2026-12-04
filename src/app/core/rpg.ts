@@ -21,7 +21,6 @@ export const CHEFES: Record<SubjectId, Chefe> = {
   gis2: { nome: 'O Viés Oculto', titulo: 'Guardião da Ala de Epidemiologia', fala: 'Seu estudo está confundido desde o início.', derrota: 'Ajustado pelo fator de confusão…' },
   'iesc-iv': { nome: 'A Fila Interminável', titulo: 'Senhora da Unidade Básica', fala: 'Hoje tem 40 pacientes e nenhum prontuário.', derrota: 'Atendimento organizado. Fila zerada.' },
   'hmp-iv': { nome: 'O Paciente Evasivo', titulo: 'Guardião da Ala de Comunicação', fala: 'Não vou contar nada… a menos que você pergunte direito.', derrota: 'Você me escutou. Eu conto tudo.' },
-  sop3: { nome: 'O Labirinto do Néfron', titulo: 'Guardião da Ala de SOI III', fala: 'Filtre-me se for capaz.', derrota: 'Reabsorvido com sucesso.' },
 };
 
 export interface NivelChefe { questoes: number; acertosParaVencer: number; coracoes: number; creditos: number; xp: number }

@@ -21,7 +21,7 @@ const RECURSOS = [
   { i: RouteIcon, t: 'Trilha do 4º período', d: 'Do básico ao complexo: PA, ectoscopia, cabeça e pescoço, cardio, respiratório, abdome, urinário e neuro. Você sabe sempre qual é a próxima estação.' },
   { i: CalendarCheck, t: 'Ritmo até a prova', d: 'Informe a data do OSCE e o app calcula quantas estações treinar por dia. Estações dominadas voltam para revisão depois de 14 dias.' },
   { i: HeartPulse, t: `${CASOS.length} casos clínicos vivos`, d: 'Paciente com sinais vitais que mudam com o tempo e com as suas condutas, numa sala de emergência 3D com monitor e equipe.' },
-  { i: BookOpen, t: 'Questões das provas + inéditas', d: 'Questões de provas anteriores e inéditas de Propedêutica, Fisiopatologia, Farmacologia, Bases Cirúrgicas, GIS2, HMP-IV e SOP3, com gabarito comentado, simulados e caderno de erros.' },
+  { i: BookOpen, t: 'Questões das provas + inéditas', d: 'Questões de provas anteriores e inéditas de Propedêutica, Fisiopatologia, Farmacologia, Bases Cirúrgicas, GIS2 e HMP-IV, com gabarito comentado, simulados e caderno de erros.' },
   { i: PersonStanding, t: 'Anatomia 3D do corpo inteiro', d: 'Mais de 1.600 estruturas em camadas (esqueleto, músculos, órgãos, vasos, nervos), com busca, corte, quiz e um botão "Ver no 3D" nas questões.' },
   { i: Activity, t: 'ECG, gasometria, RX e RCP', d: 'Exames desenhados no próprio app para interpretar, e RCP com ritmo de compressões e desfibrilação.' },
   { i: Users, t: 'Prova OSCE completa', d: 'Rodízio cronometrado com 1 min de leitura e 5 min por estação, sem dicas, com relatório por sistema no fim.' },
