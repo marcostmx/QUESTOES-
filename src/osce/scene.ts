@@ -9,7 +9,7 @@ import type { Achado3d, Vitais } from './visual';
 import { humano } from './humano';
 import { brinquedo, vivo } from './brinquedo';
 import { estilizado } from './estilizado';
-import { CorpoRealista, podeRealista } from './realista';
+import { CorpoRealista } from './realista';
 import { consolidar, manterSeparado } from './consolidar';
 import { Examinador } from './maos3d';
 import { abaixo, config, Medidor, nivelInicial, type Nivel } from './qualidade';
@@ -302,9 +302,9 @@ export class World {
     this.scene.add(this.patient.root);
     this.toraxZ = desenhaAchados(this.patient as never, o.achados ?? [], pele, o.expor ?? { abdome: false, torax: false });
     for (const [, ms] of this.patient.parts) for (const m of ms) this.clickables.push(m);
-    // visual realista: a pessoa (MakeHuman) copia a pose do boneco; sem ela (ou com achados desenhados), fica o boneco
+    // visual realista: a pessoa (MakeHuman) copia a pose do boneco, com os achados do caso; sem ela, fica o boneco
     const realista = !o.estilo || o.estilo === 'realista';
-    if (realista && podeRealista(o.achados ?? [])) {
+    if (realista) {
       const exposto = !!(o.expor?.abdome || o.expor?.torax);
       const nome = `paciente-${f ? 'f' : 'm'}${exposto ? '-exposto' : ''}` as const;
       void CorpoRealista.criar(this.patient, nome, o.achados ?? [], this.ancoras).then(c => {
