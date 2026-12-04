@@ -338,10 +338,16 @@ function Run({ e, modo, circuito }: { e: Estacao; modo: Modo; circuito: Circuito
 
   const abrir = (k: Exclude<Abertura, 'higiene'>) => {
     if (!naSala()) return;
-    setT(s => (s.abertura[k] != null ? s : { ...s, abertura: { ...s.abertura, [k]: sec() } }));
-    worldRef.current?.gesture();
-    if (k === 'privacidade') worldRef.current?.fecharCortina();
-    diz(fala(e, k));
+    const fazer = () => {
+      setT(s => (s.abertura[k] != null ? s : { ...s, abertura: { ...s.abertura, [k]: sec() } }));
+      worldRef.current?.gesture();
+      if (k === 'privacidade') worldRef.current?.fecharCortina();
+      diz(fala(e, k));
+    };
+    // fala-se com o paciente junto dele (e a cortina se fecha com o aluno do lado de dentro)
+    if (proxRef.current.pertoPaciente || !worldRef.current) return fazer();
+    toast('Indo até o paciente…');
+    worldRef.current.walkTo('paciente', fazer);
   };
 
   const agradecer = () => {
