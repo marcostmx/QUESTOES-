@@ -1,4 +1,4 @@
-import { Mascotes } from './components/Mascote';
+import { Mascotes, type Humor } from './components/Mascote';
 import { createPortal } from 'react-dom';
 /** Componentes de interface reutilizáveis. */
 import { useEffect, useRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
@@ -172,11 +172,11 @@ export function Ring({ value, size = 44, stroke = 4, color = 'var(--accent)', ch
   );
 }
 
-export function Empty({ icon, title, children, action }: { icon: ReactNode; title: string; children?: ReactNode; action?: ReactNode }) {
+export function Empty({ icon, title, children, action, humor = 'pensando' }: { icon: ReactNode; title: string; children?: ReactNode; action?: ReactNode; humor?: Humor }) {
   return (
     <div className="flex flex-col items-center rounded-2xl border border-dashed border-line-strong px-6 py-14 text-center">
       <div className="mb-3 flex items-end gap-1">
-        <Mascotes humor="pensando" tamanho={88} />
+        <Mascotes humor={humor} tamanho={88} />
         <span className="mb-1 flex size-8 items-center justify-center rounded-xl border border-line bg-surface text-ink-2 shadow-[var(--shadow)] [&>svg]:size-4">{icon}</span>
       </div>
       <h3 className="text-base font-semibold text-ink">{title}</h3>
@@ -193,7 +193,7 @@ export function Spinner({ className }: { className?: string }) {
 export function Loading({ label = 'Carregando questões…' }: { label?: string }) {
   return (
     <div className="flex flex-col items-center justify-center gap-2 py-20 text-sm text-ink-2" role="status">
-      <Mascotes humor="feliz" tamanho={72} />
+      <Mascotes humor="estudando" tamanho={72} />
       {label}
     </div>
   );

@@ -60,11 +60,11 @@ export default function FlashcardsPage() {
       </div>
 
       {!baralho.length ? (
-        <Empty icon={<Layers className="size-5" />} title="Ainda não há cartões" action={<Button variant="primary" to="praticar">Fazer questões</Button>}>
+        <Empty humor="estudando" icon={<Layers className="size-5" />} title="Ainda não há cartões" action={<Button variant="primary" to="praticar">Fazer questões</Button>}>
           Cada questão que você errar e cada falha numa estação de OSCE vira um cartão aqui.
         </Empty>
       ) : !atual ? (
-        <Empty icon={<RotateCcw className="size-5" />} title="Tudo revisado por agora" action={<Button onClick={() => setAgora(Date.now())}>Verificar de novo</Button>}>
+        <Empty humor="dormindo" icon={<RotateCcw className="size-5" />} title="Tudo revisado por agora" action={<Button onClick={() => setAgora(Date.now())}>Verificar de novo</Button>}>
           {doFiltro.length} {doFiltro.length === 1 ? 'cartão' : 'cartões'} no baralho. Os próximos vencem nos próximos dias.
         </Empty>
       ) : (

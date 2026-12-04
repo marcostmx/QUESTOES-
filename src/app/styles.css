@@ -413,6 +413,12 @@ article[data-questao] {
   17% { transform: translateY(0) scale(1.01, .99); }
 }
 @keyframes confete-mascote { from { transform: translateY(0); opacity: .7; } to { transform: translateY(-3px); opacity: 1; } }
+/* piscam de vez em quando (cada um no seu tempo) */
+.mascote-vivo .mascote-olhos { transform-box: fill-box; transform-origin: 50% 50%; animation: piscar-mascote 4.6s infinite; }
+.mascote-vivo .mascote-ta .mascote-olhos { animation-duration: 5.3s; animation-delay: 1.1s; }
+@keyframes piscar-mascote { 0%, 95%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
 @media (prefers-reduced-motion: reduce) {
-  .mascote-vivo .mascote-tum, .mascote-vivo .mascote-ta, .mascote-vivo .mascote-confete { animation: none; }
+  .mascote-vivo .mascote-tum, .mascote-vivo .mascote-ta, .mascote-vivo .mascote-confete, .mascote-vivo .mascote-olhos { animation: none; }
 }
+/* no escuro, um contorno claro separa o corpo do fundo */
+:root[data-theme="dark"] .mascote-corpo { stroke: rgba(255, 255, 255, .32); stroke-width: 1.3; }

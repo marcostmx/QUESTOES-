@@ -27,7 +27,7 @@ export default function SessionPage() {
   if (!session)
     return (
       <div className="mx-auto max-w-lg px-4 py-20">
-        <Empty icon={<Grid3x3 className="size-5" />} title="Nenhuma sessão em andamento" action={<Button variant="primary" to="praticar">Escolher questões</Button>}>
+        <Empty humor="estudando" icon={<Grid3x3 className="size-5" />} title="Nenhuma sessão em andamento" action={<Button variant="primary" to="praticar">Escolher questões</Button>}>
           Monte uma sessão em Praticar ou comece pela revisão do dia.
         </Empty>
       </div>
