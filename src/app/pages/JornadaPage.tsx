@@ -47,7 +47,7 @@ export default function JornadaPage() {
         Cada questão acertada fortalece um atributo. Cumpra missões, junte créditos e derrote os chefes de cada ala do hospital-escola.
       </PageHeader>
 
-      <MascoteFala className="mb-5" humor={prox ? 'feliz' : 'comemorando'} tamanho={76}>
+      <MascoteFala className="mb-5" humor={prox ? 'focado' : 'comemorando'} tamanho={76}>
         {prox ? <>Faltam <b>{fmt(prox.min - k.xp)} XP</b> para {prox.nome}. Bora enfrentar um chefe hoje?</> : 'Você chegou ao topo da carreira. Tum-tá!'}
       </MascoteFala>
 

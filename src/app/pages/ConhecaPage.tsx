@@ -73,7 +73,7 @@ export default function ConhecaPage() {
           <a href="#precos" onClick={e => { e.preventDefault(); document.getElementById('precos')?.scrollIntoView({ behavior: 'smooth' }); }} className={`${CTA} border border-line bg-surface shadow-[0_1px_0_var(--lip)] hover:border-line-strong`}>Ver preço</a>
         </div>
         <p className="mt-3 text-[13px] text-ink-3">Sem cartão para o plano grátis · {a.diasTeste ? `${a.diasTeste} dias grátis no Premium` : 'cancele quando quiser'}</p>
-        <MascoteFala className="mt-6" tamanho={78}>Oi! Somos o <b>Tum</b> e a <b>Tá</b>. A gente te acompanha da primeira estação até o dia da prova.</MascoteFala>
+        <MascoteFala className="mt-6" humor="acenando" tamanho={78}>Oi! Somos o <b>Tum</b> e a <b>Tá</b>. A gente te acompanha da primeira estação até o dia da prova.</MascoteFala>
         </div>
         <div className="relative h-[300px] overflow-hidden rounded-[28px] border border-line bg-[radial-gradient(ellipse_at_50%_30%,var(--surface)_0%,var(--accent-soft)_100%)] sm:h-[380px] lg:h-[420px]">
           <Suspense fallback={null}>

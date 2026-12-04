@@ -75,7 +75,7 @@ export default function ReviewPage() {
         </Card>
       ) : (
         <div className="mb-10">
-          <Empty icon={<CalendarCheck className="size-5" />} title={info.tracked ? 'Nada para revisar hoje' : 'Sua agenda de revisão está vazia'} action={<Button variant="primary" to="praticar">Praticar</Button>}>
+          <Empty humor={info.tracked ? 'dormindo' : 'estudando'} icon={<CalendarCheck className="size-5" />} title={info.tracked ? 'Nada para revisar hoje' : 'Sua agenda de revisão está vazia'} action={<Button variant="primary" to="praticar">Praticar</Button>}>
             {info.tracked ? 'Você está em dia. As próximas revisões aparecem na agenda abaixo.' : 'Responda algumas questões — elas entram aqui automaticamente.'}
           </Empty>
         </div>
