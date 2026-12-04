@@ -140,7 +140,6 @@ export function ondeExaminar(id: string, regiao: Regiao): { ancora: string | nul
 /* ---------- Instrumentos (formas reais, leves) ---------- */
 const mat = (c: number, emissive = 0) => new THREE.MeshStandardMaterial({ color: c, emissive, roughness: 0.45, metalness: c === 0xb8c4cc || c === 0xc9d1d6 ? 0.9 : 0 });
 const metal = () => new THREE.MeshStandardMaterial({ color: 0xc9d0d6, roughness: 0.22, metalness: 0.95 });
-const pele = () => new THREE.MeshPhysicalMaterial({ color: 0xd9a77e, roughness: 0.55, sheen: 0.3, sheenColor: new THREE.Color(0xffb090) });
 const cil = (r: number, h: number, m: THREE.Material, x = 0, y = 0, z = 0, eixo: 'x' | 'y' | 'z' = 'z', seg = 20) => {
   const o = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, seg), m);
   if (eixo === 'z') o.rotation.x = Math.PI / 2;
@@ -148,56 +147,20 @@ const cil = (r: number, h: number, m: THREE.Material, x = 0, y = 0, z = 0, eixo:
   o.position.set(x, y, z);
   return o;
 };
-const capsula = (r: number, len: number, m: THREE.Material, x: number, y: number, z: number, rx = Math.PI / 2, rz = 0) => {
-  const o = new THREE.Mesh(new THREE.CapsuleGeometry(r, len, 4, 12), m);
-  o.rotation.set(rx, 0, rz);
-  o.position.set(x, y, z);
-  return o;
-};
-
-/** Mão do examinador: palma, quatro dedos levemente fletidos e o polegar; pontas dos dedos na origem. */
-function mao(m: THREE.Material, escala = 1) {
-  const g = new THREE.Group();
-  const palma = new THREE.Mesh(new RoundedBoxGeometry(0.084, 0.026, 0.09, 3, 0.012), m);
-  palma.position.set(0, 0.004, 0.1);
-  g.add(palma);
-  [-0.03, -0.01, 0.01, 0.03].forEach((x, i) => {
-    const comp = [0.05, 0.058, 0.055, 0.044][i];
-    const base = capsula(0.0085, comp * 0.55, m, x, 0.002, 0.055 - comp * 0.1);
-    base.rotation.x = Math.PI / 2 + 0.12;
-    g.add(base);
-    const ponta = capsula(0.0078, comp * 0.35, m, x, -0.002, 0.012 + (0.058 - comp) * 0.5);
-    ponta.rotation.x = Math.PI / 2 + 0.35;
-    g.add(ponta);
-  });
-  g.add(capsula(0.0095, 0.04, m, 0.05, 0.002, 0.085, Math.PI / 2, -0.6));
-  g.scale.setScalar(escala);
-  return g;
-}
 
 /** Instrumento com a ponta na origem, apontando para −z (é orientado para a superfície do corpo). */
 export function ferramenta3d(f: Ferramenta): THREE.Group {
   const g = new THREE.Group();
   g.scale.setScalar(1.15);
   switch (f) {
-    case 'mao': {
-      // mão espalmada sobre a pele (palpação): a palma fica no plano da superfície
-      const h = mao(pele());
-      h.rotation.x = -Math.PI / 2;
-      h.position.set(0, -0.07, 0.018);
-      g.add(h);
+    case 'mao':
+      // a mão do examinador é montada à parte (maos3d.ts), com braço e pose da técnica
       break;
-    }
     case 'esteto': {
-      // diafragma metálico com membrana, haste e tubo curvo, segurado pelos dedos
+      // diafragma metálico com membrana e haste lateral (+y); o tubo e a mão são montados no examinador
       g.add(cil(0.022, 0.012, metal(), 0, 0, 0.007, 'z', 32));
       g.add(cil(0.0215, 0.002, new THREE.MeshStandardMaterial({ color: 0x1e2124, roughness: 0.6 }), 0, 0, 0.0005, 'z', 32));
-      g.add(cil(0.006, 0.03, metal(), 0, 0.0, 0.027, 'z'));
-      const curva = new THREE.CatmullRomCurve3([new THREE.Vector3(0, 0, 0.04), new THREE.Vector3(0.01, 0.03, 0.09), new THREE.Vector3(-0.02, 0.07, 0.16), new THREE.Vector3(-0.05, 0.08, 0.25)]);
-      g.add(new THREE.Mesh(new THREE.TubeGeometry(curva, 24, 0.0045, 8), new THREE.MeshStandardMaterial({ color: 0x23272b, roughness: 0.4 })));
-      const dedos = mao(pele(), 0.75);
-      dedos.position.set(0, 0.02, -0.005);
-      g.add(dedos);
+      g.add(cil(0.0045, 0.03, metal(), 0, 0.034, 0.01, 'y'));
       break;
     }
     case 'martelo': {

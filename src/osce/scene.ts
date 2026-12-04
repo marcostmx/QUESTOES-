@@ -11,6 +11,7 @@ import { brinquedo, vivo } from './brinquedo';
 import { estilizado } from './estilizado';
 import { CorpoRealista, podeRealista } from './realista';
 import { consolidar, manterSeparado } from './consolidar';
+import { Examinador } from './maos3d';
 import { abaixo, config, Medidor, nivelInicial, type Nivel } from './qualidade';
 import { construirSala, desenhaTelaAvaliador, LUMINARIAS, SALA, salaBrinquedo, type Caixa, type QuadroCaso } from './salaOsce';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
@@ -213,8 +214,10 @@ export class World {
   private ancoras = new Map<string, THREE.Object3D>();
   private ferr: THREE.Group | null = null;
   private anel = marcador();
+  /** mãos e braços do examinador (com jaleco) nas manobras */
+  private examinador = new Examinador();
   private close: { pos: THREE.Vector3; n: THREE.Vector3; cam: THREE.Vector3; t: number; total: number; bate: boolean; seguir?: boolean;
-    pontos?: { pos: THREE.Vector3; n: THREE.Vector3; cam: THREE.Vector3 }[]; passo?: number; estilo?: Estilo; idx?: number; dor?: boolean } | null = null;
+    pontos?: { pos: THREE.Vector3; n: THREE.Vector3; cam: THREE.Vector3 }[]; outro?: { pos: THREE.Vector3; n: THREE.Vector3 }; passo?: number; estilo?: Estilo; idx?: number; dor?: boolean } | null = null;
   private lookCur = new THREE.Vector3(0, 0.8, 4);
   private dorT = 0;
   private toraxZ = 1;
@@ -325,6 +328,7 @@ export class World {
     }
     this.anel.visible = false;
     this.scene.add(this.anel);
+    this.scene.add(this.examinador.grupo);
 
     this.evaluator = boneco({ pele: 0x8d5524, cabelo: 0x111111, tronco: 0x3e6f5a, calca: 0x2a2a2a, sapato: 0x111111 });
     this.evaluator.root.position.set(-3.3, 0.05, -2.6);
@@ -346,7 +350,7 @@ export class World {
       }).catch(() => {});
 
     // junta as peças estáticas da sala (centenas de desenhos por quadro viram dezenas)
-    manterSeparado(this.patient.root, this.evaluator.root, this.player.root, this.cortina.grupo, this.monitor.grupo, this.anel, this.ponteiros.min, this.ponteiros.hora, this.ponteiros.seg, ...this.clickables, ...this.floor);
+    manterSeparado(this.patient.root, this.evaluator.root, this.player.root, this.examinador.grupo, this.cortina.grupo, this.monitor.grupo, this.anel, this.ponteiros.min, this.ponteiros.hora, this.ponteiros.seg, ...this.clickables, ...this.floor);
     consolidar(this.scene);
 
     canvas.addEventListener('pointermove', this.onMove);
@@ -436,6 +440,7 @@ export class World {
       this.scene.remove(this.ferr);
       this.ferr = null;
     }
+    this.examinador.ocultar();
     const pl = this.player.root.position;
     this.patient.root.updateMatrixWorld(true);
     const nomes = ancora ? roteiro(id) ?? [ancora] : [];
@@ -444,23 +449,30 @@ export class World {
       n: (a.userData.n as THREE.Vector3).clone().applyQuaternion(a.getWorldQuaternion(new THREE.Quaternion())).normalize(),
     }));
     const temPonto = pontos.length > 0;
+    // expansibilidade: as duas mãos ao mesmo tempo, uma em cada base
+    const outro = /expans/.test(id) && pontos.length === 2 ? pontos.pop() : undefined;
     if (!temPonto) {
       const pos = this.patient.chest.getWorldPosition(new THREE.Vector3());
       pontos.push({ pos, n: new THREE.Vector3(pl.x - pos.x, 0, pl.z - pos.z).normalize() });
     }
+    const estilo = estiloDe(id, ferramenta);
+    if (temPonto && ferramenta !== 'olhar' && ferramenta !== 'mao') {
+      this.ferr = ferramenta3d(ferramenta);
+      this.scene.add(this.ferr);
+    }
+    this.examinador.iniciar(id, ferramenta, estilo, ancora, this.ferr);
+    if (!temPonto) this.examinador.ocultar();
+    const comMaos = this.examinador.ativo;
     const camDe = (pos: THREE.Vector3, n: THREE.Vector3) => {
+      // com as mãos em cena: visão do próprio examinador, olhando as mãos
+      if (comMaos) return this.examinador.camera(outro ? pos.clone().lerp(outro.pos, 0.5) : pos, n, pl);
       const lado = new THREE.Vector3(pl.x - pos.x, 0, pl.z - pos.z).normalize();
       const dir = n.clone().add(new THREE.Vector3(0, 0.75, 0)).add(lado.multiplyScalar(0.55)).normalize();
       const cam = pos.clone().add(dir.multiplyScalar(temPonto ? 0.75 : 2.3));
       cam.y = Math.max(cam.y, 0.5);
       return cam;
     };
-    const estilo = estiloDe(id, ferramenta);
-    if (temPonto && ferramenta !== 'olhar') {
-      this.ferr = ferramenta3d(ferramenta);
-      this.scene.add(this.ferr);
-    }
-    this.anel.visible = temPonto;
+    this.anel.visible = temPonto && !comMaos;
     const p0 = pontos[0];
     this.faceTo(p0.pos);
     this.gestureT = 2.4;
@@ -472,7 +484,7 @@ export class World {
     else if (this.posture === 'pe' && /pull/.test(id)) dur = this.iniciaAnim('pull', 3);
     this.close = {
       pos: p0.pos.clone(), n: p0.n.clone(), cam: camDe(p0.pos, p0.n), t: dur, total: dur, bate: false, seguir: !!this.anim,
-      pontos: pontos.map(p => ({ ...p, cam: camDe(p.pos, p.n) })), passo, estilo, idx: -1, dor,
+      pontos: pontos.map(p => ({ ...p, cam: camDe(p.pos, p.n) })), outro, passo, estilo, idx: -1, dor,
     };
   }
 
@@ -480,6 +492,15 @@ export class World {
   private moveFerramenta(c: NonNullable<World['close']>, tau: number) {
     const f = this.ferr;
     const p = c.pontos![c.idx];
+    if (this.examinador.ativo) {
+      this.examinador.atualizar(p.pos, p.n, c.idx, tau, c.estilo!, this.player.root.position, this.clock.elapsedTime, () => {
+        if (c.dor) {
+          this.dorT = 1.8;
+          c.dor = false;
+        }
+      }, c.outro);
+      return;
+    }
     let off = 0.006;
     let lateral = 0;
     let giro = 0;
@@ -521,6 +542,7 @@ export class World {
       this.scene.remove(this.ferr);
       this.ferr = null;
     }
+    this.examinador.ocultar();
     return dur;
   }
 
@@ -902,6 +924,7 @@ export class World {
           this.scene.remove(this.ferr);
           this.ferr = null;
         }
+        this.examinador.ocultar();
       }
     } else {
       // primeira pessoa: olhos a 1,62 m, leve balanço ao andar
