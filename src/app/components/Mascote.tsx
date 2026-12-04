@@ -111,17 +111,9 @@ export function Mascotes({ humor = 'feliz', tamanho = 96, parado = false, so, cl
           <Sombra c={tc} w={TUM.w} humor={humor} />
           <g transform={pose(humor, tc, 1)}>
             <rect className="mascote-corpo" x={TUM.x} y={TUM.y} width={TUM.w} height={TUM.h} rx={TUM.w / 2} fill={TUM.cor} />
-            <Olhos x={tc} y={ty} humor={humor} tinta={TUM.tinta} piscadela={humor === 'acenando'} />
+            <Olhos x={tc} y={ty} humor={humor} tinta={TUM.tinta} piscadela={humor === 'acenando'} olhar={humor === 'estudando' && !so ? [1.6, 2.6] : undefined} />
             <Sobrancelhas x={tc} y={ty} humor={humor} tinta={TUM.tinta} />
             <Boca x={tc} y={ty + 13} humor={humor} tinta={TUM.tinta} />
-            {humor === 'estudando' && (
-              // livro apoiado no corpo; na capa, um traçado de ECG
-              <g>
-                <rect x={tc - 13} y={ty + 22} width="26" height="17" rx="2.5" fill="#fde68a" stroke={TUM.tinta} strokeWidth="1.5" />
-                <path d={`M${tc} ${ty + 22}v17`} stroke={TUM.tinta} strokeWidth="1.1" opacity=".45" />
-                <path d={`M${tc - 10} ${ty + 31}h3.5l1.8 -3.5l2.2 7l1.8 -3.5h9`} fill="none" stroke={TUM.tinta} strokeWidth="1.4" strokeLinejoin="round" strokeLinecap="round" />
-              </g>
-            )}
           </g>
           {humor === 'acenando' && <path d="M55 22q4 4 3 10M60 18q6 6 4 15" fill="none" stroke={DETALHE} strokeWidth="1.8" strokeLinecap="round" />}
           {humor === 'dormindo' && (
@@ -141,11 +133,20 @@ export function Mascotes({ humor = 'feliz', tamanho = 96, parado = false, so, cl
             {/* topete: um pico de pulso saindo do alto */}
             <path d={`M${ac - 7} ${TA.y + 1}l4 -2.5l3 -8l3 11l2.5 -3.5`} fill="none" stroke={TA.pulso} strokeWidth={mini ? 3.2 : 2.6} strokeLinecap="round" strokeLinejoin="round" />
             <rect className="mascote-corpo" x={TA.x} y={TA.y} width={TA.w} height={TA.h} rx={TA.w / 2} fill={TA.cor} />
-            <Olhos x={ac} y={ay} humor={humor} tinta={TA.tinta} olhar={humor === 'estudando' && !so ? [-2, 1] : undefined} />
+            <Olhos x={ac} y={ay} humor={humor} tinta={TA.tinta} olhar={humor === 'estudando' && !so ? [-2, 2.2] : undefined} />
             <Sobrancelhas x={ac} y={ay} humor={humor} tinta={TA.tinta} />
             <Boca x={ac} y={ay + 12} humor={humor === 'estudando' ? 'feliz' : humor} tinta={TA.tinta} />
           </g>
           {humor === 'pensando' && <text x="110" y="40" fontSize="15" fontWeight="800" fill={TA.pulso} fontFamily="system-ui, sans-serif">?</text>}
+        </g>
+      )}
+      {humor === 'estudando' && !so && (
+        // livro aberto no chão, entre os dois; os dois olham para ele
+        <g stroke={TINTA} strokeWidth="1.3" strokeLinejoin="round" strokeLinecap="round">
+          <path d="M50 100.6L62 103.2L74 100.6L74 102.4L62 105L50 102.4Z" fill={TUM.cor} />
+          <path d="M62 101.6Q56.5 98.4 50.6 99.6L50.6 94.6Q56.5 93.4 62 96.6Z" fill="#fff" />
+          <path d="M62 101.6Q67.5 98.4 73.4 99.6L73.4 94.6Q67.5 93.4 62 96.6Z" fill="#fff" />
+          <path d="M53 96.4Q56 95.8 59.6 97.2M53 98.4Q56 97.8 59.6 99.2M64.4 97.2Q68 95.8 71 96.4M64.4 99.2Q68 97.8 71 98.4" fill="none" strokeWidth=".9" opacity=".45" />
         </g>
       )}
     </svg>
