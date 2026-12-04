@@ -317,8 +317,9 @@ export function quadroDe(P: THREE.Vector3, n: THREE.Vector3, aluno: THREE.Vector
     direita,
     ombroD: peito.clone().addScaledVector(direita, 0.21),
     ombroE: peito.clone().addScaledVector(direita, -0.21),
-    // olhos acima e um pouco atrás da linha dos ombros: o antebraço aparece inteiro, não de ponta
-    cabeca: P.clone().addScaledVector(h, 0.56).setY(y + 0.34),
+    // olhos acima das mãos: paciente deitado → um pouco à frente da linha dos ombros (debruçado; ombros e
+    // braço de cima ficam fora do quadro); superfície vertical (dorso, tórax sentado) → bem acima da linha dos ombros
+    cabeca: Math.abs(n.y) < 0.6 ? P.clone().addScaledVector(h, 0.4).setY(y + 0.4) : P.clone().addScaledVector(h, 0.36).setY(y + 0.3),
   };
 }
 
