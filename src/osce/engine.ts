@@ -100,6 +100,18 @@ export function achado(e: Estacao, m: Manobra): { texto: string; alterado: boole
   if (daTarefa) return { texto: daTarefa, alterado: true, dor: DOR.test(daTarefa) && !SEM_DOR.test(daTarefa) };
   const fixo = e.achadosPorManobra?.[m.id];
   if (fixo) return { texto: fixo, alterado: true, dor: DOR.test(fixo) && !SEM_DOR.test(fixo) };
+  // palpação superficial num caso com dor: o "flácido e indolor" padrão contradiria o caso; usa a dor à
+  // palpação descrita no material, ou diz que o material não descreve (sem inventar achado)
+  if (m.id === 'abd-palp-sup' && /abdome/.test(e.sistema) && (e.paciente?.dor || (DOR.test(e.achados) && !SEM_DOR.test(e.achados)))) {
+    const partes = e.achados.split(/;\s*|\.\s+(?=[A-ZÁÉÍÓÚ])/).map(s => s.trim().replace(/\.$/, '')).filter(Boolean);
+    const palp = partes.filter(
+      p => /palpa|defesa|rigidez|t[áa]bua|dolorid/i.test(p) && !SEM_DOR.test(p) &&
+        // achados de palpação profunda e de sinais específicos ficam nas manobras deles
+        (!/profunda/i.test(p) || /superficial/i.test(p)) && !/^(sinal (de |do )?|manobra de )?(murphy|blumberg|rovsing|giordano|psoas|obturador)|^descompress/i.test(p),
+    );
+    const texto = palp.length ? palp.join('; ').replace(/^./, c => c.toUpperCase()) + '.' : 'O caso não descreve a palpação superficial; o paciente está com dor abdominal.';
+    return { texto, alterado: palp.length > 0, dor: palp.length > 0 };
+  }
   if (e.sistema === 'abdome') return { texto: m.normal, alterado: false, dor: false };
   const partes = e.achados.split(/;\s*|\s+•\s+|\.\s+(?=[A-ZÁÉÍÓÚ])/).map(s => s.trim().replace(/\.$/, '')).filter(Boolean);
   const hits = m.fk ? partes.filter(p => m.fk!.test(p)) : [];
