@@ -81,8 +81,9 @@ function snapshot(exam: ExamId): Bank {
   const key = `${exam}:${version}`;
   let b = cache.get(key);
   if (!b) {
-    const all = loaded.get(exam) ?? [];
     const bySubject = Object.fromEntries(SUBJECTS.map(s => [s.id, [] as Question[]])) as unknown as Record<SubjectId, Question[]>;
+    // disciplina que saiu do app (ou ainda não chegou nele) fica de fora, em vez de quebrar a tela
+    const all = (loaded.get(exam) ?? []).filter(q => bySubject[q.subject]);
     all.forEach(q => bySubject[q.subject].push(q));
     const travadas: Bank['travadas'] = {};
     for (const f of indiceAtual?.indice[exam.toLowerCase()] ?? []) {
