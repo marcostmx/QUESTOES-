@@ -57,7 +57,11 @@ export function manobrasCitadas(texto: string, manobras: Manobra[]): string[] {
   const df = new Map<string, number>();
   const toks = new Map(manobras.map(m => [m.id, [...new Set(tokens(m.nome))]]));
   for (const ts of toks.values()) for (const t of ts) df.set(t, (df.get(t) ?? 0) + 1);
-  const palavras = new Set(n.split(' '));
+  // "foco mitral/tricúspide/aórtico/pulmonar" são focos de ausculta cardíaca: onde o roteiro não tem
+  // manobras por foco (só "ausculta do precórdio"), "foco pulmonar" não pode virar ausculta dos pulmões
+  const porFoco = [...toks.values()].some(ts => ts.includes('foco'));
+  const falado = porFoco ? n : n.replace(/\bfocos? (mitral|tricuspide|aortico|pulmonar)\b/g, 'precordio');
+  const palavras = new Set(falado.split(' '));
   const prefixo = (t: string) => [...palavras].some(p => p.length >= 4 && (p === t || (t.length >= 6 && p.startsWith(t.slice(0, 6)))));
   let melhor: { id: string; s: number; frac: number } | null = null;
   let segundo = 0;
