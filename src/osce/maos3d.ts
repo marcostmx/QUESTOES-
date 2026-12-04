@@ -7,6 +7,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import type { Estilo, Ferramenta } from './exame3d';
+import { MembroReal } from './maosReais';
 
 export type Pose = 'espalmada' | 'pontas' | 'plexi' | 'plexor' | 'pinca' | 'empunhar';
 export type Lado = 'D' | 'E';
@@ -98,6 +99,8 @@ export class Mao {
   /** ponto do punho (onde chega o antebraço), no referencial da mão */
   readonly punho = new THREE.Object3D();
   pose: Pose = 'espalmada';
+  /** braço e mão do modelo realista (quando carregado, a mão desenhada some e os contatos vêm dele) */
+  real: MembroReal | null = null;
 
   constructor(readonly lado: Lado) {
     const m = materiais();
@@ -137,9 +140,16 @@ export class Mao {
     this.posar('espalmada');
   }
 
+  anexar(r: MembroReal) {
+    this.real = r;
+    this.malha.traverse(o => (o as THREE.Mesh).isMesh && (o.visible = false));
+    r.posar(POSES[this.pose]);
+  }
+
   posar(p: Pose) {
     this.pose = p;
     const P = POSES[p];
+    this.real?.posar(P);
     this.dedos.forEach((d, i) => d.juntas.forEach((j, k) => (j.rotation.x = -P.dedos[i][k])));
     // polegar: abdução (afasta da palma) e rotação para a face palmar
     this.polegarRaiz.rotation.set(-0.35 - P.abd * 0.35, 0.5, P.abd, 'ZYX');
@@ -148,6 +158,7 @@ export class Mao {
 
   /** Ponto de contato da pose, no referencial da mão (root). */
   contato(qual: 'palma' | 'pontas' | 'medio-meio' | 'medio-ponta' | 'pinca' | 'empunhadura' | 'ulnar'): THREE.Vector3 {
+    if (this.real) return this.real.contato(qual);
     const salvaP = this.root.position.clone();
     const salvaQ = this.root.quaternion.clone();
     const pai = this.root.parent;
@@ -218,7 +229,7 @@ export class Braco {
     let d = S.distanceTo(W);
     if (d > max) {
       // o examinador se inclina: o ombro chega mais perto
-      S.copy(W).addScaledVector(S.clone().sub(W).normalize(), max);
+      S.sub(W).setLength(max).add(W);
       d = max;
     }
     const dir = W.clone().sub(S).normalize();
@@ -332,6 +343,18 @@ export class Examinador {
 
   get ativo() { return this.tec !== 'nenhuma'; }
 
+  /** Troca mãos e braços desenhados pelos do modelo realista do aluno (MakeHuman, CC0), quando carregarem. */
+  usarReais(vivo: () => boolean = () => true) {
+    for (const m of [this.mD, this.mE])
+      void MembroReal.criar(m.lado, m.punho.position.clone())
+        .then(r => {
+          if (!vivo()) return;
+          this.grupo.add(r.raiz);
+          m.anexar(r);
+        })
+        .catch(() => {});
+  }
+
   /**
    * Câmera do close: nos olhos do examinador, olhando as mãos no ponto examinado.
    */
@@ -359,6 +382,7 @@ export class Examinador {
 
   ocultar() {
     for (const o of [this.mD.root, this.mE.root, this.bD.root, this.bE.root]) o.visible = false;
+    for (const m of [this.mD, this.mE]) if (m.real) m.real.raiz.visible = false;
     if (this.tubo) {
       this.grupo.remove(this.tubo);
       this.tubo.geometry.dispose();
@@ -492,11 +516,14 @@ export class Examinador {
       }
     }
     // braços até os ombros do examinador
-    this.mD.root.updateMatrixWorld(true);
-    this.bD.ajustar(q.ombroD, this.mD.punho.getWorldPosition(new THREE.Vector3()), q.direita);
-    if (this.mE.root.visible) {
-      this.mE.root.updateMatrixWorld(true);
-      this.bE.ajustar(q.ombroE, this.mE.punho.getWorldPosition(new THREE.Vector3()), q.direita.clone().negate());
+    for (const [m, b, ombro, fora] of [[this.mD, this.bD, q.ombroD, q.direita], [this.mE, this.bE, q.ombroE, q.direita.clone().negate()]] as const) {
+      if (m.real) {
+        b.root.visible = false;
+        m.real.ajustar(ombro, m.root, fora);
+      } else if (m.root.visible) {
+        m.root.updateMatrixWorld(true);
+        b.ajustar(ombro, m.punho.getWorldPosition(new THREE.Vector3()), fora);
+      }
     }
   }
 
