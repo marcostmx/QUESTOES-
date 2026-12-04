@@ -437,6 +437,19 @@ export function anamneseDoCaso(e: Estacao): Pergunta[] {
   ];
 }
 
+/** A estação pede anamnese (algum comando manda perguntar ou fala da história). */
+export const pedeAnamnese = (e: Estacao) => e.comandos.some(c => /anamnese|pergunt|hist[óo]ria/i.test(c.texto));
+
+/**
+ * Perguntas que fazem sentido na estação. Na maioria das estações de exame o aluno não faz anamnese:
+ * só segue os comandos. Lá o paciente fala apenas as falas do roteiro do paciente simulado (quando o
+ * material traz) e nada mais; sem roteiro, não há perguntas.
+ */
+export function perguntasDaEstacao(e: Estacao): Pergunta[] {
+  if (pedeAnamnese(e)) return anamnese(e);
+  return e.falas?.length ? anamnese(e).filter(q => q.id !== 'queixa') : [];
+}
+
 /* ---------- Respostas faladas: quanto do gabarito apareceu na resposta ---------- */
 const STOP = new Set('para pela pelo pelos pelas como com sem uma umas uns que porque quando onde entre sobre mais menos muito pouco este esta isso essa esse aquele aquela deve pode ser sua seu suas seus pois apenas também tambem ainda depois antes outro outra cada qual quais neste nesta nesse nessa desde'.split(' '));
 const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9/≥≤ ]+/g, ' ');

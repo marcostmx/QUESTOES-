@@ -12,7 +12,7 @@ import { estilizado } from './estilizado';
 import { CorpoRealista, podeRealista } from './realista';
 import { consolidar, manterSeparado } from './consolidar';
 import { abaixo, config, Medidor, nivelInicial, type Nivel } from './qualidade';
-import { construirSala, desenhaTelaAvaliador, LUMINARIAS, SALA, salaBrinquedo, type Caixa } from './salaOsce';
+import { construirSala, desenhaTelaAvaliador, LUMINARIAS, SALA, salaBrinquedo, type Caixa, type QuadroCaso } from './salaOsce';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/examples/jsm/postprocessing/GTAOPass.js';
@@ -24,7 +24,8 @@ export type Alvo =
   | { kind: 'paciente'; regiao: Regiao }
   | { kind: 'pia' }
   | { kind: 'avaliador' }
-  | { kind: 'porta' };
+  | { kind: 'porta' }
+  | { kind: 'caso' };
 
 export interface Proximidade { pertoPaciente: boolean; pertoPia: boolean; lado: 'direito' | 'esquerdo' | null; dentro: boolean }
 
@@ -39,6 +40,8 @@ export interface WorldOpts {
   achados?: Achado3d[];
   vitais?: Vitais;
   expor?: { abdome: boolean; torax: boolean };
+  /** caso e tarefas afixados no quadro da parede */
+  quadro?: QuadroCaso;
   onClick: (a: Alvo) => void;
   onHover: (a: Alvo | null) => void;
   onProx: (p: Proximidade) => void;
@@ -269,7 +272,7 @@ export class World {
     foco.target.position.set(MACA.x, 0.7, MACA.z);
     this.scene.add(foco, foco.target);
 
-    const sala = construirSala(this.scene, o.numero, PIA, MACA, this.renderer.capabilities.getMaxAnisotropy());
+    const sala = construirSala(this.scene, o.numero, PIA, MACA, this.renderer.capabilities.getMaxAnisotropy(), 'osce', o.quadro);
     this.tela = sala.telaAvaliador;
     this.floor.push(...sala.pisos);
     this.obstaculos = sala.obstaculos;
@@ -281,6 +284,7 @@ export class World {
       }
     });
     this.clickables.push(sala.porta);
+    if (sala.quadroCaso) this.clickables.push(sala.quadroCaso);
 
     // o estudante: corpo invisível, câmera nos olhos (primeira pessoa)
     this.player = boneco({ pele: 0xe0ac69, cabelo: 0x3b2a1e, tronco: 0xf7f7f7, calca: 0x24324a, sapato: 0x222222, jaleco: true });
@@ -611,6 +615,7 @@ export class World {
       if (m.userData.alvo === 'pia') return { alvo: { kind: 'pia' } as Alvo, mesh: m, point: h.point };
       if (m.userData.alvo === 'avaliador') return { alvo: { kind: 'avaliador' } as Alvo, mesh: m, point: h.point };
       if (m.userData.alvo === 'porta') return { alvo: { kind: 'porta' } as Alvo, mesh: m, point: h.point };
+      if (m.userData.alvo === 'caso') return { alvo: { kind: 'caso' } as Alvo, mesh: m, point: h.point };
       if (this.floor.includes(m)) return { alvo: null, mesh: null, point: h.point };
     }
     return null;

@@ -12,7 +12,7 @@ import { ReportarErro } from '../app/components/ReportarErro';
 import { TeoriaDaEstacao } from '../app/components/TeoriaOsce';
 import { revisaoOsce } from '../app/core/revisao';
 import {
-  achado, anamnese, CLASSES_PA, cobertura, corrigir, ESTACAO_S, falhas, statusCobertura, sugestoes, fala, LEITURA_S, manobrasDoComando, nomePostura, nomeSistema, novaTentativa, statusPratico, temParteVerbal,
+  achado, CLASSES_PA, pedeAnamnese, perguntasDaEstacao, cobertura, corrigir, ESTACAO_S, falhas, statusCobertura, sugestoes, fala, LEITURA_S, manobrasDoComando, nomePostura, nomeSistema, novaTentativa, statusPratico, temParteVerbal,
   type Abertura, type Estacao, type LeituraPA, type Status, type Tentativa,
 } from './engine';
 import { xpOsce } from '../app/core/career';
@@ -108,7 +108,7 @@ function Palco({ e, worldRef, onAlvo, onHover, onProx, onFail }: {
     let w: World | null = null;
     try {
       w = new World(ref.current, {
-        sexo: e.paciente.sexo, fr: e.paciente.fr, padrao: e.paciente.padrao, postura: e.paciente.postura, numero: e.rotulo, motor: padraoMotor(e), ...visual(e), estilo: storage.read<'realista' | 'estilizado' | 'brinquedo' | 'blocos' | 'clinico'>('pr.v2.osce.visual') ?? 'realista',
+        sexo: e.paciente.sexo, fr: e.paciente.fr, padrao: e.paciente.padrao, postura: e.paciente.postura, numero: e.rotulo, quadro: { caso: e.caso, vitais: e.vitais, tarefas: e.comandos.map(c => c.texto) }, motor: padraoMotor(e), ...visual(e), estilo: storage.read<'realista' | 'estilizado' | 'brinquedo' | 'blocos' | 'clinico'>('pr.v2.osce.visual') ?? 'realista',
         onClick: a => cbs.current.onAlvo(a),
         onHover: a => cbs.current.onHover(a),
         onProx: p => cbs.current.onProx(p),
@@ -184,12 +184,15 @@ function Run({ e, modo, circuito }: { e: Estacao; modo: Modo; circuito: Circuito
   const fecharAusculta = useCallback(() => setAusculta(null), []);
   const contextoSom = useMemo(() => [e.achados, ...e.comandos.map(c => c.achado ?? '')].join('. '), [e]);
   const vit = useMemo(() => vitais(e), [e]);
-  const perguntas = useMemo(() => anamnese(e), [e]);
+  const perguntas = useMemo(() => perguntasDaEstacao(e), [e]);
+  const anamneseLivre = useMemo(() => pedeAnamnese(e), [e]);
   useEffect(() => {
     const abertura = (['apresentar', 'explicar', 'consentimento', 'privacidade', 'dor', 'agradecer'] as const).map(k => fala(e, k));
     voz.preparar([...abertura, ...perguntas.map(q => q.resposta)], e.paciente.sexo, e.paciente.idade, e.id);
   }, [e, perguntas]);
   const [painel, setPainel] = useState(false);
+  /** painel aberto pelo quadro da parede: já mostra o caso expandido */
+  const [verCaso, setVerCaso] = useState(false);
   const [hover, setHover] = useState<Alvo | null>(null);
   const [log, setLog] = useState<Log[]>([]);
   const logRef = useRef(log);
@@ -435,6 +438,11 @@ function Run({ e, modo, circuito }: { e: Estacao; modo: Modo; circuito: Circuito
       return;
     }
     if (a.kind === 'pia') return higienizar();
+    if (a.kind === 'caso') {
+      setVerCaso(true);
+      setPainel(true);
+      return;
+    }
     if (a.kind === 'avaliador') {
       diz('');
       toast('Avaliador: quando terminar, use "Finalizar". Responda os comandos verbais em Tarefas.');
@@ -607,7 +615,7 @@ function Run({ e, modo, circuito }: { e: Estacao; modo: Modo; circuito: Circuito
       {/* dica de mira */}
       {fase === 'estacao' && hover && (
         <div className="pointer-events-none absolute top-20 left-1/2 -translate-x-1/2 rounded-full bg-ink/85 px-3 py-1 text-[12.5px] font-medium text-bg">
-          {hover.kind === 'paciente' ? `Examinar: ${REGIOES[hover.regiao]}` : hover.kind === 'pia' ? 'Higienizar as mãos' : hover.kind === 'avaliador' ? 'Avaliador' : 'Porta'}
+          {hover.kind === 'paciente' ? `Examinar: ${REGIOES[hover.regiao]}` : hover.kind === 'pia' ? 'Higienizar as mãos' : hover.kind === 'avaliador' ? 'Avaliador' : hover.kind === 'caso' ? 'Ler o caso' : 'Porta'}
         </div>
       )}
 
@@ -632,9 +640,9 @@ function Run({ e, modo, circuito }: { e: Estacao; modo: Modo; circuito: Circuito
       {fase === 'estacao' && (
         <div className="safe-bottom absolute inset-x-0 bottom-0 p-2 sm:p-3">
           {/* celular: poucos botões grandes, o resto em folhas */}
-          <div className="mx-auto grid max-w-md touch-manipulation grid-cols-5 gap-1 rounded-2xl bg-surface/95 text-ink p-1.5 shadow-pop backdrop-blur sm:hidden">
+          <div className={cx('mx-auto grid max-w-md touch-manipulation gap-1 rounded-2xl bg-surface/95 text-ink p-1.5 shadow-pop backdrop-blur sm:hidden', perguntas.length ? 'grid-cols-5' : 'grid-cols-4')}>
             <Acao icon={<ListChecks />} label="Abertura" done={(['higiene', 'apresentar', 'explicar', 'consentimento', 'privacidade', 'dor'] as const).every(k => t.abertura[k] != null)} onClick={() => naSala() && setAberturaMenu(true)} />
-            <Acao icon={<MessagesSquare />} label="Perguntar" onClick={() => naSala() && setFalarMenu(true)} />
+            {perguntas.length > 0 && <Acao icon={<MessagesSquare />} label={anamneseLivre ? 'Perguntar' : 'Conversar'} onClick={() => naSala() && setFalarMenu(true)} />}
             <Acao icon={<BedDouble />} label="Posição" onClick={() => naSala() && setPosMenu(true)} />
             <Acao icon={<Stethoscope />} label="Examinar" onClick={() => naSala() && setMenu(['geral'])} />
             <Acao icon={<Flag />} label="Finalizar" tone="bad" onClick={() => { if (confirm('Finalizar a estação agora?')) encerrar(); }} />
@@ -647,7 +655,7 @@ function Run({ e, modo, circuito }: { e: Estacao; modo: Modo; circuito: Circuito
             <Acao icon={<ShieldCheck />} label="Consentimento" done={t.abertura.consentimento != null} onClick={() => abrir('consentimento')} />
             <Acao icon={<Lock />} label="Privacidade" done={t.abertura.privacidade != null} onClick={() => abrir('privacidade')} />
             <Acao icon={<Hand />} label="Perguntar dor" done={t.abertura.dor != null} onClick={() => abrir('dor')} />
-            <Acao icon={<MessagesSquare />} label="Anamnese" onClick={() => naSala() && setFalarMenu(true)} />
+            {perguntas.length > 0 && <Acao icon={<MessagesSquare />} label={anamneseLivre ? 'Anamnese' : 'Conversar'} onClick={() => naSala() && setFalarMenu(true)} />}
             <Acao icon={<BedDouble />} label="Posicionar" onClick={() => naSala() && setPosMenu(true)} />
             <Acao icon={<Stethoscope />} label="Manobras" onClick={() => naSala() && setMenu(['geral'])} />
             <Acao icon={<HeartHandshake />} label="Agradecer" done={t.fechamento.agradecer != null} onClick={agradecer} />
@@ -688,8 +696,8 @@ function Run({ e, modo, circuito }: { e: Estacao; modo: Modo; circuito: Circuito
 
       {/* anamnese */}
       {falarMenu && (
-        <Folha titulo="Perguntar ao paciente" onClose={() => setFalarMenu(false)}>
-          <p className="px-4 pt-3 text-[12.5px] text-ink-3">O paciente responde só com o que está no caso (roteiro fixo).</p>
+        <Folha titulo={anamneseLivre ? 'Perguntar ao paciente' : 'Conversar com o paciente'} onClose={() => setFalarMenu(false)}>
+          <p className="px-4 pt-3 text-[12.5px] text-ink-3">{anamneseLivre ? 'O paciente responde só com o que está no caso (roteiro fixo).' : 'Esta estação não pede anamnese: siga os comandos. O paciente só comenta o que está no roteiro dele.'}</p>
           <div className="grid gap-1.5 p-3">
             {perguntas.map(q => (
               <button key={q.id} type="button" onClick={() => { setFalarMenu(false); perguntar(q.id); }}
@@ -738,10 +746,10 @@ function Run({ e, modo, circuito }: { e: Estacao; modo: Modo; circuito: Circuito
         <aside className="animate-rise absolute inset-x-0 top-14 bottom-0 z-40 flex flex-col overflow-hidden rounded-t-3xl border border-line bg-surface shadow-pop sm:inset-x-auto sm:top-16 sm:right-2 sm:bottom-24 sm:z-20 sm:w-[420px] sm:rounded-2xl">
           <div className="flex items-center justify-between border-b border-line px-4 py-2.5">
             <span className="text-[14px] font-semibold">Tarefas da estação</span>
-            <button type="button" aria-label="Fechar" onClick={() => setPainel(false)} className="flex size-8 items-center justify-center rounded-lg hover:bg-surface-2"><X className="size-4" /></button>
+            <button type="button" aria-label="Fechar" onClick={() => { setPainel(false); setVerCaso(false); }} className="flex size-8 items-center justify-center rounded-lg hover:bg-surface-2"><X className="size-4" /></button>
           </div>
           <div className="flex-1 space-y-4 overflow-y-auto p-4">
-            <details className="rounded-xl bg-surface-2 p-3 text-[13.5px] leading-relaxed">
+            <details key={verCaso ? 'caso-aberto' : 'caso'} open={verCaso} className="rounded-xl bg-surface-2 p-3 text-[13.5px] leading-relaxed">
               <summary className="cursor-pointer font-medium">Caso clínico</summary>
               <p className="mt-2">{e.caso}</p>
               {e.vitais && <p className="mt-2 font-mono text-[12px] text-ink-2">{e.vitais}</p>}

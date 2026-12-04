@@ -309,9 +309,67 @@ export interface SalaConstruida {
   ponteiros: { min: THREE.Object3D; hora: THREE.Object3D; seg: THREE.Object3D };
   /** tela do notebook do avaliador (canvas atualizável) */
   telaAvaliador: { cv: HTMLCanvasElement; tex: THREE.CanvasTexture };
+  /** quadro com o caso da estação (clicável para ler no painel) */
+  quadroCaso: THREE.Mesh | null;
 }
 
-export function construirSala(cena: THREE.Scene, numero: string, pia: THREE.Vector3, maca: { x: number; z: number; top: number; len: number; wid: number }, aniso = 4, modo: 'osce' | 'emergencia' = 'osce'): SalaConstruida {
+/** Caso afixado no quadro da sala (como a folha da porta numa prova de OSCE). */
+export interface QuadroCaso { caso: string; vitais?: string; tarefas: string[] }
+
+/** Quebra o texto em linhas que cabem na largura. */
+function linhas(g: CanvasRenderingContext2D, s: string, larg: number): string[] {
+  const out: string[] = [];
+  let l = '';
+  for (const p of s.split(/\s+/)) {
+    const t = l ? `${l} ${p}` : p;
+    if (g.measureText(t).width > larg && l) {
+      out.push(l);
+      l = p;
+    } else l = t;
+  }
+  if (l) out.push(l);
+  return out;
+}
+
+/** Desenha caso + tarefas no quadro, com a maior fonte que couber. */
+export function desenhaQuadroCaso(c: CanvasRenderingContext2D, W: number, H: number, numero: string, q: QuadroCaso) {
+  const m = Math.round(W * 0.035);
+  const larg = W - 2 * m;
+  c.fillStyle = '#1565c0';
+  c.font = `bold ${Math.round(H * 0.06)}px system-ui, "Segoe UI", Roboto, sans-serif`;
+  c.textAlign = 'left';
+  c.textBaseline = 'alphabetic';
+  c.fillText(`OSCE · Estação ${numero} · Caso clínico`, m, m + H * 0.05);
+  const topo = m + H * 0.09;
+  const fonte = (px: number, peso = '500') => `${peso} ${px}px system-ui, "Segoe UI", Roboto, sans-serif`;
+  const blocos = (px: number) => {
+    c.font = fonte(px);
+    const caso = linhas(c, q.caso, larg);
+    const vit = q.vitais ? linhas(c, q.vitais, larg) : [];
+    const tar = q.tarefas.flatMap((t, i) => linhas(c, `${i + 1}. ${t}`, larg - px));
+    const alt = (caso.length + vit.length + tar.length) * px * 1.28 + px * 2.6;
+    return { caso, vit, tar, alt };
+  };
+  let px = Math.round(H * 0.05);
+  while (px > 12 && blocos(px).alt > H - topo - m) px--;
+  const b = blocos(px);
+  let y = topo + px;
+  c.fillStyle = '#263238';
+  c.font = fonte(px);
+  for (const l of b.caso) (c.fillText(l, m, y), (y += px * 1.28));
+  c.fillStyle = '#c62828';
+  for (const l of b.vit) (c.fillText(l, m, y), (y += px * 1.28));
+  y += px * 0.5;
+  c.fillStyle = '#2e7d32';
+  c.font = fonte(px, 'bold');
+  c.fillText('Tarefas', m, y);
+  y += px * 1.35;
+  c.fillStyle = '#37474f';
+  c.font = fonte(px);
+  for (const l of b.tar) (c.fillText(l, /^\d+\. /.test(l) ? m : m + px, y), (y += px * 1.28));
+}
+
+export function construirSala(cena: THREE.Scene, numero: string, pia: THREE.Vector3, maca: { x: number; z: number; top: number; len: number; wid: number }, aniso = 4, modo: 'osce' | 'emergencia' = 'osce', caso?: QuadroCaso): SalaConstruida {
   ANISO = aniso;
   const { x0, x1, z0, z1, h: H } = SALA;
   const M = criaMateriais();
@@ -1139,14 +1197,17 @@ export function construirSala(cena: THREE.Scene, numero: string, pia: THREE.Vect
       y += px * 0.85 + 30;
     });
   });
-  // quadro branco com bandeja e pincéis
+  // quadro branco com bandeja e pincéis (na OSCE, com o caso da estação afixado)
+  let quadroCaso: THREE.Mesh | null = null;
   {
-    const g = grupo(x0, 1.65, 0.95, Math.PI / 2);
-    rb(1.84, 1.04, 0.03, 0.01, M.aluminio, 0, 0, 0.015, g);
-    const q = cartaz(1.78, 0.98, 1024, (c, W, H2) => {
+    const [qw, qh] = caso ? [2.2, 1.24] : [1.78, 0.98];
+    const g = grupo(x0, caso ? 1.72 : 1.65, caso ? 0.85 : 0.95, Math.PI / 2);
+    rb(qw + 0.06, qh + 0.06, 0.03, 0.01, M.aluminio, 0, 0, 0.015, g);
+    const q = cartaz(qw, qh, caso ? 2048 : 1024, (c, W, H2) => {
       c.fillStyle = '#ffffff';
       c.fillRect(0, 0, W, H2);
       manchas(c, W, H2, '#e8eef2', 10, 0.5);
+      if (caso) return desenhaQuadroCaso(c, W, H2, numero, caso);
       c.fillStyle = '#1565c0';
       const emerg = modo === 'emergencia';
       texto(c, emerg ? 'SALA DE EMERGÊNCIA' : `OSCE · Estação ${numero}`, 40, 70, 54, '#1565c0', 'bold', 'left');
@@ -1161,11 +1222,16 @@ export function construirSala(cena: THREE.Scene, numero: string, pia: THREE.Vect
       c.stroke();
       texto(c, 'ABCDE', W - 220, 330, 46, '#2e7d32');
     });
-    (q.material as THREE.MeshStandardMaterial).roughness = 0.12;
+    (q.material as THREE.MeshStandardMaterial).roughness = caso ? 0.35 : 0.12; // menos reflexo onde há texto para ler
     pos(q, 0, 0, 0.031, g);
-    rb(1.4, 0.03, 0.08, 0.01, M.aluminio, 0, -0.53, 0.05, g);
-    for (const [x, cor] of [[-0.3, 0x1565c0], [-0.15, 0xc62828], [0.0, 0x2e7d32], [0.15, 0x222222]] as const) cil(0.009, 0.009, 0.13, std(cor, { rough: 0.4 }), x, -0.505, 0.05, g, 0, Math.PI / 2, 10);
-    rb(0.12, 0.04, 0.05, 0.01, std(0x455a64, { rough: 0.8 }), 0.42, -0.5, 0.05, g);
+    if (caso) {
+      q.userData.alvo = 'caso';
+      quadroCaso = q;
+    }
+    const yb = -qh / 2 - 0.04;
+    rb(1.4, 0.03, 0.08, 0.01, M.aluminio, 0, yb, 0.05, g);
+    for (const [x, cor] of [[-0.3, 0x1565c0], [-0.15, 0xc62828], [0.0, 0x2e7d32], [0.15, 0x222222]] as const) cil(0.009, 0.009, 0.13, std(cor, { rough: 0.4 }), x, yb + 0.025, 0.05, g, 0, Math.PI / 2, 10);
+    rb(0.12, 0.04, 0.05, 0.01, std(0x455a64, { rough: 0.8 }), 0.42, yb + 0.03, 0.05, g);
   }
   // cabideiro com jaleco
   {
@@ -1475,7 +1541,7 @@ export function construirSala(cena: THREE.Scene, numero: string, pia: THREE.Vect
     o.receiveShadow = true;
   });
 
-  return { pisos: [piso], pia: gp, porta, obstaculos: obst, ponteiros: { min, hora, seg }, telaAvaliador };
+  return { pisos: [piso], pia: gp, porta, obstaculos: obst, ponteiros: { min, hora, seg }, telaAvaliador, quadroCaso };
 }
 
 /** Desenha a tela do notebook do avaliador (checklist sendo preenchido). */
