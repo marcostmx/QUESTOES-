@@ -268,6 +268,11 @@ export class Pessoa {
     return this.ossos[nome];
   }
 
+  /** Osso qualquer do esqueleto pelo fim do nome (ex.: /RightFoot$/). */
+  ossoPorNome(rx: RegExp) {
+    return this.cadeia.find(c => rx.test(c.b.name))?.b;
+  }
+
   /** Posição no mundo de um osso. */
   ponto(nome: Parameters<Pessoa['osso']>[0]) {
     this.raiz.updateMatrixWorld(true);
@@ -276,20 +281,7 @@ export class Pessoa {
 
   /** Primeiro ponto da pele/roupa atingido por um raio (ignora cabelo, cílios e sobrancelhas). */
   superficie(origem: THREE.Vector3, dir: THREE.Vector3) {
-    const ray = new THREE.Raycaster(origem, dir.clone().normalize(), 0, 2);
-    const alvos: THREE.Object3D[] = [];
-    this.raiz.updateMatrixWorld(true);
-    this.raiz.traverse(o => {
-      if ((o as THREE.Mesh).isMesh && !/^(hair|eyelashes|eyebrows|eyes)-/.test(o.name)) {
-        const sk = o as THREE.SkinnedMesh;
-        if (sk.isSkinnedMesh) {
-          sk.skeleton.update(); // matrizes dos ossos antes do primeiro quadro
-          sk.computeBoundingSphere();
-        }
-        alvos.push(o);
-      }
-    });
-    return ray.intersectObjects(alvos, false)[0]?.point ?? null;
+    return this.tocar(origem, dir, this.malhas())?.point ?? null;
   }
 
   /** Altura do quadril em pé (para sentar numa superfície). */
@@ -321,6 +313,37 @@ export class Pessoa {
         if (i !== undefined) m.morphTargetInfluences![i] = pesos[k];
       }
     }
+  }
+
+  /** Malhas do corpo e da roupa (sem olhos, cílios, sobrancelhas e cabelo). */
+  malhas() {
+    const out: THREE.SkinnedMesh[] = [];
+    this.raiz.traverse(o => {
+      if ((o as THREE.Mesh).isMesh && !/^(hair|eyelashes|eyebrows|eyes)-/.test(o.name)) out.push(o as THREE.SkinnedMesh);
+    });
+    return out;
+  }
+
+  /** Malha pelo nome (body, eyes-…, calca, top…). */
+  malha(rx: RegExp) {
+    let m: THREE.SkinnedMesh | undefined;
+    this.raiz.traverse(o => {
+      if (!m && (o as THREE.Mesh).isMesh && rx.test(o.name)) m = o as THREE.SkinnedMesh;
+    });
+    return m;
+  }
+
+  /** Raio contra malhas escolhidas; devolve a interseção completa (ponto, uv, malha). */
+  tocar(origem: THREE.Vector3, dir: THREE.Vector3, alvos: THREE.Object3D[]) {
+    this.raiz.updateMatrixWorld(true);
+    for (const o of alvos) {
+      const sk = o as THREE.SkinnedMesh;
+      if (sk.isSkinnedMesh) {
+        sk.skeleton.update();
+        sk.computeBoundingSphere();
+      }
+    }
+    return new THREE.Raycaster(origem, dir.clone().normalize(), 0, 2).intersectObjects(alvos, false)[0] ?? null;
   }
 
   /**

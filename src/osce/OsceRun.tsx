@@ -134,7 +134,7 @@ function visual(e: Estacao) {
     vitais: vitais(e),
     expor: {
       abdome: e.sistema === 'abdome' || e.sistema === 'abdome-agudo' || tem('cullen', 'grey-turner', 'globoso', 'colateral', 'hernia', 'massa'),
-      torax: tem('tonel', 'pectus', 'vesiculas') || (e.paciente.sexo === 'M' && ['respiratorio', 'cardiovascular', 'dor-toracica'].includes(e.sistema)),
+      torax: tem('tonel', 'pectus', 'vesiculas', 'pinta', 'escara', 'linfonodo') || (e.paciente.sexo === 'M' && ['respiratorio', 'cardiovascular', 'dor-toracica'].includes(e.sistema)),
     },
   };
 }
