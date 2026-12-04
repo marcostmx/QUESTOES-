@@ -329,6 +329,7 @@ export class World {
     this.anel.visible = false;
     this.scene.add(this.anel);
     this.scene.add(this.examinador.grupo);
+    if (realista) this.examinador.usarReais(() => !this.disposed);
 
     this.evaluator = boneco({ pele: 0x8d5524, cabelo: 0x111111, tronco: 0x3e6f5a, calca: 0x2a2a2a, sapato: 0x111111 });
     this.evaluator.root.position.set(-3.3, 0.05, -2.6);
