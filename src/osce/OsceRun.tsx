@@ -31,6 +31,7 @@ import { padraoMotor } from './motor';
 import { somDaManobra, type Som } from './ausculta';
 import { AuscultaCard } from './AuscultaCard';
 import { voz } from './voz';
+import { textoFalado } from './vozTexto';
 import { achadosVisuais, vitais } from './visual';
 import { storage } from '../app/core/store';
 import { Comemoracao } from '../app/components/Comemoracao';
@@ -184,6 +185,10 @@ function Run({ e, modo, circuito }: { e: Estacao; modo: Modo; circuito: Circuito
   const contextoSom = useMemo(() => [e.achados, ...e.comandos.map(c => c.achado ?? '')].join('. '), [e]);
   const vit = useMemo(() => vitais(e), [e]);
   const perguntas = useMemo(() => anamnese(e), [e]);
+  useEffect(() => {
+    const abertura = (['apresentar', 'explicar', 'consentimento', 'privacidade', 'dor', 'agradecer'] as const).map(k => fala(e, k));
+    voz.preparar([...abertura, ...perguntas.map(q => q.resposta)], e.paciente.sexo, e.paciente.idade, e.id);
+  }, [e, perguntas]);
   const [painel, setPainel] = useState(false);
   const [hover, setHover] = useState<Alvo | null>(null);
   const [log, setLog] = useState<Log[]>([]);
@@ -271,10 +276,10 @@ function Run({ e, modo, circuito }: { e: Estacao; modo: Modo; circuito: Circuito
       clearTimeout(to);
     };
   }, [fala_]);
-  const diz = (txt: string) => {
+  const diz = (txt: string, falado = txt) => {
     if (!txt) return;
-    setFala({ txt, key: Date.now() });
-    voz.falar(txt, e.paciente.sexo, e.paciente.idade);
+    setFala({ txt: textoFalado(txt, e.paciente.sexo), key: Date.now() });
+    voz.falar(falado, e.paciente.sexo, e.paciente.idade, e.id);
   };
   const [vozOn, setVozOn] = useState(voz.ligada);
   useEffect(() => () => voz.parar(), []);
@@ -392,7 +397,7 @@ function Run({ e, modo, circuito }: { e: Estacao; modo: Modo; circuito: Circuito
     const q = perguntas.find(x => x.id === id)!;
     setPerguntadas(p => new Set(p).add(id));
     setLog(l => [{ key: Date.now(), nome: q.pergunta, texto: q.resposta, alterado: false, fala: true }, ...l]);
-    diz(q.resposta.length > 140 ? q.resposta.slice(0, 137) + '…' : q.resposta);
+    diz(q.resposta.length > 140 ? q.resposta.slice(0, 137) + '…' : q.resposta, q.resposta);
   };
 
   const registrarMedida = (pas: number | null, pad: number | null) => {

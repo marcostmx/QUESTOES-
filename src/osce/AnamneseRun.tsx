@@ -55,6 +55,9 @@ function Run({ c }: { c: CasoAnamnese }) {
     fim.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
   }, [falas.length]);
   useEffect(() => () => voz.parar(), []);
+  useEffect(() => {
+    if (fase === 'entrevista') voz.preparar(banco.filter(p => p.cat === 'Comunicação' || p.cat === 'Queixa e história').map(p => responder(c, p.id)).slice(0, 10), c.paciente.sexo, c.paciente.idade, c.id);
+  }, [fase, banco, c]);
 
   // entrevista falada: o que o aluno diz vira pergunta ao paciente
   const [falaOn, setFalaOnState] = useState<boolean>(() => storage.read<boolean>('pr.v2.osce.fala') ?? true);
@@ -86,7 +89,7 @@ function Run({ c }: { c: CasoAnamnese }) {
     const r = responder(c, pid);
     setFeitas(f => [...f, pid]);
     setFalas(f => [...f, { quem: 'eu', texto: perguntaDoCaso(c, pid)?.texto ?? '' }, { quem: 'paciente', texto: r }]);
-    voz.falar(r.replace(/\([^)]*\)/g, ''), c.paciente.sexo, c.paciente.idade);
+    voz.falar(r, c.paciente.sexo, c.paciente.idade, c.id);
   };
   const corrigir = () => {
     const r = corrigirAnamnese(c, feitas, marcas);
