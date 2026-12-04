@@ -404,6 +404,9 @@ export class World {
     this.posture = p;
     this.applyPosture(p);
     this.lastProx = '';
+    // ao mudar de posição o paciente sai do lugar (ex.: levanta da maca): o olhar acompanha
+    this.patient.root.updateMatrixWorld(true);
+    this.faceTo(this.patient.chest.getWorldPosition(new THREE.Vector3()));
   }
 
   openDoor() {
