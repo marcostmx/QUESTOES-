@@ -85,7 +85,12 @@ gcloud iam service-accounts describe "$SA" >/dev/null 2>&1 || \
   gcloud iam service-accounts create github-deploy --display-name="Deploy automático do GitHub (Bulha)" >/dev/null
 for ROLE in roles/run.admin roles/iam.serviceAccountUser roles/cloudbuild.builds.editor \
             roles/artifactregistry.admin roles/storage.admin roles/serviceusage.serviceUsageConsumer; do
-  gcloud projects add-iam-policy-binding "$PROJECT" --member="serviceAccount:$SA" --role="$ROLE" --condition=None >/dev/null
+  # a conta recém-criada leva alguns segundos para valer nas permissões
+  for t in 1 2 3 4 5 6 7 8; do
+    gcloud projects add-iam-policy-binding "$PROJECT" --member="serviceAccount:$SA" --role="$ROLE" --condition=None >/dev/null 2>&1 && break
+    [ "$t" -eq 8 ] && gcloud projects add-iam-policy-binding "$PROJECT" --member="serviceAccount:$SA" --role="$ROLE" --condition=None >/dev/null
+    echo "  aguardando a conta de serviço ficar disponível…"; sleep 10
+  done
 done
 gcloud projects add-iam-policy-binding "$PROJECT" --member="serviceAccount:$RUNTIME" \
   --role="roles/cloudbuild.builds.builder" --condition=None >/dev/null || true
