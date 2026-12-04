@@ -2,7 +2,7 @@ import type { SistemaChefe } from './core/rpg';
 import { Logo } from './components/Logo';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
-  BarChart3, Bookmark, Crown, Layers, Swords, Gamepad2, Trophy, HeartPulse, PersonStanding, Building2, CalendarClock, ClipboardList, Ellipsis, Home, Library, Moon, NotebookPen, PartyPopper, PenLine, Search, Stethoscope, Sun, SunMoon, UserRound, X,
+  BarChart3, Bookmark, Crown, Layers, Swords, Gamepad2, Trophy, HeartPulse, PersonStanding, CalendarClock, ClipboardList, Ellipsis, Home, Library, Moon, NotebookPen, PartyPopper, PenLine, Search, Stethoscope, Sun, SunMoon, UserRound, X,
 } from 'lucide-react';
 import { EXAMS, type ExamId, type SubjectId } from '../data/schema';
 import { useBank } from './core/bank';
@@ -34,7 +34,6 @@ const DuplaPage = lazy(() => import('./pages/DuplaPage'));
 const JornadaPage = lazy(() => import('./pages/JornadaPage'));
 const BatalhaPage = lazy(() => import('./pages/BatalhaPage'));
 const AnatomiaPage = lazy(() => import('./pages/AnatomiaPage'));
-const SaguaoPage = lazy(() => import('./pages/SaguaoPage'));
 const AlaPage = lazy(() => import('./pages/AlaPage'));
 const AnamneseRun = lazy(() => import('../osce/AnamneseRun'));
 const PracticePage = lazy(() => import('./pages/PracticePage'));
@@ -127,7 +126,6 @@ function useNav(): NavItem[] {
       { path: 'jornada', label: 'Jornada', icon: Swords },
       { path: 'praticar', label: 'Questões', icon: PenLine },
       { path: 'caso-do-dia', label: 'Caso do Dia', icon: Stethoscope },
-      { path: 'saguao', label: 'Hospital-escola 3D', icon: Building2 },
       { path: 'casos', label: 'Casos clínicos', icon: HeartPulse },
       { path: 'anatomia', label: 'Anatomia 3D', icon: PersonStanding },
       { path: 'simulado', label: 'Simulado', icon: ClipboardList },
@@ -495,14 +493,6 @@ export default function App() {
             <OsceRun key={route.path + route.query.toString()} id={route.parts[1]} query={route.query} />
           </Portao>
         )}
-      </Suspense>
-    );
-  }
-
-  if (route.parts[0] === 'saguao') {
-    return (
-      <Suspense fallback={<Loading label="Abrindo o hospital-escola…" />}>
-        <SaguaoPage />
       </Suspense>
     );
   }
