@@ -1,0 +1,8 @@
+{
+  "projectId": "gen-lang-client-0414969503",
+  "region": "us-west1",
+  "service": "bulha",
+  "url": "https://bulha-3i4yosc3ua-uw.a.run.app",
+  "workloadIdentityProvider": "projects/442921134792/locations/global/workloadIdentityPools/github/providers/github-oidc",
+  "serviceAccount": "github-deploy@gen-lang-client-0414969503.iam.gserviceaccount.com"
+}
