@@ -103,15 +103,23 @@ export async function usuario(req: Request) {
   if (!tok) return null;
   try {
     const { auth } = await admin();
-    const u = await auth.verifyIdToken(tok);
-    return { uid: u.uid, email: (u.email ?? '').toLowerCase(), nome: String(u.name ?? '').split(' ')[0] || 'Colega' };
+    return perfilDoToken(await auth.verifyIdToken(tok));
   } catch {
     return null;
   }
 }
 
-export const ehAdmin = (email: string) =>
-  !!email && env('ADMIN_EMAILS').toLowerCase().split(/[,;\s]+/).filter(Boolean).includes(email);
+/** dados do usuário a partir do token do Firebase já verificado */
+export const perfilDoToken = (t: { uid: string; email?: string; email_verified?: boolean; name?: unknown }) => ({
+  uid: t.uid,
+  email: (t.email ?? '').toLowerCase(),
+  emailVerificado: t.email_verified === true,
+  nome: String(t.name ?? '').split(' ')[0] || 'Colega',
+});
+
+/** admin só com e-mail verificado: sem isso, qualquer conta criada com o e-mail do admin (não verificado) entraria */
+export const ehAdmin = ({ email, emailVerificado }: { email: string; emailVerificado: boolean }) =>
+  !!email && emailVerificado && env('ADMIN_EMAILS').toLowerCase().split(/[,;\s]+/).filter(Boolean).includes(email);
 
 async function mp<T>(caminho: string, init?: RequestInit): Promise<T> {
   const r = await fetch(MP + caminho, {
@@ -177,7 +185,7 @@ export async function acessoPremium(req: Request): Promise<boolean> {
   if (!vendasAtivas()) return true;
   const u = await usuario(req);
   if (!u) return false;
-  if (ehAdmin(u.email)) return true;
+  if (ehAdmin(u)) return true;
   const c = cachePremium.get(u.uid);
   if (c && c.ate > Date.now()) return c.premium;
   let premium = false;
@@ -202,7 +210,7 @@ export function rotasAssinatura() {
     if (!vendasAtivas()) return res.json({ vendas: false, premium: true, status: 'nenhuma', preco: preco(), diasTeste: diasTeste() });
     const u = await usuario(req);
     if (!u) return res.json({ vendas: true, premium: false, status: 'nenhuma', preco: preco(), diasTeste: diasTeste(), logado: false });
-    if (ehAdmin(u.email)) return res.json({ vendas: true, premium: true, status: 'authorized', admin: true, preco: preco(), logado: true });
+    if (ehAdmin(u)) return res.json({ vendas: true, premium: true, status: 'authorized', admin: true, preco: preco(), logado: true });
     try {
       const { db } = await admin();
       let a = (await db.collection('assinaturas').doc(u.uid).get()).data() as Assinatura | undefined;
@@ -270,7 +278,7 @@ export function rotasAssinatura() {
   // painel do administrador (só ADMIN_EMAILS)
   r.get('/api/admin/resumo', async (req: Request, res: Response) => {
     const u = await usuario(req);
-    if (!u || !ehAdmin(u.email)) return res.status(403).json({ erro: 'Acesso restrito.' });
+    if (!u || !ehAdmin(u)) return res.status(403).json({ erro: 'Acesso restrito.' });
     try {
       const { db } = await admin();
       const snap = await db.collection('assinaturas').get();
