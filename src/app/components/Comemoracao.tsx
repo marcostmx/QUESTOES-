@@ -63,7 +63,7 @@ export function Comemoracao({ estrelas, className }: { estrelas: number; classNa
           storage.write(SOM_KEY, !som);
           setSom(!som);
         }}
-        className="ml-2 self-start rounded-lg p-1.5 text-ink-3 hover:bg-surface-2 hover:text-ink"
+        className="ml-2 flex size-11 shrink-0 items-center justify-center self-start rounded-lg text-ink-3 hover:bg-surface-2 hover:text-ink"
         aria-label={som ? 'Desligar sons de resultado' : 'Ligar sons de resultado'}
         title={som ? 'Desligar sons' : 'Ligar sons'}
       >

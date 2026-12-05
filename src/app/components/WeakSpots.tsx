@@ -5,7 +5,7 @@ import { weakSession, weakTopics } from '../core/session';
 import { today, useStudy } from '../core/store';
 import { subjectMeta } from '../subjects';
 import { Bar, Button, Card } from '../ui';
-import { startSession } from '../pages/SessionPage';
+import { startSession } from '../core/iniciarSessao';
 
 /** Temas de menor acerto da prova ativa, com botão para treinar. */
 export function WeakSpots({ bank, compact }: { bank: Bank; compact?: boolean }) {

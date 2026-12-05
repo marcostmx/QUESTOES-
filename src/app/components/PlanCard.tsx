@@ -7,7 +7,7 @@ import { plural } from '../core/text';
 import { href } from '../router';
 import { subjectMeta } from '../subjects';
 import { Bar, Button, Card } from '../ui';
-import { startSession } from '../pages/SessionPage';
+import { startSession } from '../core/iniciarSessao';
 
 /** Questões por sessão do bloco (dá para fazer o bloco em partes ao longo do dia). */
 const BLOCK = 30;

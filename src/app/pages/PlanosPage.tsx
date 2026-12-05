@@ -113,9 +113,9 @@ export default function PlanosPage() {
       </Card>
       <p className="mt-4 text-[12px] text-ink-3">
         Conteúdo educacional para estudantes de Medicina; não substitui a orientação de professores nem a conduta clínica real. Ao assinar, você concorda com os{' '}
-        <a className="underline" href={href('termos')}>termos de uso</a> e a <a className="underline" href={href('privacidade')}>política de privacidade</a>.{' '}
-        <a className="font-semibold text-accent" href={href('conheca')}>Conheça o Bulha</a>
+        <a className="underline" href={href('termos')}>termos de uso</a> e a <a className="underline" href={href('privacidade')}>política de privacidade</a>.
       </p>
+      <a className="mt-1 inline-flex min-h-11 items-center text-[13px] font-semibold text-accent" href={href('conheca')}>Conheça o Bulha</a>
     </div>
   );
 }

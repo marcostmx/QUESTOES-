@@ -16,7 +16,7 @@ export function BarraStatus({ className, vertical }: { className?: string; verti
   const rpg = useRpg();
   if (modoFoco) return null;
   const { atual, prox, progresso, indice } = k.rank;
-  const pilula = cx(CAIXA, 'flex h-[42px] items-center justify-center gap-1 px-2.5 text-[13.5px] font-bold tabular', vertical && 'flex-1');
+  const pilula = cx(CAIXA, 'flex h-11 items-center justify-center gap-1 px-2.5 text-[13.5px] font-bold tabular', vertical && 'flex-1');
   return (
     <div className={cx('flex items-center gap-1.5', vertical && 'flex-wrap', className)}>
       <a href={href('carreira')} className={cx(CAIXA, 'flex min-w-0 items-center gap-2 px-2 py-1.5', vertical ? 'w-full' : 'flex-1')} aria-label={`Nível ${atual.nome}, ${fmt(k.xp)} XP. Abrir a Carreira`}>
@@ -31,7 +31,7 @@ export function BarraStatus({ className, vertical }: { className?: string; verti
           </span>
         </span>
       </a>
-      <a href={href('carreira')} title="Dias seguidos de estudo" aria-label={`${k.totais.sequencia} dias seguidos de estudo`} className={cx(pilula, k.totais.sequencia > 0 ? 'text-[#e8590c]' : 'text-ink-3')}>
+      <a href={href('carreira')} title="Dias seguidos de estudo" aria-label={`${k.totais.sequencia} dias seguidos de estudo`} className={cx(pilula, k.totais.sequencia > 0 ? 'text-[color:var(--fire)]' : 'text-ink-3')}>
         <Flame className="size-4" /> {k.totais.sequencia}
       </a>
       <a href={href('jornada')} title="Créditos da Jornada" aria-label={`${fmt(creditos(rpg))} créditos da Jornada`} className={cx(pilula, 'text-warn')}>

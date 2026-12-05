@@ -8,7 +8,7 @@ import { study, useStudy } from '../core/store';
 import { QuestionList } from '../question/QuestionList';
 import { activeSubjects, subjectMeta } from '../subjects';
 import { Badge, Button, Chip, Empty, IconButton, Loading, PageHeader, toast } from '../ui';
-import { startSession } from './SessionPage';
+import { startSession } from '../core/iniciarSessao';
 
 export default function ErrorsPage() {
   const bank = useBank();

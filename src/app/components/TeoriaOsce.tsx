@@ -7,7 +7,7 @@ import type { Sistema } from '../../osce/maneuvers';
 import { useBank } from '../core/bank';
 import { useStudy } from '../core/store';
 import { shuffle } from '../core/session';
-import { startSession } from '../pages/SessionPage';
+import { startSession } from '../core/iniciarSessao';
 import { href } from '../router';
 import { Button, cx } from '../ui';
 import { TopicSummaryButton } from './TopicSummary';

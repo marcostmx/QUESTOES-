@@ -9,7 +9,7 @@ import { plural } from '../core/text';
 import { activeSubjects, subjectMeta } from '../subjects';
 import { Button, Card, Chip, Empty, Loading, PageHeader, Section } from '../ui';
 import { ResumeBanner } from './PracticePage';
-import { startSession } from './SessionPage';
+import { startSession } from '../core/iniciarSessao';
 
 const SIZES = [10, 20, 30, 40, 60];
 /** Minutos por questão; 0 = sem cronômetro. */
