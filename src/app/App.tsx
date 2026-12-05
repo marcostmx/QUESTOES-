@@ -277,7 +277,7 @@ function MobileNav({ current }: { current: string }) {
 
   return (
     <>
-      <nav className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-line bg-bg/90 backdrop-blur-lg lg:hidden" aria-label="Principal">
+      <nav data-barra-inferior className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-line bg-bg/90 backdrop-blur-lg lg:hidden" aria-label="Principal">
         <div className="mx-auto grid max-w-lg grid-cols-5">
           {primary.map(item => {
             const active = isActive(current, item.path);
