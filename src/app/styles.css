@@ -10,17 +10,17 @@
   --surface: #ffffff;
   --surface-2: #efece5;
   --surface-3: #e7e3da;
-  --ink: #1b1a17;
+  --ink: #1e1b4b;
   --ink-2: #57534c;
   --ink-3: #6e6961;
   --line: #e4dfd5;
   --line-strong: #d3ccbf;
-  --accent: #3b4cca;
-  --accent-hover: #2f3eb0;
+  --accent: #4338ca;
+  --accent-hover: #3730a3;
   --accent-ink: #ffffff;
-  --accent-soft: #e7e9fb;
+  --accent-soft: #e8e7fb;
   /* borda inferior dos botões "de jogo" (o botão afunda ao tocar) */
-  --accent-deep: #27339a;
+  --accent-deep: #312e81;
   --good-deep: #135a3c;
   --lip: #d6cfc1;
   --good: #1a7550;
