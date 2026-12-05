@@ -253,7 +253,7 @@ export default function CasoDoDiaPage() {
         </div>
         <p className="mt-4 text-[12px] text-ink-3">🟩 acertou · 🟨 mesmo sistema · 🟥 outro sistema · ⬛ pulou. O placar fica neste aparelho.</p>
       </Card>
-      <p className="mt-4 text-center text-[13px]"><a className="text-accent hover:underline" href={href('osce')}>Ver todas as estações de OSCE</a></p>
+      <p className="mt-4 text-center text-[13px]"><a className="-my-3 inline-block py-3 text-accent hover:underline" href={href('osce')}>Ver todas as estações de OSCE</a></p>
     </div>
   );
 }
