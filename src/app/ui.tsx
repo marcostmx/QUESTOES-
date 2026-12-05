@@ -19,7 +19,7 @@ const variants: Record<Variant, string> = {
   danger: 'bg-bad-soft text-bad hover:brightness-95 active:scale-[0.98]',
   good: `bg-good text-white hover:brightness-110 shadow-[0_1px_0_var(--good-deep)] ${AFUNDA}`,
 };
-const sizes = { sm: 'h-8 px-3 text-[13px] gap-1.5 rounded-lg', md: 'h-10 px-4 text-sm gap-2 rounded-xl', lg: 'h-12 px-5 text-[15px] gap-2 rounded-2xl' };
+const sizes = { sm: 'h-11 sm:h-8 px-3 text-[13px] gap-1.5 rounded-lg', md: 'h-11 sm:h-10 px-4 text-sm gap-2 rounded-xl', lg: 'h-12 px-5 text-[15px] gap-2 rounded-2xl' };
 
 interface BtnProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: Variant;
@@ -56,7 +56,7 @@ export function IconButton({ label, className, children, ...rest }: ButtonHTMLAt
       type="button"
       aria-label={label}
       title={label}
-      className={cx('inline-flex size-9 items-center justify-center rounded-lg text-ink-2 transition hover:bg-surface-2 hover:text-ink', className)}
+      className={cx('inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-ink-2 sm:size-9 transition hover:bg-surface-2 hover:text-ink', className)}
       {...rest}
     >
       {children}
@@ -108,7 +108,7 @@ export function Chip({ active, onClick, children, color, count }: { active?: boo
       aria-pressed={active}
       onClick={onClick}
       className={cx(
-        'inline-flex h-9 items-center gap-2 rounded-full border px-3.5 text-[13px] font-medium transition',
+        'inline-flex h-11 sm:h-9 items-center gap-2 rounded-full border px-3.5 text-[13px] font-medium transition',
         active ? 'border-ink bg-ink text-bg' : 'border-line bg-surface text-ink-2 hover:border-line-strong hover:text-ink',
       )}
     >

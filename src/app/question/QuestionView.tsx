@@ -58,7 +58,7 @@ export function FavoriteButton({ id, state }: { id: string; state?: QuestionStat
       onClick={() => study.toggleFavorite(id)}
       aria-pressed={fav}
       title={fav ? 'Remover dos favoritos' : 'Salvar nos favoritos'}
-      className={cx('inline-flex size-9 items-center justify-center rounded-lg transition hover:bg-surface-2', fav ? 'text-accent' : 'text-ink-3 hover:text-ink')}
+      className={cx('inline-flex size-11 shrink-0 items-center justify-center rounded-lg transition hover:bg-surface-2 sm:size-9', fav ? 'text-accent' : 'text-ink-3 hover:text-ink')}
     >
       {fav ? <BookmarkCheck className="size-[18px]" /> : <Bookmark className="size-[18px]" />}
     </button>
@@ -318,7 +318,7 @@ function Options({ q, answer, h }: { q: Question; answer: SessionAnswer; h: Ques
                   aria-pressed={isElim}
                   title={isElim ? 'Restaurar alternativa' : 'Eliminar alternativa'}
                   className={cx(
-                    'flex w-10 shrink-0 items-center justify-center rounded-xl transition',
+                    'flex w-11 shrink-0 items-center justify-center rounded-xl transition',
                     isElim ? 'bg-surface-2 text-ink' : 'text-ink-3 opacity-100 hover:bg-surface-2 hover:text-ink sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100',
                   )}
                 >
@@ -419,7 +419,7 @@ const BANNER = {
 
 /** Confiança antes de responder: chute, (dúvida = nada marcado) ou certeza. */
 function Certeza({ answer, h }: { answer: SessionAnswer; h: QuestionHandlers }) {
-  const btn = (ativo: boolean) => cx('h-9 rounded-lg px-3 text-[13px] font-semibold transition', ativo ? 'bg-surface text-ink shadow-card' : 'text-ink-3 hover:text-ink-2');
+  const btn = (ativo: boolean) => cx('h-11 rounded-lg px-3 text-[13px] font-semibold transition sm:h-9', ativo ? 'bg-surface text-ink shadow-card' : 'text-ink-3 hover:text-ink-2');
   if (!h.onSure) {
     return (
       <label className="flex h-12 cursor-pointer items-center gap-2 rounded-xl px-2 text-[14px] text-ink-2 select-none">

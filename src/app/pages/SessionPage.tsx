@@ -149,7 +149,7 @@ function Runner({ session }: { session: Session }) {
               </p>
             ) : (
             <p className="tabular text-[12px] text-ink-3">
-              Questão {session.index + 1} de {ids.length}
+              <span className="hidden sm:inline">Questão </span>{session.index + 1} de {ids.length}
               <span className="mx-1.5">·</span>
               <span className="text-good">{summary.correct} certas</span>
               {summary.wrong + summary.partial > 0 && (

@@ -193,7 +193,7 @@ function ExamSwitch({ compact }: { compact?: boolean }) {
     <div
       role="radiogroup"
       aria-label="Prova"
-      className={cx('grid grid-cols-2 gap-1 rounded-xl border border-line bg-surface-2 p-1', compact ? 'w-[120px]' : 'w-full')}
+      className={cx('grid grid-cols-2 gap-1 rounded-xl border border-line bg-surface-2 p-1', compact ? 'w-[132px]' : 'w-full')}
     >
       {EXAMS.map(e => (
         <button
@@ -205,7 +205,7 @@ function ExamSwitch({ compact }: { compact?: boolean }) {
           title={`${e.label} · ${e.hint}`}
           className={cx(
             'flex flex-col items-center justify-center rounded-lg leading-tight transition',
-            compact ? 'h-8' : 'h-11',
+            'h-11',
             exam === e.id ? 'bg-surface text-ink shadow-card' : 'text-ink-3 hover:text-ink',
           )}
         >
@@ -331,7 +331,7 @@ function MobileTop() {
       <Brand />
       <div className="flex items-center gap-1">
         <ExamSwitch compact />
-        <a href={href('busca')} aria-label="Buscar" className="flex size-10 items-center justify-center rounded-xl text-ink-2 hover:bg-surface-2">
+        <a href={href('busca')} aria-label="Buscar" className="flex size-11 items-center justify-center rounded-xl text-ink-2 hover:bg-surface-2">
           <Search className="size-5" />
         </a>
       </div>
