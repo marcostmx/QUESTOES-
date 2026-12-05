@@ -104,6 +104,8 @@ function ThemeToggle({ compact }: { compact?: boolean }) {
 interface NavItem {
   path: string;
   label: string;
+  /** Rótulo da barra inferior do celular, quando o nome completo não cabe numa linha. */
+  curto?: string;
   icon: typeof Home;
   badge?: number;
 }
@@ -122,7 +124,7 @@ function useNav(): NavItem[] {
     }
     return [
       { path: '', label: 'Hoje', icon: Home },
-      { path: 'osce', label: 'Simulador OSCE', icon: Gamepad2 },
+      { path: 'osce', label: 'Simulador OSCE', curto: 'OSCE', icon: Gamepad2 },
       { path: 'jornada', label: 'Jornada', icon: Swords },
       { path: 'praticar', label: 'Questões', icon: PenLine },
       { path: 'caso-do-dia', label: 'Caso do Dia', icon: Stethoscope },
@@ -285,7 +287,7 @@ function MobileNav({ current }: { current: string }) {
                   <item.icon className="size-[19px]" />
                   {!!item.badge && <span className="tabular absolute -top-1 right-0.5 min-w-4 rounded-full bg-accent px-1 text-[10px] leading-4 text-accent-ink">{item.badge > 99 ? '99+' : item.badge}</span>}
                 </span>
-                {item.label === 'Caderno de erros' ? 'Erros' : item.label}
+                {item.curto ?? item.label}
               </a>
             );
           })}
