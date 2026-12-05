@@ -6,6 +6,7 @@ import { useBank } from '../core/bank';
 import { canConfirm, examScore, sessionSummary, sessions, useSession, type Session, type SessionAnswer, type SessionKind, type StartOptions } from '../core/session';
 import { useStudy } from '../core/store';
 import { navigate } from '../router';
+import { startSession } from '../core/iniciarSessao';
 import { FavoriteButton, QuestionMeta, QuestionView, type QuestionHandlers } from '../question/QuestionView';
 import { Bar, Button, cx, Dialog, Empty, IconButton, Loading, Ring } from '../ui';
 import { excerpt, plural } from '../core/text';
@@ -14,11 +15,6 @@ import { examHistory } from '../core/exams';
 import { Comemoracao, estrelasDe } from '../components/Comemoracao';
 
 const RETURN_TO: Record<SessionKind, string> = { pratica: 'praticar', revisao: 'revisao', erros: 'erros', favoritos: 'favoritos', avulsa: '', simulado: 'simulado' };
-
-export function startSession(kind: SessionKind, title: string, ids: string[], index = 0, exam?: ExamId, opts?: StartOptions) {
-  sessions.start(kind, title, ids, index, exam, opts);
-  navigate('sessao');
-}
 
 export default function SessionPage() {
   const session = useSession();

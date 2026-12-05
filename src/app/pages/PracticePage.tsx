@@ -11,7 +11,7 @@ import { plural } from '../core/text';
 import { href } from '../router';
 import { KIND_LABEL, ORIGIN_LABEL, activeSubjects, subjectMeta } from '../subjects';
 import { Bar, Button, Card, Chip, cx, Empty, Loading, PageHeader } from '../ui';
-import { startSession } from './SessionPage';
+import { startSession } from '../core/iniciarSessao';
 import { WeakSpots } from '../components/WeakSpots';
 import { EssentialCard } from '../components/EssentialCard';
 import { TopicSummaryButton } from '../components/TopicSummary';

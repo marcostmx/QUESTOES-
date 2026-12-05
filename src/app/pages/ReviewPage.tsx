@@ -16,7 +16,7 @@ import { today, useStudy } from '../core/store';
 import { plural } from '../core/text';
 import { activeSubjects } from '../subjects';
 import { Button, Card, cx, Empty, Loading, PageHeader, Section } from '../ui';
-import { startSession } from './SessionPage';
+import { startSession } from '../core/iniciarSessao';
 
 export default function ReviewPage() {
   const bank = useBank();

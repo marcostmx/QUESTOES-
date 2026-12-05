@@ -6,7 +6,7 @@ import { study, useStudy } from '../core/store';
 import { QuestionList } from '../question/QuestionList';
 import { activeSubjects } from '../subjects';
 import { Button, Chip, Empty, IconButton, Loading, PageHeader } from '../ui';
-import { startSession } from './SessionPage';
+import { startSession } from '../core/iniciarSessao';
 
 export default function FavoritesPage() {
   const bank = useBank();

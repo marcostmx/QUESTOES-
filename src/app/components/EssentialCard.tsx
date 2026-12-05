@@ -5,7 +5,7 @@ import { essentialIds, essentialsOf } from '../core/essentials';
 import { isAnswered, isOpenError } from '../core/study';
 import { useStudy } from '../core/store';
 import { Bar, Button, Card, cx } from '../ui';
-import { startSession } from '../pages/SessionPage';
+import { startSession } from '../core/iniciarSessao';
 
 /** Cartão do treino essencial de uma disciplina (se houver um curado para ela). */
 export function EssentialCard({ exam, subject }: { exam: ExamId; subject: SubjectId }) {

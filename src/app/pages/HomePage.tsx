@@ -18,7 +18,7 @@ import { WeakSpots } from '../components/WeakSpots';
 import { PlanCard } from '../components/PlanCard';
 import { CasoDoDiaCard } from '../components/CasoDoDiaCard';
 import { InstalarAviso } from '../components/InstalarAviso';
-import { startSession } from './SessionPage';
+import { startSession } from '../core/iniciarSessao';
 import { Selo, useCarreira } from '../components/carreira';
 
 function greeting() {
