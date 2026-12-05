@@ -141,9 +141,9 @@ export default function ConhecaPage() {
         <h2 className="mb-4 font-display text-[28px] font-semibold">Perguntas frequentes</h2>
         <div className="divide-y divide-line rounded-2xl border border-line bg-surface">
           {FAQ.map(([q, r]) => (
-            <details key={q} className="group p-4">
-              <summary className="cursor-pointer list-none text-[15px] font-semibold marker:hidden">{q}</summary>
-              <p className="mt-2 text-[14px] text-ink-2">{r}</p>
+            <details key={q} className="group px-4 py-1">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center py-2 text-[15px] font-semibold marker:hidden">{q}</summary>
+              <p className="mb-3 text-[14px] text-ink-2">{r}</p>
             </details>
           ))}
         </div>
@@ -161,7 +161,7 @@ export default function ConhecaPage() {
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-[1120px] flex-col gap-2 px-4 py-6 text-[13px] text-ink-3 sm:flex-row sm:justify-between sm:px-6">
           <span>Conteúdo educacional para estudantes de Medicina. Não substitui aulas, professores nem conduta clínica.</span>
-          <span className="flex gap-4"><a href={href('termos')} className="hover:text-ink">Termos de uso</a><a href={href('privacidade')} className="hover:text-ink">Privacidade</a></span>
+          <span className="flex gap-4"><a href={href('termos')} className="-my-3 py-3 hover:text-ink">Termos de uso</a><a href={href('privacidade')} className="-my-3 py-3 hover:text-ink">Privacidade</a></span>
         </div>
       </footer>
     </div>

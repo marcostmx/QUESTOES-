@@ -174,7 +174,7 @@ export default function HomePage() {
 
       <WeakSpots bank={bank} compact />
 
-      <Section title={`Disciplinas da ${bank.exam}`} action={<a href={href('praticar')} className="text-[13px] font-medium text-accent hover:underline">Montar sessão</a>}>
+      <Section title={`Disciplinas da ${bank.exam}`} action={<a href={href('praticar')} className="-my-3 inline-block py-3 text-[13px] font-medium text-accent hover:underline">Montar sessão</a>}>
         <Card className="divide-y divide-line">
           {activeSubjects(bank).map(s => {
             const qs = bank.bySubject[s.id];

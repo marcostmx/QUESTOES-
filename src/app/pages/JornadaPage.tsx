@@ -188,7 +188,7 @@ export default function JornadaPage() {
                   })}
                 </div>
                 {!pode && <p className="mt-2 text-[12px] text-ink-3">Poucas questões disponíveis nesta ala.</p>}
-                <a href={href(`ala/${mt.id}`)} className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-semibold text-accent"><DoorOpen className="size-4" /> Masmorras por tema · {temasConquistados(r, mt.id).size} conquistadas</a>
+                <a href={href(`ala/${mt.id}`)} className="mt-0.5 -mb-3 inline-flex min-h-11 items-center gap-1.5 text-[13px] font-semibold text-accent"><DoorOpen className="size-4" /> Masmorras por tema · {temasConquistados(r, mt.id).size} conquistadas</a>
               </Card>
             );
           })}
