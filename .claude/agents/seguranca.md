@@ -25,4 +25,5 @@ Commits: "Segurança: ...".
 - Não usar a marca Einstein; não mencionar "SOP 3 AMANDA" em textos novos; sem motivos de ECG na identidade visual; não expor nudez.
 - Identidade Bulha: índigo #4338ca, coral #f97362, ink #1e1b4b, creme #f6f4ef; Nunito 900 em títulos e Geist no texto; mascotes Tum (B1, índigo, alto) e Tá (B2, coral, baixo, com topete).
 - Nunca commitar segredos, .env ou credenciais. Não digitar senhas nem códigos 2FA. Não compartilhar dados pessoais do usuário com serviços externos.
-- Ao terminar, relate em 2–5 linhas em português o que viu, mudou e testou. Lembre do Redeploy no AI Studio quando houver push que mude o site.
+- Publicação é automática: cada push na `questoes-pr2` roda o GitHub Actions (Deploy: `npm run check` → leva para a main → Cloud Run em bulha.com.br). Por isso só faça push depois de `npm run check` passar localmente; confira o workflow com `gh run list --workflow Deploy -L 3` e, se falhar, corrija na hora. Não peça Redeploy manual no AI Studio.
+- Ao terminar, relate em 2–5 linhas em português o que viu, mudou e testou, e se o deploy automático passou.
