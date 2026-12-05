@@ -43,7 +43,7 @@
       ],
       "gabarito_texto": "A",
       "gabarito_oficial": null,
-      "comentario": "Resolução do slide: SCQ 9% (cabeça) → 2 × 70 × 9 = **1.260 mL em 24 h** → **630 mL nas primeiras 8 h contadas da queimadura** (anotação \"importante\" no slide) e 630 mL nas 16 h seguintes. Prioridade antes disso: IOT imediata, O₂ 100% e co-oximetria; transferir (face + lesão inalatória)."
+      "comentario": "Resolução do slide: SCQ 9% (cabeça) → 2 × 70 × 9 = **1.260 mL em 24 h** → **630 mL nas primeiras 8 h contadas da queimadura** (anotação \"importante\" no slide) e 630 mL nas 16 h seguintes. Prioridade antes disso: IOT imediata, O₂ 100% e co-oximetria; transferir (face + lesão inalatória).\n\n**Comentário por alternativa**\n\n- **A)** Correta. SCQ de 9% (cabeça inteira): 2 × 70 × 9 = 1.260 mL em 24 h; metade, 630 mL, nas primeiras 8 h contadas do momento da queimadura (a anotação \"importante\" do slide), e os outros 630 mL nas 16 h seguintes.\n- **B)** Incorreta. 1.260 mL é o volume das 24 h, não o das primeiras 8 h, e a contagem começa na hora da queimadura, não na chegada à UPA.\n- **C)** Incorreta. 4 × 70 × 9 = 2.520 mL é o volume de 24 h pela Parkland clássica. A aula usa 2 mL no adulto com queimadura térmica, e a pergunta pede só as primeiras 8 h.\n- **D)** Incorreta. O volume está certo, mas o relógio está errado: as 8 h contam a partir da queimadura. Se o paciente chegou atrasado, a mesma metade tem de correr no tempo que resta.\n- **E)** Incorreta. O enunciado dá SCQ de 9% (cabeça e face inteiras). Usar 4,5% (só a face anterior) daria 630 mL em 24 h e 315 mL em 8 h, metade do que este paciente precisa."
     },
     {
       "id": "BC-CASO-SLIDE-02",
@@ -83,7 +83,7 @@
       ],
       "gabarito_texto": "E",
       "gabarito_oficial": null,
-      "comentario": "Choque séptico de foco urinário (qSOFA 3: confusa, FR ≥ 22, PAS ≤ 100). Pacote da 1ª hora: lactato, hemoculturas, ATB de amplo espectro (cada hora de atraso ↑ mortalidade ~7%), 30 mL/kg de cristaloide e vasopressor (noradrenalina, PAM ≥ 65) se a hipotensão persistir."
+      "comentario": "Choque séptico de foco urinário (qSOFA 3: confusa, FR ≥ 22, PAS ≤ 100). Pacote da 1ª hora: lactato, hemoculturas, ATB de amplo espectro (cada hora de atraso ↑ mortalidade ~7%), 30 mL/kg de cristaloide e vasopressor (noradrenalina, PAM ≥ 65) se a hipotensão persistir.\n\n**Comentário por alternativa**\n\n- **A)** Verdadeira. O lactato faz parte do pacote da 1ª hora: confirma hipoperfusão (aqui 5,2) e serve para acompanhar a resposta à ressuscitação.\n- **B)** Verdadeira. Colhem-se 2 pares de hemoculturas antes do antibiótico, desde que isso não atrase o início dele.\n- **C)** Verdadeira. Antibiótico de amplo espectro em até 1 h: cada hora de atraso aumenta a mortalidade em cerca de 7%.\n- **D)** Verdadeira. Com hipotensão e lactato ≥ 4, faz-se 30 mL/kg de cristaloide; se a PAM continuar < 65, entra a noradrenalina.\n- **E)** Falsa (gabarito). Esperar a cultura atrasa o antibiótico por dias. O tratamento é empírico, em até 1 h, depois de colher as culturas; o resultado só serve para ajustar o esquema."
     },
     {
       "id": "BC-CASO-SLIDE-03",
@@ -123,7 +123,7 @@
       ],
       "gabarito_texto": "A",
       "gabarito_oficial": null,
-      "comentario": "Resolução do slide: cardiogênico = frio + congesto. Não infundir volume agressivo (piora o edema pulmonar); dobutamina (+ noradrenalina se hipotensão grave) e revascularização urgente."
+      "comentario": "Resolução do slide: cardiogênico = frio + congesto. Não infundir volume agressivo (piora o edema pulmonar); dobutamina (+ noradrenalina se hipotensão grave) e revascularização urgente.\n\n**Comentário por alternativa**\n\n- **A)** Correta. O cardiogênico é frio e congesto: DC muito baixo, PVC alta (jugulares túrgidas, crepitações) e RVP aumentada. O séptico é distributivo: quente, com RVP muito baixa e DC normal ou alto.\n- **B)** Incorreta. Pele quente e RVP baixa é o perfil do séptico. Aqui há extremidades frias e vasoconstrição compensatória, típicas do cardiogênico.\n- **C)** Incorreta. A PVC está alta (jugulares túrgidas, congestão pulmonar). Volume agressivo piora o edema pulmonar; o tratamento é dobutamina, noradrenalina se a hipotensão for grave e revascularização.\n- **D)** Incorreta. O contexto é IAM anterior com BRE novo e congestão pulmonar: falência da bomba, ou seja, choque cardiogênico. Não há dado de tamponamento.\n- **E)** Incorreta. A diferença é justamente o perfil hemodinâmico (frio e congesto × quente e vasodilatado), e é ela que muda o tratamento."
     },
     {
       "id": "BC-CASO-SLIDE-04",
@@ -163,7 +163,7 @@
       ],
       "gabarito_texto": "A",
       "gabarito_oficial": null,
-      "comentario": "Resolução do slide: abscesso intra-abdominal pós-operatório = ISC de **órgão/espaço**. Fatores de risco: DM2 não controlado, idade, cirurgia de grande porte. Conduta: (1) hemoculturas + cultura do abscesso; (2) ATB IV empírico (pip-tazo ou carbapenêmico); (3) drenagem percutânea guiada por TC — controle do foco."
+      "comentario": "Resolução do slide: abscesso intra-abdominal pós-operatório = ISC de **órgão/espaço**. Fatores de risco: DM2 não controlado, idade, cirurgia de grande porte. Conduta: (1) hemoculturas + cultura do abscesso; (2) ATB IV empírico (pip-tazo ou carbapenêmico); (3) drenagem percutânea guiada por TC — controle do foco.\n\n**Comentário por alternativa**\n\n- **A)** Correta. Coleção pericólica com gás no 8º dia após colectomia é ISC de órgão/espaço. Conduta: culturas, antibiótico IV empírico de amplo espectro e drenagem percutânea guiada por TC para controlar o foco.\n- **B)** Incorreta. A ISC incisional superficial atinge só pele e subcutâneo. Aqui a infecção está na cavidade, junto à anastomose, e abrir a ferida não drena o abscesso.\n- **C)** Incorreta. A profunda atinge fáscia e músculo; a coleção está na cavidade. Antibiótico oral isolado também não controla um abscesso com repercussão sistêmica.\n- **D)** Incorreta. A atelectasia é causa não infecciosa de febre no 1º–2º dia. No 8º dia, com leucocitose e coleção com gás na TC, o diagnóstico é abscesso.\n- **E)** Incorreta. Colonização é presença de germe sem sinais clínicos. Este paciente tem febre, taquicardia, leucocitose e abscesso: é infecção e precisa de tratamento."
     },
     {
       "id": "BC-CASO-SLIDE-05",
@@ -203,7 +203,7 @@
       ],
       "gabarito_texto": "A",
       "gabarito_oficial": null,
-      "comentario": "Os 5 pilares: profilaxia no momento certo (60–30 min antes), clorexidina alcoólica sem lâmina, glicemia < 180, temperatura ≥ 36 °C e técnica. As alternativas B–E são medidas corretas."
+      "comentario": "Os 5 pilares: profilaxia no momento certo (60–30 min antes), clorexidina alcoólica sem lâmina, glicemia < 180, temperatura ≥ 36 °C e técnica. As alternativas B–E são medidas corretas.\n\n**Comentário por alternativa**\n\n- **A)** Correta. Diabética e obesa com ISC: as falhas mais prováveis são profilaxia ausente ou fora da janela de 30–60 min antes da incisão e glicemia acima de 180 mg/dL.\n- **B)** Incorreta. Clorexidina alcoólica é o antisséptico recomendado para a pele, um dos 5 pilares de prevenção, e não um erro.\n- **C)** Incorreta. Manter a temperatura ≥ 36 °C é medida de prevenção: a hipotermia é que aumenta a ISC.\n- **D)** Incorreta. Esta é a forma correta: só se necessária, com tricotomizador e imediatamente antes. O erro seria usar lâmina na véspera.\n- **E)** Incorreta. Dose única 30–60 min antes da incisão é exatamente a profilaxia certa."
     }
   ]
 }

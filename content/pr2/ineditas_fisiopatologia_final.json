@@ -43,7 +43,7 @@
         "D"
       ],
       "gabarito_texto": "D",
-      "comentario": "**Alternativa correta, por extenso:** A hipertensão portal sinusoidal aumenta a filtração de líquido, e a vasodilatação esplâncnica reduz o volume efetivo, ativando o sistema renina-angiotensina-aldosterona, o simpático e o ADH, com retenção de sódio e água; a hipoalbuminemia contribui.\n\nGASA ≥ 1,1 g/dL = hipertensão portal. Complicações: peritonite bacteriana espontânea, síndrome hepatorrenal, hérnia umbilical.\n\n*Imagem: Hobart Amory Hare (1862-1931) — Public domain, via Wikimedia Commons ([A man with ascites.jpg](https://commons.wikimedia.org/wiki/File:A_man_with_ascites.jpg)).*"
+      "comentario": "**Alternativa correta, por extenso:** A hipertensão portal sinusoidal aumenta a filtração de líquido, e a vasodilatação esplâncnica reduz o volume efetivo, ativando o sistema renina-angiotensina-aldosterona, o simpático e o ADH, com retenção de sódio e água; a hipoalbuminemia contribui.\n\nGASA ≥ 1,1 g/dL = hipertensão portal. Complicações: peritonite bacteriana espontânea, síndrome hepatorrenal, hérnia umbilical.\n\n*Imagem: Hobart Amory Hare (1862-1931) — Public domain, via Wikimedia Commons ([A man with ascites.jpg](https://commons.wikimedia.org/wiki/File:A_man_with_ascites.jpg)).*\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Na cirrose a ascite é transudato por hipertensão portal (GASA de 1,1 g/dL ou mais); exsudato inflamatório sugere carcinomatose, tuberculose ou pancreatite.\n- **B)** Incorreta. É o oposto: a cirrose aumenta a pressão portal e diminui a albumina.\n- **C)** Incorreta. Filariose causa linfedema e pode dar ascite quilosa, mas não é o mecanismo da ascite do cirrótico.\n- **D)** Correta. A hipertensão portal sinusoidal aumenta a filtração de líquido, e a vasodilatação esplâncnica reduz o volume efetivo, ativando SRAA, simpático e ADH, com retenção de sódio e água; a hipoalbuminemia contribui.\n- **E)** Incorreta. Na cirrose os rins retêm sódio (SRAA ativado); por isso a ascite se acumula e a dieta pobre em sódio e os diuréticos fazem parte do tratamento."
     },
     {
       "id": "FISIO-PF-FIM-02",
@@ -83,7 +83,7 @@
         "A"
       ],
       "gabarito_texto": "A",
-      "comentario": "**Alternativa correta, por extenso:** A destruição das células parietais causa acloridria, e a falta de ácido retira o freio da secreção de gastrina pelas células G do antro (preservado), que se hiperplasiam.\n\nA hipergastrinemia crônica favorece hiperplasia de células enterocromafins e tumores carcinoides gástricos."
+      "comentario": "**Alternativa correta, por extenso:** A destruição das células parietais causa acloridria, e a falta de ácido retira o freio da secreção de gastrina pelas células G do antro (preservado), que se hiperplasiam.\n\nA hipergastrinemia crônica favorece hiperplasia de células enterocromafins e tumores carcinoides gástricos.\n\n**Comentário por alternativa**\n\n- **A)** Correta. Os anticorpos destroem as células parietais do corpo e fundo, e falta ácido (acloridria). Sem o ácido, que freia a liberação de gastrina, as células G do antro (preservado) secretam mais e se hiperplasiam.\n- **B)** Incorreta. Na gastrite autoimune falta ácido; além disso, o ácido inibe a gastrina, não a estimula.\n- **C)** Incorreta. As células G ficam no antro, não no corpo, e a gastrite autoimune não é causada por H. pylori.\n- **D)** Incorreta. Os anticorpos atacam as células parietais e o fator intrínseco; o antro (onde estão as células G) é poupado.\n- **E)** Incorreta. A gastrina é produzida pelas células G do antro gástrico (e do duodeno); o pâncreas exócrino não produz gastrina."
     },
     {
       "id": "FISIO-PF-FIM-03",
@@ -123,7 +123,7 @@
         "C"
       ],
       "gabarito_texto": "C",
-      "comentario": "**Alternativa correta, por extenso:** Decorre da imaturidade da glicuroniltransferase hepática somada à maior destruição de hemácias fetais, com aumento de bilirrubina indireta nos primeiros dias; níveis muito altos podem causar kernicterus.\n\nIcterícia nas primeiras 24 h ou prolongada sugere causa patológica (hemólise, atresia biliar)."
+      "comentario": "**Alternativa correta, por extenso:** Decorre da imaturidade da glicuroniltransferase hepática somada à maior destruição de hemácias fetais, com aumento de bilirrubina indireta nos primeiros dias; níveis muito altos podem causar kernicterus.\n\nIcterícia nas primeiras 24 h ou prolongada sugere causa patológica (hemólise, atresia biliar).\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A icterícia fisiológica aparece após as primeiras 24 horas, nos primeiros dias de vida, e regride em 1 a 2 semanas.\n- **B)** Incorreta. A bilirrubina indireta é lipossolúvel, não hidrossolúvel; a fração livre atravessa a barreira hematoencefálica e, em níveis muito altos, causa kernicterus.\n- **C)** Correta. A glicuroniltransferase do recém-nascido é imatura, e as hemácias fetais têm vida mais curta e são destruídas em maior quantidade; a bilirrubina indireta sobe nos primeiros dias.\n- **D)** Incorreta. Na icterícia fisiológica predomina a bilirrubina indireta; aumento da direta no recém-nascido é sempre patológico (ex.: atresia biliar).\n- **E)** Incorreta. A icterícia fisiológica não é obstrutiva; obstrução biliar (atresia) eleva a bilirrubina direta e é patológica."
     },
     {
       "id": "FISIO-PF-FIM-04",
@@ -163,7 +163,7 @@
         "E"
       ],
       "gabarito_texto": "E",
-      "comentario": "**Alternativa correta, por extenso:** Sequestro de líquido no lúmen e na parede, desidratação, distúrbios eletrolíticos e, se houver estrangulamento, isquemia, necrose e translocação bacteriana.\n\nObstrução alta: vômitos precoces; baixa: distensão importante, vômitos tardios e fecaloides."
+      "comentario": "**Alternativa correta, por extenso:** Sequestro de líquido no lúmen e na parede, desidratação, distúrbios eletrolíticos e, se houver estrangulamento, isquemia, necrose e translocação bacteriana.\n\nObstrução alta: vômitos precoces; baixa: distensão importante, vômitos tardios e fecaloides.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Os vômitos e o sequestro de líquido levam a desidratação; a perda de conteúdo gastrointestinal tende a causar hipocalemia, não hipercalemia isolada.\n- **B)** Incorreta. Na obstrução a pressão intraluminal aumenta com o acúmulo de gás e líquido a montante.\n- **C)** Incorreta. A alça distendida absorve menos e secreta mais; o líquido fica sequestrado no lúmen e há hipovolemia.\n- **D)** Incorreta. A distensão aumenta a pressão na parede e prejudica a perfusão; se houver estrangulamento, evolui para isquemia e necrose.\n- **E)** Correta. A alça distendida secreta e absorve pouco: o líquido fica sequestrado no lúmen e na parede e, somado aos vômitos, causa desidratação e distúrbios eletrolíticos; com estrangulamento há isquemia e translocação bacteriana."
     },
     {
       "id": "FISIO-PF-FIM-05",
@@ -203,7 +203,7 @@
         "B"
       ],
       "gabarito_texto": "B",
-      "comentario": "**Alternativa correta, por extenso:** Leucemia mieloide aguda promielocítica, t(15;17), cujos grânulos pró-coagulantes desencadeiam coagulação intravascular disseminada.\n\nTratada com ácido transretinoico (ATRA), que induz a diferenciação dos promielócitos."
+      "comentario": "**Alternativa correta, por extenso:** Leucemia mieloide aguda promielocítica, t(15;17), cujos grânulos pró-coagulantes desencadeiam coagulação intravascular disseminada.\n\nTratada com ácido transretinoico (ATRA), que induz a diferenciação dos promielócitos.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O mieloma múltiplo é neoplasia de plasmócitos, não leucemia aguda, e não se caracteriza por CIVD.\n- **B)** Correta. Na LMA promielocítica, t(15;17) (PML-RARA), os grânulos dos promielócitos liberam fatores pró-coagulantes e desencadeiam CIVD: plaquetopenia, fibrinogênio baixo, D-dímero alto e sangramentos difusos.\n- **C)** Incorreta. A LLC é leucemia crônica de linfócitos B maduros em idosos, de evolução indolente; não é típica de CIVD.\n- **D)** Incorreta. A LMC em fase crônica tem leucocitose com granulócitos em todas as fases e esplenomegalia, sem CIVD.\n- **E)** Incorreta. O linfoma folicular é linfoma indolente de células B, não leucemia aguda com CIVD."
     },
     {
       "id": "FISIO-PF-FIM-06",
@@ -243,7 +243,7 @@
         "E"
       ],
       "gabarito_texto": "E",
-      "comentario": "Plasmócitos (linhagem B). Anemia normocítica e hemácias em rouleaux."
+      "comentario": "Plasmócitos (linhagem B). Anemia normocítica e hemácias em rouleaux.\n\n**Comentário por alternativa**\n\n- **A)** Verdadeira. O clone produz uma só imunoglobulina e as imunoglobulinas normais caem (imunoparesia), o que aumenta as infecções.\n- **B)** Verdadeira. Os plasmócitos neoplásicos ativam os osteoclastos (via RANKL), causando lesões líticas, dor óssea e hipercalcemia.\n- **C)** Verdadeira. As cadeias leves filtradas (proteína de Bence Jones) são tóxicas para os túbulos e formam cilindros (rim do mieloma).\n- **D)** Verdadeira. O mieloma é neoplasia de plasmócitos que produz imunoglobulina monoclonal, vista como pico M na eletroforese.\n- **E)** Falsa (gabarito). O mieloma é neoplasia de plasmócitos, células da linhagem B, e não de linfócitos T; não causa leucocitose acentuada, e sim anemia normocítica com hemácias em rouleaux."
     },
     {
       "id": "FISIO-PF-FIM-07",
@@ -283,7 +283,7 @@
         "D"
       ],
       "gabarito_texto": "D",
-      "comentario": "**Alternativa correta, por extenso:** Corpúsculos de Howell-Jolly, trombocitose transitória e maior risco de sepse por bactérias encapsuladas.\n\nVacinar contra pneumococo, meningococo e Haemophilus."
+      "comentario": "**Alternativa correta, por extenso:** Corpúsculos de Howell-Jolly, trombocitose transitória e maior risco de sepse por bactérias encapsuladas.\n\nVacinar contra pneumococo, meningococo e Haemophilus.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A esplenectomia não causa pancitopenia; pelo contrário, as plaquetas e às vezes os leucócitos aumentam.\n- **B)** Incorreta. Sem o baço, que sequestra plaquetas, ocorre trombocitose, não ausência de plaquetas.\n- **C)** Incorreta. Neutrófilos hipersegmentados são marca da anemia megaloblástica (B12 ou folato), não da esplenectomia.\n- **D)** Correta. Sem o baço, restos nucleares das hemácias deixam de ser retirados (corpúsculos de Howell-Jolly), há trombocitose e aumenta o risco de sepse grave por bactérias encapsuladas; por isso se vacina contra pneumococo, meningococo e Haemophilus.\n- **E)** Incorreta. Esferócitos com hemólise grave são da esferocitose hereditária, e a esplenectomia é justamente tratamento dela."
     },
     {
       "id": "FISIO-PF-FIM-08",
@@ -323,7 +323,7 @@
         "A"
       ],
       "gabarito_texto": "A",
-      "comentario": "Contribuem: hemólise urêmica, perdas na diálise, deficiência de ferro; tratamento com eritropoetina recombinante e ferro."
+      "comentario": "Contribuem: hemólise urêmica, perdas na diálise, deficiência de ferro; tratamento com eritropoetina recombinante e ferro.\n\n**Comentário por alternativa**\n\n- **A)** Correta. O rim produz a maior parte da eritropoetina; na doença renal crônica a produção cai e surge anemia normocítica e normocrômica com reticulócitos baixos.\n- **B)** Incorreta. A talassemia é hereditária, por defeito na síntese de globina, e dá anemia microcítica.\n- **C)** Incorreta. A hepcidina alta é típica da anemia da inflamação (e participa na DRC), não da ferropriva, em que ela cai; e o ferro aqui é normal.\n- **D)** Incorreta. Hemólise imune cursa com reticulócitos altos e Coombs positivo; aqui os reticulócitos estão baixos (falta de produção).\n- **E)** Incorreta. Falta de B12 daria anemia macrocítica; a anemia do caso é normocítica."
     },
     {
       "id": "FISIO-PF-FIM-09",
@@ -363,7 +363,7 @@
         "C"
       ],
       "gabarito_texto": "C",
-      "comentario": "**Alternativa correta, por extenso:** A proteinúria glomerular maciça (≥ 3,5 g/dia) caracteriza a síndrome nefrótica, enquanto proteinúrias transitórias podem ocorrer com febre, exercício intenso e ortostatismo, sem doença renal.\n\nProteinúria tubular: baixo peso molecular, geralmente < 2 g/dia. Microalbuminúria: marcador precoce da nefropatia diabética e de risco cardiovascular."
+      "comentario": "**Alternativa correta, por extenso:** A proteinúria glomerular maciça (≥ 3,5 g/dia) caracteriza a síndrome nefrótica, enquanto proteinúrias transitórias podem ocorrer com febre, exercício intenso e ortostatismo, sem doença renal.\n\nProteinúria tubular: baixo peso molecular, geralmente < 2 g/dia. Microalbuminúria: marcador precoce da nefropatia diabética e de risco cardiovascular.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Há proteinúrias transitórias (febre, exercício intenso, ortostática) sem doença renal; nem toda proteinúria indica glomerulonefrite.\n- **B)** Incorreta. A fita detecta principalmente albumina; cadeias leves (Bence Jones) passam despercebidas e exigem outros métodos.\n- **C)** Correta. Proteinúria glomerular de 3,5 g/dia ou mais (nefrótica) é o critério central da síndrome nefrótica, levando a hipoalbuminemia, edema e hiperlipidemia.\n- **D)** Incorreta. A microalbuminúria é marcador precoce de nefropatia diabética e de risco cardiovascular.\n- **E)** Incorreta. A proteinúria tubular é de proteínas de baixo peso molecular e geralmente baixa (menos de 2 g/dia)."
     },
     {
       "id": "FISIO-PF-FIM-10",
@@ -403,7 +403,7 @@
         "B"
       ],
       "gabarito_texto": "B",
-      "comentario": "**Alternativa correta, por extenso:** Obstrução infravesical (pós-renal), com aumento da pressão retrógrada e queda da filtração, potencialmente reversível com a desobstrução.\n\nApós desobstrução pode ocorrer diurese pós-obstrutiva intensa (risco de distúrbios hidroeletrolíticos)."
+      "comentario": "**Alternativa correta, por extenso:** Obstrução infravesical (pós-renal), com aumento da pressão retrógrada e queda da filtração, potencialmente reversível com a desobstrução.\n\nApós desobstrução pode ocorrer diurese pós-obstrutiva intensa (risco de distúrbios hidroeletrolíticos).\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A necrose tubular aguda isquêmica decorre de hipoperfusão prolongada; aqui a anúria resolveu com sondagem, o que mostra obstrução.\n- **B)** Correta. Câncer de próstata com bexiga palpável e saída de 1.500 mL após sondagem é obstrução infravesical: a pressão retrógrada reduz a filtração (lesão pós-renal), potencialmente reversível com a desobstrução.\n- **C)** Incorreta. A nefrite intersticial alérgica vem de fármacos, com febre, exantema e eosinofilia, não de retenção urinária.\n- **D)** Incorreta. A glomerulonefrite rapidamente progressiva tem hematúria, cilindros hemáticos e perda rápida da função, sem bexiga distendida.\n- **E)** Incorreta. A lesão mínima causa síndrome nefrótica (edema, proteinúria maciça), não anúria obstrutiva."
     },
     {
       "id": "FISIO-PF-FIM-11",
@@ -443,7 +443,7 @@
         "C"
       ],
       "gabarito_texto": "C",
-      "comentario": "Proteinúria maciça e cilindros hemáticos apontam para doença **glomerular**."
+      "comentario": "Proteinúria maciça e cilindros hemáticos apontam para doença **glomerular**.\n\n**Comentário por alternativa**\n\n- **A)** Verdadeira. A lesão do túbulo e do interstício reduz a capacidade de concentrar a urina, com poliúria e nictúria.\n- **B)** Verdadeira. Defeitos tubulares podem causar acidose tubular renal e perda de sódio.\n- **C)** Falsa (gabarito). Proteinúria maciça e cilindros hemáticos apontam para doença glomerular. Nas doenças túbulo-intersticiais a proteinúria é discreta e predominam defeitos tubulares e leucocitúria.\n- **D)** Verdadeira. Leucocitúria e cilindros leucocitários aparecem na pielonefrite e na nefrite intersticial.\n- **E)** Verdadeira. Infecção, fármacos, obstrução, refluxo vesicoureteral e metais pesados são causas de lesão túbulo-intersticial."
     },
     {
       "id": "FISIO-PF-FIM-12",
@@ -483,7 +483,7 @@
         "D"
       ],
       "gabarito_texto": "D",
-      "comentario": "**Alternativa do gabarito (a afirmação falsa), por extenso:** Na nefropatia por IgA o complemento C3 está caracteristicamente baixo, e a hematúria surge 2 a 3 semanas após a infecção.\n\nNa nefropatia por IgA o complemento é **normal** e a hematúria é sincrônica à infecção."
+      "comentario": "**Alternativa do gabarito (a afirmação falsa), por extenso:** Na nefropatia por IgA o complemento C3 está caracteristicamente baixo, e a hematúria surge 2 a 3 semanas após a infecção.\n\nNa nefropatia por IgA o complemento é **normal** e a hematúria é sincrônica à infecção.\n\n**Comentário por alternativa**\n\n- **A)** Verdadeira. Na nefropatia por IgA a hematúria é sincrônica à infecção respiratória ou intestinal (surge em 1 a 2 dias).\n- **B)** Verdadeira. A marca da nefropatia por IgA são os depósitos mesangiais de IgA na imunofluorescência.\n- **C)** Verdadeira. A GNPE tem latência de 1 a 3 semanas após faringite (ou mais após piodermite), tempo para formar os imunocomplexos.\n- **D)** Falsa (gabarito). Na nefropatia por IgA o complemento sérico é normal. C3 baixo é típico da GNPE.\n- **E)** Verdadeira. Na GNPE os imunocomplexos ativam o complemento, e o C3 cai, normalizando em cerca de 8 semanas."
     },
     {
       "id": "FISIO-PF-FIM-13",
@@ -523,7 +523,7 @@
         "A"
       ],
       "gabarito_texto": "A",
-      "comentario": "**Alternativa correta, por extenso:** Hipertensão, diabetes, tabagismo, dislipidemia e fibrilação atrial são fatores de risco; a aterosclerose carotídea pode causar AVE por trombose local ou por embolia artério-arterial.\n\nEmbolia paradoxal: trombo venoso atravessa forame oval patente para a circulação arterial."
+      "comentario": "**Alternativa correta, por extenso:** Hipertensão, diabetes, tabagismo, dislipidemia e fibrilação atrial são fatores de risco; a aterosclerose carotídea pode causar AVE por trombose local ou por embolia artério-arterial.\n\nEmbolia paradoxal: trombo venoso atravessa forame oval patente para a circulação arterial.\n\n**Comentário por alternativa**\n\n- **A)** Correta. Hipertensão, diabetes, tabagismo, dislipidemia e fibrilação atrial são fatores de risco do AVE isquêmico; a aterosclerose carotídea causa trombose local ou embolia artério-arterial, e a FA causa embolia cardíaca.\n- **B)** Incorreta. A aterosclerose de grandes vasos é uma das principais causas de AVE isquêmico.\n- **C)** Incorreta. A embolia cerebral vem sobretudo do coração (FA, IAM, valvopatias) e de placas da aorta e das carótidas; êmbolo venoso só chega ao cérebro se houver forame oval patente (embolia paradoxal).\n- **D)** Incorreta. O tabagismo aumenta o risco de AVE, por aterosclerose e trombose.\n- **E)** Incorreta. A FA forma trombos no átrio esquerdo e é causa importante de embolia cerebral."
     },
     {
       "id": "FISIO-PF-FIM-14",
@@ -563,7 +563,7 @@
         "B"
       ],
       "gabarito_texto": "B",
-      "comentario": "**Alternativa correta, por extenso:** Neisseria meningitidis — síndrome de Waterhouse-Friderichsen.\n\nMeningococcemia: CIVD, púrpura fulminante, insuficiência adrenal aguda."
+      "comentario": "**Alternativa correta, por extenso:** Neisseria meningitidis — síndrome de Waterhouse-Friderichsen.\n\nMeningococcemia: CIVD, púrpura fulminante, insuficiência adrenal aguda.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O toxoplasma causa abscessos cerebrais em imunodeprimidos, não púrpura fulminante com choque.\n- **B)** Correta. Febre, petéquias que evoluem para púrpura extensa, choque refratário e hemorragia bilateral das adrenais caracterizam a meningococcemia com síndrome de Waterhouse-Friderichsen (CIVD e insuficiência adrenal aguda).\n- **C)** Incorreta. A meningite tuberculosa é subaguda, de base do crânio, com acometimento de nervos cranianos; não dá púrpura fulminante.\n- **D)** Incorreta. O pneumococo causa meningite grave, mas hidrocefalia ex vacuo é dilatação ventricular por perda de tecido cerebral, sem relação com o quadro.\n- **E)** Incorreta. O herpes simples causa encefalite do lobo temporal, não sepse com púrpura e hemorragia adrenal."
     },
     {
       "id": "FISIO-PF-FIM-15",
@@ -603,7 +603,7 @@
         "E"
       ],
       "gabarito_texto": "E",
-      "comentario": "**Alternativa correta, por extenso:** Porque o CO₂ elevado causa vasodilatação cerebral, aumenta o volume sanguíneo intracraniano e eleva ainda mais a pressão intracraniana.\n\nPor isso, opioides e sedativos que deprimem a respiração podem piorar a HIC sem via aérea protegida."
+      "comentario": "**Alternativa correta, por extenso:** Porque o CO₂ elevado causa vasodilatação cerebral, aumenta o volume sanguíneo intracraniano e eleva ainda mais a pressão intracraniana.\n\nPor isso, opioides e sedativos que deprimem a respiração podem piorar a HIC sem via aérea protegida.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O problema do CO₂ não é neurotoxicidade localizada no cerebelo; é o efeito vasodilatador sobre toda a circulação cerebral.\n- **B)** Incorreta. A hipercapnia aumenta o volume de sangue intracraniano; não reduz o líquor de forma a compensar.\n- **C)** Incorreta. A hipercapnia não causa hipoglicemia; o efeito relevante é a vasodilatação cerebral.\n- **D)** Incorreta. É o oposto: o CO₂ elevado dilata os vasos cerebrais. Quem causa vasoconstrição é a hipocapnia (hiperventilação).\n- **E)** Correta. O CO₂ elevado dilata as arteríolas cerebrais, aumenta o volume de sangue no crânio e, com a complacência esgotada (Monro-Kellie), eleva ainda mais a PIC."
     },
     {
       "id": "FISIO-PF-FIM-16",
@@ -643,7 +643,7 @@
         "C"
       ],
       "gabarito_texto": "C",
-      "comentario": "**Alternativa correta, por extenso:** Lesão neuronal aguda irreversível (neurônio vermelho), surgida cerca de 12 a 24 horas após hipóxia/isquemia.\n\nDatação: neurônio vermelho (12–24 h) → neutrófilos (24 h) → macrófagos (dias) → gliose (semanas)."
+      "comentario": "**Alternativa correta, por extenso:** Lesão neuronal aguda irreversível (neurônio vermelho), surgida cerca de 12 a 24 horas após hipóxia/isquemia.\n\nDatação: neurônio vermelho (12–24 h) → neutrófilos (24 h) → macrófagos (dias) → gliose (semanas).\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A gliose é proliferação e hipertrofia de astrócitos, que aparece semanas após a lesão; não é neurônio eosinofílico com núcleo picnótico.\n- **B)** Incorreta. Corpúsculos de Negri são inclusões citoplasmáticas da raiva, sobretudo em células de Purkinje e no hipocampo, sem a retração e a picnose descritas.\n- **C)** Correta. Citoplasma muito eosinofílico, núcleo picnótico e perda da substância de Nissl definem o neurônio vermelho, lesão neuronal aguda irreversível que aparece 12 a 24 horas após hipóxia ou isquemia; o hipocampo (CA1) é muito sensível.\n- **D)** Incorreta. A esclerose múltipla forma placas de desmielinização na substância branca, não alterações neuronais isquêmicas.\n- **E)** Incorreta. Placas de β-amiloide são depósitos extracelulares do Alzheimer, não alterações do corpo do neurônio."
     },
     {
       "id": "FISIO-PF-FIM-17",

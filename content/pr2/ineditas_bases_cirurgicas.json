@@ -43,7 +43,7 @@
         "B"
       ],
       "gabarito_texto": "B",
-      "comentario": "Classe IV: FC > 140 (ou muito elevada), hipotensão importante, confusão/letargia, diurese desprezível. O tratamento do choque hemorrágico é **parar o sangramento e repor sangue** (protocolo de transfusão maciça, ácido tranexâmico < 3 h); vasopressor não é primeira linha e a cirurgia não espera a PA normalizar."
+      "comentario": "Classe IV: FC > 140 (ou muito elevada), hipotensão importante, confusão/letargia, diurese desprezível. O tratamento do choque hemorrágico é **parar o sangramento e repor sangue** (protocolo de transfusão maciça, ácido tranexâmico < 3 h); vasopressor não é primeira linha e a cirurgia não espera a PA normalizar.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O erro decisivo é a conduta: no choque hemorrágico a cirurgia não espera a PA normalizar com cristaloide. Hipotensão com confusão, FR 35 e diurese quase nula já indica perda grave.\n- **B)** Correta. Hipotensão, taquicardia importante, confusão e diurese desprezível indicam perda > 40% (classe IV). Conduta: parar o sangramento e transfusão maciça (1:1:1), com ácido tranexâmico em até 3 h.\n- **C)** Incorreta. Vasopressor sem repor sangue piora a perfusão; no choque hemorrágico o tratamento é hemostasia e hemocomponentes.\n- **D)** Incorreta. Na classe I (< 15%) os sinais vitais são quase normais. Este paciente está hipotenso, taquicárdico, confuso e quase anúrico.\n- **E)** Incorreta. Na classe II a PA sistólica ainda é normal; a hipotensão só aparece a partir da III. E vasopressor não é primeira linha no choque hemorrágico."
     },
     {
       "id": "BC-PF-02",
@@ -83,7 +83,7 @@
         "E"
       ],
       "gabarito_texto": "E",
-      "comentario": "O séptico é **distributivo**: RVS **baixa**, débito normal ou alto na fase inicial (\"quente\"), extremidades aquecidas; só tardiamente fica frio."
+      "comentario": "O séptico é **distributivo**: RVS **baixa**, débito normal ou alto na fase inicial (\"quente\"), extremidades aquecidas; só tardiamente fica frio.\n\n**Comentário por alternativa**\n\n- **A)** Verdadeira. No cardiogênico a bomba falha: DC muito baixo, pressões de enchimento (PVC e POAP) altas e RVS aumentada por vasoconstrição compensatória.\n- **B)** Verdadeira. No neurogênico, a perda do tônus simpático causa vasodilatação (pele quente) e bradicardia, por ação vagal sem oposição.\n- **C)** Verdadeira. No hipovolêmico falta volume: PVC baixa, DC baixo e RVS elevada pela vasoconstrição compensatória.\n- **D)** Verdadeira. No obstrutivo, volume e vasopressor não resolvem: é preciso tratar a causa (punção do pneumotórax, pericardiocentese, trombólise ou embolectomia).\n- **E)** Falsa (gabarito). O séptico é distributivo: RVS baixa, DC normal ou alto e extremidades quentes no início. Só fica frio na fase tardia."
     },
     {
       "id": "BC-PF-03",
@@ -123,7 +123,7 @@
         "A"
       ],
       "gabarito_texto": "A",
-      "comentario": "Noradrenalina (α1 > β1): 1ª no séptico. Vasopressina (V1): adjuvante para poupar noradrenalina. Dobutamina (β1): inotrópico no cardiogênico. Epinefrina IM: anafilaxia."
+      "comentario": "Noradrenalina (α1 > β1): 1ª no séptico. Vasopressina (V1): adjuvante para poupar noradrenalina. Dobutamina (β1): inotrópico no cardiogênico. Epinefrina IM: anafilaxia.\n\n**Comentário por alternativa**\n\n- **A)** Correta. Anafilaxia, epinefrina (3); cardiogênico de baixo débito, dobutamina (2); 1ª escolha no séptico, noradrenalina (1); séptico refratário, vasopressina (4).\n- **B)** Incorreta. Troca a noradrenalina e a dobutamina: o inotrópico do cardiogênico é a dobutamina (β1), e a 1ª escolha no séptico é a noradrenalina (α1 > β1).\n- **C)** Incorreta. Põe a dobutamina na anafilaxia e a epinefrina no cardiogênico. Na anafilaxia a droga é epinefrina IM; no cardiogênico de baixo débito, dobutamina.\n- **D)** Incorreta. Inverte a ordem no choque séptico: a noradrenalina é a 1ª escolha e a vasopressina é o reforço quando a noradrenalina não basta.\n- **E)** Incorreta. Põe a noradrenalina na anafilaxia (a droga é epinefrina IM) e a epinefrina como 1ª escolha no séptico (é a noradrenalina)."
     },
     {
       "id": "BC-PF-04",
@@ -163,7 +163,7 @@
         "C"
       ],
       "gabarito_texto": "C",
-      "comentario": "**Alternativa correta, por extenso:** Há choque apesar da pressão aparentemente aceitável: taquicardia, lactato > 4 e má perfusão periférica indicam hipoperfusão, e a ressuscitação deve buscar PAM ≥ 65 mmHg, diurese ≥ 0,5 mL/kg/h e queda do lactato.\n\nChoque é falência na oferta/uso de O₂, não só hipotensão. Sepse: antibiótico em ≤ 1 h, 30 mL/kg de cristaloide, noradrenalina se PAM < 65; metas: PAM ≥ 65, lactato < 2 (queda), TEC < 3 s, diurese ≥ 0,5 mL/kg/h, SvcO₂ > 70%. Enteral é contraindicada no choque instável."
+      "comentario": "**Alternativa correta, por extenso:** Há choque apesar da pressão aparentemente aceitável: taquicardia, lactato > 4 e má perfusão periférica indicam hipoperfusão, e a ressuscitação deve buscar PAM ≥ 65 mmHg, diurese ≥ 0,5 mL/kg/h e queda do lactato.\n\nChoque é falência na oferta/uso de O₂, não só hipotensão. Sepse: antibiótico em ≤ 1 h, 30 mL/kg de cristaloide, noradrenalina se PAM < 65; metas: PAM ≥ 65, lactato < 2 (queda), TEC < 3 s, diurese ≥ 0,5 mL/kg/h, SvcO₂ > 70%. Enteral é contraindicada no choque instável.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Com choque não ressuscitado (lactato 4,8, má perfusão), a dieta enteral plena é contraindicada até a estabilização hemodinâmica.\n- **B)** Incorreta. A meta é PAM ≥ 65 mmHg e lactato caindo para < 2 mmol/L. Lactato acima de 4 é sinal de choque, não meta.\n- **C)** Correta. Taquicardia, TEC de 5 s, lactato de 4,8 e oligúria (15 mL/h) mostram hipoperfusão: há choque mesmo com PA aparentemente aceitável.\n- **D)** Incorreta. Choque é falência da oferta de O₂, não só pressão baixa. A PA pode estar normal no início, e lactato > 4 é marcador de choque.\n- **E)** Incorreta. O antibiótico deve começar em até 1 h, logo depois de colher as culturas; esperar o resultado aumenta a mortalidade."
     },
     {
       "id": "BC-PF-05",
@@ -220,7 +220,7 @@
         "D"
       ],
       "gabarito_texto": "D",
-      "comentario": "Raqui = **espaço subaracnoide** (punção da dura, saída de líquor, pequena dose, início rápido). Peridural = espaço peridural, maior volume, início mais lento, permite cateter."
+      "comentario": "Raqui = **espaço subaracnoide** (punção da dura, saída de líquor, pequena dose, início rápido). Peridural = espaço peridural, maior volume, início mais lento, permite cateter.\n\n**Comentário por alternativa**\n\n- **A)** Verdadeira. Na peridural, o volume define a extensão (quantos segmentos) e a concentração define a intensidade do bloqueio.\n- **B)** Verdadeira. Raqui e peridural são contraindicadas na anticoagulação pelo risco de hematoma espinhal.\n- **C)** Verdadeira. A medula termina em L1–L2 no adulto, por isso a raqui é feita abaixo de L2; a linha de Tuffier, entre as cristas ilíacas, cruza cerca de L4.\n- **D)** Falsa (gabarito). Na raqui a agulha perfura a dura-máter e o anestésico vai no espaço subaracnoide, com saída de líquor. O espaço peridural é o da peridural.\n- **E)** Verdadeira. A peridural permite deixar um cateter para analgesia contínua no pós-operatório e no trabalho de parto."
     },
     {
       "id": "BC-PF-07",
@@ -260,7 +260,7 @@
         "A"
       ],
       "gabarito_texto": "A",
-      "comentario": "**Alternativa correta, por extenso:** Cefaleia pós-punção dural, por perda de líquor pelo orifício da dura; inicialmente repouso, hidratação, analgésicos e cafeína, com tampão sanguíneo peridural (blood patch) nos casos refratários.\n\nA cefaleia pós-raqui é **postural**: piora ao sentar/levantar e melhora deitado. Agulhas finas e de ponta de lápis reduzem o risco."
+      "comentario": "**Alternativa correta, por extenso:** Cefaleia pós-punção dural, por perda de líquor pelo orifício da dura; inicialmente repouso, hidratação, analgésicos e cafeína, com tampão sanguíneo peridural (blood patch) nos casos refratários.\n\nA cefaleia pós-raqui é **postural**: piora ao sentar/levantar e melhora deitado. Agulhas finas e de ponta de lápis reduzem o risco.\n\n**Comentário por alternativa**\n\n- **A)** Correta. Cefaleia postural (piora ao sentar e melhora deitada) após raqui é cefaleia pós-punção dural, por perda de líquor. Conduta inicial: analgésicos, hidratação e cafeína; tampão sanguíneo se refratária.\n- **B)** Incorreta. A toxicidade do anestésico local surge durante ou logo após a injeção, com sintomas neurológicos (gosto metálico, convulsão) e cardíacos, e não como cefaleia postural no 2º dia.\n- **C)** Incorreta. O hematoma peridural dá dor lombar e déficit motor ou sensitivo progressivo, não cefaleia postural. E a cefaleia descrita melhora ao deitar.\n- **D)** Incorreta. A relação com a postura e a punção recente aponta para perda de líquor; cefaleia tensional não tem esse padrão postural.\n- **E)** Incorreta. Meningite dá febre, rigidez de nuca e cefaleia que não melhora ao mudar de posição; o quadro aqui é postural e sem febre."
     },
     {
       "id": "BC-PF-08",
@@ -300,7 +300,7 @@
         "B"
       ],
       "gabarito_texto": "B",
-      "comentario": "**Alternativa correta, por extenso:** A classificação ASA descreve o estado físico do paciente (ASA II: doença sistêmica leve e controlada; ASA III: doença sistêmica grave), e não define a técnica anestésica.\n\nJejum (ASA/ERAS): **2 h** líquidos claros · 4 h leite materno · **6 h** refeição leve/fórmula · 8 h refeição completa. Ambulatorial: ASA I–II (III caso a caso)."
+      "comentario": "**Alternativa correta, por extenso:** A classificação ASA descreve o estado físico do paciente (ASA II: doença sistêmica leve e controlada; ASA III: doença sistêmica grave), e não define a técnica anestésica.\n\nJejum (ASA/ERAS): **2 h** líquidos claros · 4 h leite materno · **6 h** refeição leve/fórmula · 8 h refeição completa. Ambulatorial: ASA I–II (III caso a caso).\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Refeição leve exige 6 h de jejum. O prazo de 2 h é o dos líquidos claros.\n- **B)** Correta. A ASA classifica o estado físico do paciente (doença sistêmica e sua gravidade), não a técnica anestésica.\n- **C)** Incorreta. A ASA avalia o estado físico; a técnica depende da cirurgia, do paciente e do anestesista.\n- **D)** Incorreta. Líquidos claros são permitidos até 2 h antes; jejum desde a meia-noite é prática ultrapassada.\n- **E)** Incorreta. ASA IV tem doença que ameaça a vida: opera em hospital. A cirurgia ambulatorial é para ASA I–II (III caso a caso)."
     },
     {
       "id": "BC-PF-09",
@@ -340,7 +340,7 @@
         "E"
       ],
       "gabarito_texto": "E",
-      "comentario": "Benzodiazepínico → **flumazenil**; opioide → **naloxona**. No escore de Apfel, o fator de risco é **não fumar**."
+      "comentario": "Benzodiazepínico → **flumazenil**; opioide → **naloxona**. No escore de Apfel, o fator de risco é **não fumar**.\n\n**Comentário por alternativa**\n\n- **A)** Verdadeira. Na sequência rápida (estômago cheio) faz-se pré-oxigenação e hipnótico com bloqueador de início rápido, intubando sem ventilar sob máscara, para reduzir o risco de aspiração.\n- **B)** Verdadeira. Os 4 fatores de Apfel são sexo feminino, não fumar, NVPO ou cinetose prévia e opioide no pós-operatório.\n- **C)** Verdadeira. A alta da SRPA usa o índice de Aldrete (atividade, respiração, circulação, consciência, SpO₂): ≥ 9 de 10.\n- **D)** Verdadeira. A anestesia geral reúne hipnose, analgesia, relaxamento muscular e bloqueio dos reflexos autonômicos (além da amnésia).\n- **E)** Falsa (gabarito). A naloxona reverte opioides. O antagonista dos benzodiazepínicos, como o midazolam, é o flumazenil."
     },
     {
       "id": "BC-PF-10",
@@ -380,7 +380,7 @@
         "C"
       ],
       "gabarito_texto": "C",
-      "comentario": "Hipertermia maligna: doença farmacogenética (receptor de rianodina) desencadeada por halogenados e succinilcolina: hipercapnia, rigidez, taquicardia, hipertermia, rabdomiólise e hipercalemia. Tratamento: suspender o gatilho, hiperventilar com O₂ 100%, **dantroleno**, resfriar."
+      "comentario": "Hipertermia maligna: doença farmacogenética (receptor de rianodina) desencadeada por halogenados e succinilcolina: hipercapnia, rigidez, taquicardia, hipertermia, rabdomiólise e hipercalemia. Tratamento: suspender o gatilho, hiperventilar com O₂ 100%, **dantroleno**, resfriar.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O quadro é de temperatura subindo, não caindo; hipotermia também não causa rigidez nem hipercapnia progressiva.\n- **B)** Incorreta. A toxicidade do anestésico local dá sintomas neurológicos e arritmia, sem rigidez e hipertermia, e não tem relação com halogenado e succinilcolina.\n- **C)** Correta. Rigidez, hipercapnia progressiva, taquicardia e hipertermia sob halogenado e succinilcolina são hipertermia maligna: suspender os gatilhos, O₂ 100% e dantroleno.\n- **D)** Incorreta. Anafilaxia dá hipotensão, broncoespasmo e urticária, não rigidez com hipertermia; e o tratamento é epinefrina, não anti-histamínico isolado.\n- **E)** Incorreta. Sepse não se instala em minutos na mesa cirúrgica com rigidez muscular; e aguardar atrasa o dantroleno, que é o que salva a vida aqui."
     },
     {
       "id": "BC-PF-11",
@@ -420,7 +420,7 @@
         "D"
       ],
       "gabarito_texto": "D",
-      "comentario": "**Alternativa correta, por extenso:** 1.500 mL nas primeiras 8 h contadas a partir da queimadura, isto é, 300 mL/h nas 5 horas restantes.\n\n2 mL × 60 kg × 25% = 3.000 mL/24 h; metade (1.500 mL) nas primeiras 8 h **após a queimadura** (não após a chegada) → restam 5 h → 300 mL/h; o restante nas 16 h seguintes. O 1º grau **não** entra na SCQ. Meta: diurese 0,5 mL/kg/h (≈ 30 mL/h)."
+      "comentario": "**Alternativa correta, por extenso:** 1.500 mL nas primeiras 8 h contadas a partir da queimadura, isto é, 300 mL/h nas 5 horas restantes.\n\n2 mL × 60 kg × 25% = 3.000 mL/24 h; metade (1.500 mL) nas primeiras 8 h **após a queimadura** (não após a chegada) → restam 5 h → 300 mL/h; o restante nas 16 h seguintes. O 1º grau **não** entra na SCQ. Meta: diurese 0,5 mL/kg/h (≈ 30 mL/h).\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Somou os 5% de 1º grau (2 × 60 × 30 = 3.600 → 1.800 mL). O 1º grau não entra na SCQ, e 225 mL/h ainda ignora as 3 h já perdidas.\n- **B)** Incorreta. O volume está certo, mas contou as 8 h a partir da chegada (1.500 ÷ 8). Elas contam da queimadura: restam 5 h, a 300 mL/h.\n- **C)** Incorreta. 3.000 mL é o volume das 24 h (2 × 60 × 25). Nas primeiras 8 h vai metade.\n- **D)** Correta. 2 × 60 × 25 = 3.000 mL/24 h; metade, 1.500 mL, nas 8 h contadas da queimadura. Como chegou 3 h depois, correm nas 5 h restantes: 300 mL/h.\n- **E)** Incorreta. 6.000 mL é a Parkland clássica de 4 mL, não a fórmula da aula para adulto (2 mL); e 250 mL/h constantes ignoram a regra de metade nas primeiras 8 h."
     },
     {
       "id": "BC-PF-12",
@@ -460,7 +460,7 @@
         "B"
       ],
       "gabarito_texto": "B",
-      "comentario": "Membro superior 9% + cabeça 9% + tronco posterior 18% = **36%**. (Cada membro inferior 18%; tronco anterior 18%; períneo 1%; palma da mão do paciente ≈ 1% para queimaduras irregulares.)"
+      "comentario": "Membro superior 9% + cabeça 9% + tronco posterior 18% = **36%**. (Cada membro inferior 18%; tronco anterior 18%; períneo 1%; palma da mão do paciente ≈ 1% para queimaduras irregulares.)\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Soma 9% a mais do que há queimado: membro superior (9) + cabeça (9) + tronco posterior (18) dá 36%.\n- **B)** Correta. Membro superior inteiro 9% + cabeça 9% + tronco posterior 18% = 36%.\n- **C)** Incorreta. 18% é só o tronco posterior; faltam a cabeça e o membro superior.\n- **D)** Incorreta. 54% contaria o tronco inteiro (anterior + posterior). Só o dorso está queimado: 18%.\n- **E)** Incorreta. 27% deixa de fora um dos segmentos de 9% (cabeça ou membro superior)."
     },
     {
       "id": "BC-PF-13",
@@ -500,7 +500,7 @@
         "C"
       ],
       "gabarito_texto": "C",
-      "comentario": "Antibiótico sistêmico profilático **não** é indicado no queimado: a prevenção é local (curativos, sulfadiazina de prata, desbridamento). A neutralização da química gera reação exotérmica (exceção: ácido fluorídrico → gluconato de cálcio)."
+      "comentario": "Antibiótico sistêmico profilático **não** é indicado no queimado: a prevenção é local (curativos, sulfadiazina de prata, desbridamento). A neutralização da química gera reação exotérmica (exceção: ácido fluorídrico → gluconato de cálcio).\n\n**Comentário por alternativa**\n\n- **A)** Verdadeira. O oxímetro não distingue COHb de oxi-hemoglobina e mostra SpO₂ falsamente normal; a intoxicação por CO exige co-oximetria (gasometria com COHb).\n- **B)** Verdadeira. O 3º grau destrói toda a derme com as terminações nervosas: é indolor ao toque.\n- **C)** Falsa (gabarito). Antibiótico sistêmico profilático não é indicado no queimado: seleciona resistência sem prevenir infecção. A prevenção é local (limpeza, desbridamento, sulfadiazina de prata, excisão precoce).\n- **D)** Verdadeira. Na criança a aula usa 3 mL × kg × %SCQ, com soro glicosado de manutenção se ela pesar menos de 30 kg.\n- **E)** Verdadeira. Na queimadura química irriga-se com água corrente abundante; neutralizar gera reação exotérmica. A exceção é o ácido fluorídrico (gluconato de cálcio)."
     },
     {
       "id": "BC-PF-14",
@@ -540,7 +540,7 @@
         "E"
       ],
       "gabarito_texto": "E",
-      "comentario": "**Alternativa correta, por extenso:** ECG e monitorização cardíaca, CPK seriada e reposição com 4 mL × kg × %SCQ, ajustando o volume até a urina clarear (≈ 1–1,5 mL/kg/h), atento à síndrome compartimental.\n\nNa elétrica a SCQ visível **subestima** a lesão (destruição muscular profunda → mioglobinúria → risco de lesão renal). Arritmias: ECG. Fasciotomia se síndrome compartimental."
+      "comentario": "**Alternativa correta, por extenso:** ECG e monitorização cardíaca, CPK seriada e reposição com 4 mL × kg × %SCQ, ajustando o volume até a urina clarear (≈ 1–1,5 mL/kg/h), atento à síndrome compartimental.\n\nNa elétrica a SCQ visível **subestima** a lesão (destruição muscular profunda → mioglobinúria → risco de lesão renal). Arritmias: ECG. Fasciotomia se síndrome compartimental.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Na queimadura elétrica a SCQ visível subestima a lesão muscular profunda, e a fórmula é 4 mL × kg × %SCQ, não 2 mL.\n- **B)** Incorreta. Urina cor de coca-cola é mioglobinúria: restringir líquido leva à lesão renal aguda. O certo é volume até a urina clarear.\n- **C)** Incorreta. A lesão cutânea pequena não reflete o dano interno: há risco de arritmia, rabdomiólise e síndrome compartimental. Exige internação e monitorização.\n- **D)** Incorreta. Diurético antes de repor volume agrava a hipovolemia. A prioridade é volume para manter diurese alta até a urina clarear.\n- **E)** Correta. ECG e monitorização cardíaca, CPK seriada e reposição de 4 mL × kg × %SCQ guiada pela diurese até a urina clarear (≈ 1–1,5 mL/kg/h), atento à síndrome compartimental."
     },
     {
       "id": "BC-PF-15",
@@ -580,7 +580,7 @@
         "A"
       ],
       "gabarito_texto": "A",
-      "comentario": "A célula indispensável é o **macrófago** (desbridamento, fatores de crescimento, polarização M1 → M2). O neutrófilo (0–48 h) faz a limpeza inicial, mas não é essencial."
+      "comentario": "A célula indispensável é o **macrófago** (desbridamento, fatores de crescimento, polarização M1 → M2). O neutrófilo (0–48 h) faz a limpeza inicial, mas não é essencial.\n\n**Comentário por alternativa**\n\n- **A)** Falsa (gabarito). A célula indispensável é o macrófago. O neutrófilo (0–48 h) faz a limpeza inicial, mas a cicatrização ocorre mesmo sem ele.\n- **B)** Verdadeira. Na maturação o colágeno III vira I, com ligações cruzadas; a força máxima da cicatriz fica em 70–80% da pele íntegra.\n- **C)** Verdadeira. Na fase proliferativa predominam fibroblastos, angiogênese, tecido de granulação e deposição de colágeno III.\n- **D)** Verdadeira. O macrófago chega em 48–72 h, passa de M1 a M2 e coordena a passagem da inflamação para a proliferação.\n- **E)** Verdadeira. A hemostasia é o primeiro evento: vasoconstrição, tampão plaquetário e liberação de PDGF e TGF-β pelos grânulos α."
     },
     {
       "id": "BC-PF-16",
@@ -620,7 +620,7 @@
         "D"
       ],
       "gabarito_texto": "D",
-      "comentario": "O que favorece a deiscência é a pressão intra-abdominal **aumentada** (tosse, distensão, ascite). Corticoide inibe colágeno (a vitamina A reverte parcialmente); vitamina C é cofator da hidroxilação do colágeno."
+      "comentario": "O que favorece a deiscência é a pressão intra-abdominal **aumentada** (tosse, distensão, ascite). Corticoide inibe colágeno (a vitamina A reverte parcialmente); vitamina C é cofator da hidroxilação do colágeno.\n\n**Comentário por alternativa**\n\n- **A)** Verdadeira. O diabetes mal controlado prejudica neutrófilos, glicosila o colágeno e causa angiopatia e neuropatia.\n- **B)** Verdadeira. Proteína é matéria-prima do reparo, e a vitamina C é cofator da hidroxilação do colágeno.\n- **C)** Verdadeira. O corticoide inibe a inflamação, os fibroblastos e a síntese de colágeno; a vitamina A reverte parte desse efeito.\n- **D)** Falsa (gabarito). O que prejudica a ferida e favorece a deiscência é a pressão intra-abdominal aumentada (tosse, distensão, ascite), não a reduzida.\n- **E)** Verdadeira. Mais de 10⁵ UFC por grama de tecido define infecção da ferida, que prolonga a inflamação e destrói a granulação."
     },
     {
       "id": "BC-PF-17",
@@ -660,7 +660,7 @@
         "C"
       ],
       "gabarito_texto": "C",
-      "comentario": "**Alternativa correta, por extenso:** Abrir a ferida, drenar e desbridar, antibiótico sistêmico conforme gravidade, controle glicêmico e fechamento por terceira intenção quando a ferida estiver limpa.\n\nFerida infectada: drenagem e desbridamento + ATB + controle dos fatores sistêmicos. Terceira intenção (fechamento primário retardado) após 3–5 dias com a ferida limpa. Feridas crônicas ficam presas na fase **inflamatória**."
+      "comentario": "**Alternativa correta, por extenso:** Abrir a ferida, drenar e desbridar, antibiótico sistêmico conforme gravidade, controle glicêmico e fechamento por terceira intenção quando a ferida estiver limpa.\n\nFerida infectada: drenagem e desbridamento + ATB + controle dos fatores sistêmicos. Terceira intenção (fechamento primário retardado) após 3–5 dias com a ferida limpa. Feridas crônicas ficam presas na fase **inflamatória**.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Pomada não drena pus. Ferida com secreção purulenta e febre precisa ser aberta.\n- **B)** Incorreta. A ferida está infectada; com pus sob a sutura, não cicatriza por primeira intenção.\n- **C)** Correta. ISC com pus: abrir, drenar e desbridar, com antibiótico se houver sinais sistêmicos (aqui, febre) e controle glicêmico; fechar depois por terceira intenção.\n- **D)** Incorreta. O corticoide prejudica a cicatrização e a defesa contra a infecção.\n- **E)** Incorreta. Ressuturar uma ferida infectada fecha o pus dentro (abscesso). Só se fecha depois de limpa, por terceira intenção."
     },
     {
       "id": "BC-PF-18",
@@ -700,7 +700,7 @@
         "E"
       ],
       "gabarito_texto": "E",
-      "comentario": "Primeira intenção: bordas aproximadas (ferida limpa). Segunda: ferida aberta que granula (contaminada, perda de tecido). Terceira: fechamento retardado. Queloide **ultrapassa** os limites e não regride (hipertrófica fica nos limites). Deiscência: 5º–8º dia."
+      "comentario": "Primeira intenção: bordas aproximadas (ferida limpa). Segunda: ferida aberta que granula (contaminada, perda de tecido). Terceira: fechamento retardado. Queloide **ultrapassa** os limites e não regride (hipertrófica fica nos limites). Deiscência: 5º–8º dia.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Incisão perpendicular às linhas de Langer aumenta a tensão e alarga a cicatriz. O certo é paralela.\n- **B)** Incorreta. A deiscência da parede ocorre tipicamente entre o 5º e o 8º dia de pós-operatório, não no 1º.\n- **C)** Incorreta. Isso descreve a cicatriz hipertrófica. O queloide ultrapassa os limites da ferida e não regride.\n- **D)** Incorreta. Ferida limpa com bordas aproximadas fecha por primeira intenção. A segunda intenção fica para feridas contaminadas ou com perda de tecido.\n- **E)** Correta. Incisões paralelas às linhas de Langer ficam sob menos tensão e dão cicatriz mais fina e estética."
     },
     {
       "id": "BC-PF-19",
@@ -740,7 +740,7 @@
         "A"
       ],
       "gabarito_texto": "A",
-      "comentario": "Lidocaína **com** epinefrina: 7 mg/kg → 7 × 80 = 560 mg. Solução a 1% = 10 mg/mL → **56 mL**. Sem epinefrina: 4,5 mg/kg → 360 mg = 36 mL. (A 2% = 20 mg/mL.)"
+      "comentario": "Lidocaína **com** epinefrina: 7 mg/kg → 7 × 80 = 560 mg. Solução a 1% = 10 mg/mL → **56 mL**. Sem epinefrina: 4,5 mg/kg → 360 mg = 36 mL. (A 2% = 20 mg/mL.)\n\n**Comentário por alternativa**\n\n- **A)** Correta. Lidocaína com epinefrina: 7 mg/kg × 80 kg = 560 mg. A 1% há 10 mg/mL: 560 ÷ 10 = 56 mL.\n- **B)** Incorreta. 28 mL é 560 mg dividido por 20 mg/mL, ou seja, a conta da solução a 2%. A solução aqui é a 1% (10 mg/mL).\n- **C)** Incorreta. 36 mL é o limite sem epinefrina (4,5 mg/kg × 80 = 360 mg). Com epinefrina o limite sobe para 7 mg/kg.\n- **D)** Incorreta. 80 mL a 1% seriam 800 mg, acima da dose máxima de 560 mg: risco de toxicidade sistêmica.\n- **E)** Incorreta. Confunde a dose em mg/kg (7) com o volume em mL. O volume sai de (7 × 80) ÷ 10 = 56 mL."
     },
     {
       "id": "BC-PF-20",
@@ -780,7 +780,7 @@
         "B"
       ],
       "gabarito_texto": "B",
-      "comentario": "O vasoconstritor **retarda** a absorção: aumenta a duração e reduz a toxicidade (por isso a dose máxima é maior com epinefrina)."
+      "comentario": "O vasoconstritor **retarda** a absorção: aumenta a duração e reduz a toxicidade (por isso a dose máxima é maior com epinefrina).\n\n**Comentário por alternativa**\n\n- **A)** Verdadeira. A toxicidade sistêmica começa pelo SNC (gosto metálico, parestesia perioral, zumbido); os sinais cardiovasculares vêm depois.\n- **B)** Falsa (gabarito). O vasoconstritor retarda a absorção sistêmica: prolonga o bloqueio e reduz a toxicidade. Por isso a dose máxima é maior com epinefrina.\n- **C)** Verdadeira. No tecido inflamado, o pH ácido aumenta a fração ionizada, que não atravessa a membrana do nervo; o anestésico funciona pior.\n- **D)** Verdadeira. Na LAST grave: emulsão lipídica 20% (1,5 mL/kg em bolus) e benzodiazepínico para as convulsões; propofol não substitui a emulsão.\n- **E)** Verdadeira. A bupivacaína é bem mais cardiotóxica que a lidocaína; a dose máxima é de cerca de 2 mg/kg (máx. 175 mg)."
     },
     {
       "id": "BC-PF-21",
@@ -820,7 +820,7 @@
         "D"
       ],
       "gabarito_texto": "D",
-      "comentario": "Ambulatorial: ASA I–II (III caso a caso); ASA IV–V operam em hospital."
+      "comentario": "Ambulatorial: ASA I–II (III caso a caso); ASA IV–V operam em hospital.\n\n**Comentário por alternativa**\n\n- **A)** Verdadeira. Acompanhante adulto responsável na alta é exigência da cirurgia ambulatorial.\n- **B)** Verdadeira. A dor tem de ser controlável com analgésico oral em casa; senão o paciente não pode ter alta no mesmo dia.\n- **C)** Verdadeira. ASA I e II são os candidatos ideais; ASA III é avaliado caso a caso.\n- **D)** Falsa (gabarito). ASA IV tem doença que ameaça a vida e opera em hospital; o acompanhante não compensa a falta de UTI e de banco de sangue.\n- **E)** Verdadeira. Procedimento curto (menos de cerca de 2 h) e com pouco sangramento é critério de seleção."
     },
     {
       "id": "BC-PF-22",
@@ -860,7 +860,7 @@
         "E"
       ],
       "gabarito_texto": "E",
-      "comentario": "A albumina é **marcador prognóstico** (cai com inflamação, hidratação, hepatopatia), não define desnutrição nem indica NPT."
+      "comentario": "A albumina é **marcador prognóstico** (cai com inflamação, hidratação, hepatopatia), não define desnutrição nem indica NPT.\n\n**Comentário por alternativa**\n\n- **A)** Verdadeira. A triagem é universal, em 24–48 h da admissão; NRS-2002 ≥ 3 indica risco nutricional.\n- **B)** Verdadeira. O GLIM exige ao menos um critério fenotípico (perda de peso, IMC baixo, massa muscular reduzida) e um etiológico (ingestão reduzida ou inflamação).\n- **C)** Verdadeira. O desnutrido grave que fará cirurgia eletiva de grande porte ganha com 7–14 dias de terapia nutricional antes da operação.\n- **D)** Verdadeira. A pré-albumina tem meia-vida de cerca de 2 dias e reflete mudanças rápidas; a albumina, cerca de 21 dias.\n- **E)** Falsa (gabarito). A albumina é marcador prognóstico: cai com inflamação e hiperidratação. Não define desnutrição e, sozinha, não indica nutrição parenteral."
     },
     {
       "id": "BC-PF-23",
@@ -900,7 +900,7 @@
         "A"
       ],
       "gabarito_texto": "A",
-      "comentario": "**Alternativa correta, por extenso:** Terapia nutricional enteral pré-operatória por sonda ou estomia distal à obstrução, por 7 a 14 dias.\n\nRegra: \"se o intestino funciona, use-o\". A enteral preserva a barreira intestinal e tem menos infecção. NPT só se a enteral for impossível ou insuficiente por > 5–7 dias."
+      "comentario": "**Alternativa correta, por extenso:** Terapia nutricional enteral pré-operatória por sonda ou estomia distal à obstrução, por 7 a 14 dias.\n\nRegra: \"se o intestino funciona, use-o\". A enteral preserva a barreira intestinal e tem menos infecção. NPT só se a enteral for impossível ou insuficiente por > 5–7 dias.\n\n**Comentário por alternativa**\n\n- **A)** Correta. Desnutrido (perda de 12% em 3 meses) com intestino funcionante: terapia enteral pré-operatória de 7–14 dias por sonda ou estomia que passe a obstrução.\n- **B)** Incorreta. O esôfago está obstruído: ele não consegue deglutir o suplemento. A via oral é insuficiente aqui.\n- **C)** Incorreta. A parenteral não é superior: com intestino funcionante, a enteral preserva a mucosa e tem menos infecção. NPT só se a enteral for impossível ou insuficiente.\n- **D)** Incorreta. Jejum até a cirurgia agrava a desnutrição e aumenta as complicações; o desnutrido grave deve ser nutrido antes.\n- **E)** Incorreta. Deixar o desnutrido sem terapia prévia perde o benefício do pré-operatório; e a parenteral só entra se a enteral não for possível."
     },
     {
       "id": "BC-PF-24",
@@ -940,7 +940,7 @@
         "D"
       ],
       "gabarito_texto": "D",
-      "comentario": "**Alternativa correta, por extenso:** No ERAS recomenda-se jejum de 6 horas para sólidos e de 2 horas para líquidos claros, com bebida rica em carboidrato no pré-operatório e realimentação precoce.\n\nRealimentação: ocorre por qualquer via (mais na parenteral); a insulina desloca fósforo, potássio e magnésio para dentro das células → **hipofosfatemia**, hipocalemia, hipomagnesemia. Iniciar com ~50% da meta e progredir."
+      "comentario": "**Alternativa correta, por extenso:** No ERAS recomenda-se jejum de 6 horas para sólidos e de 2 horas para líquidos claros, com bebida rica em carboidrato no pré-operatório e realimentação precoce.\n\nRealimentação: ocorre por qualquer via (mais na parenteral); a insulina desloca fósforo, potássio e magnésio para dentro das células → **hipofosfatemia**, hipocalemia, hipomagnesemia. Iniciar com ~50% da meta e progredir.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A realimentação ocorre por qualquer via, oral, enteral ou parenteral (mais na parenteral).\n- **B)** Incorreta. O ERAS abrevia o jejum (líquidos claros até 2 h antes) e inicia a dieta em menos de 24 h, sem esperar flatos.\n- **C)** Incorreta. O distúrbio característico é a hipofosfatemia: a insulina empurra fósforo, potássio e magnésio para dentro da célula.\n- **D)** Correta. O ERAS recomenda jejum de 6 h para sólidos (refeição leve) e 2 h para líquidos claros, com bebida rica em carboidrato antes da cirurgia.\n- **E)** Incorreta. No desnutrido grave começa-se com cerca de 50% da meta e progride-se em 3–5 dias, dosando P, K e Mg e dando tiamina antes."
     },
     {
       "id": "BC-PF-25",
@@ -980,7 +980,7 @@
         "C"
       ],
       "gabarito_texto": "C",
-      "comentario": "25–30 kcal/kg × 70 = 1.750–2.100 kcal; 1,2–1,5 g/kg × 70 = 84–105 g (1,5–2 g/kg em grandes cirurgias/queimados). Na fase aguda da UTI, < 20 kcal/kg."
+      "comentario": "25–30 kcal/kg × 70 = 1.750–2.100 kcal; 1,2–1,5 g/kg × 70 = 84–105 g (1,5–2 g/kg em grandes cirurgias/queimados). Na fase aguda da UTI, < 20 kcal/kg.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Corresponde a 10–15 kcal/kg e 0,5–0,7 g/kg: menos da metade do que o paciente cirúrgico estável precisa.\n- **B)** Incorreta. 40–50 kcal/kg é superalimentação, e 0,6–0,8 g/kg de proteína é a faixa da insuficiência renal sem diálise, não a do cirúrgico.\n- **C)** Correta. 25–30 kcal/kg × 70 = 1.750–2.100 kcal; 1,2–1,5 g/kg × 70 = 84–105 g de proteína por dia.\n- **D)** Incorreta. 1.000 kcal (~14 kcal/kg) é pouca energia, e 140 g (2 g/kg) é proteína de grande cirurgia ou trauma, não de paciente estável.\n- **E)** Incorreta. 50 kcal/kg e 3 g/kg superam até as metas do grande queimado: superalimentação, com hiperglicemia e esteatose."
     },
     {
       "id": "BC-PF-26",
@@ -1020,7 +1020,7 @@
         "B"
       ],
       "gabarito_texto": "B",
-      "comentario": "Limpa: não penetra tratos respiratório, digestivo ou geniturinário (ex.: herniorrafia, tireoidectomia). **Limpa-contaminada**: penetra víscera oca de forma controlada. Contaminada: extravasamento grosseiro, inflamação aguda sem pus, trauma recente. Infectada: pus, víscera perfurada, trauma antigo."
+      "comentario": "Limpa: não penetra tratos respiratório, digestivo ou geniturinário (ex.: herniorrafia, tireoidectomia). **Limpa-contaminada**: penetra víscera oca de forma controlada. Contaminada: extravasamento grosseiro, inflamação aguda sem pus, trauma recente. Infectada: pus, víscera perfurada, trauma antigo.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A ferida limpa não penetra os tratos respiratório, digestivo ou geniturinário. Na colecistectomia a via biliar é aberta.\n- **B)** Correta. A colecistectomia eletiva entra na via biliar de forma controlada, sem derramamento: limpa-contaminada (classe II).\n- **C)** Incorreta. Contaminada exige derramamento grosseiro, inflamação aguda ou trauma recente; nada disso ocorreu.\n- **D)** Incorreta. Essa categoria não existe na classificação. \"Potencialmente contaminada\" é sinônimo de limpa-contaminada.\n- **E)** Incorreta. Infectada (suja) exige pus, víscera perfurada ou tecido desvitalizado."
     },
     {
       "id": "BC-PF-27",
@@ -1060,7 +1060,7 @@
         "D"
       ],
       "gabarito_texto": "D",
-      "comentario": "Profilaxia: dose única 30–60 min antes da incisão, repetir se > 4 h (ou grande sangramento) e suspender em até **24 h**. Prolongar não reduz infecção e aumenta resistência."
+      "comentario": "Profilaxia: dose única 30–60 min antes da incisão, repetir se > 4 h (ou grande sangramento) e suspender em até **24 h**. Prolongar não reduz infecção e aumenta resistência.\n\n**Comentário por alternativa**\n\n- **A)** Verdadeira. Na cirurgia limpa, prótese ou implante é indicação de profilaxia, porque uma infecção ali seria desastrosa.\n- **B)** Verdadeira. A cefazolina cobre a flora de pele (estafilococos e estreptococos) e é a mais usada nas cirurgias limpas e limpas-contaminadas.\n- **C)** Verdadeira. A dose vai 30–60 min antes da incisão, para haver nível tecidual no momento do corte.\n- **D)** Falsa (gabarito). Começar na véspera e manter por 48 h não reduz infecção e aumenta a resistência. A profilaxia começa 30–60 min antes e vai até, no máximo, 24 h.\n- **E)** Verdadeira. Repete-se a dose quando a cirurgia passa de cerca de 4 h ou o sangramento passa de 1.500 mL."
     },
     {
       "id": "BC-PF-28",
@@ -1100,7 +1100,7 @@
         "C"
       ],
       "gabarito_texto": "C",
-      "comentario": "**Alternativa correta, por extenso:** A ISC é classificada em incisional superficial, incisional profunda e de órgão/espaço, com vigilância de 30 dias, estendida para 90 dias quando há implante.\n\nTricotomia com lâmina **aumenta** a infecção (usar tricotomizador, imediatamente antes, só se necessário). Cultura não é obrigatória para notificar. Atelectasia é causa **não** infecciosa. Antissepsia inadequada é fator do **ambiente/procedimento**."
+      "comentario": "**Alternativa correta, por extenso:** A ISC é classificada em incisional superficial, incisional profunda e de órgão/espaço, com vigilância de 30 dias, estendida para 90 dias quando há implante.\n\nTricotomia com lâmina **aumenta** a infecção (usar tricotomizador, imediatamente antes, só se necessário). Cultura não é obrigatória para notificar. Atelectasia é causa **não** infecciosa. Antissepsia inadequada é fator do **ambiente/procedimento**.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Antissepsia cutânea inadequada é fator de risco do ambiente/procedimento, não do paciente.\n- **B)** Incorreta. Lâmina na véspera causa microlesões e aumenta a ISC. Se necessário, usa-se tricotomizador imediatamente antes.\n- **C)** Correta. A ISC se divide em incisional superficial, incisional profunda e de órgão/espaço; a vigilância é de 30 dias, ou 90 com implante.\n- **D)** Incorreta. A atelectasia é causa não infecciosa de febre nos primeiros dias do pós-operatório.\n- **E)** Incorreta. Cultura não é obrigatória: drenagem purulenta, sinais flogísticos com abertura da ferida ou o diagnóstico do cirurgião bastam para notificar."
     },
     {
       "id": "BC-PF-29",
@@ -1140,7 +1140,7 @@
         "B"
       ],
       "gabarito_texto": "B",
-      "comentario": "Aδ: **mielinizadas** (finas), rápidas (5–30 m/s), \"primeira dor\" em pontada e bem localizada. C: amielínicas, lentas (0,5–2 m/s), segunda dor."
+      "comentario": "Aδ: **mielinizadas** (finas), rápidas (5–30 m/s), \"primeira dor\" em pontada e bem localizada. C: amielínicas, lentas (0,5–2 m/s), segunda dor.\n\n**Comentário por alternativa**\n\n- **A)** Verdadeira. A fibra Aβ (tato) ativa o interneurônio inibitório da substância gelatinosa e \"fecha o portão\": por isso esfregar ou o TENS aliviam a dor.\n- **B)** Falsa (gabarito). As Aδ são mielinizadas (finas) e rápidas (5–30 m/s) e conduzem a primeira dor, em pontada e bem localizada. O que a frase descreve é a fibra C.\n- **C)** Verdadeira. Glutamato (AMPA, NMDA) e substância P são os neurotransmissores excitatórios da primeira sinapse da dor.\n- **D)** Verdadeira. As fibras C são amielínicas e lentas (0,5–2 m/s) e conduzem a segunda dor, em queimação e difusa.\n- **E)** Verdadeira. Dor crônica é a que dura mais de 3 meses ou além do tempo esperado de cicatrização."
     },
     {
       "id": "BC-PF-30",
@@ -1180,7 +1180,7 @@
         "E"
       ],
       "gabarito_texto": "E",
-      "comentario": "**Alternativa correta, por extenso:** A dor de vísceras do intestino médio (delgado, apêndice, cólon direito) é percebida na região periumbilical, mal localizada e acompanhada de sintomas autonômicos.\n\nIntestino anterior → epigástrio; médio → periumbilical; posterior → hipogástrio. Dor **parietal** (peritônio parietal): bem localizada, piora com movimento e tosse. Colecistite → ombro direito por irritação diafragmática (C3–C5, nervo frênico)."
+      "comentario": "**Alternativa correta, por extenso:** A dor de vísceras do intestino médio (delgado, apêndice, cólon direito) é percebida na região periumbilical, mal localizada e acompanhada de sintomas autonômicos.\n\nIntestino anterior → epigástrio; médio → periumbilical; posterior → hipogástrio. Dor **parietal** (peritônio parietal): bem localizada, piora com movimento e tosse. Colecistite → ombro direito por irritação diafragmática (C3–C5, nervo frênico).\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Isso descreve a dor visceral. A parietal é bem localizada e conduzida por fibras somáticas segmentares (Aδ e C).\n- **B)** Incorreta. A visceral é mal localizada, na linha média, com náusea e sudorese. Bem localizada e pior com o movimento é a parietal.\n- **C)** Incorreta. A dor no ombro direito é referida: a irritação do diafragma é levada pelo nervo frênico (C3–C5), que converge com a pele do ombro no corno dorsal. Não há lesão do plexo braquial.\n- **D)** Incorreta. O epigástrio é a área do intestino anterior (estômago, duodeno, fígado, vias biliares, pâncreas). O intestino médio dói na região periumbilical.\n- **E)** Correta. A dor das vísceras do intestino médio (delgado, apêndice, cólon direito) é periumbilical, mal localizada e com sintomas autonômicos."
     }
   ]
 }

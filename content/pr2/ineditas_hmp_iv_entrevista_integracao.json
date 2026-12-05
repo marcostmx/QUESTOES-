@@ -43,7 +43,7 @@
         "D"
       ],
       "gabarito_texto": "D",
-      "comentario": "Reativo devolve o tom do paciente; proativo conduz o clima da consulta."
+      "comentario": "Reativo devolve o tom do paciente; proativo conduz o clima da consulta.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Cordial é quem mantém um tom caloroso com o paciente; responder no mesmo tom ríspido é o oposto.\n- **B)** Incorreta. Contenção emocional é não se contagiar pela emoção do paciente. Ele se contagiou e devolveu a irritação.\n- **C)** Incorreta. Empatia seria reconhecer a irritação pela demora e acolhê-la, não rebatê-la.\n- **D)** Correta. Devolver ao paciente o mesmo tom ríspido que recebeu é a resposta reativa do eixo emocional de Carrió.\n- **E)** Incorreta. O proativo mantém o próprio tom emocional e conduz o clima da consulta, sem se deixar levar pela irritação do paciente."
     },
     {
       "id": "HMP-PF2-02",
@@ -83,7 +83,7 @@
         "B"
       ],
       "gabarito_texto": "B",
-      "comentario": "Dispático não é \"sem empatia\": é responder à emoção com emoção inadequada (irritação, sarcasmo). Ignorar é frieza."
+      "comentario": "Dispático não é \"sem empatia\": é responder à emoção com emoção inadequada (irritação, sarcasmo). Ignorar é frieza.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Paternalismo é decidir no lugar do paciente. O problema aqui é a resposta emocional inadequada ao choro.\n- **B)** Correta. Dispatia é responder à emoção do paciente com uma emoção inadequada, como irritação ou sarcasmo: foi o que ele fez diante do choro.\n- **C)** Incorreta. Frieza é ignorar a emoção. O médico reagiu a ela, só que com sarcasmo, o que é dispatia.\n- **D)** Incorreta. Contenção emocional é não se contagiar e não reagir por impulso; o sarcasmo é o oposto.\n- **E)** Incorreta. Empatia seria reconhecer e acolher a tristeza pela perda do emprego, não ironizá-la."
     },
     {
       "id": "HMP-PF2-03",
@@ -123,7 +123,7 @@
         "A"
       ],
       "gabarito_texto": "A",
-      "comentario": "**Alternativa correta, por extenso:** Pode mascarar frieza como respeito à autonomia.\n\nPara Carrió, o problema atual é a frieza emocional, não só o paternalismo."
+      "comentario": "**Alternativa correta, por extenso:** Pode mascarar frieza como respeito à autonomia.\n\nPara Carrió, o problema atual é a frieza emocional, não só o paternalismo.\n\n**Comentário por alternativa**\n\n- **A)** Correta. Para Carrió, o profissional \"democrático\" pode usar o respeito à autonomia para justificar frieza: deixar o paciente confuso decidir sozinho, sem explicar as opções, é omissão.\n- **B)** Incorreta. O modo emocional avançado é manejar situações difíceis com paciência e empatia, recuperando o vínculo; encerrar sem explicar é o oposto.\n- **C)** Incorreta. O modelo constitutivo é um modelo de comunicação (o significado nasce da relação), não uma forma de decidir com o paciente.\n- **D)** Incorreta. Paternalismo é decidir no lugar do paciente. Aqui o médico se omite e deixa o paciente decidir sem informação.\n- **E)** Incorreta. A relação fiduciária (V. Camps) se baseia na confiança e integra os aspectos emocionais; encerrar sem explicar nada não a constrói."
     },
     {
       "id": "HMP-PF2-04",
@@ -163,7 +163,7 @@
         "C"
       ],
       "gabarito_texto": "C",
-      "comentario": "Tom básico: o que o paciente percebe de imediato. Modo avançado: situações difíceis (choro, exigência), recuperar o vínculo."
+      "comentario": "Tom básico: o que o paciente percebe de imediato. Modo avançado: situações difíceis (choro, exigência), recuperar o vínculo.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O modelo de transmissão é um modelo de comunicação (emissor codifica, receptor decodifica), não uma forma de manejar emoção.\n- **B)** Incorreta. Entrevista dirigida é a condução com perguntas fechadas; o caso trata do manejo de uma emoção difícil.\n- **C)** Correta. O modo emocional avançado aparece nas situações difíceis (choro, exigência): paciência, reconhecer a emoção e recuperar o vínculo antes de negociar.\n- **D)** Incorreta. O tom emocional básico é o clima que o paciente percebe de imediato em qualquer consulta; o caso exige o modo avançado.\n- **E)** Incorreta. Contratransferência é a reação emocional do médico vinda da própria história. Ele manteve a calma e conduziu a situação."
     },
     {
       "id": "HMP-PF2-05",
@@ -203,7 +203,7 @@
         "E"
       ],
       "gabarito_texto": "E",
-      "comentario": "Dirigida: dados rápidos, perde a narrativa. Semidirigida é a ideal."
+      "comentario": "Dirigida: dados rápidos, perde a narrativa. Semidirigida é a ideal.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A semidirigida deixa o paciente narrar e usa perguntas para completar; aqui a narrativa é interrompida.\n- **B)** Incorreta. Psicoeducacional é a modalidade voltada a explicar a doença e os cuidados, não um estilo de condução.\n- **C)** Incorreta. A entrevista motivacional busca mudança de hábitos, explorando razões e ambivalências do paciente.\n- **D)** Incorreta. Na não dirigida o paciente fala livremente, sem ser interrompido.\n- **E)** Correta. Só perguntas fechadas e rápidas, interrompendo a história = condução dirigida: obtém dados depressa, mas perde a narrativa do paciente."
     },
     {
       "id": "HMP-PF2-06",
@@ -243,7 +243,7 @@
         "E"
       ],
       "gabarito_texto": "E",
-      "comentario": "Assinalamento nomeia uma emoção ou comportamento observado."
+      "comentario": "Assinalamento nomeia uma emoção ou comportamento observado.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Legitimação normaliza a emoção (\"é natural sentir isso\"); aqui o médico só nomeia o que observou.\n- **B)** Incorreta. Frase por repetição repete as últimas palavras do paciente para que ele continue; o médico descreveu um comportamento observado.\n- **C)** Incorreta. Facilitação são gestos ou expressões curtas (\"hum-hum\", \"continue\") que estimulam a fala.\n- **D)** Incorreta. Sumarização resume o que o paciente disse para que ele confirme ou corrija.\n- **E)** Correta. Assinalamento é nomear uma emoção ou um comportamento observado, como os olhos marejados ao falar do filho."
     },
     {
       "id": "HMP-PF2-07",
@@ -283,7 +283,7 @@
         "A"
       ],
       "gabarito_texto": "A",
-      "comentario": "Legitimação normaliza a emoção."
+      "comentario": "Legitimação normaliza a emoção.\n\n**Comentário por alternativa**\n\n- **A)** Correta. Legitimação normaliza a emoção do paciente: dizer que é natural sentir medo antes de uma cirurgia.\n- **B)** Incorreta. Baixa reatividade é esperar 1 a 2 segundos antes de falar, dando espaço ao paciente.\n- **C)** Incorreta. Silêncio funcional é uma pausa intencional após algo difícil; aqui o médico fala.\n- **D)** Incorreta. Sumarização é resumir o relato para o paciente confirmar.\n- **E)** Incorreta. Assinalamento nomeia uma emoção ou comportamento observado (\"percebi que...\"); aqui a emoção é normalizada."
     },
     {
       "id": "HMP-PF2-08",
@@ -323,7 +323,7 @@
         "C"
       ],
       "gabarito_texto": "C",
-      "comentario": "Sumarização: o paciente pode corrigir e completar."
+      "comentario": "Sumarização: o paciente pode corrigir e completar.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Assinalamento nomeia uma emoção ou comportamento observado; o médico resumiu dados da história.\n- **B)** Incorreta. Facilitação são gestos ou expressões curtas que estimulam a fala.\n- **C)** Correta. Sumarização: resumir o que foi dito (\"deixe-me ver se entendi\") para que o paciente confirme, corrija ou complete.\n- **D)** Incorreta. Legitimação normaliza uma emoção; aqui não há emoção sendo validada.\n- **E)** Incorreta. Frase por repetição repete as últimas palavras do paciente; aqui há um resumo de vários dados."
     },
     {
       "id": "HMP-PF2-09",
@@ -363,7 +363,7 @@
         "D"
       ],
       "gabarito_texto": "D",
-      "comentario": "Pausa intencional após revelação difícil. Baixa reatividade: esperar 1–2 s antes de falar."
+      "comentario": "Pausa intencional após revelação difícil. Baixa reatividade: esperar 1–2 s antes de falar.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Entrevista dirigida é conduzir com perguntas fechadas; ele não perguntou nada.\n- **B)** Incorreta. Sumarização é resumir o relato para o paciente confirmar.\n- **C)** Incorreta. Baixa reatividade é esperar 1 a 2 segundos antes de responder. A pausa intencional após uma revelação difícil é silêncio funcional.\n- **D)** Correta. Pausa intencional, com olhar acolhedor, logo após uma revelação difícil = silêncio funcional: dá tempo para a paciente elaborar e continuar.\n- **E)** Incorreta. Facilitação são gestos ou expressões que estimulam a fala; aqui o médico faz silêncio."
     },
     {
       "id": "HMP-PF2-10",
@@ -403,7 +403,7 @@
         "B"
       ],
       "gabarito_texto": "B",
-      "comentario": "**Alternativa correta, por extenso:** Operativa → escuta e acomodação → psicoeducacional.\n\nCiclo clássico: operativa → aparece ansiedade oculta → escuta → psicoeducacional."
+      "comentario": "**Alternativa correta, por extenso:** Operativa → escuta e acomodação → psicoeducacional.\n\nCiclo clássico: operativa → aparece ansiedade oculta → escuta → psicoeducacional.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Não houve entrevista motivacional (mudança de hábito); o atendimento começou operativo, no curativo.\n- **B)** Correta. Começa operativa (curativo); surge uma ansiedade oculta (medo de perder o pé), o médico passa à escuta e acomodação e depois à psicoeducacional (explica a doença e os cuidados).\n- **C)** Incorreta. Não começou semiológica (busca de sintomas), e não houve pedido de mudança de hábito.\n- **D)** Incorreta. A ordem não bate: a consulta começou pelo procedimento (operativa) e terminou explicando a doença.\n- **E)** Incorreta. A psicoeducação veio no fim, não no início, e não houve fase semiológica."
     },
     {
       "id": "HMP-PF2-11",
@@ -443,7 +443,7 @@
         "C"
       ],
       "gabarito_texto": "C",
-      "comentario": "**Alternativa correta, por extenso:** De mudança de hábitos (motivacional).\n\nModalidades de Carrió."
+      "comentario": "**Alternativa correta, por extenso:** De mudança de hábitos (motivacional).\n\nModalidades de Carrió.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Escuta e acomodação é ouvir e acolher uma ansiedade; aqui o objetivo é mudar um hábito.\n- **B)** Incorreta. A semiológica busca sintomas e sinais para o diagnóstico.\n- **C)** Correta. Explorar razões e ambivalências para parar de fumar é a entrevista de mudança de hábitos (motivacional), uma das modalidades de Carrió.\n- **D)** Incorreta. A informativa e prescritiva transmite informação e indica condutas; não trabalha a ambivalência do paciente.\n- **E)** Incorreta. A operativa acompanha um procedimento ou controle (ex.: curativo, controle do diabético)."
     },
     {
       "id": "HMP-PF2-12",
@@ -483,7 +483,7 @@
         "B"
       ],
       "gabarito_texto": "B",
-      "comentario": "Pergunta aberta, sem induzir resposta sim/não."
+      "comentario": "Pergunta aberta, sem induzir resposta sim/não.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Pergunta fechada (sim/não), centrada no folheto: não mostra o que o paciente realmente sabe.\n- **B)** Correta. Pergunta aberta: deixa o paciente contar o que já sabe, sem induzir a resposta.\n- **C)** Incorreta. Pergunta fechada: tende a um \"sim\" que não revela o conhecimento real.\n- **D)** Incorreta. Pergunta indutiva e desqualificante: supõe a resposta e constrange o paciente.\n- **E)** Incorreta. Pergunta fechada, que costuma receber um \"sim\" por constrangimento; não avalia o entendimento."
     },
     {
       "id": "HMP-PF2-13",
@@ -523,7 +523,7 @@
         "E"
       ],
       "gabarito_texto": "E",
-      "comentario": "**Alternativa correta, por extenso:** Usá-la como abertura para a paciente continuar.\n\nIncongruência fala × corpo é abertura, não conclusão."
+      "comentario": "**Alternativa correta, por extenso:** Usá-la como abertura para a paciente continuar.\n\nIncongruência fala × corpo é abertura, não conclusão.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A comunicação não verbal é informação valiosa; ignorá-la desperdiça a chance de a paciente se abrir.\n- **B)** Incorreta. Incongruência entre fala e corpo é abertura para explorar, não prova de mentira.\n- **C)** Incorreta. Um sinal isolado não fecha diagnóstico de transtorno de ansiedade.\n- **D)** Incorreta. Encerrar perde justamente o momento em que algo importante pode aparecer.\n- **E)** Correta. A incongruência entre fala e corpo deve ser usada como abertura (por exemplo, assinalando o que se observa) para a paciente continuar."
     },
     {
       "id": "HMP-PF2-14",
@@ -563,7 +563,7 @@
         "A"
       ],
       "gabarito_texto": "A",
-      "comentario": "**Alternativa correta, por extenso:** O médico pode recusar a teleconsulta e indicar o atendimento presencial.\n\nPresencial é padrão-ouro; tele é complementar; 7 modalidades; exige TCLE e prontuário."
+      "comentario": "**Alternativa correta, por extenso:** O médico pode recusar a teleconsulta e indicar o atendimento presencial.\n\nPresencial é padrão-ouro; tele é complementar; 7 modalidades; exige TCLE e prontuário.\n\n**Comentário por alternativa**\n\n- **A)** Correta. O médico tem autonomia para recusar a teleconsulta e indicar o atendimento presencial.\n- **B)** Incorreta. A resolução define sete modalidades de telemedicina.\n- **C)** Incorreta. O atendimento depende do consentimento do paciente, registrado em termo (TCLE); sem ele não há teleconsulta.\n- **D)** Incorreta. A resolução exige TCLE e registro em prontuário.\n- **E)** Incorreta. A consulta presencial continua padrão-ouro; a telemedicina é complementar."
     },
     {
       "id": "HMP-PF2-15",
@@ -603,7 +603,7 @@
         "D"
       ],
       "gabarito_texto": "D",
-      "comentario": "Contratransferência é a reação do médico, vinda da história dele. Ocorre em toda relação."
+      "comentario": "Contratransferência é a reação do médico, vinda da história dele. Ocorre em toda relação.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Projeção é atribuir ao outro os próprios sentimentos, e a reação aqui é do médico, não do paciente.\n- **B)** Incorreta. Formação reativa é expressar o oposto do que se sente; além disso, quem reage aqui é o médico.\n- **C)** Incorreta. Sublimação é canalizar impulsos para atividades socialmente valorizadas.\n- **D)** Correta. Contratransferência é a reação emocional do médico ao paciente, vinda da história dele: o idoso lembra o pai, com quem tem conflitos.\n- **E)** Incorreta. Transferência é do paciente para o médico; aqui o sentimento é do residente."
     },
     {
       "id": "HMP-PF2-16",
@@ -643,7 +643,7 @@
         "D"
       ],
       "gabarito_texto": "D",
-      "comentario": "Deslocamento: descarregar o afeto em alvo mais \"seguro\"."
+      "comentario": "Deslocamento: descarregar o afeto em alvo mais \"seguro\".\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Sublimação é canalizar o impulso para algo socialmente valorizado; brigar com a recepcionista não é.\n- **B)** Incorreta. Projeção é atribuir ao outro sentimentos próprios. Ele não atribuiu a raiva à recepcionista: descarregou-a nela.\n- **C)** Incorreta. Negação é recusar a realidade da notícia; ele reagiu a ela.\n- **D)** Correta. Deslocamento: o afeto despertado pela notícia ruim é descarregado num alvo mais \"seguro\", a recepcionista.\n- **E)** Incorreta. Racionalização é dar uma justificativa lógica para evitar o conteúdo angustiante; não houve justificativa."
     },
     {
       "id": "HMP-PF2-17",
@@ -683,7 +683,7 @@
         "E"
       ],
       "gabarito_texto": "E",
-      "comentario": "Justificativa lógica para evitar o conteúdo ansiogênico."
+      "comentario": "Justificativa lógica para evitar o conteúdo ansiogênico.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Regressão é voltar a comportamentos de fases anteriores (infantis).\n- **B)** Incorreta. Formação reativa é exprimir o oposto do que se sente.\n- **C)** Incorreta. Intelectualização é falar da situação de modo técnico e distante, evitando o afeto; aqui ele dá uma desculpa prática.\n- **D)** Incorreta. Negação seria recusar que o problema existe. Ele não nega a doença: justifica não ter ido.\n- **E)** Correta. Racionalização: uma justificativa lógica (\"é longe, não compensa\") para evitar o conteúdo ansiogênico dos exames."
     },
     {
       "id": "HMP-PF2-18",
@@ -723,7 +723,7 @@
         "C"
       ],
       "gabarito_texto": "C",
-      "comentario": "**Alternativa correta, por extenso:** S (Suicide/depression).\n\nHome · Education · Eating · Activities · Drugs · Sexuality · Suicide/depression · Safety."
+      "comentario": "**Alternativa correta, por extenso:** S (Suicide/depression).\n\nHome · Education · Eating · Activities · Drugs · Sexuality · Suicide/depression · Safety.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O D (Drugs) investiga uso de álcool, tabaco e outras drogas.\n- **B)** Incorreta. O A (Activities) investiga atividades, lazer e amizades.\n- **C)** Correta. O S de Suicide/depression investiga humor deprimido e ideação suicida. HEEADSSS: Home, Education, Eating, Activities, Drugs, Sexuality, Suicide/depression, Safety.\n- **D)** Incorreta. O E de Education investiga escola, desempenho e relações escolares.\n- **E)** Incorreta. O H (Home) investiga a moradia e as relações familiares."
     },
     {
       "id": "HMP-PF2-19",
@@ -763,7 +763,7 @@
         "A"
       ],
       "gabarito_texto": "A",
-      "comentario": "**Alternativa correta, por extenso:** Quebrar o sigilo, avisando-o antes e explicando o motivo.\n\nPergunta-chave: há risco? Ideação suicida quebra o sigilo, sempre avisando o adolescente."
+      "comentario": "**Alternativa correta, por extenso:** Quebrar o sigilo, avisando-o antes e explicando o motivo.\n\nPergunta-chave: há risco? Ideação suicida quebra o sigilo, sempre avisando o adolescente.\n\n**Comentário por alternativa**\n\n- **A)** Correta. Ideação suicida com plano é risco à vida e justifica quebrar o sigilo, sempre avisando o adolescente antes e explicando o motivo.\n- **B)** Incorreta. Há risco imediato: esperar a próxima consulta expõe o adolescente.\n- **C)** Incorreta. O sigilo do adolescente tem limite: o risco à vida, como ideação suicida com plano, obriga a quebrá-lo.\n- **D)** Incorreta. Encaminhar sem conversar rompe o vínculo; ele deve ser ouvido e avisado do que será feito.\n- **E)** Incorreta. O sigilo é quebrado, mas avisando-o antes; contar aos pais às escondidas destrói a confiança."
     },
     {
       "id": "HMP-PF2-20",
@@ -803,7 +803,7 @@
         "B"
       ],
       "gabarito_texto": "B",
-      "comentario": "**Alternativa correta, por extenso:** Abaixar-se, usar linguagem lúdica e explicar o que fará.\n\nOlho no olho = abaixe-se; mãos aquecidas; observe o vínculo com o familiar."
+      "comentario": "**Alternativa correta, por extenso:** Abaixar-se, usar linguagem lúdica e explicar o que fará.\n\nOlho no olho = abaixe-se; mãos aquecidas; observe o vínculo com o familiar.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A criança também é paciente e deve ser incluída na conversa, não só a mãe.\n- **B)** Correta. Abaixar-se para ficar na altura dos olhos e usar linguagem lúdica, explicando o que fará, reduz o medo e favorece a cooperação.\n- **C)** Incorreta. Examinar sem explicar aumenta o medo e a resistência da criança.\n- **D)** Incorreta. Aos 4 anos a presença do familiar dá segurança, e observar o vínculo com ele faz parte da avaliação.\n- **E)** Incorreta. Ficar em pé e distante intimida; o recomendado é abaixar-se e ficar na altura do olhar da criança."
     },
     {
       "id": "HMP-PF2-21",
@@ -843,7 +843,7 @@
         "D"
       ],
       "gabarito_texto": "D",
-      "comentario": "Delirium: agudo, causa clínica, flutuante. Rotular como \"idade\" atrasa o tratamento."
+      "comentario": "Delirium: agudo, causa clínica, flutuante. Rotular como \"idade\" atrasa o tratamento.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Inclui a IV, falsa: quadro agudo (2 dias), com causa clínica e desatenção, é delirium. Atribuí-lo à idade atrasa o tratamento.\n- **B)** Incorreta. Inclui a IV, falsa, e deixa de fora a II: dizer que está \"na roça\" é desorientação alopsíquica espacial.\n- **C)** Incorreta. Inclui a IV, falsa, e deixa de fora a I: estar sonolento e desatento é rebaixamento da consciência.\n- **D)** Correta. I: sonolento e desatento = rebaixamento da consciência. II: diz estar \"na roça\" = desorientação espacial. III: galinhas inexistentes = alucinação visual. IV falsa: quadro agudo, com causa clínica, é delirium, não demência.\n- **E)** Incorreta. A I está certa, mas a II e a III também: ele diz estar \"na roça\" (desorientação espacial) e vê galinhas (alucinação visual)."
     },
     {
       "id": "HMP-PF2-22",
@@ -883,7 +883,7 @@
         "A"
       ],
       "gabarito_texto": "A",
-      "comentario": "Psicóticos alteram sensopercepção, pensamento e juízo; a consciência costuma estar clara."
+      "comentario": "Psicóticos alteram sensopercepção, pensamento e juízo; a consciência costuma estar clara.\n\n**Comentário por alternativa**\n\n- **A)** Correta. I: vozes que comentam seus atos = alucinação auditiva. II: a TV fala dele = delírio de referência. III: rir ao contar a morte do avô = inadequação do afeto. IV falsa: nos quadros psicóticos a consciência costuma estar clara.\n- **B)** Incorreta. Falta a I: ouvir vozes que comentam seus atos é alucinação auditiva.\n- **C)** Incorreta. Inclui a IV, falsa (não há rebaixamento da consciência), e deixa de fora a I.\n- **D)** Incorreta. Inclui a IV, falsa, e deixa de fora a II: crer que a TV fala dele é delírio de referência.\n- **E)** Incorreta. Inclui a IV, falsa: nos quadros psicóticos a consciência costuma estar clara."
     },
     {
       "id": "HMP-PF2-23",
@@ -923,7 +923,7 @@
         "C"
       ],
       "gabarito_texto": "C",
-      "comentario": "\"O dia rende\" é vivência subjetiva, não desorientação."
+      "comentario": "\"O dia rende\" é vivência subjetiva, não desorientação.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Erra a II, a III e a IV: \"o dia rende\" é tempo dilatado, não desorientação, e falar sem parar, saltando de assunto, é aceleração do curso.\n- **B)** Incorreta. Erra a II: \"o dia rende infinitamente\" é vivência do tempo dilatado.\n- **C)** Correta. I: extremamente alegre = euforia. II: \"o dia rende infinitamente\" = tempo dilatado. IV: fala sem parar, saltando de assunto = aceleração do curso. III falsa: é vivência subjetiva, não desorientação.\n- **D)** Incorreta. Erra a I: a alegria extrema da mania é euforia.\n- **E)** Incorreta. Erra a I e a IV: há euforia e aceleração do curso do pensamento."
     },
     {
       "id": "HMP-PF2-24",
@@ -963,7 +963,7 @@
         "B"
       ],
       "gabarito_texto": "B",
-      "comentario": "Crítica preservada: não é delírio."
+      "comentario": "Crítica preservada: não é delírio.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Não há euforia nem alteração psicomotora; o quadro é de obsessão e compulsão.\n- **B)** Correta. Ideia recorrente de contaminação, que ela acha absurda = pensamento obsessivo; lavar as mãos 20 vezes, com alívio = ato compulsivo. Crítica preservada.\n- **C)** Incorreta. Ela acha a ideia absurda (crítica preservada), então não é delírio; e não há percepção sem objeto.\n- **D)** Incorreta. Linguagem e orientação não estão alteradas no caso.\n- **E)** Incorreta. Não há rebaixamento da consciência nem queixa de memória."
     },
     {
       "id": "HMP-PF2-25",
@@ -1003,7 +1003,7 @@
         "E"
       ],
       "gabarito_texto": "E",
-      "comentario": "Privação de sono favorece alucinação; a imagem assusta (egodistônica) → intrusivo."
+      "comentario": "Privação de sono favorece alucinação; a imagem assusta (egodistônica) → intrusivo.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O bebê dorme, não há choro real: é alucinação, não ilusão. E as imagens são intrusivas, não compulsão.\n- **B)** Incorreta. Ouvir um choro que não existe é alucinação, não ilusão; e ela se apavora com as imagens (egodistônicas), o que afasta delírio.\n- **C)** Incorreta. Ela \"ouve\" o choro: a alucinação é auditiva. As imagens são pensamento intrusivo, não ideia sobrevalorada.\n- **D)** Incorreta. Não há rebaixamento da consciência (delirium); imagens indesejadas e temidas são intrusivas, não pensamento mágico.\n- **E)** Correta. Ouvir o bebê chorar enquanto ele dorme = alucinação auditiva, favorecida pela privação de sono; imagens repentinas de machucá-lo, que a apavoram = pensamento intrusivo (egodistônico)."
     },
     {
       "id": "HMP-PF2-26",
@@ -1043,7 +1043,7 @@
         "B"
       ],
       "gabarito_texto": "B",
-      "comentario": "Consciência e orientação preservadas."
+      "comentario": "Consciência e orientação preservadas.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Chorar e rir de forma brusca é labilidade, não euforia; e não há impulsividade descrita.\n- **B)** Correta. Entende o que se diz, mas não consegue falar o que pensa = afasia; chora e ri de forma brusca = labilidade afetiva. Consciência e orientação preservadas.\n- **C)** Incorreta. O caso não descreve alteração de memória nem de atenção; o déficit é de linguagem e de afeto.\n- **D)** Incorreta. Ele está alerta e sabe onde está: consciência e orientação preservadas.\n- **E)** Incorreta. Não conseguir expressar o pensamento é afasia; disartria é problema de articulação. E não há delírio."
     },
     {
       "id": "HMP-PF2-27",
@@ -1083,7 +1083,7 @@
         "D"
       ],
       "gabarito_texto": "D",
-      "comentario": "**Alternativa correta, por extenso:** Memória/cognição, de instalação lenta (demência).\n\nDemência: meses; atenção relativamente preservada no início."
+      "comentario": "**Alternativa correta, por extenso:** Memória/cognição, de instalação lenta (demência).\n\nDemência: meses; atenção relativamente preservada no início.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O quadro tem 2 anos (instalação lenta), e a queixa central é de memória, não de afeto.\n- **B)** Incorreta. Delirium é agudo e cursa com desatenção; ela está alerta e atenta, com quadro de 2 anos.\n- **C)** Incorreta. O quadro não é transitório (2 anos), e ela está atenta: o déficit é de memória.\n- **D)** Correta. Esquece recados, repete perguntas e se perde há 2 anos, com atenção preservada = memória/cognição afetada, com instalação lenta (demência).\n- **E)** Incorreta. Não há crença delirante, e a instalação é lenta, não aguda."
     },
     {
       "id": "HMP-PF2-28",
@@ -1123,7 +1123,7 @@
         "C"
       ],
       "gabarito_texto": "C",
-      "comentario": "Cadeia: consciência → atenção → memória → orientação."
+      "comentario": "Cadeia: consciência → atenção → memória → orientação.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Sopor é responder só à dor; o estudante está acordado.\n- **B)** Incorreta. Quando atento, ele lembra bem: a memória de longo prazo funciona.\n- **C)** Correta. Quando presta atenção, ele lembra: a falha está na atenção, que prejudica o registro. Cadeia: consciência → atenção → memória → orientação.\n- **D)** Incorreta. Não há crença delirante; a queixa é de \"memória\".\n- **E)** Incorreta. Nada indica que ele não saiba quem é."
     },
     {
       "id": "HMP-PF2-29",

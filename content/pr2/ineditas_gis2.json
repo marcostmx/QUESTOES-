@@ -43,7 +43,7 @@
     "C"
    ],
    "gabarito_texto": "C",
-   "comentario": "Incidência nos expostos = 120/1000 = 12,0%. Incidência nos não expostos = 40/2000 = 2,0%.\n\n**RR = 12,0 / 2,0 = 6,00**. RR > 1 → fator de risco. Diferença de riscos = 10,0%.\n\nNa coorte calcula-se a incidência diretamente; a OR é a medida do caso-controle."
+   "comentario": "Incidência nos expostos = 120/1000 = 12,0%. Incidência nos não expostos = 40/2000 = 2,0%.\n\n**RR = 12,0 / 2,0 = 6,00**. RR > 1 → fator de risco. Diferença de riscos = 10,0%.\n\nNa coorte calcula-se a incidência diretamente; a OR é a medida do caso-controle.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A conta (120 × 1960)/(880 × 40) = 6,68 é a OR, mas a medida própria da coorte é o RR: como os grupos são definidos pela exposição e seguidos, a incidência é medida diretamente. A OR é a medida do caso-controle.\n- **B)** Incorreta. 0,17 é o RR invertido (2,0% ÷ 12,0%, não expostos sobre expostos). O certo é Iₑ ÷ Iₙₑ = 12,0% ÷ 2,0% = 6,00, que indica fator de risco.\n- **C)** Correta. Iₑ = 120/1000 = 12,0%; Iₙₑ = 40/2000 = 2,0%; RR = 12,0 ÷ 2,0 = 6,00. O risco atribuível (diferença de riscos) é 12,0% − 2,0% = 10,0%.\n- **D)** Incorreta. 6,60 não sai da tabela (o RR é 12,0% ÷ 2,0% = 6,00). Além disso, RR > 1 indica associação positiva (fator de risco), não negativa.\n- **E)** Incorreta. O RR está certo, mas a coorte é justamente o desenho que calcula a incidência: parte de pessoas sem DPOC e conta os casos novos em cada grupo (120/1000 e 40/2000)."
   },
   {
    "id": "GIS-PF-02",
@@ -83,7 +83,7 @@
     "B"
    ],
    "gabarito_texto": "B",
-   "comentario": "Incidência nos expostos = 60/400 = 15,0%. Incidência nos não expostos = 30/600 = 5,0%.\n\n**RR = 15,0 / 5,0 = 3,00**. RR > 1 → fator de risco. Diferença de riscos = 10,0%.\n\nNa coorte calcula-se a incidência diretamente; a OR é a medida do caso-controle."
+   "comentario": "Incidência nos expostos = 60/400 = 15,0%. Incidência nos não expostos = 30/600 = 5,0%.\n\n**RR = 15,0 / 5,0 = 3,00**. RR > 1 → fator de risco. Diferença de riscos = 10,0%.\n\nNa coorte calcula-se a incidência diretamente; a OR é a medida do caso-controle.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. 3,60 não sai da tabela (o RR é 15,0% ÷ 5,0% = 3,00). E RR > 1 é associação positiva (fator de risco), não negativa.\n- **B)** Correta. Iₑ = 60/400 = 15,0%; Iₙₑ = 30/600 = 5,0%; RR = 15,0 ÷ 5,0 = 3,00. Risco atribuível = 15,0% − 5,0% = 10,0%.\n- **C)** Incorreta. 0,33 é o RR invertido (5,0% ÷ 15,0%, não expostos sobre expostos). O certo é Iₑ ÷ Iₙₑ = 3,00: o sedentarismo é fator de risco.\n- **D)** Incorreta. O RR está certo, mas a coorte calcula a incidência diretamente: parte de adultos sem diabetes e conta os casos novos em cada grupo (60/400 e 30/600).\n- **E)** Incorreta. (60 × 570)/(340 × 30) = 3,35 é a OR, medida do caso-controle. Na coorte, que mede incidência, a medida própria é o RR."
   },
   {
    "id": "GIS-PF-03",
@@ -123,7 +123,7 @@
     "E"
    ],
    "gabarito_texto": "E",
-   "comentario": "Incidência nos expostos = 100/500 = 20,0%. Incidência nos não expostos = 150/1500 = 10,0%.\n\n**RR = 20,0 / 10,0 = 2,00**. RR > 1 → fator de risco. Diferença de riscos = 10,0%.\n\nNa coorte calcula-se a incidência diretamente; a OR é a medida do caso-controle."
+   "comentario": "Incidência nos expostos = 100/500 = 20,0%. Incidência nos não expostos = 150/1500 = 10,0%.\n\n**RR = 20,0 / 10,0 = 2,00**. RR > 1 → fator de risco. Diferença de riscos = 10,0%.\n\nNa coorte calcula-se a incidência diretamente; a OR é a medida do caso-controle.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. (100 × 1350)/(400 × 150) = 2,25 é a OR, medida do caso-controle. Na coorte, que mede incidência, a medida própria é o RR.\n- **B)** Incorreta. 0,50 é o RR invertido (10,0% ÷ 20,0%, não expostos sobre expostos). O certo é Iₑ ÷ Iₙₑ = 2,00: a obesidade é fator de risco.\n- **C)** Incorreta. O RR está certo, mas a coorte calcula a incidência diretamente: parte de normotensos e conta os novos hipertensos em cada grupo (100/500 e 150/1500).\n- **D)** Incorreta. 2,60 não sai da tabela (o RR é 20,0% ÷ 10,0% = 2,00). E RR > 1 é associação positiva, não negativa.\n- **E)** Correta. Iₑ = 100/500 = 20,0%; Iₙₑ = 150/1500 = 10,0%; RR = 2,00 (fator de risco). Risco atribuível = 20,0% − 10,0% = 10,0%."
   },
   {
    "id": "GIS-PF-04",
@@ -163,7 +163,7 @@
     "D"
    ],
    "gabarito_texto": "D",
-   "comentario": "Incidência nos expostos = 40/2000 = 2,0%. Incidência nos não expostos = 80/2000 = 4,0%.\n\n**RR = 2,0 / 4,0 = 0,50**. RR < 1 → proteção. Diferença de riscos = -2,0%.\n\nNa coorte calcula-se a incidência diretamente; a OR é a medida do caso-controle."
+   "comentario": "Incidência nos expostos = 40/2000 = 2,0%. Incidência nos não expostos = 80/2000 = 4,0%.\n\n**RR = 2,0 / 4,0 = 0,50**. RR < 1 → proteção. Diferença de riscos = -2,0%.\n\nNa coorte calcula-se a incidência diretamente; a OR é a medida do caso-controle.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O RR está certo, mas a coorte calcula a incidência diretamente: parte de pessoas sem AVC e conta os casos novos em cada grupo (40/2000 e 80/2000).\n- **B)** Incorreta. (40 × 1920)/(1960 × 80) = 0,49 é a OR, medida do caso-controle. Na coorte, a medida própria é o RR.\n- **C)** Incorreta. 0,80 não sai da tabela (o RR é 2,0% ÷ 4,0% = 0,50). E ausência de associação seria RR = 1.\n- **D)** Correta. Iₑ = 40/2000 = 2,0%; Iₙₑ = 80/2000 = 4,0%; RR = 0,50 < 1: fator de proteção. A redução absoluta do risco é 4,0% − 2,0% = 2,0%.\n- **E)** Incorreta. 2,00 é o RR invertido (4,0% ÷ 2,0%, não expostos sobre expostos). Entre os usuários de estatina o risco foi menor: RR = 0,50, proteção."
   },
   {
    "id": "GIS-PF-05",
@@ -203,7 +203,7 @@
     "A"
    ],
    "gabarito_texto": "A",
-   "comentario": "Parte da **exposição**, com todos livres do desfecho, e segue no tempo → coorte. Não há intervenção do pesquisador (não é ensaio clínico)."
+   "comentario": "Parte da **exposição**, com todos livres do desfecho, e segue no tempo → coorte. Não há intervenção do pesquisador (não é ensaio clínico).\n\n**Comentário por alternativa**\n\n- **A)** Correta. Partiu da exposição (sílica sim/não), com todos livres do desfecho, e acompanhou do presente para o futuro contando os casos novos: coorte prospectiva.\n- **B)** Incorreta. No ensaio clínico o pesquisador atribui a exposição (de preferência por sorteio). Aqui a exposição à sílica já existia e só foi observada.\n- **C)** Incorreta. O estudo ecológico compara grupos ou regiões com dados agregados. Aqui cada trabalhador tem exposição e desfecho medidos individualmente.\n- **D)** Incorreta. O caso-controle parte da doença (com e sem silicose) e investiga a exposição no passado. Aqui partiu-se da exposição e seguiu-se até o desfecho.\n- **E)** Incorreta. No transversal exposição e desfecho são medidos no mesmo momento. Aqui houve seguimento de 15 anos para registrar casos novos."
   },
   {
    "id": "GIS-PF-06",
@@ -243,7 +243,7 @@
     "E"
    ],
    "gabarito_texto": "E",
-   "comentario": "A lógica continua sendo exposição → desfecho, apenas reconstruída com registros do passado. Ser \"retrospectivo\" no tempo não o torna caso-controle."
+   "comentario": "A lógica continua sendo exposição → desfecho, apenas reconstruída com registros do passado. Ser \"retrospectivo\" no tempo não o torna caso-controle.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O ano em que o estudo é feito não define o desenho. No transversal exposição e desfecho são medidos num só momento; aqui a exposição (1995) precede o desfecho (até 2025).\n- **B)** Incorreta. A série de casos só descreve doentes, sem grupo de comparação. Aqui há expostos e não expostos ao benzeno comparados quanto à leucemia.\n- **C)** Incorreta. Usar dados do passado não faz um caso-controle. O caso-controle parte da doença; aqui os operários foram classificados pela exposição e seguidos (nos registros) até o desfecho.\n- **D)** Incorreta. Não houve intervenção: o pesquisador não atribuiu a exposição ao benzeno, apenas a identificou em registros.\n- **E)** Correta. Exposição registrada no passado (admissão em 1995) e desfecho buscado nos prontuários até o presente: a lógica exposição → desfecho é mantida, só que reconstruída com registros."
   },
   {
    "id": "GIS-PF-07",
@@ -283,7 +283,7 @@
     "C"
    ],
    "gabarito_texto": "C",
-   "comentario": "II é falsa: doenças raras exigiriam coortes enormes; o caso-controle é o desenho indicado. A coorte é boa para **exposições** raras."
+   "comentario": "II é falsa: doenças raras exigiriam coortes enormes; o caso-controle é o desenho indicado. A coorte é boa para **exposições** raras.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. As afirmativas I, III e IV são verdadeiras: a coorte mede incidência e RR, estabelece a temporalidade e sofre com perdas de seguimento.\n- **B)** Incorreta. I e III estão certas, mas falta a IV: perdas de seguimento desiguais entre expostos e não expostos geram viés de seleção.\n- **C)** Correta. I: mede incidência e RR diretamente. III: a exposição é medida antes do desfecho. IV: perdas de seguimento introduzem viés de seleção. A II é falsa: doença rara exigiria coortes enormes; o desenho indicado é o caso-controle.\n- **D)** Incorreta. Inclui a II, que é falsa: a coorte é ruim para doença rara (pouquíssimos casos mesmo com muita gente seguida). Ela é boa para exposição rara. Também falta a IV.\n- **E)** Incorreta. I e IV estão certas, mas falta a III: a coorte estabelece a sequência temporal, porque a exposição é medida em pessoas ainda sem o desfecho."
   },
   {
    "id": "GIS-PF-08",
@@ -323,7 +323,7 @@
     "D"
    ],
    "gabarito_texto": "D",
-   "comentario": "Coorte: RR/incidência, vários desfechos, temporalidade, porém cara e demorada."
+   "comentario": "Coorte: RR/incidência, vários desfechos, temporalidade, porém cara e demorada.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Erra a II e a III. A medida da coorte é o RR, não a OR; e a coorte permite estudar vários desfechos de uma mesma exposição.\n- **B)** Incorreta. Erra a II, a III e a IV. A medida da coorte é o RR; ela permite vários desfechos; e é cara e demorada em relação ao caso-controle.\n- **C)** Incorreta. Erra a I: os participantes precisam estar livres do desfecho no início, senão não se mede incidência (casos novos).\n- **D)** Correta. I e III são verdadeiras (participantes sem o desfecho no início; vários desfechos de uma exposição). II é falsa (a medida é o RR) e IV é falsa (coorte é cara e demorada).\n- **E)** Incorreta. Erra todas: a I e a III são verdadeiras, e a IV é falsa, porque o caso-controle é que é rápido e barato."
   },
   {
    "id": "GIS-PF-09",
@@ -380,7 +380,7 @@
     "A"
    ],
    "gabarito_texto": "A",
-   "comentario": "Parte-se do desfecho (casos × controles) e investiga-se a exposição → **caso-controle**. OR = (a × d)/(b × c) = (120 × 240)/(160 × 80) = **2,25**.\n\nNão se calcula RR, porque o número de casos e de controles é fixado pelo pesquisador (a incidência não é estimável)."
+   "comentario": "Parte-se do desfecho (casos × controles) e investiga-se a exposição → **caso-controle**. OR = (a × d)/(b × c) = (120 × 240)/(160 × 80) = **2,25**.\n\nNão se calcula RR, porque o número de casos e de controles é fixado pelo pesquisador (a incidência não é estimável).\n\n**Comentário por alternativa**\n\n- **A)** Correta. Grupos definidos pela doença (casos e controles) e exposição investigada: caso-controle. OR = (120 × 240)/(160 × 80) = 2,25 > 1: fator de risco.\n- **B)** Incorreta. 0,44 é a OR invertida (b·c/a·d = 160 × 80 ÷ 120 × 240). A chance de exposição foi maior entre os casos: OR = 2,25, fator de risco.\n- **C)** Incorreta. O transversal mede tudo num só momento numa amostra da população. Aqui o pesquisador fixou 200 casos e 400 controles, então não há prevalência a calcular.\n- **D)** Incorreta. A coorte parte da exposição e segue no tempo. Aqui partiu-se da doença; e 2,25 é a OR, não um RR.\n- **E)** Incorreta. 1,71 é um \"RR\" feito pelas linhas (120/280 ÷ 80/320), como se fosse coorte. No caso-controle o número de casos e controles é fixado pelo pesquisador, então não há incidência nem RR."
   },
   {
    "id": "GIS-PF-11",
@@ -420,7 +420,7 @@
     "B"
    ],
    "gabarito_texto": "B",
-   "comentario": "Parte-se do desfecho (casos × controles) e investiga-se a exposição → **caso-controle**. OR = (a × d)/(b × c) = (60 × 210)/(90 × 40) = **3,50**.\n\nNão se calcula RR, porque o número de casos e de controles é fixado pelo pesquisador (a incidência não é estimável)."
+   "comentario": "Parte-se do desfecho (casos × controles) e investiga-se a exposição → **caso-controle**. OR = (a × d)/(b × c) = (60 × 210)/(90 × 40) = **3,50**.\n\nNão se calcula RR, porque o número de casos e de controles é fixado pelo pesquisador (a incidência não é estimável).\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O transversal mede tudo num só momento numa amostra da população. Aqui o pesquisador fixou 100 casos e 300 controles: não há prevalência a calcular, e 3,50 é a OR.\n- **B)** Correta. Grupos definidos pela doença (com e sem TVP) e exposição investigada: caso-controle. OR = (60 × 210)/(90 × 40) = 3,50 > 1: fator de risco.\n- **C)** Incorreta. 2,50 é um \"RR\" feito pelas linhas (60/150 ÷ 40/250), como se fosse coorte. No caso-controle não há incidência, então não se calcula RR.\n- **D)** Incorreta. 0,29 é a OR invertida (b·c/a·d). A chance de uso de anticoncepcional foi maior entre os casos: OR = 3,50, fator de risco.\n- **E)** Incorreta. A coorte parte da exposição e segue no tempo. Aqui partiu-se da doença (casos e controles); e 3,50 é a OR, não um RR."
   },
   {
    "id": "GIS-PF-12",
@@ -460,7 +460,7 @@
     "D"
    ],
    "gabarito_texto": "D",
-   "comentario": "Parte-se do desfecho (casos × controles) e investiga-se a exposição → **caso-controle**. OR = (a × d)/(b × c) = (90 × 240)/(60 × 60) = **6,00**.\n\nNão se calcula RR, porque o número de casos e de controles é fixado pelo pesquisador (a incidência não é estimável)."
+   "comentario": "Parte-se do desfecho (casos × controles) e investiga-se a exposição → **caso-controle**. OR = (a × d)/(b × c) = (90 × 240)/(60 × 60) = **6,00**.\n\nNão se calcula RR, porque o número de casos e de controles é fixado pelo pesquisador (a incidência não é estimável).\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O transversal mede tudo num só momento numa amostra da população. Aqui o pesquisador fixou 150 casos e 300 controles: não há prevalência, e 6,00 é a OR.\n- **B)** Incorreta. A coorte parte da exposição e segue no tempo. Aqui partiu-se da doença (hemorragia digestiva); e 6,00 é a OR, não um RR.\n- **C)** Incorreta. 3,00 é um \"RR\" feito pelas linhas (90/150 ÷ 60/300), como se fosse coorte. No caso-controle não há incidência, então não se calcula RR.\n- **D)** Correta. Grupos definidos pela doença e exposição (AINE) investigada: caso-controle. OR = (90 × 240)/(60 × 60) = 6,00 > 1: fator de risco.\n- **E)** Incorreta. 0,17 é a OR invertida (b·c/a·d). O uso de AINE foi mais frequente entre os casos: OR = 6,00, fator de risco."
   },
   {
    "id": "GIS-PF-13",
@@ -500,7 +500,7 @@
     "A"
    ],
    "gabarito_texto": "A",
-   "comentario": "Parte-se do desfecho (casos × controles) e investiga-se a exposição → **caso-controle**. OR = (a × d)/(b × c) = (50 × 150)/(100 × 200) = **0,38**.\n\nNão se calcula RR, porque o número de casos e de controles é fixado pelo pesquisador (a incidência não é estimável)."
+   "comentario": "Parte-se do desfecho (casos × controles) e investiga-se a exposição → **caso-controle**. OR = (a × d)/(b × c) = (50 × 150)/(100 × 200) = **0,38**.\n\nNão se calcula RR, porque o número de casos e de controles é fixado pelo pesquisador (a incidência não é estimável).\n\n**Comentário por alternativa**\n\n- **A)** Correta. Grupos definidos pela doença (infarto) e exposição investigada: caso-controle. OR = (50 × 150)/(100 × 200) = 0,375 ≈ 0,38 < 1: a atividade física se associou a proteção.\n- **B)** Incorreta. 2,67 é a OR invertida (b·c/a·d = 100 × 200 ÷ 50 × 150). A atividade física foi menos frequente entre os casos: OR = 0,38, proteção.\n- **C)** Incorreta. O transversal mede tudo num só momento numa amostra da população. Aqui o pesquisador fixou 250 casos e 250 controles: não há prevalência, e 0,38 é a OR.\n- **D)** Incorreta. 0,58 é um \"RR\" feito pelas linhas (50/150 ÷ 200/350), como se fosse coorte. No caso-controle não há incidência, então não se calcula RR.\n- **E)** Incorreta. A coorte parte da exposição e segue no tempo. Aqui partiu-se da doença; e 0,38 é a OR, não um RR."
   },
   {
    "id": "GIS-PF-14",
@@ -540,7 +540,7 @@
     "C"
    ],
    "gabarito_texto": "C",
-   "comentario": "Com doença rara (< 10%), b ≈ a+b e d ≈ c+d, de modo que a/c ÷ b/d ≈ RR."
+   "comentario": "Com doença rara (< 10%), b ≈ a+b e d ≈ c+d, de modo que a/c ÷ b/d ≈ RR.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A frequência da exposição não é o que aproxima a OR do RR; o que importa é a raridade da doença.\n- **B)** Incorreta. O viés de memória é erro sistemático que distorce a própria OR; não a torna estimativa melhor do RR.\n- **C)** Correta. Com doença rara, os doentes são poucos: b ≈ a + b e d ≈ c + d, de modo que a OR (a/b ÷ c/d) fica praticamente igual ao RR [a/(a+b) ÷ c/(c+d)].\n- **D)** Incorreta. Controles hospitalares podem ter exposição diferente da população (viés de Berkson): é fonte de viés de seleção, não condição para OR ≈ RR.\n- **E)** Incorreta. Amostra grande aumenta a precisão (IC mais estreito), mas não muda a relação entre OR e RR. Com doença frequente, a OR superestima o RR seja qual for o tamanho da amostra."
   },
   {
    "id": "GIS-PF-15",
@@ -580,7 +580,7 @@
     "B"
    ],
    "gabarito_texto": "B",
-   "comentario": "Viés de informação em que a exposição é relatada de modo diferente por casos e controles."
+   "comentario": "Viés de informação em que a exposição é relatada de modo diferente por casos e controles.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Perda de seguimento é viés de seleção típico da coorte, que acompanha pessoas no tempo. O caso-controle não acompanha ninguém.\n- **B)** Correta. Casos (mães de crianças malformadas) recordam e relatam a exposição com mais detalhe que os controles: viés de memória (recordatório), um viés de informação típico do caso-controle.\n- **C)** Incorreta. Viés de tempo de antecipação (lead time) aparece na avaliação de rastreamento: o diagnóstico mais precoce parece aumentar a sobrevida. Não tem relação com lembrança da exposição.\n- **D)** Incorreta. Confusão é uma terceira variável associada à exposição e ao desfecho. Aqui o erro está na medida da exposição (relato), o que é viés de informação.\n- **E)** Incorreta. O viés de Berkson é de seleção: surge quando os controles são pacientes internados. O cenário descreve diferença no relato da exposição, não na seleção."
   },
   {
    "id": "GIS-PF-16",
@@ -620,7 +620,7 @@
     "E"
    ],
    "gabarito_texto": "E",
-   "comentario": "III é falsa: a incidência só é calculada em coortes. IV: escolher controles de outra base gera viés de seleção."
+   "comentario": "III é falsa: a incidência só é calculada em coortes. IV: escolher controles de outra base gera viés de seleção.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Inclui a III, que é falsa: o caso-controle não calcula incidência (o número de casos e controles é fixado pelo pesquisador). E deixa de fora a I, verdadeira.\n- **B)** Incorreta. I e IV estão certas, mas falta a II: o caso-controle permite estudar várias exposições para um mesmo desfecho.\n- **C)** Incorreta. A III é falsa: incidência só se calcula na coorte, que segue pessoas sem a doença no tempo.\n- **D)** Incorreta. A IV está certa, mas a I e a II também: o caso-controle é o desenho indicado para doença rara ou de longa latência e permite várias exposições.\n- **E)** Correta. I: indicado para doença rara e de longa latência. II: estuda várias exposições ao mesmo tempo. IV: controles da mesma população dos casos evitam viés de seleção. A III é falsa: incidência só na coorte."
   },
   {
    "id": "GIS-PF-17",
@@ -660,7 +660,7 @@
     "E"
    ],
    "gabarito_texto": "E",
-   "comentario": "O pareamento iguala a distribuição das variáveis entre casos e controles: controla o confundimento, mas a variável pareada não pode ser avaliada."
+   "comentario": "O pareamento iguala a distribuição das variáveis entre casos e controles: controla o confundimento, mas a variável pareada não pode ser avaliada.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O pareamento controla confusão; não interfere na qualidade da lembrança. O viés de memória se reduz com coleta padronizada e entrevistador cego, por exemplo.\n- **B)** Incorreta. Estudo pareado continua exigindo análise estatística (inclusive análise própria para dados pareados).\n- **C)** Incorreta. Continua sendo caso-controle: os grupos seguem definidos pela doença, e o pareamento só torna os controles parecidos com os casos.\n- **D)** Incorreta. O pareamento não cria incidência. No caso-controle a medida continua sendo a OR.\n- **E)** Correta. Ao igualar sexo e idade entre casos e controles, o pareamento impede que essas variáveis confundam a associação. O preço é que elas, já igualadas, não podem mais ser avaliadas como fatores de risco."
   },
   {
    "id": "GIS-PF-18",
@@ -700,7 +700,7 @@
     "D"
    ],
    "gabarito_texto": "D",
-   "comentario": "Grupos definidos pelo desfecho (com e sem focomelia) e comparação da exposição passada → caso-controle → OR."
+   "comentario": "Grupos definidos pelo desfecho (com e sem focomelia) e comparação da exposição passada → caso-controle → OR.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O desenho é caso-controle, mas sua medida é a OR. Não há incidência para calcular RR, porque os grupos foram montados pelo desfecho.\n- **B)** Incorreta. O transversal mede exposição e desfecho num só momento numa amostra da população. Aqui os grupos foram escolhidos pelo desfecho (com e sem focomelia).\n- **C)** Incorreta. O ecológico compara grupos ou regiões com dados agregados. Aqui exposição e desfecho foram medidos em cada mãe e recém-nascido.\n- **D)** Correta. Grupos formados pelo desfecho (com e sem focomelia) e comparação da exposição passada (talidomida): caso-controle, com medida pela odds ratio.\n- **E)** Incorreta. A coorte partiria da exposição (gestantes que usaram ou não talidomida) e seguiria até o nascimento. Aqui partiu-se do desfecho."
   },
   {
    "id": "GIS-PF-19",
@@ -740,7 +740,7 @@
     "C"
    ],
    "gabarito_texto": "C",
-   "comentario": "S = VP/(VP+FN) = 72/80 = **90,0%**. E = VN/(VN+FP) = 102/120 = **85,0%**. VPP = VP/(VP+FP) = 72/90 = **80,0%**. VPN = VN/(VN+FN) = 102/110 = 92,7%."
+   "comentario": "S = VP/(VP+FN) = 72/80 = **90,0%**. E = VN/(VN+FP) = 102/120 = **85,0%**. VPP = VP/(VP+FP) = 72/90 = **80,0%**. VPN = VN/(VN+FN) = 102/110 = 92,7%.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Calculou pelas linhas em vez das colunas: 80,0% é o VPP (72/90), 92,7% é o VPN (102/110) e 90,0% é a sensibilidade.\n- **B)** Incorreta. 10,0% e 15,0% são os complementos: taxa de falso-negativo (8/80 = 1 − S) e de falso-positivo (18/120 = 1 − E). O VPP de 80,0% está certo.\n- **C)** Correta. S = 72/(72 + 8) = 90,0%; E = 102/(102 + 18) = 85,0%; VPP = 72/(72 + 18) = 80,0%.\n- **D)** Incorreta. S e E estão certas, mas 92,7% é o VPN (102/110), não o VPP. VPP = 72/90 = 80,0%.\n- **E)** Incorreta. Inverteu S e E: sensibilidade é 72/80 = 90,0% (entre os doentes) e especificidade é 102/120 = 85,0% (entre os sadios)."
   },
   {
    "id": "GIS-PF-20",
@@ -780,7 +780,7 @@
     "A"
    ],
    "gabarito_texto": "A",
-   "comentario": "S = VP/(VP+FN) = 58/60 = **96,7%**. E = VN/(VN+FP) = 128/240 = **53,3%**. VPP = VP/(VP+FP) = 58/170 = **34,1%**. VPN = VN/(VN+FN) = 128/130 = 98,5%."
+   "comentario": "S = VP/(VP+FN) = 58/60 = **96,7%**. E = VN/(VN+FP) = 128/240 = **53,3%**. VPP = VP/(VP+FP) = 58/170 = **34,1%**. VPN = VN/(VN+FN) = 128/130 = 98,5%.\n\n**Comentário por alternativa**\n\n- **A)** Correta. S = 58/(58 + 2) = 96,7%; E = 128/(128 + 112) = 53,3%; VPP = 58/(58 + 112) = 34,1%. O D-dímero é sensível e pouco específico: o negativo afasta TEP, o positivo não confirma.\n- **B)** Incorreta. 3,3% e 46,7% são os complementos: taxa de falso-negativo (2/60 = 1 − S) e de falso-positivo (112/240 = 1 − E).\n- **C)** Incorreta. S e E estão certas, mas 98,5% é o VPN (128/130), não o VPP. VPP = 58/170 = 34,1%.\n- **D)** Incorreta. Inverteu S e E: sensibilidade é 58/60 = 96,7% (entre os doentes) e especificidade é 128/240 = 53,3% (entre os sadios).\n- **E)** Incorreta. Calculou pelas linhas em vez das colunas: 34,1% é o VPP, 98,5% é o VPN e 96,7% é a sensibilidade."
   },
   {
    "id": "GIS-PF-21",
@@ -820,7 +820,7 @@
     "B"
    ],
    "gabarito_texto": "B",
-   "comentario": "S = VP/(VP+FN) = 45/50 = **90,0%**. E = VN/(VN+FP) = 895/950 = **94,2%**. VPP = VP/(VP+FP) = 45/100 = **45,0%**. VPN = VN/(VN+FN) = 895/900 = 99,4%."
+   "comentario": "S = VP/(VP+FN) = 45/50 = **90,0%**. E = VN/(VN+FP) = 895/950 = **94,2%**. VPP = VP/(VP+FP) = 45/100 = **45,0%**. VPN = VN/(VN+FN) = 895/900 = 99,4%.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. S e E estão certas, mas 99,4% é o VPN (895/900), não o VPP. VPP = 45/100 = 45,0%.\n- **B)** Correta. S = 45/(45 + 5) = 90,0%; E = 895/(895 + 55) = 94,2%; VPP = 45/(45 + 55) = 45,0%. Com prevalência de 5%, mesmo um teste específico tem VPP baixo.\n- **C)** Incorreta. Calculou pelas linhas em vez das colunas: 45,0% é o VPP, 99,4% é o VPN e 90,0% é a sensibilidade.\n- **D)** Incorreta. Inverteu S e E: sensibilidade é 45/50 = 90,0% (entre os doentes) e especificidade é 895/950 = 94,2% (entre os sadios).\n- **E)** Incorreta. 10,0% e 5,8% são os complementos: taxa de falso-negativo (5/50 = 1 − S) e de falso-positivo (55/950 = 1 − E)."
   },
   {
    "id": "GIS-PF-22",
@@ -860,7 +860,7 @@
     "A"
    ],
    "gabarito_texto": "A",
-   "comentario": "S = VP/(VP+FN) = 76/80 = **95,0%**. E = VN/(VN+FP) = 288/320 = **90,0%**. VPP = VP/(VP+FP) = 76/108 = **70,4%**. VPN = VN/(VN+FN) = 288/292 = 98,6%."
+   "comentario": "S = VP/(VP+FN) = 76/80 = **95,0%**. E = VN/(VN+FP) = 288/320 = **90,0%**. VPP = VP/(VP+FP) = 76/108 = **70,4%**. VPN = VN/(VN+FN) = 288/292 = 98,6%.\n\n**Comentário por alternativa**\n\n- **A)** Correta. S = 76/(76 + 4) = 95,0%; E = 288/(288 + 32) = 90,0%; VPP = 76/(76 + 32) = 70,4%.\n- **B)** Incorreta. S e E estão certas, mas 98,6% é o VPN (288/292), não o VPP. VPP = 76/108 = 70,4%.\n- **C)** Incorreta. Inverteu S e E: sensibilidade é 76/80 = 95,0% (entre os doentes) e especificidade é 288/320 = 90,0% (entre os sadios).\n- **D)** Incorreta. 5,0% e 10,0% são os complementos: taxa de falso-negativo (4/80 = 1 − S) e de falso-positivo (32/320 = 1 − E).\n- **E)** Incorreta. Calculou pelas linhas em vez das colunas: 70,4% é o VPP, 98,6% é o VPN e 95,0% é a sensibilidade."
   },
   {
    "id": "GIS-PF-23",
@@ -900,7 +900,7 @@
     "D"
    ],
    "gabarito_texto": "D",
-   "comentario": "S e E são propriedades do teste. Os valores preditivos dependem da prevalência: com prevalência baixa há mais falso-positivos proporcionalmente → VPP cai e VPN sobe."
+   "comentario": "S e E são propriedades do teste. Os valores preditivos dependem da prevalência: com prevalência baixa há mais falso-positivos proporcionalmente → VPP cai e VPN sobe.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Os valores preditivos dependem da prevalência. Com o mesmo teste, a queda de 40% para 2% muda VPP e VPN.\n- **B)** Incorreta. A sensibilidade é propriedade do teste e não muda com a prevalência (muda com o ponto de corte).\n- **C)** Incorreta. A especificidade também é propriedade do teste: não depende da prevalência.\n- **D)** Correta. Com prevalência baixa há poucos doentes e muitos sadios, logo mais falso-positivos em proporção aos verdadeiro-positivos: o VPP cai e o VPN sobe.\n- **E)** Incorreta. É o contrário: o VPP sobe com a prevalência. Na campanha (2%) ele cai."
   },
   {
    "id": "GIS-PF-24",
@@ -940,7 +940,7 @@
     "C"
    ],
    "gabarito_texto": "C",
-   "comentario": "Teste sensível tem poucos falso-negativos (SnNout). Os positivos são depois confirmados com teste específico (testes em série)."
+   "comentario": "Teste sensível tem poucos falso-negativos (SnNout). Os positivos são depois confirmados com teste específico (testes em série).\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. VPP alto ajuda a confirmar quem deu positivo, mas não garante que nenhum infectado passe. O que evita falso-negativo é a sensibilidade; além disso, o VPP depende da prevalência.\n- **B)** Incorreta. A razão de verossimilhança negativa combina S e E [(1 − S)/E]; não é medida \"apenas na população doente\". O atributo que importa aqui é a sensibilidade.\n- **C)** Correta. Teste sensível tem poucos falso-negativos: quase nenhum infectado passa (SnNout). Os positivos depois são confirmados com teste específico.\n- **D)** Incorreta. Subir o ponto de corte aumenta a especificidade e reduz a sensibilidade, deixando passar mais infectados. Para triagem, o corte deve ser mais baixo.\n- **E)** Incorreta. Alta especificidade evita falso-positivos e serve para confirmar (SpPin). Na triagem de sangue o erro inaceitável é o falso-negativo."
   },
   {
    "id": "GIS-PF-25",
@@ -980,7 +980,7 @@
     "E"
    ],
    "gabarito_texto": "E",
-   "comentario": "III é falsa: a diagonal (área 0,5) indica teste sem poder discriminatório, equivalente ao acaso."
+   "comentario": "III é falsa: a diagonal (área 0,5) indica teste sem poder discriminatório, equivalente ao acaso.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Inclui a III, que é falsa: a curva sobre a diagonal (área 0,5) indica teste sem poder discriminativo, igual ao acaso. E deixa de fora a I e a IV, verdadeiras.\n- **B)** Incorreta. A III é falsa: a diagonal corresponde ao acaso (área 0,5); teste perfeito tem área 1, com a curva passando pelo canto superior esquerdo.\n- **C)** Incorreta. I e II estão certas, mas falta a IV: o ponto mais próximo do canto superior esquerdo é o melhor equilíbrio entre sensibilidade e especificidade.\n- **D)** Incorreta. A III é falsa (a diagonal é o acaso, área 0,5) e falta a II: quanto maior a área sob a curva, melhor o teste.\n- **E)** Correta. I: eixo Y = sensibilidade e eixo X = 1 − especificidade, um ponto por corte. II: maior área = melhor desempenho. IV: o canto superior esquerdo equilibra S e E. A III é falsa: a diagonal é o acaso."
   },
   {
    "id": "GIS-PF-26",
@@ -1020,7 +1020,7 @@
     "B"
    ],
    "gabarito_texto": "B",
-   "comentario": "Mais pessoas passam a ser positivas: menos falso-negativos (S ↑), mais falso-positivos (E ↓)."
+   "comentario": "Mais pessoas passam a ser positivas: menos falso-negativos (S ↑), mais falso-positivos (E ↓).\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Com o corte mais baixo, mais sadios passam a ser positivos (mais falso-positivos): a especificidade cai e, com ela, o VPP tende a cair, não a subir.\n- **B)** Correta. Corte mais baixo classifica mais pessoas como positivas: menos falso-negativos (sensibilidade ↑) e mais falso-positivos (especificidade ↓).\n- **C)** Incorreta. Isso aconteceria ao subir o ponto de corte. Ao baixá-lo, a sensibilidade sobe e a especificidade cai.\n- **D)** Incorreta. Mudar o ponto de corte troca uma pela outra: ganhar sensibilidade custa especificidade, e vice-versa (é o que a curva ROC mostra).\n- **E)** Incorreta. S e E não dependem da prevalência, mas dependem do ponto de corte. Mudar o corte muda as duas."
   },
   {
    "id": "GIS-PF-27",
@@ -1060,7 +1060,7 @@
     "B"
    ],
    "gabarito_texto": "B",
-   "comentario": "Em série (todos positivos): ↑ especificidade. Em paralelo (qualquer positivo): ↑ sensibilidade."
+   "comentario": "Em série (todos positivos): ↑ especificidade. Em paralelo (qualquer positivo): ↑ sensibilidade.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Exigir dois positivos reduz os falso-positivos: quem foi falso-positivo na triagem tende a ser negativo no confirmatório.\n- **B)** Correta. Testes em série (diagnóstico só se ambos positivos) aumentam a especificidade do conjunto, à custa de alguma perda de sensibilidade.\n- **C)** Incorreta. É o contrário: o teste em série aumenta a especificidade, porque um falso-positivo precisa errar duas vezes.\n- **D)** Incorreta. Combinar testes muda o desempenho do diagnóstico: em série sobe a especificidade e cai a sensibilidade.\n- **E)** Incorreta. Em paralelo (qualquer positivo basta) é que se aumenta a sensibilidade. A estratégia descrita, que exige os dois positivos, é em série."
   },
   {
    "id": "GIS-PF-28",
@@ -1100,7 +1100,7 @@
     "C"
    ],
    "gabarito_texto": "C",
-   "comentario": "Valores preditivos dependem da prevalência; S, E e razões de verossimilhança não."
+   "comentario": "Valores preditivos dependem da prevalência; S, E e razões de verossimilhança não.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Erra a III: teste muito específico tem poucos falso-positivos, então um resultado positivo ajuda a confirmar a doença (SpPin).\n- **B)** Incorreta. Erra a I e a II. Sensibilidade é, sim, a proporção de doentes com teste positivo; e o VPN depende da prevalência (cai quando ela sobe).\n- **C)** Correta. I e III são verdadeiras (definição de sensibilidade; SpPin). II é falsa: VPP e VPN dependem da prevalência. IV é falsa: a RV+ = S/(1 − E) depende só de S e E.\n- **D)** Incorreta. Erra a IV: a RV+ = S/(1 − E) é calculada só com sensibilidade e especificidade e, por isso, não depende da prevalência.\n- **E)** Incorreta. Erra a II: o VPN depende da prevalência; só S, E e as razões de verossimilhança é que não dependem."
   },
   {
    "id": "GIS-PF-29",
@@ -1140,7 +1140,7 @@
     "A"
    ],
    "gabarito_texto": "A",
-   "comentario": "Repetibilidade = precisão (pouco erro aleatório). Desvio constante do valor real = viés (erro sistemático) → falta validade."
+   "comentario": "Repetibilidade = precisão (pouco erro aleatório). Desvio constante do valor real = viés (erro sistemático) → falta validade.\n\n**Comentário por alternativa**\n\n- **A)** Correta. Valores repetidos e próximos entre si = precisão (pouco erro aleatório). Desvio constante de 2 kg para o mesmo lado = erro sistemático (viés): falta validade.\n- **B)** Incorreta. É o contrário: a balança erra sempre para o mesmo lado (sem validade), mas repete bem os valores (é precisa).\n- **C)** Incorreta. Ela é precisa, porque as pesagens repetidas são muito semelhantes; o problema é só a validade.\n- **D)** Incorreta. Repetir o valor mostra precisão, não validade. Um instrumento pode repetir sempre o mesmo valor errado.\n- **E)** Incorreta. Marcar sempre 2 kg a mais é erro sistemático: a balança não é válida, mesmo sendo precisa."
   },
   {
    "id": "GIS-PF-30",
@@ -1180,7 +1180,7 @@
     "D"
    ],
    "gabarito_texto": "D",
-   "comentario": "O tabagismo associa-se ao café e causa câncer de pulmão, sem estar no caminho causal: distorce a associação (confundimento). Controla-se por estratificação, pareamento, restrição, randomização ou análise multivariada."
+   "comentario": "O tabagismo associa-se ao café e causa câncer de pulmão, sem estar no caminho causal: distorce a associação (confundimento). Controla-se por estratificação, pareamento, restrição, randomização ou análise multivariada.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Viés de memória é erro de informação (relato desigual da exposição entre casos e controles). Aqui o problema é uma terceira variável ligada a exposição e desfecho.\n- **B)** Incorreta. Viés de seleção vem do modo como os participantes entram ou ficam no estudo. Estratificar por tabagismo não corrigiria isso.\n- **C)** Incorreta. O desfecho é o câncer de pulmão; o tabagismo é uma terceira variável, associada ao café e ao câncer.\n- **D)** Correta. O tabagismo se associa ao consumo de café e causa câncer de pulmão, sem estar no caminho café → câncer. Ao estratificar, a associação some: era confusão.\n- **E)** Incorreta. Na modificação de efeito a associação persiste, mas com intensidade diferente entre os estratos. Aqui ela desapareceu ao estratificar, o padrão da confusão."
   },
   {
    "id": "GIS-PF-31",
@@ -1220,7 +1220,7 @@
     "E"
    ],
    "gabarito_texto": "E",
-   "comentario": "O erro aleatório diminui com amostras maiores (intervalos de confiança mais estreitos). Randomização, cegamento e pareamento combatem vieses e confundimento."
+   "comentario": "O erro aleatório diminui com amostras maiores (intervalos de confiança mais estreitos). Randomização, cegamento e pareamento combatem vieses e confundimento.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O cegamento previne viés de informação (erro sistemático na aferição); não reduz o erro aleatório.\n- **B)** Incorreta. A randomização distribui os fatores de confusão entre os grupos (combate viés). Não diminui a variação devida ao acaso.\n- **C)** Incorreta. Estratificar por idade controla a confusão pela idade; não reduz o erro aleatório (até o aumenta, pois cada estrato tem menos gente).\n- **D)** Incorreta. O pareamento controla confusão pelas variáveis pareadas; não é a forma de reduzir o erro aleatório.\n- **E)** Correta. O erro aleatório (acaso) diminui com amostras maiores: as estimativas ficam mais precisas e o IC95% mais estreito."
   },
   {
    "id": "GIS-PF-32",
@@ -1260,7 +1260,7 @@
     "D"
    ],
    "gabarito_texto": "D",
-   "comentario": "Para RR e OR, o valor nulo é 1. Se o IC 95% contém o 1, p ≥ 0,05."
+   "comentario": "Para RR e OR, o valor nulo é 1. Se o IC 95% contém o 1, p ≥ 0,05.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O IC mede o erro aleatório (precisão); ele não diz nada sobre viés de seleção, que é erro sistemático.\n- **B)** Incorreta. Como o IC95% inclui o 1, o valor de p é maior que 0,05 (não significativo).\n- **C)** Incorreta. O RR pontual é 1,4 (> 1), o que nem sugere proteção; e, como o IC inclui o 1, a associação não é significativa em nenhum sentido.\n- **D)** Correta. Para RR e OR o valor nulo é 1. Se o IC95% (0,9 a 2,1) contém o 1, a associação não é estatisticamente significativa (p > 0,05).\n- **E)** Incorreta. O RR de 1,4 corresponde a 40% a mais de risco, mas o aumento não é significativo: o IC95% inclui o 1."
   },
   {
    "id": "GIS-PF-33",
@@ -1300,7 +1300,7 @@
     "C"
    ],
    "gabarito_texto": "C",
-   "comentario": "Validade interna: resultados verdadeiros na população estudada. Externa: possibilidade de generalizar para outras populações."
+   "comentario": "Validade interna: resultados verdadeiros na população estudada. Externa: possibilidade de generalizar para outras populações.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O estudo foi bem conduzido e sem vieses: tem boa validade interna (o resultado vale para os homens estudados).\n- **B)** Incorreta. Ausência de vieses garante validade interna, não externa. A generalização para outra população (mulheres idosas) é um julgamento à parte.\n- **C)** Correta. Sem vieses, o resultado é verdadeiro para a população estudada (validade interna). Aplicá-lo a mulheres idosas, que não foram incluídas, esbarra na validade externa (generalização).\n- **D)** Incorreta. Erro tipo I é concluir que há efeito quando ele não existe. O enunciado não traz nada que indique esse erro; o problema é de generalização.\n- **E)** Incorreta. Viés de memória é viés de informação típico do caso-controle (relato desigual da exposição). Não tem relação com aplicar o resultado a outra população."
   },
   {
    "id": "GIS-PF-34",
@@ -1340,7 +1340,7 @@
     "B"
    ],
    "gabarito_texto": "B",
-   "comentario": "III: amostras maiores reduzem β (aumentam o poder). IV: p é a probabilidade de observar resultado tão extremo **se a hipótese nula for verdadeira**."
+   "comentario": "III: amostras maiores reduzem β (aumentam o poder). IV: p é a probabilidade de observar resultado tão extremo **se a hipótese nula for verdadeira**.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Inclui a III, que é falsa: aumentar a amostra reduz o erro tipo II (β) e aumenta o poder. E deixa de fora a I, verdadeira.\n- **B)** Correta. I: erro tipo I (α) é rejeitar a hipótese nula verdadeira, concluir que há diferença quando não há. II: poder = 1 − β. A III é falsa (amostra maior reduz β) e a IV é falsa (p é calculado supondo a hipótese nula verdadeira).\n- **C)** Incorreta. I e II estão corretas: são as definições de erro tipo I e de poder.\n- **D)** Incorreta. Inclui a III, que é falsa: amostra maior diminui o erro tipo II e aumenta o poder do estudo.\n- **E)** Incorreta. III e IV são falsas. O valor de p é a probabilidade de obter resultado tão extremo quanto o observado se a hipótese nula for verdadeira, não a probabilidade de a hipótese alternativa ser verdadeira."
   },
   {
    "id": "GIS-PF-35",
@@ -1380,7 +1380,7 @@
     "E"
    ],
    "gabarito_texto": "E",
-   "comentario": "A amostra hospitalar (casos mais graves) não representa a população de asmáticos — viés de seleção (de Berkson/referência)."
+   "comentario": "A amostra hospitalar (casos mais graves) não representa a população de asmáticos — viés de seleção (de Berkson/referência).\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Erro aleatório é variação por acaso e diminui com amostra maior. Aqui, ampliar a amostra no mesmo hospital terciário manteria a distorção: o erro é sistemático.\n- **B)** Incorreta. Viés do entrevistador é erro de informação na coleta dos dados. O problema descrito está em quem foi recrutado.\n- **C)** Incorreta. Viés de memória é relato desigual de exposição passada, típico do caso-controle. Não há nada disso no cenário.\n- **D)** Incorreta. Confusão exige uma terceira variável associada a exposição e desfecho. O cenário não compara exposições; descreve uma amostra que não representa os asmáticos.\n- **E)** Correta. Hospital terciário concentra os casos mais graves: a amostra não representa a população de asmáticos (viés de seleção, de referência), e a gravidade fica superestimada."
   },
   {
    "id": "GIS-PF-36",
@@ -1420,7 +1420,7 @@
     "A"
    ],
    "gabarito_texto": "A",
-   "comentario": "Kappa mede **precisão/reprodutibilidade** entre observadores (0 = acaso; 1 = perfeita), não validade."
+   "comentario": "Kappa mede **precisão/reprodutibilidade** entre observadores (0 = acaso; 1 = perfeita), não validade.\n\n**Comentário por alternativa**\n\n- **A)** Correta. O kappa mede a concordância entre observadores descontando a esperada pelo acaso (0 = acaso; 1 = perfeita). Um valor de 0,85 indica concordância muito boa: é medida de reprodutibilidade (precisão).\n- **B)** Incorreta. Sensibilidade exige comparar com um padrão-ouro (proporção de doentes detectados). O kappa só compara os dois radiologistas entre si.\n- **C)** Incorreta. Concordância igual ao acaso corresponde a kappa próximo de 0. Um kappa de 0,85 está bem acima.\n- **D)** Incorreta. Viés de seleção é erro na entrada ou permanência dos participantes. O kappa mede concordância entre leitores.\n- **E)** Incorreta. Dois observadores podem concordar e errar juntos: o kappa mede precisão (reprodutibilidade), não acurácia em relação ao padrão-ouro."
   },
   {
    "id": "GIS-PF-37",
@@ -1460,7 +1460,7 @@
     "A"
    ],
    "gabarito_texto": "A",
-   "comentario": "OR estratificadas iguais entre si e diferentes da bruta → confundimento. Se as OR dos estratos fossem diferentes entre si → modificação de efeito (interação)."
+   "comentario": "OR estratificadas iguais entre si e diferentes da bruta → confundimento. Se as OR dos estratos fossem diferentes entre si → modificação de efeito (interação).\n\n**Comentário por alternativa**\n\n- **A)** Correta. A OR bruta (2,0) difere das ORs dentro dos estratos, que são iguais entre si (1,0 e 1,0): C confundia a associação. Controlada C, não sobra associação entre E e a doença.\n- **B)** Incorreta. Na modificação de efeito as ORs dos estratos são diferentes entre si. Aqui são iguais (1,0 e 1,0), o padrão da confusão.\n- **C)** Incorreta. Estratificar não identifica viés de informação (erro na medida). A mudança da OR ao estratificar por uma terceira variável indica confusão.\n- **D)** Incorreta. O confundidor, por definição, está fora do caminho causal. O padrão descrito (OR bruta diferente das ORs estratificadas, iguais entre si) é o da confusão.\n- **E)** Incorreta. Proteção exigiria OR < 1. Depois do ajuste a OR é 1,0 em ambos os estratos: ausência de associação."
   },
   {
    "id": "GIS-PF-38",
@@ -1500,7 +1500,7 @@
     "C"
    ],
    "gabarito_texto": "C",
-   "comentario": "Viés (erro sistemático) não diminui com amostra maior; só o erro aleatório."
+   "comentario": "Viés (erro sistemático) não diminui com amostra maior; só o erro aleatório.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Erra a IV: precisão (pouco erro aleatório) e validade (ausência de erro sistemático) são conceitos diferentes; um instrumento pode ser preciso e não válido.\n- **B)** Incorreta. Erra a I: a randomização distribui entre os grupos tanto os confundidores conhecidos quanto os desconhecidos, e por isso é o melhor controle de confusão.\n- **C)** Correta. I e III são verdadeiras (randomização controla confusão conhecida e desconhecida; cegamento previne viés de aferição). II é falsa: amostra maior só reduz o erro aleatório. IV é falsa: precisão e validade são coisas distintas.\n- **D)** Incorreta. Erra a II e a IV. Aumentar a amostra não corrige viés (o erro sistemático continua); e precisão não é sinônimo de validade.\n- **E)** Incorreta. Erra a I e a IV. A randomização controla confusão conhecida e desconhecida; e precisão e validade não são sinônimos."
   }
  ]
 }

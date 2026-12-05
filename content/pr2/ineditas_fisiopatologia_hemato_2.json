@@ -43,7 +43,7 @@
         "B"
       ],
       "gabarito_texto": "B",
-      "comentario": "VCM < 80 fL microcítica; 80–100 normocítica; > 100 macrocítica. Classificação fisiopatológica: perda (hemorragia), destruição (hemólise) ou produção diminuída (carências, aplasia, infiltração medular)."
+      "comentario": "VCM < 80 fL microcítica; 80–100 normocítica; > 100 macrocítica. Classificação fisiopatológica: perda (hemorragia), destruição (hemólise) ou produção diminuída (carências, aplasia, infiltração medular).\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Está invertido: a deficiência de B12 dá anemia macrocítica, e a talassemia, microcítica.\n- **B)** Correta. Microcíticas: ferropriva e talassemias. Macrocíticas: deficiência de B12 e de folato. Normocíticas: doença crônica inicial, hemorragia aguda e insuficiência renal crônica.\n- **C)** Incorreta. As carenciais variam: ferropriva é microcítica e as deficiências de B12 e folato são macrocíticas.\n- **D)** Incorreta. A ferropriva é microcítica, e a anemia aplásica é normocítica (ou levemente macrocítica).\n- **E)** Incorreta. A anemia perniciosa é macrocítica, e a hemólise aguda é normocítica (ou macrocítica pela reticulocitose)."
     },
     {
       "id": "FISIO-PF-HEM2-02",
@@ -83,7 +83,7 @@
         "A"
       ],
       "gabarito_texto": "A",
-      "comentario": "Na hemólise a medula compensa: **reticulocitose**, com LDH e bilirrubina indireta elevadas e haptoglobina baixa."
+      "comentario": "Na hemólise a medula compensa: **reticulocitose**, com LDH e bilirrubina indireta elevadas e haptoglobina baixa.\n\n**Comentário por alternativa**\n\n- **A)** Correta. I (reticulócitos altos = medula responsiva, como na hemólise e após hemorragia), II (baixos = produção inadequada) e III (resposta em poucos dias à reposição de ferro) são verdadeiras. A IV é falsa: na hemólise a medula compensa com reticulocitose.\n- **B)** Incorreta. Inclui a IV, que é falsa (hemólise dá reticulocitose), e deixa de fora a I, verdadeira.\n- **C)** Incorreta. I e II estão certas, mas falta a III: com a reposição de ferro, os reticulócitos sobem em poucos dias (pico em cerca de uma semana).\n- **D)** Incorreta. I e III estão certas, mas falta a II: reticulócitos baixos indicam produção inadequada, como nas carenciais não tratadas e na aplasia.\n- **E)** Incorreta. A II está certa, mas a I e a III também são verdadeiras."
     },
     {
       "id": "FISIO-PF-HEM2-03",
@@ -123,7 +123,7 @@
         "C"
       ],
       "gabarito_texto": "C",
-      "comentario": "**Alternativa correta, por extenso:** Reticulocitose, aumento de LDH e de bilirrubina indireta e redução da haptoglobina.\n\nHemólise: destruição prematura das hemácias. Extravascular (baço/macrófagos): icterícia, esplenomegalia, cálculos biliares de bilirrubinato. Intravascular: hemoglobinemia, hemoglobinúria, hemossiderinúria."
+      "comentario": "**Alternativa correta, por extenso:** Reticulocitose, aumento de LDH e de bilirrubina indireta e redução da haptoglobina.\n\nHemólise: destruição prematura das hemácias. Extravascular (baço/macrófagos): icterícia, esplenomegalia, cálculos biliares de bilirrubinato. Intravascular: hemoglobinemia, hemoglobinúria, hemossiderinúria.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Reticulócitos baixos, ferritina baixa e RDW alto descrevem a anemia ferropriva, não a hemólise.\n- **B)** Incorreta. VCM muito alto, neutrófilos hipersegmentados e B12 baixa descrevem a anemia megaloblástica.\n- **C)** Correta. Na hemólise a medula compensa (reticulocitose), a destruição das hemácias libera LDH e eleva a bilirrubina indireta, e a hemoglobina livre consome a haptoglobina.\n- **D)** Incorreta. Ferro baixo, ferritina alta e transferrina baixa é o padrão da anemia de doença crônica (inflamação).\n- **E)** Incorreta. Bilirrubina direta alta, colúria e acolia indicam colestase; na hemólise sobe a bilirrubina indireta, sem colúria."
     },
     {
       "id": "FISIO-PF-HEM2-04",
@@ -163,7 +163,7 @@
         "E"
       ],
       "gabarito_texto": "E",
-      "comentario": "Defeito de espectrina/anquirina = **esferocitose hereditária**. Falciforme: hemoglobinopatia qualitativa (HbS)."
+      "comentario": "Defeito de espectrina/anquirina = **esferocitose hereditária**. Falciforme: hemoglobinopatia qualitativa (HbS).\n\n**Comentário por alternativa**\n\n- **A)** Verdadeira. Desoxigenação, acidose e desidratação favorecem a polimerização da HbS e a falcização.\n- **B)** Verdadeira. Infartos esplênicos repetidos levam à autoesplenectomia, com maior risco de infecção por bactérias encapsuladas.\n- **C)** Verdadeira. A HbS resulta da troca de ácido glutâmico por valina na posição 6 da cadeia β da globina.\n- **D)** Verdadeira. A vaso-oclusão causa crises de dor óssea, síndrome torácica aguda e infartos em vários órgãos.\n- **E)** Falsa (gabarito). Defeito de espectrina e outras proteínas do citoesqueleto, com hemácia esférica, é a esferocitose hereditária. A anemia falciforme é defeito da hemoglobina (HbS)."
     },
     {
       "id": "FISIO-PF-HEM2-05",
@@ -203,7 +203,7 @@
         "D"
       ],
       "gabarito_texto": "D",
-      "comentario": "**Alternativa correta, por extenso:** É a esferocitose hereditária, por defeitos em proteínas da membrana (espectrina, anquirina), com perda de membrana, hemácias esféricas e pouco deformáveis destruídas no baço; a esplenectomia corrige a anemia.\n\nEsferocitose: autossômica dominante na maioria; CHCM alto, fragilidade osmótica aumentada, Coombs negativo (diferencia da AHAI, em que também há esferócitos)."
+      "comentario": "**Alternativa correta, por extenso:** É a esferocitose hereditária, por defeitos em proteínas da membrana (espectrina, anquirina), com perda de membrana, hemácias esféricas e pouco deformáveis destruídas no baço; a esplenectomia corrige a anemia.\n\nEsferocitose: autossômica dominante na maioria; CHCM alto, fragilidade osmótica aumentada, Coombs negativo (diferencia da AHAI, em que também há esferócitos).\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Na ferropriva o CHCM está baixo (hipocromia); CHCM elevado com esferócitos sugere esferocitose.\n- **B)** Incorreta. A talassemia major dá anemia grave, microcítica, dependente de transfusão, com hemácias em alvo; não é anemia leve com esferócitos e CHCM alto.\n- **C)** Incorreta. A anemia hemolítica autoimune também tem esferócitos, mas o Coombs direto é positivo; o Coombs negativo afasta essa hipótese.\n- **D)** Correta. Esferócitos, CHCM alto, Coombs negativo, esplenomegalia, cálculos biliares e herança familiar indicam esferocitose hereditária: defeito de espectrina ou anquirina faz a hemácia perder membrana e ficar esférica, e o baço a destrói.\n- **E)** Incorreta. A deficiência de G6PD dá hemólise episódica após oxidantes, com corpos de Heinz e células mordidas, não esferócitos permanentes com CHCM alto."
     },
     {
       "id": "FISIO-PF-HEM2-06",
@@ -243,7 +243,7 @@
         "C"
       ],
       "gabarito_texto": "C",
-      "comentario": "**Alternativa correta, por extenso:** Deficiência de glicose-6-fosfato desidrogenase, com menor produção de NADPH e glutationa reduzida, deixando as hemácias vulneráveis ao estresse oxidativo do fármaco.\n\nG6PD: ligada ao X; hemólise episódica (sulfas, primaquina, fava, infecções). Corpos de Heinz = hemoglobina oxidada precipitada; os macrófagos removem-nos, formando as \"bite cells\"."
+      "comentario": "**Alternativa correta, por extenso:** Deficiência de glicose-6-fosfato desidrogenase, com menor produção de NADPH e glutationa reduzida, deixando as hemácias vulneráveis ao estresse oxidativo do fármaco.\n\nG6PD: ligada ao X; hemólise episódica (sulfas, primaquina, fava, infecções). Corpos de Heinz = hemoglobina oxidada precipitada; os macrófagos removem-nos, formando as \"bite cells\".\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A polimerização da HbS é da anemia falciforme, com hemácias em foice e crises vaso-oclusivas, não hemólise após sulfa com corpos de Heinz.\n- **B)** Incorreta. A falta de B12 dá anemia macrocítica crônica, não hemólise aguda 2 dias após um fármaco.\n- **C)** Correta. Hemólise 2 a 3 dias após um oxidante (sulfametoxazol), com corpos de Heinz e células mordidas, indica deficiência de G6PD: sem NADPH e glutationa reduzida, a hemoglobina se oxida e precipita.\n- **D)** Incorreta. A anemia hemolítica autoimune quente tem Coombs positivo e esferócitos, não corpos de Heinz e células mordidas.\n- **E)** Incorreta. Defeito de espectrina com esferócitos é a esferocitose hereditária, que não depende da exposição a um fármaco."
     },
     {
       "id": "FISIO-PF-HEM2-07",
@@ -283,7 +283,7 @@
         "A"
       ],
       "gabarito_texto": "A",
-      "comentario": "**Alternativa correta, por extenso:** São distúrbios quantitativos da síntese de globina; na β-talassemia major há grave anemia microcítica, eritropoese ineficaz, expansão da medula (deformidades ósseas, \"crânio em escova\") e sobrecarga de ferro.\n\nTalassemia menor (traço): microcitose acentuada com anemia leve e RDW normal, ferritina normal — diferencial com ferropriva. Major: transfusões → hemocromatose secundária."
+      "comentario": "**Alternativa correta, por extenso:** São distúrbios quantitativos da síntese de globina; na β-talassemia major há grave anemia microcítica, eritropoese ineficaz, expansão da medula (deformidades ósseas, \"crânio em escova\") e sobrecarga de ferro.\n\nTalassemia menor (traço): microcitose acentuada com anemia leve e RDW normal, ferritina normal — diferencial com ferropriva. Major: transfusões → hemocromatose secundária.\n\n**Comentário por alternativa**\n\n- **A)** Correta. Nas talassemias há redução quantitativa da síntese de cadeias α ou β da globina; a forma major causa anemia microcítica grave, eritropoese ineficaz e expansão da medula.\n- **B)** Incorreta. As talassemias dão anemia microcítica; macrocitose com neutrófilos hipersegmentados é da anemia megaloblástica.\n- **C)** Incorreta. Nas talassemias a ferritina é normal ou alta (sobrecarga por transfusões e absorção aumentada); ferritina baixa é da ferropriva.\n- **D)** Incorreta. A HbS é defeito qualitativo (hemoglobina anormal); as talassemias são defeitos quantitativos.\n- **E)** Incorreta. O traço talassêmico (talassemia menor) dá microcitose com anemia leve ou ausente; a forma grave dependente de transfusão é a major."
     },
     {
       "id": "FISIO-PF-HEM2-08",
@@ -323,7 +323,7 @@
         "B"
       ],
       "gabarito_texto": "B",
-      "comentario": "**Alternativa correta, por extenso:** É mediada por autoanticorpos IgG contra antígenos da membrana eritrocitária, com hemólise extravascular no baço, esferócitos no esfregaço e teste de Coombs direto positivo.\n\nQuente (IgG, 37 °C): idiopática ou secundária a LES, LLC, fármacos. Fria (IgM, aglutininas frias): Mycoplasma, mononucleose, linfomas; acrocianose ao frio."
+      "comentario": "**Alternativa correta, por extenso:** É mediada por autoanticorpos IgG contra antígenos da membrana eritrocitária, com hemólise extravascular no baço, esferócitos no esfregaço e teste de Coombs direto positivo.\n\nQuente (IgG, 37 °C): idiopática ou secundária a LES, LLC, fármacos. Fria (IgM, aglutininas frias): Mycoplasma, mononucleose, linfomas; acrocianose ao frio.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Corpos de Heinz e células mordidas são da deficiência de G6PD (dano oxidativo), não da hemólise imune.\n- **B)** Correta. Na AHAI quente, autoanticorpos IgG se ligam a antígenos da membrana a 37 °C; os macrófagos do baço retiram parte da membrana (esferócitos) e destroem as hemácias, e o Coombs direto é positivo.\n- **C)** Incorreta. O Coombs direto é positivo, pois detecta a IgG (ou complemento) aderida à hemácia; é o exame que confirma a AHAI.\n- **D)** Incorreta. IgM que fixa complemento em baixa temperatura é a doença das aglutininas frias (Mycoplasma, mononucleose), não a forma por anticorpos quentes.\n- **E)** Incorreta. A AHAI quente pode ser secundária a lúpus, linfomas e LLC e a fármacos."
     },
     {
       "id": "FISIO-PF-HEM2-09",
@@ -363,7 +363,7 @@
         "D"
       ],
       "gabarito_texto": "D",
-      "comentario": "**Alternativa correta, por extenso:** É uma gastrite atrófica autoimune com autoanticorpos contra as células parietais e o fator intrínseco, levando à má absorção de vitamina B12 no íleo terminal.\n\nPerniciosa: megaloblástica + glossite + manifestações neurológicas (degeneração combinada subaguda); aumenta o risco de câncer gástrico e tumor carcinoide. A deficiência de folato não causa lesão neurológica."
+      "comentario": "**Alternativa correta, por extenso:** É uma gastrite atrófica autoimune com autoanticorpos contra as células parietais e o fator intrínseco, levando à má absorção de vitamina B12 no íleo terminal.\n\nPerniciosa: megaloblástica + glossite + manifestações neurológicas (degeneração combinada subaguda); aumenta o risco de câncer gástrico e tumor carcinoide. A deficiência de folato não causa lesão neurológica.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A deficiência de B12 causa lesão neurológica: degeneração combinada subaguda da medula (cordões posteriores e laterais), parestesias e ataxia.\n- **B)** Incorreta. A anemia perniciosa é megaloblástica, macrocítica; microcítica e hipocrômica é a ferropriva.\n- **C)** Incorreta. A gastrite atrófica autoimune aumenta o risco de adenocarcinoma gástrico e de tumor carcinoide.\n- **D)** Correta. A anemia perniciosa é gastrite atrófica autoimune com anticorpos contra células parietais e fator intrínseco; sem o fator intrínseco a B12 não é absorvida no íleo terminal.\n- **E)** Incorreta. A perniciosa é deficiência de B12 por falta de fator intrínseco, não deficiência dietética de folato."
     },
     {
       "id": "FISIO-PF-HEM2-10",
@@ -403,7 +403,7 @@
         "E"
       ],
       "gabarito_texto": "E",
-      "comentario": "A lesão neurológica é própria da deficiência de **B12** (metilmalonil-CoA, síntese de mielina); o folato não a causa — por isso não se repõe folato isolado sem excluir deficiência de B12."
+      "comentario": "A lesão neurológica é própria da deficiência de **B12** (metilmalonil-CoA, síntese de mielina); o folato não a causa — por isso não se repõe folato isolado sem excluir deficiência de B12.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A II está certa, mas a IV é falsa: a degeneração combinada subaguda é própria da falta de B12, não de folato. E faltam a I e a III, verdadeiras.\n- **B)** Incorreta. Inclui a IV, que é falsa (o folato isolado não causa lesão medular), e deixa de fora a I, verdadeira.\n- **C)** Incorreta. A III está certa, mas a I e a II também são verdadeiras.\n- **D)** Incorreta. A I está certa, mas a II e a III também são verdadeiras.\n- **E)** Correta. I (atraso nuclear por falha na síntese de DNA), II (macro-ovalócitos e neutrófilos hipersegmentados) e III (eritropoese ineficaz com LDH e bilirrubina indireta altas) são verdadeiras. A IV é falsa: a lesão neurológica é da B12, ligada ao metilmalonil-CoA e à mielina."
     },
     {
       "id": "FISIO-PF-HEM2-11",
@@ -443,7 +443,7 @@
         "D"
       ],
       "gabarito_texto": "D",
-      "comentario": "Aplasia: falência da célula-tronco (autoimune por linfócitos T, fármacos como cloranfenicol, benzeno, vírus, radiação); medula vazia e gordurosa; sem esplenomegalia. Leucemia: medula hipercelular com blastos."
+      "comentario": "Aplasia: falência da célula-tronco (autoimune por linfócitos T, fármacos como cloranfenicol, benzeno, vírus, radiação); medula vazia e gordurosa; sem esplenomegalia. Leucemia: medula hipercelular com blastos.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Na LLA a medula está hipercelular, cheia de blastos; aqui está vazia e gordurosa, sem células anormais.\n- **B)** Incorreta. A mielofibrose tem medula fibrosada (biópsia seca), esplenomegalia volumosa e hemácias em lágrima, não medula substituída por gordura.\n- **C)** Incorreta. Na megaloblástica a medula é hipercelular, com megaloblastos, e há macrocitose.\n- **D)** Correta. Pancitopenia com reticulócitos muito baixos e medula hipocelular substituída por gordura, sem células anormais, define a anemia aplásica: falência da célula-tronco hematopoiética.\n- **E)** Incorreta. No hiperesplenismo as citopenias vêm do sequestro num baço grande, com medula normal ou hipercelular."
     },
     {
       "id": "FISIO-PF-HEM2-12",
@@ -483,7 +483,7 @@
         "C"
       ],
       "gabarito_texto": "C",
-      "comentario": "**Alternativa correta, por extenso:** A policitemia relativa decorre da redução do volume plasmático (desidratação); a absoluta secundária ocorre por aumento de eritropoetina (hipóxia crônica, altitude, tumores produtores de EPO); a policitemia vera é neoplasia mieloproliferativa com EPO baixa e mutação JAK2.\n\nPolicitemia vera: JAK2 V617F; aumento de hemácias (e muitas vezes de leucócitos e plaquetas), prurido aquagênico, esplenomegalia, tromboses."
+      "comentario": "**Alternativa correta, por extenso:** A policitemia relativa decorre da redução do volume plasmático (desidratação); a absoluta secundária ocorre por aumento de eritropoetina (hipóxia crônica, altitude, tumores produtores de EPO); a policitemia vera é neoplasia mieloproliferativa com EPO baixa e mutação JAK2.\n\nPolicitemia vera: JAK2 V617F; aumento de hemácias (e muitas vezes de leucócitos e plaquetas), prurido aquagênico, esplenomegalia, tromboses.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Na policitemia vera a produção de hemácias é autônoma (mutação JAK2), e a eritropoetina fica baixa por retroalimentação.\n- **B)** Incorreta. A DPOC grave, pela hipóxia crônica, estimula a eritropoetina e causa policitemia secundária.\n- **C)** Correta. Na policitemia relativa a massa eritrocitária é normal, mas o volume plasmático cai (desidratação), e o hematócrito sobe.\n- **D)** Incorreta. Policitemia é aumento das hemácias; eritrocitopenia é diminuição.\n- **E)** Incorreta. A desidratação causa policitemia relativa, sem aumento real da massa eritrocitária."
     },
     {
       "id": "FISIO-PF-HEM2-13",
@@ -523,7 +523,7 @@
         "A"
       ],
       "gabarito_texto": "A",
-      "comentario": "Reação leucemoide: leucocitose intensa reacional; fosfatase alcalina leucocitária alta e granulações tóxicas, ausência de Filadélfia. Na LMC: basofilia, fosfatase alcalina baixa, BCR-ABL."
+      "comentario": "Reação leucemoide: leucocitose intensa reacional; fosfatase alcalina leucocitária alta e granulações tóxicas, ausência de Filadélfia. Na LMC: basofilia, fosfatase alcalina baixa, BCR-ABL.\n\n**Comentário por alternativa**\n\n- **A)** Correta. Leucocitose intensa com desvio à esquerda e granulações tóxicas numa pneumonia grave é reação leucemoide: resposta reacional da medula à infecção, sem clone neoplásico.\n- **B)** Incorreta. O linfoma de Hodgkin é doença de linfonodos com células de Reed-Sternberg; não explica leucocitose neutrofílica com granulações tóxicas na pneumonia.\n- **C)** Incorreta. A LMC tem leucocitose com granulócitos em todas as fases, basofilia, esplenomegalia e t(9;22); granulações tóxicas num quadro infeccioso agudo apontam para reação.\n- **D)** Incorreta. A anemia aplásica cursa com leucopenia, não leucocitose.\n- **E)** Incorreta. Na LLA predominam linfoblastos, não neutrófilos com desvio à esquerda e granulações tóxicas."
     },
     {
       "id": "FISIO-PF-HEM2-14",
@@ -563,7 +563,7 @@
         "B"
       ],
       "gabarito_texto": "B",
-      "comentario": "**Alternativa correta, por extenso:** O quadro é típico de leucemia linfoblástica aguda, o câncer mais comum da infância; a substituição da medula por blastos explica anemia, sangramentos e infecções.\n\nLeucemias agudas: bloqueio de maturação com acúmulo de blastos (> 20% na medula). LLA: crianças; LMA: adultos (bastonetes de Auer; M3 com CIVD)."
+      "comentario": "**Alternativa correta, por extenso:** O quadro é típico de leucemia linfoblástica aguda, o câncer mais comum da infância; a substituição da medula por blastos explica anemia, sangramentos e infecções.\n\nLeucemias agudas: bloqueio de maturação com acúmulo de blastos (> 20% na medula). LLA: crianças; LMA: adultos (bastonetes de Auer; M3 com CIVD).\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A LMC é rara em crianças, tem fase crônica indolente com granulócitos maduros e não se apresenta com predomínio de blastos.\n- **B)** Correta. Criança de 4 anos com febre, palidez, petéquias, dor óssea, linfonodomegalia e blastos no sangue tem LLA, o câncer mais comum da infância; os blastos ocupam a medula e causam anemia, plaquetopenia e infecções.\n- **C)** Incorreta. A mononucleose tem linfócitos atípicos reativos, não blastos clonais, e não causa falência medular.\n- **D)** Incorreta. A LLC é a leucemia de idosos, com linfócitos maduros; não ocorre na infância.\n- **E)** Incorreta. Na anemia aplásica não há blastos: a medula está vazia. A presença de blastos indica leucemia."
     },
     {
       "id": "FISIO-PF-HEM2-15",
@@ -603,7 +603,7 @@
         "E"
       ],
       "gabarito_texto": "E",
-      "comentario": "**Alternativa correta, por extenso:** Os bastonetes de Auer são agregados de grânulos azurófilos característicos dos mieloblastos, indicando leucemia mieloide aguda.\n\nAuer = mieloide. A LMA promielocítica (t(15;17), PML-RARA) cursa com coagulação intravascular disseminada e responde ao ácido transretinoico."
+      "comentario": "**Alternativa correta, por extenso:** Os bastonetes de Auer são agregados de grânulos azurófilos característicos dos mieloblastos, indicando leucemia mieloide aguda.\n\nAuer = mieloide. A LMA promielocítica (t(15;17), PML-RARA) cursa com coagulação intravascular disseminada e responde ao ácido transretinoico.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Corpos de Howell-Jolly são restos nucleares dentro de hemácias (asplenia), não inclusões em bastão nos blastos.\n- **B)** Incorreta. Os linfoblastos da LLA não têm bastonetes de Auer; eles são marca da linhagem mieloide.\n- **C)** Incorreta. A marca do linfoma de Hodgkin é a célula de Reed-Sternberg no linfonodo, não inclusões em blastos circulantes.\n- **D)** Incorreta. Granulações tóxicas aparecem em neutrófilos maduros na infecção; bastonetes azurófilos em blastos indicam leucemia mieloide.\n- **E)** Correta. Bastonetes de Auer são agregados de grânulos azurófilos característicos dos mieloblastos e indicam leucemia mieloide aguda, a leucemia aguda mais comum no adulto."
     },
     {
       "id": "FISIO-PF-HEM2-16",
@@ -643,7 +643,7 @@
         "D"
       ],
       "gabarito_texto": "D",
-      "comentario": "LLC: idosos, linfócitos B maduros (CD5+, CD23+), evolução indolente; pode cursar com hipogamaglobulinemia e AHAI quente."
+      "comentario": "LLC: idosos, linfócitos B maduros (CD5+, CD23+), evolução indolente; pode cursar com hipogamaglobulinemia e AHAI quente.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A mononucleose ocorre em jovens, com febre, faringite e linfócitos atípicos reativos, não linfocitose crônica assintomática de linfócitos maduros em idoso.\n- **B)** Incorreta. A anemia aplásica causa pancitopenia, não linfocitose de 45.000/mm³.\n- **C)** Incorreta. A LLA tem blastos e é sobretudo da infância; aqui os linfócitos são pequenos e maduros.\n- **D)** Correta. Idoso assintomático com linfocitose de linfócitos pequenos e maduros, células borradas (smudge) e linfonodos discretamente aumentados tem LLC de linfócitos B, de evolução indolente.\n- **E)** Incorreta. A LMC tem leucocitose granulocítica (não linfocítica) com granulócitos em todas as fases e esplenomegalia."
     },
     {
       "id": "FISIO-PF-HEM2-17",
@@ -683,7 +683,7 @@
         "A"
       ],
       "gabarito_texto": "A",
-      "comentario": "Linfomas são neoplasias **malignas** do tecido linfoide; a apresentação típica é linfonodomegalia indolor, não leucocitose."
+      "comentario": "Linfomas são neoplasias **malignas** do tecido linfoide; a apresentação típica é linfonodomegalia indolor, não leucocitose.\n\n**Comentário por alternativa**\n\n- **A)** Correta. I (células de Reed-Sternberg e disseminação contígua no Hodgkin), II (sintomas B: febre, sudorese noturna, perda de mais de 10% do peso em 6 meses) e III (os não Hodgkin são mais de células B e podem ser extranodais) são verdadeiras. A IV é falsa: linfomas são malignos e se apresentam com linfonodomegalia.\n- **B)** Incorreta. A I está certa, mas a IV é falsa: linfomas são neoplasias malignas e não cursam tipicamente com leucocitose acentuada. Faltam a II e a III, verdadeiras.\n- **C)** Incorreta. A I está certa, mas a II e a III também são verdadeiras.\n- **D)** Incorreta. A IV é falsa: linfomas são neoplasias malignas do tecido linfoide, com linfonodomegalia indolor como apresentação típica.\n- **E)** Incorreta. Inclui a IV, que é falsa, e deixa de fora a I, verdadeira (Reed-Sternberg e disseminação contígua no Hodgkin)."
     },
     {
       "id": "FISIO-PF-HEM2-18",
@@ -723,7 +723,7 @@
         "C"
       ],
       "gabarito_texto": "C",
-      "comentario": "Células de Reed-Sternberg (CD15+, CD30+). Distribuição bimodal (jovens e idosos); esclerose nodular é típica de mulheres jovens com massa mediastinal."
+      "comentario": "Células de Reed-Sternberg (CD15+, CD30+). Distribuição bimodal (jovens e idosos); esclerose nodular é típica de mulheres jovens com massa mediastinal.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O mieloma é neoplasia de plasmócitos da medula, de idosos, com lesões ósseas e pico M, não linfonodomegalia cervical com massa mediastinal em jovem.\n- **B)** Incorreta. A mononucleose dá linfonodos dolorosos com febre e faringite, e linfócitos atípicos; não forma massa mediastinal com células em olhos de coruja.\n- **C)** Correta. Jovem com linfonodos cervicais e supraclaviculares indolores e borrachosos, prurido, febre, massa mediastinal e células binucleadas com nucléolos grandes (Reed-Sternberg em olhos de coruja) tem linfoma de Hodgkin, forma esclerose nodular.\n- **D)** Incorreta. A LLC é de idosos, com linfocitose de linfócitos maduros, sem células de Reed-Sternberg.\n- **E)** Incorreta. A tuberculose ganglionar mostra granulomas com necrose caseosa, não células de Reed-Sternberg."
     },
     {
       "id": "FISIO-PF-HEM2-19",

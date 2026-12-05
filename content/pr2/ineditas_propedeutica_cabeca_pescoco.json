@@ -44,7 +44,7 @@
         "C"
       ],
       "gabarito_texto": "B e C",
-      "comentario": "Questão de \"incorretas\": marque as erradas. Snellen avalia **acuidade**; campos se avaliam por **confrontação**. A ausculta (sopro carotídeo e tireoidiano) é parte **obrigatória** do exame do pescoço."
+      "comentario": "Questão de \"incorretas\": marque as erradas. Snellen avalia **acuidade**; campos se avaliam por **confrontação**. A ausculta (sopro carotídeo e tireoidiano) é parte **obrigatória** do exame do pescoço.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A afirmação é verdadeira, por isso não se marca: sopro carotídeo sugere estenose da carótida, causa importante de AVC isquêmico.\n- **B)** Correta. A afirmação está errada e deve ser marcada: a tabela de Snellen mede a acuidade visual; os campos visuais são avaliados por confrontação.\n- **C)** Correta. A afirmação está errada e deve ser marcada: a ausculta faz parte do exame do pescoço, porque detecta sopro carotídeo e sopro tireoidiano.\n- **D)** Incorreta. A afirmação é verdadeira, por isso não se marca: no Weber o som lateraliza para o lado doente na perda condutiva e para o lado sadio na neurossensorial.\n- **E)** Incorreta. B e C estão erradas, então nem todas as alternativas estão corretas."
     },
     {
       "id": "PROPE-PF-CP-02",
@@ -84,7 +84,7 @@
         "E"
       ],
       "gabarito_texto": "E",
-      "comentario": "Pupilas de tamanhos diferentes = **anisocoria**; isocoria = iguais. Midríase fixa unilateral no rebaixamento sugere compressão do III (herniação uncal)."
+      "comentario": "Pupilas de tamanhos diferentes = **anisocoria**; isocoria = iguais. Midríase fixa unilateral no rebaixamento sugere compressão do III (herniação uncal).\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Marca a III e a IV como falsas, mas ambas são verdadeiras: linfonodos metastáticos são indolores, crescem e aderem; a língua lisa ocorre nas deficiências de riboflavina, ferro e B12 e na quimioterapia.\n- **B)** Incorreta. Erra a III: linfonodos metastáticos, em geral, são indolores, crescem com o tempo e ficam aderidos aos planos.\n- **C)** Incorreta. A I é falsa: pupilas de tamanhos diferentes caracterizam anisocoria (isocoria = pupilas iguais). E a II é verdadeira: no Rinne normal a condução aérea dura mais que a óssea. Também erra a III.\n- **D)** Incorreta. Erra a IV: a língua lisa (despapilada) ocorre nas deficiências de riboflavina, ferro e B12 e em pacientes em quimioterapia.\n- **E)** Correta. A I é falsa (assimetria pupilar é anisocoria). A II (Rinne positivo no normal), a III (metástase indolor, progressiva e aderida) e a IV (língua lisa nas carências e na quimioterapia) são verdadeiras."
     },
     {
       "id": "PROPE-PF-CP-03",
@@ -124,7 +124,7 @@
         "A"
       ],
       "gabarito_texto": "A",
-      "comentario": "Perda súbita e transitória da consciência é a **síncope**; lipotimia (pré-síncope) é a sensação de desmaio iminente, sem perda completa da consciência."
+      "comentario": "Perda súbita e transitória da consciência é a **síncope**; lipotimia (pré-síncope) é a sensação de desmaio iminente, sem perda completa da consciência.\n\n**Comentário por alternativa**\n\n- **A)** Correta. I: Koplik é patognomônico do sarampo. II: dentes de Hutchinson integram a tríade da sífilis congênita tardia. IV: hipertrofia gengival ocorre em leucemias e com fenitoína. A III é falsa: perda completa e transitória da consciência é síncope.\n- **B)** Incorreta. A IV está certa, mas a I e a II também são verdadeiras.\n- **C)** Incorreta. A II e a IV estão certas, mas falta a I: as manchas de Koplik são patognomônicas do sarampo.\n- **D)** Incorreta. A I e a IV estão certas, mas falta a II: os dentes de Hutchinson fazem parte da tríade da sífilis congênita tardia (com ceratite intersticial e surdez neurossensorial).\n- **E)** Incorreta. A III é falsa: lipotimia (pré-síncope) é a sensação de desmaio iminente, sem perda completa da consciência; a perda súbita e transitória é a síncope. Faltam a I e a II."
     },
     {
       "id": "PROPE-PF-CP-04",
@@ -164,7 +164,7 @@
         "B"
       ],
       "gabarito_texto": "B",
-      "comentario": "Fio de cobre/prata, cruzamentos AV e hemorragias em chama = hipertensiva. Microaneurismas e exsudatos duros = diabética; escavação aumentada = glaucoma; drusas = DMRI; reflexo vermelho fraco = catarata."
+      "comentario": "Fio de cobre/prata, cruzamentos AV e hemorragias em chama = hipertensiva. Microaneurismas e exsudatos duros = diabética; escavação aumentada = glaucoma; drusas = DMRI; reflexo vermelho fraco = catarata.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Na degeneração macular relacionada à idade aparecem drusas na mácula, com perda da visão central.\n- **B)** Correta. Estreitamento arteriolar, cruzamentos arteriovenosos patológicos, arteríolas em fio de cobre e hemorragias em chama, em hipertenso mal controlado, são os achados da retinopatia hipertensiva.\n- **C)** Incorreta. A catarata é opacidade do cristalino, com reflexo vermelho diminuído; o fundo é normal, só difícil de visualizar.\n- **D)** Incorreta. No glaucoma o achado é a escavação do disco óptico aumentada.\n- **E)** Incorreta. Na retinopatia diabética predominam microaneurismas (primeira lesão), exsudatos duros e hemorragias puntiformes; neovasos na forma proliferativa."
     },
     {
       "id": "PROPE-PF-CP-05",
@@ -205,7 +205,7 @@
         "C"
       ],
       "gabarito_texto": "A e C",
-      "comentario": "Supraclavicular palpável é patológico até prova em contrário (à esquerda, Virchow: abdome e tórax). Endurecido, aderido e indolor sugere **malignidade**. Conduta: exame completo (outras cadeias, abdome, baço), hemograma, imagem e biópsia."
+      "comentario": "Supraclavicular palpável é patológico até prova em contrário (à esquerda, Virchow: abdome e tórax). Endurecido, aderido e indolor sugere **malignidade**. Conduta: exame completo (outras cadeias, abdome, baço), hemograma, imagem e biópsia.\n\n**Comentário por alternativa**\n\n- **A)** Correta. Diante de um caroço, tempo de evolução, localização, progressão, outros sítios e sintomas constitucionais (febre, perda de peso, sudorese noturna, astenia) são o que define se o linfonodo é suspeito.\n- **B)** Incorreta. Linfonodo de 3 cm, endurecido, aderido e indolor tem padrão de malignidade. O reacional é pequeno, móvel e doloroso.\n- **C)** Correta. É preciso palpar todas as cadeias e descrever localização, tamanho, consistência, mobilidade e sinais flogísticos, para saber se a linfonodomegalia é localizada ou generalizada.\n- **D)** Incorreta. Linfonodo supraclavicular palpável é patológico até prova em contrário; à esquerda drena abdome e tórax (Virchow). Com perda de peso, exige investigação completa (hemograma, imagem e biópsia).\n- **E)** Incorreta. As alternativas A e C estão corretas."
     },
     {
       "id": "PROPE-PF-CP-06",
@@ -245,7 +245,7 @@
         "C"
       ],
       "gabarito_texto": "C",
-      "comentario": "**Alternativa correta, por extenso:** Considerá-lo reacional, tratar o foco e reavaliar a regressão nas próximas semanas.\n\nPequeno, móvel, doloroso e na drenagem do foco = reacional; regride em 2–4 semanas. \"Internar e biopsiar\" foi o item falso da prova. Investiga-se se persistir > 4–6 semanas, crescer, > 2 cm, supraclavicular ou com sintomas B."
+      "comentario": "**Alternativa correta, por extenso:** Considerá-lo reacional, tratar o foco e reavaliar a regressão nas próximas semanas.\n\nPequeno, móvel, doloroso e na drenagem do foco = reacional; regride em 2–4 semanas. \"Internar e biopsiar\" foi o item falso da prova. Investiga-se se persistir > 4–6 semanas, crescer, > 2 cm, supraclavicular ou com sintomas B.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Linfonodo pequeno, móvel, doloroso e na drenagem de uma faringite é reacional; não há indicação de punção imediata.\n- **B)** Incorreta. O linfoma costuma dar linfonodos indolores ou pouco dolorosos, volumosos e persistentes, com sintomas B. Este tem padrão reacional.\n- **C)** Correta. Linfonodo de 1 cm, móvel, doloroso e amolecido, na drenagem de uma faringite exsudativa, é reacional: trata-se o foco e reavalia-se a regressão, que costuma ocorrer em 2 a 4 semanas.\n- **D)** Incorreta. Estadiamento é para neoplasia confirmada; nada neste quadro sugere malignidade.\n- **E)** Incorreta. Internar e biopsiar não se justifica. Investiga-se só se o linfonodo persistir por mais de 4 a 6 semanas, crescer, passar de 2 cm, for supraclavicular ou vier com sintomas B."
     },
     {
       "id": "PROPE-PF-CP-07",
@@ -285,7 +285,7 @@
         "D"
       ],
       "gabarito_texto": "D",
-      "comentario": "**Alternativa correta, por extenso:** Mais de 2 cm, endurecido, indolor, aderido aos planos profundos e em crescimento.\n\nSuspeito: \"DUAS + B\" — Duro, Unido aos planos, Acima de 2 cm, Supraclavicular + sintomas B."
+      "comentario": "**Alternativa correta, por extenso:** Mais de 2 cm, endurecido, indolor, aderido aos planos profundos e em crescimento.\n\nSuspeito: \"DUAS + B\" — Duro, Unido aos planos, Acima de 2 cm, Supraclavicular + sintomas B.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Linfonodo pequeno, móvel, doloroso e amolecido tem padrão reacional ou de supuração, não de malignidade.\n- **B)** Incorreta. Dor com sinais flogísticos e foco infeccioso próximo indica adenite reacional.\n- **C)** Incorreta. Linfonodo móvel, borrachoso e que regride em poucas semanas é benigno, reacional.\n- **D)** Correta. Mais de 2 cm, endurecido, indolor, aderido aos planos e em crescimento é o padrão suspeito de malignidade (metástase, linfoma).\n- **E)** Incorreta. Em crianças é normal palpar pequenos linfonodos cervicais; bilaterais, pequenos e simétricos durante um resfriado são reacionais."
     },
     {
       "id": "PROPE-PF-CP-08",
