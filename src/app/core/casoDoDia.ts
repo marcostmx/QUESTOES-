@@ -52,10 +52,11 @@ export const numeroDoDia = (data: string) => Math.round((Date.parse(data + 'T00:
 export const dataDoNumero = (n: number) => new Date(Date.parse(INICIO + 'T00:00:00Z') + (n - 1) * DIA).toISOString().slice(0, 10);
 
 /** frases do enunciado que são instruções ao aluno, não dados do paciente */
-const INSTRUCAO = /\b(voc[eê]|sua tarefa|o objetivo|objetivo [eé]|demonstr|ser[aá] demonstrado|examinadora? (informa|solicita)|colega que representa)/i;
+const INSTRUCAO = /\b(voc[eê]|sua tarefa|o objetivo|objetivo [eé]|demonstr|ser[aá] demonstrado|examinadora? (informa|solicita|prop[oõ]e)|avaliadora? solicita|a esta[cç][aã]o (exige|busca)|a equipe deseja|colega que representa)/i;
 
+/** quebra em frases sem separar "Sr. Fulano", "Dra. Fulana" */
 const frases = (t: string) =>
-  t.replace(/\s+/g, ' ').trim().split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ“"])/).map(s => s.trim()).filter(Boolean);
+  t.replace(/\s+/g, ' ').trim().split(/(?<=[.!?])(?<!\b(?:Sra?|Srta|Dra?)\.)\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ“"])/).map(s => s.trim()).filter(Boolean);
 
 const maiuscula = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
