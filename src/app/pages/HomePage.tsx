@@ -52,6 +52,7 @@ export default function HomePage() {
 
   const name = sync.user?.name.split(' ')[0];
   const dateLabel = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
+  const comecarNovas = () => startSession('pratica', 'Questões novas', shuffle(stats.fresh).slice(0, 10).map(q => q.id));
   const maxWeek = Math.max(1, ...stats.week.map(w => w.n));
   const bySubjectDue = activeSubjects(bank).map(s => ({ s, n: stats.due.filter(q => q.subject === s.id).length })).filter(x => x.n);
 
@@ -78,15 +79,7 @@ export default function HomePage() {
       )}
 
       <ResumeBanner />
-      {!modoFoco && <CasoDoDiaCard />}
-      <InstalarAviso />
-      {bank.exam === CURRENT_EXAM && <PlanCard bank={bank} />}
-
-      <CarreiraResumo />
-
-      <div className={cx('mb-6 grid gap-3', !modoFoco && 'lg:grid-cols-2')}><TrilhaResumo />{!modoFoco && <JornadaResumo />}</div>
-
-      <div className="mb-10 grid gap-3 lg:grid-cols-[1.4fr_1fr]">
+      <div className="mb-6 grid gap-3 lg:grid-cols-[1.4fr_1fr]">
         <Card className="relative overflow-hidden bg-ink p-6 text-bg sm:p-7">
           <div className="flex items-center gap-2 text-[13px] font-medium opacity-70">
             <CalendarClock className="size-4" /> Revisão do dia
@@ -121,9 +114,19 @@ export default function HomePage() {
                   ? `Nenhuma questão para revisar hoje. A próxima revisão é ${stats.nextDue === addDays(t, 1) ? 'amanhã' : 'em ' + new Date(stats.nextDue + 'T12:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' })}.`
                   : 'Responda questões e elas voltam aqui no momento certo para você não esquecer.'}
               </p>
-              <a href={href('praticar')} className="mt-6 inline-flex h-11 items-center gap-2 rounded-xl bg-bg px-5 text-[14px] font-semibold text-ink transition hover:opacity-90">
-                Praticar <ArrowRight className="size-4" />
-              </a>
+              {stats.fresh.length ? (
+                <button
+                  type="button"
+                  onClick={comecarNovas}
+                  className="mt-6 inline-flex h-11 items-center gap-2 rounded-xl bg-bg px-5 text-[14px] font-semibold text-ink transition hover:opacity-90"
+                >
+                  Começar 10 questões novas <ArrowRight className="size-4" />
+                </button>
+              ) : (
+                <a href={href('praticar')} className="mt-6 inline-flex h-11 items-center gap-2 rounded-xl bg-bg px-5 text-[14px] font-semibold text-ink transition hover:opacity-90">
+                  Praticar <ArrowRight className="size-4" />
+                </a>
+              )}
             </>
           )}
         </Card>
@@ -155,14 +158,25 @@ export default function HomePage() {
         </Card>
       </div>
 
+      {!modoFoco && <CasoDoDiaCard />}
+      <InstalarAviso />
+      {bank.exam === CURRENT_EXAM && <PlanCard bank={bank} />}
+
+      <CarreiraResumo />
+
+      <div className={cx('mb-6 grid gap-3', !modoFoco && 'lg:grid-cols-2')}><TrilhaResumo />{!modoFoco && <JornadaResumo />}</div>
+
       <div className="mb-10 grid gap-3 sm:grid-cols-2">
-        <QuickAction
-          icon={<Sparkles className="size-5" />}
-          title="10 questões novas"
-          text={stats.fresh.length ? `Sorteadas entre as ${stats.fresh.length} que você ainda não fez.` : 'Você já fez todas as questões do banco!'}
-          disabled={!stats.fresh.length}
-          onClick={() => startSession('pratica', 'Questões novas', shuffle(stats.fresh).slice(0, 10).map(q => q.id))}
-        />
+        {/* sem revisão pendente, o cartão "Revisão do dia" já oferece as questões novas */}
+        {(stats.due.length > 0 || !stats.fresh.length) && (
+          <QuickAction
+            icon={<Sparkles className="size-5" />}
+            title="10 questões novas"
+            text={stats.fresh.length ? `Sorteadas entre as ${stats.fresh.length} que você ainda não fez.` : 'Você já fez todas as questões do banco!'}
+            disabled={!stats.fresh.length}
+            onClick={comecarNovas}
+          />
+        )}
         <QuickAction
           icon={<NotebookPen className="size-5" />}
           title="Refazer erros"

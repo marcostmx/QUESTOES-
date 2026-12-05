@@ -44,7 +44,7 @@ export function TrilhaResumo() {
       <Ring value={res.pct / 100} size={52}><span className="text-[13px] font-semibold">{res.pct}%</span></Ring>
       <div className="min-w-0 flex-1">
         <p className="text-[12px] font-semibold tracking-wide text-ink-3 uppercase">Trilha OSCE</p>
-        <p className="text-[14.5px] font-semibold">{res.dominadas} de {res.total} estações dominadas</p>
+        <p className="text-[14.5px] font-semibold">{res.dominadas} de {res.total} estações da trilha dominadas</p>
         <p className="truncate text-[12.5px] text-ink-2">
           {prox ? `Próxima: estação ${ROTULO.get(prox.id)} · ${nomeSistema(prox.sistema)}` : 'Trilha concluída!'}
           {r && r.dias > 0 && ` · ${r.porDia}/dia até a prova`}
@@ -70,7 +70,7 @@ export function TrilhaOsce() {
         <Ring value={res.pct / 100} size={64} stroke={5}><span className="text-[15px] font-semibold">{res.pct}%</span></Ring>
         <div className="min-w-0 flex-1">
           <p className="flex items-center gap-1.5 text-[12px] font-semibold tracking-wide text-accent uppercase"><RouteIcon className="size-3.5" /> Trilha OSCE · 4º período</p>
-          <p className="text-[17px] font-semibold">{res.dominadas} de {res.total} estações dominadas{res.revisar > 0 && <span className="text-accent"> · {res.revisar} para revisar</span>}</p>
+          <p className="text-[17px] font-semibold">{res.dominadas} de {res.total} estações da trilha dominadas{res.revisar > 0 && <span className="text-accent"> · {res.revisar} para revisar</span>}</p>
           <p className="text-[12.5px] text-ink-3">Dominar = duas notas ≥ 70%. Depois de 14 dias, a estação volta para revisão.</p>
         </div>
         {prox && (

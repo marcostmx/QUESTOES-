@@ -198,7 +198,7 @@ function Runner({ session }: { session: Session }) {
         )}
       </main>
 
-      <footer className="safe-bottom fixed inset-x-0 bottom-0 z-30 border-t border-line bg-bg/90 backdrop-blur-lg">
+      <footer data-barra-inferior className="safe-bottom fixed inset-x-0 bottom-0 z-30 border-t border-line bg-bg/90 backdrop-blur-lg">
         <div className="mx-auto flex h-[68px] max-w-[880px] items-center justify-between gap-3 px-4 sm:px-6">
           <Button variant="ghost" icon={<ArrowLeft className="size-4" />} disabled={session.index === 0} onClick={() => sessions.go(session.index - 1)}>
             <span className="hidden sm:inline">Anterior</span>

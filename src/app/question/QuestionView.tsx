@@ -1,5 +1,5 @@
 import { memo, useEffect, useMemo, useState } from 'react';
-import { Bookmark, BookmarkCheck, Check, CircleHelp, Eye, EyeOff, Minus, PersonStanding, Square as Parar, Volume2, NotebookPen, Square, SquareCheck, Strikethrough, TriangleAlert, X } from 'lucide-react';
+import { Bookmark, BookmarkCheck, Check, ChevronDown, CircleHelp, Eye, EyeOff, Minus, PersonStanding, Square as Parar, Volume2, NotebookPen, Square, SquareCheck, Strikethrough, TriangleAlert, X } from 'lucide-react';
 import { optionLabel, type Question } from '../../data/schema';
 import { canConfirm, tfScore, type SessionAnswer } from '../core/session';
 import { ERROR_CAUSES, type QuestionState, type Result } from '../core/study';
@@ -155,7 +155,7 @@ function OuvirQuestao({ q }: { q: Question }) {
     speechSynthesis.speak(u);
   };
   return (
-    <button type="button" onClick={alternar} aria-pressed={falando} className="mb-3 -ml-1 inline-flex h-8 items-center gap-1.5 rounded-lg px-2 text-[12.5px] font-semibold text-ink-3 transition hover:bg-surface-2 hover:text-ink">
+    <button type="button" onClick={alternar} aria-pressed={falando} className="-ml-1 inline-flex h-11 items-center gap-1.5 rounded-lg px-2 text-[12.5px] font-semibold text-ink-3 transition hover:bg-surface-2 hover:text-ink">
       {falando ? <Parar className="size-3.5 fill-current" /> : <Volume2 className="size-4" />} {falando ? 'Parar leitura' : 'Ouvir questão'}
     </button>
   );
@@ -170,11 +170,17 @@ export function OriginNotice({ q }: { q: Question }) {
       : q.origin === 'slide'
         ? `Questão não original: baseada no slide da aula${where ? ` (${where.replace(/^Slide da aula\s*·\s*/i, '')})` : ''}. Não caiu em prova do professor.`
         : 'Origem não confirmada: esta questão pode não ter caído em prova do professor.';
+  // compacto: uma linha que abre ao toque, para o enunciado aparecer já na primeira tela
+  const titulo = q.origin === 'inedita' || q.origin === 'slide' ? 'Questão não original' : 'Origem não confirmada';
   return (
-    <p role="note" className="mb-5 flex items-start gap-2.5 rounded-xl border border-warn/35 bg-warn-soft px-3.5 py-2.5 text-[13px] leading-snug text-ink-2">
-      <TriangleAlert className="mt-px size-4 shrink-0 text-warn" />
-      <span>{text}</span>
-    </p>
+    <details role="note" className="group text-[13px] open:basis-full leading-snug text-ink-2">
+      <summary className="-ml-1 inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 rounded-lg px-1 font-medium marker:hidden hover:text-ink [&::-webkit-details-marker]:hidden">
+        <TriangleAlert className="size-4 shrink-0 text-warn" />
+        {titulo}
+        <ChevronDown className="size-3.5 text-ink-3 transition group-open:rotate-180" aria-hidden />
+      </summary>
+      <p className="mb-1 rounded-xl border border-warn/35 bg-warn-soft px-3.5 py-2.5">{text}</p>
+    </details>
   );
 }
 
@@ -199,8 +205,10 @@ export function QuestionView({
 
   return (
     <article data-questao>
-      <OriginNotice q={q} />
-      {!examMode && <OuvirQuestao q={q} />}
+      <div className="mb-3 flex flex-wrap items-center gap-x-4">
+        <OriginNotice q={q} />
+        {!examMode && <OuvirQuestao q={q} />}
+      </div>
       <div className="text-[1.125rem] leading-[1.72] font-[450] sm:text-[1.1875rem]">
         <Rich text={q.stem} className="text-[inherit] leading-[inherit]" />
       </div>
