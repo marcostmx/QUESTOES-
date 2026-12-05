@@ -7,7 +7,7 @@ import indice from '../data/osce/indice.json';
 import { foraDoMaterial, type EstacaoIndice } from './indice';
 import { obter } from '../app/core/conteudo';
 import { href } from '../app/router';
-import { Badge, Button, cx, Ring, toast } from '../app/ui';
+import { Badge, Button, cx, Dialog, Ring, toast } from '../app/ui';
 import { ReportarErro } from '../app/components/ReportarErro';
 import { TeoriaDaEstacao } from '../app/components/TeoriaOsce';
 import { revisaoOsce } from '../app/core/revisao';
@@ -174,6 +174,8 @@ function Run({ e, modo, circuito }: { e: Estacao; modo: Modo; circuito: Circuito
   const proxRef = useRef(prox);
   proxRef.current = fallback ? { pertoPaciente: true, pertoPia: true, lado: 'direito', dentro: true } : prox;
   const [menu, setMenu] = useState<Regiao[] | null>(null);
+  const [confirmaFim, setConfirmaFim] = useState(false);
+  const fecharConfirma = useCallback(() => setConfirmaFim(false), []);
   const [posMenu, setPosMenu] = useState(false);
   const [aberturaMenu, setAberturaMenu] = useState(false);
   const [falarMenu, setFalarMenu] = useState(false);
@@ -541,6 +543,13 @@ function Run({ e, modo, circuito }: { e: Estacao; modo: Modo; circuito: Circuito
 
   return (
     <div className="fixed inset-0 overflow-hidden bg-[#bfe3f5] text-ink select-none">
+      {/* confirmação no visual do app (o confirm() do navegador congelava o relógio e quebrava o clima de jogo) */}
+      <Dialog open={confirmaFim && fase === 'estacao'} onClose={fecharConfirma} title="Finalizar a estação agora?">
+        <div className="flex flex-col-reverse gap-2 p-5 sm:flex-row sm:justify-end">
+          <Button size="lg" onClick={fecharConfirma}>Continuar na estação</Button>
+          <Button size="lg" variant="danger" icon={<Flag className="size-4" />} onClick={() => { setConfirmaFim(false); encerrar(); }}>Finalizar</Button>
+        </div>
+      </Dialog>
       {!fallback ? (
         <Boundary onError={onFail}>
           <Palco e={e} worldRef={worldRef} onAlvo={onAlvo} onHover={setHover} onProx={setProx} onFail={onFail} />
@@ -653,7 +662,7 @@ function Run({ e, modo, circuito }: { e: Estacao; modo: Modo; circuito: Circuito
             {perguntas.length > 0 && <Acao icon={<MessagesSquare />} label={anamneseLivre ? 'Perguntar' : 'Conversar'} onClick={() => naSala() && setFalarMenu(true)} />}
             <Acao icon={<BedDouble />} label="Posição" onClick={() => naSala() && setPosMenu(true)} />
             <Acao icon={<Stethoscope />} label="Examinar" onClick={() => naSala() && setMenu(['geral'])} />
-            <Acao icon={<Flag />} label="Finalizar" tone="bad" onClick={() => { if (confirm('Finalizar a estação agora?')) encerrar(); }} />
+            <Acao icon={<Flag />} label="Finalizar" tone="bad" onClick={() => setConfirmaFim(true)} />
           </div>
           {/* computador/tablet: tudo à mão */}
           <div className="mx-auto hidden max-w-5xl gap-1.5 overflow-x-auto rounded-2xl bg-surface/95 text-ink p-1.5 shadow-pop backdrop-blur sm:flex">
@@ -667,7 +676,7 @@ function Run({ e, modo, circuito }: { e: Estacao; modo: Modo; circuito: Circuito
             <Acao icon={<BedDouble />} label="Posicionar" onClick={() => naSala() && setPosMenu(true)} />
             <Acao icon={<Stethoscope />} label="Manobras" onClick={() => naSala() && setMenu(['geral'])} />
             <Acao icon={<HeartHandshake />} label="Agradecer" done={t.fechamento.agradecer != null} onClick={agradecer} />
-            <Acao icon={<Flag />} label="Finalizar" tone="bad" onClick={() => { if (confirm('Finalizar a estação agora?')) encerrar(); }} />
+            <Acao icon={<Flag />} label="Finalizar" tone="bad" onClick={() => setConfirmaFim(true)} />
           </div>
           <div className="mx-auto mt-1 w-fit max-w-full rounded-full bg-surface/85 px-3 py-0.5 text-center text-[11px] font-medium text-ink-2 backdrop-blur sm:mt-1.5 sm:text-[11.5px]">
             {fallback ? 'Modo 2D' : TOQUE ? 'Joystick para andar · arraste a tela para olhar · toque no paciente para examinar' : 'WASD para andar · arraste o mouse para olhar · clique no paciente para examinar · F tela cheia'}

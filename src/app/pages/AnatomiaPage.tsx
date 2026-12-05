@@ -471,11 +471,11 @@ export default function AnatomiaPage() {
         <a href={href('')} aria-label="Voltar" className="flex size-10 items-center justify-center rounded-xl text-ink-2 hover:bg-surface-2">
           <ArrowLeft className="size-5" />
         </a>
-        <h1 className="min-w-0 flex-1 truncate font-display text-[19px]">Anatomia 3D</h1>
+        <h1 className="min-w-0 flex-1 truncate font-display text-[19px]">Anatomia<span className="hidden min-[400px]:inline"> 3D</span></h1>
         <div className="flex rounded-xl bg-surface-2 p-0.5 text-[13px] font-semibold" role="group" aria-label="Corpo">
           {(['M', 'F'] as Sexo[]).map(s => (
             <button key={s} type="button" onClick={() => { setSexo(s); setSel(null); setIsolada(null); setOcultas(new Set()); setQuiz(null); setJogo(null); }}
-              className={cx('rounded-[10px] px-3 py-1.5', sexo === s ? 'bg-surface text-ink shadow-sm' : 'text-ink-3')} aria-pressed={sexo === s}>
+              className={cx('h-10 rounded-[10px] px-3', sexo === s ? 'bg-surface text-ink shadow-sm' : 'text-ink-3')} aria-pressed={sexo === s}>
               {s === 'M' ? <>Masc<span className="hidden sm:inline">ulino</span></> : <>Fem<span className="hidden sm:inline">inino</span></>}
             </button>
           ))}
