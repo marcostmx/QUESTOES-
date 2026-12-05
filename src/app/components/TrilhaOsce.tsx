@@ -50,7 +50,7 @@ export function TrilhaResumo() {
           {r && r.dias > 0 && ` · ${r.porDia}/dia até a prova`}
         </p>
       </div>
-      <a href={prox ? (prox.bloqueada ? href('planos') : linkEstacao(prox.id)) : href('osce')} className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent text-accent-ink"><ArrowRight className="size-5" /></a>
+      <a href={prox ? (prox.bloqueada ? href('planos') : linkEstacao(prox.id)) : href('osce')} aria-label={prox ? (prox.bloqueada ? 'Ver planos para liberar a próxima estação' : 'Abrir a próxima estação da trilha') : 'Abrir o Simulador OSCE'} className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent text-accent-ink"><ArrowRight className="size-5" /></a>
     </Card>
   );
 }
