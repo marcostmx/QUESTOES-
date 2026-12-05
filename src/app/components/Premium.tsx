@@ -45,7 +45,7 @@ export function Bloqueio({ titulo }: { titulo?: string }) {
       <div className="w-full max-w-md rounded-3xl border border-line bg-surface p-6 shadow-pop">
         <span className="mb-4 flex size-12 items-center justify-center rounded-2xl bg-accent-soft text-accent"><Lock className="size-6" /></span>
         <p className="text-[12px] font-semibold tracking-wide text-accent uppercase">Premium</p>
-        <h1 className="mt-1 text-[22px] font-semibold">{titulo ?? 'Este conteúdo faz parte do Premium'}</h1>
+        <h1 className="mt-1 font-display text-[22px] text-ink">{titulo ?? 'Este conteúdo faz parte do Premium'}</h1>
         <ul className="mt-4 flex flex-col gap-2">
           {BENEFICIOS.map(b => (
             <li key={b} className="flex gap-2 text-[14px] text-ink-2"><Check className="mt-0.5 size-4 shrink-0 text-good" />{b}</li>

@@ -110,7 +110,7 @@
   --shadow-card: var(--shadow);
   --shadow-pop: var(--shadow-lg);
   --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Nunito", "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "SF Mono", monospace;
 }
 
@@ -147,8 +147,8 @@ button:disabled {
 
 .font-display {
   font-family: var(--font-display);
-  font-weight: 650;
-  letter-spacing: -0.025em;
+  font-weight: 900;
+  letter-spacing: -0.02em;
 }
 .tabular {
   font-variant-numeric: tabular-nums;

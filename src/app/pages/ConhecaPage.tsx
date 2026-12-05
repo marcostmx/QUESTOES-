@@ -66,7 +66,7 @@ export default function ConhecaPage() {
       <section className="mx-auto grid max-w-[1120px] items-center gap-6 px-4 pt-8 pb-14 sm:px-6 sm:pt-14 lg:grid-cols-[1.1fr_1fr]">
         <div>
         <p className="text-[13px] font-semibold tracking-wide text-accent uppercase">OSCE e 4º período de Medicina</p>
-        <h1 className="mt-2 max-w-3xl font-display text-[38px] leading-[1.08] font-semibold sm:text-[56px]">Treine o OSCE como se já estivesse na sala da prova.</h1>
+        <h1 className="mt-2 max-w-3xl font-display text-[34px] leading-[1.08] min-[400px]:text-[38px] sm:text-[56px]">Treine o OSCE como se já estivesse na sala da prova.</h1>
         <p className="mt-4 max-w-2xl text-[17px] text-ink-2">Estações em 3D com checklist do avaliador, uma trilha que diz o que estudar a cada dia e as questões das provas anteriores e inéditas das 7 matérias do período, num só lugar.</p>
         <div className="mt-7 flex flex-col gap-3 sm:flex-row">
           <a href={href('osce')} className={`${CTA} bg-accent text-accent-ink shadow-[0_1px_0_var(--accent-deep)] hover:bg-accent-hover`}>Começar grátis <ArrowRight className="size-4" /></a>
