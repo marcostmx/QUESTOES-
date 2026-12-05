@@ -121,7 +121,7 @@ export default function CasoDoDiaPage() {
   return (
     <div className="mx-auto max-w-2xl">
       <PageHeader eyebrow={`Jogo diário · #${caso.numero}`} title="Caso do Dia">
-        Um caso por dia, o mesmo para toda a turma, tirado das estações de OSCE dos materiais. A cada palpite errado, a Tá libera uma pista nova; no fim, o Tum explica o caso. Você tem {MAX_PALPITES} chances.
+        Um caso por dia, o mesmo para toda a turma, tirado das estações de OSCE. Cada palpite errado libera uma pista da Tá; no fim, o Tum explica. Você tem {MAX_PALPITES} chances.
       </PageHeader>
 
       <ol className="mb-4 space-y-3" aria-label="Pistas">
@@ -134,7 +134,7 @@ export default function CasoDoDiaPage() {
           const nova = i === visiveis - 1 && !partida.fim;
           return (
             <li key={i} className={cx('flex items-end gap-2', nova && 'animate-rise')}>
-              <Mascotes so="ta" humor={humor} tamanho={46} parado={!nova} className="mb-1" />
+              <Mascotes so="ta" humor={humor} tamanho={64} parado={!nova} className="mb-1" />
               <div className="min-w-0 flex-1 rounded-2xl rounded-bl-md border border-line bg-surface p-4 shadow-[var(--shadow)]">
                 <p className="mb-1 text-[12.5px] font-semibold text-ink-3">
                   <span className="text-[var(--bulha-2-texto)]">Tá</span> · pista {i + 1} de {caso.pistas.length}
@@ -148,8 +148,9 @@ export default function CasoDoDiaPage() {
             </li>
           );
         })}
-        {!partida.fim && visiveis < caso.pistas.length && (
-          <li className="flex items-center gap-2 rounded-2xl border border-dashed border-line p-4 text-[13px] text-ink-3">
+        {/* antes do 1º palpite a introdução já explica as pistas; assim o campo de resposta cabe na primeira tela */}
+        {!partida.fim && partida.palpites.length > 0 && visiveis < caso.pistas.length && (
+          <li className="flex items-center gap-2 rounded-2xl border border-dashed border-line px-4 py-2.5 text-[13px] text-ink-3">
             <Lightbulb className="size-4" /> A Tá libera mais {caso.pistas.length - visiveis} {caso.pistas.length - visiveis === 1 ? 'pista' : 'pistas'}, uma a cada erro
           </li>
         )}
