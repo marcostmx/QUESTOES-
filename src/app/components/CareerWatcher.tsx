@@ -52,7 +52,7 @@ export function CareerWatcher() {
           <p className="truncate text-[15px] font-semibold">{a.tipo === 'nivel' ? a.nome : a.titulo}</p>
           {a.tipo === 'conquista' && <p className="truncate text-[12px] text-ink-2">{a.descricao}</p>}
         </a>
-        <button type="button" aria-label="Fechar" className="rounded-lg p-2 text-ink-3 hover:bg-surface-2" onClick={() => setFila(f => f.slice(1))}><X className="size-4" /></button>
+        <button type="button" aria-label="Fechar" className="flex size-11 shrink-0 items-center justify-center rounded-lg text-ink-3 hover:bg-surface-2" onClick={() => setFila(f => f.slice(1))}><X className="size-4" /></button>
       </div>
     </div>
   );
