@@ -220,7 +220,7 @@ function ExamSwitch({ compact }: { compact?: boolean }) {
 function Sidebar({ current }: { current: string }) {
   const nav = useNav();
   return (
-    <aside className="sticky top-0 hidden h-dvh w-[264px] shrink-0 flex-col border-r border-line bg-bg px-4 py-5 lg:flex">
+    <aside className="sticky top-0 hidden h-dvh w-[264px] shrink-0 flex-col overflow-y-auto border-r border-line bg-bg px-4 py-5 lg:flex [&>*]:shrink-0">
       <Brand />
       <BarraStatus className="mt-4" vertical />
       <div className="mt-4">
