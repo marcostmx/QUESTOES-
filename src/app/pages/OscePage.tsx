@@ -6,7 +6,7 @@ import { lerPreferencia, salvarPreferencia } from '../../osce/qualidade';
 import { CompetenciasOsce } from '../components/CompetenciasOsce';
 import { AnamneseLista } from '../components/AnamneseLista';
 import { useEffect, useMemo, useState } from 'react';
-import { AlertTriangle, ArrowRight, ClipboardCheck, Gamepad2, Hand, ListChecks, MousePointerClick, RotateCcw, Route as RouteIcon, Shuffle, Timer, Users } from 'lucide-react';
+import { AlertTriangle, ArrowRight, ChevronDown, ClipboardCheck, Gamepad2, Hand, ListChecks, MousePointerClick, RotateCcw, Route as RouteIcon, Shuffle, Timer, Users } from 'lucide-react';
 import data from '../../data/osce/indice.json';
 import { REGRAS_GERAIS } from '../../osce/colas';
 import { nomeSistema, SISTEMAS } from '../../osce/engine';
@@ -36,6 +36,9 @@ const FONTES: { id: Fonte; nome: string }[] = [
   { id: 'todas', nome: 'Todas as fontes' }, { id: 'cadernos', nome: 'Cadernos da monitoria' }, { id: 'material', nome: 'Material de estudo' }, { id: 'simulado', nome: 'Simulado 100' },
 ];
 const SIS_PROVA: Sistema[] = ['abdome', 'cardiovascular', 'respiratorio', 'neurologico', 'pressao'];
+
+const NOMES_VISUAL: Record<string, string> = { realista: 'Realista', estilizado: 'Estilizado', brinquedo: 'Brinquedo', clinico: 'Clínico', blocos: 'Blocos' };
+const NOMES_GRAFICOS: Record<string, string> = { auto: 'Automático', leve: 'Leve', alta: 'Alta' };
 
 export default function OscePage() {
   const route = useRoute();
@@ -167,7 +170,17 @@ export default function OscePage() {
               </button>
             ))}
           </div>
-          <div className="mt-4 mb-1 text-[13px] font-semibold text-ink-3 uppercase">Visual</div>
+          {/* visual e gráficos são escolhidos uma vez: ficam recolhidos para a lista de estações subir */}
+          <details className="group mt-4 rounded-xl border border-line">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-3 text-[13.5px] marker:hidden [&::-webkit-details-marker]:hidden">
+              <span className="font-semibold">Ajustes da sala</span>
+              <span className="flex min-w-0 items-center gap-1.5 text-ink-3">
+                <span className="truncate">{NOMES_VISUAL[visual] ?? visual} · {NOMES_GRAFICOS[graficos] ?? graficos}</span>
+                <ChevronDown className="size-4 shrink-0 transition group-open:rotate-180" aria-hidden />
+              </span>
+            </summary>
+            <div className="px-3 pb-3">
+          <div className="mt-1 mb-1 text-[13px] font-semibold text-ink-3 uppercase">Visual</div>
           <div role="radiogroup" className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             {([['realista', 'Realista', 'Pessoas de verdade (baixa ~1 MB por pessoa)'], ['estilizado', 'Estilizado', 'Personagens de jogo, mais leve'], ['brinquedo', 'Brinquedo', 'Blocos de plástico'], ['clinico', 'Clínico', 'Sala hospitalar mais sóbria']] as const).map(([id, nome, desc]) => (
               <button key={id} type="button" role="radio" aria-checked={visual === id} onClick={() => setVisual(id)}
@@ -187,6 +200,8 @@ export default function OscePage() {
               </button>
             ))}
           </div>
+            </div>
+          </details>
           <div className="mt-4 space-y-2.5 text-[13px] text-ink-2">
             <p className="flex gap-2.5"><Timer className="mt-0.5 size-4 shrink-0 text-accent" />{REGRAS_GERAIS.tempo}</p>
             <p className="flex gap-2.5"><Hand className="mt-0.5 size-4 shrink-0 text-accent" />{REGRAS_GERAIS.abertura}</p>
