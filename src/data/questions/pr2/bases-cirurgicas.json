@@ -2459,7 +2459,7 @@
     "kind": "multipla-escolha",
     "topic": "Fisiologia da dor e dor abdominal",
     "subtopic": "fibras",
-    "stem": "Sobre as fibras da dor,\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre as fibras da dor, assinale a alternativa INCORRETA:",
     "options": [
       "A fibra C conduz a segunda dor, em queimação e difusa.",
       "A fibra Aδ é amielínica e conduz a dor em queimação, difusa.",
@@ -2481,7 +2481,7 @@
     "kind": "multipla-escolha",
     "topic": "Fisiologia da dor e dor abdominal",
     "subtopic": "etapas",
-    "stem": "Sobre as etapas da nocicepção,\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre as etapas da nocicepção, assinale a alternativa INCORRETA:",
     "options": [
       "O anestésico local bloqueia a transmissão ao inibir canais de Na⁺.",
       "A transdução converte o estímulo nocivo em potencial elétrico no nociceptor.",
@@ -2503,7 +2503,7 @@
     "kind": "multipla-escolha",
     "topic": "Fisiologia da dor e dor abdominal",
     "subtopic": "neurotransmissores",
-    "stem": "Sobre a modulação da dor no corno dorsal,\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre a modulação da dor no corno dorsal, assinale a alternativa INCORRETA:",
     "options": [
       "Glutamato e substância P são neurotransmissores inibitórios da primeira sinapse.",
       "Serotonina e noradrenalina participam das vias descendentes inibitórias.",
@@ -2525,7 +2525,7 @@
     "kind": "multipla-escolha",
     "topic": "Fisiologia da dor e dor abdominal",
     "subtopic": "via ascendente",
-    "stem": "Sobre os três neurônios da via da dor (slide),\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre os três neurônios da via da dor (slide), assinale a alternativa INCORRETA:",
     "options": [
       "O neurônio de 3ª ordem está no tálamo (núcleos VPL/VPM).",
       "O neurônio de 1ª ordem está no gânglio da raiz dorsal.",
@@ -2547,7 +2547,7 @@
     "kind": "multipla-escolha",
     "topic": "Fisiologia da dor e dor abdominal",
     "subtopic": "classificação",
-    "stem": "Sobre a classificação da dor,\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre a classificação da dor, assinale a alternativa INCORRETA:",
     "options": [
       "Dor aguda tem lesão identificável e função de alerta.",
       "A dor do membro fantasma é exemplo de dor neuropática.",
@@ -2569,7 +2569,7 @@
     "kind": "multipla-escolha",
     "topic": "Fisiologia da dor e dor abdominal",
     "subtopic": "portão",
-    "stem": "Sobre a teoria do portão (Melzack e Wall, 1965),\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre a teoria do portão (Melzack e Wall, 1965), assinale a alternativa INCORRETA:",
     "options": [
       "A estimulação da medula espinal é usada na dor neuropática refratária.",
       "Esfregar o local e o TENS aplicam o princípio do portão.",
@@ -2591,7 +2591,7 @@
     "kind": "multipla-escolha",
     "topic": "Fisiologia da dor e dor abdominal",
     "subtopic": "visceral × parietal",
-    "stem": "Sobre a dor abdominal,\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre a dor abdominal, assinale a alternativa INCORRETA:",
     "options": [
       "A dor parietal é bem localizada, com defesa e descompressão dolorosa.",
       "A dor visceral é mal localizada, na linha média, com sintomas autonômicos.",
@@ -2613,7 +2613,7 @@
     "kind": "multipla-escolha",
     "topic": "Fisiologia da dor e dor abdominal",
     "subtopic": "origem embriológica",
-    "stem": "Sobre a localização da dor visceral pela origem embriológica,\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre a localização da dor visceral pela origem embriológica, assinale a alternativa INCORRETA:",
     "options": [
       "A dor do intestino médio é sentida no epigástrio.",
       "Estômago e duodeno (intestino anterior) doem no epigástrio.",
@@ -2701,7 +2701,7 @@
     "kind": "multipla-escolha",
     "topic": "Fisiologia da dor e dor abdominal",
     "subtopic": "definição IASP",
-    "stem": "Sobre a definição e os componentes da dor,\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre a definição e os componentes da dor, assinale a alternativa INCORRETA:",
     "options": [
       "O pré-frontal participa do componente cognitivo (expectativa, catastrofização).",
       "O cíngulo anterior participa do componente motivacional (sofrimento).",
@@ -2723,7 +2723,7 @@
     "kind": "multipla-escolha",
     "topic": "Bases da anestesiologia",
     "subtopic": "raqui × peridural",
-    "stem": "Sobre raquianestesia e anestesia peridural,\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre raquianestesia e anestesia peridural, assinale a alternativa INCORRETA:",
     "options": [
       "A peridural usa volume maior e tem início mais lento.",
       "Ambas podem causar hipotensão por bloqueio simpático.",
@@ -2745,7 +2745,7 @@
     "kind": "multipla-escolha",
     "topic": "Bases da anestesiologia",
     "subtopic": "peridural",
-    "stem": "Sobre a anestesia peridural,\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre a anestesia peridural, assinale a alternativa INCORRETA:",
     "options": [
       "A concentração determina a intensidade do bloqueio.",
       "Na peridural, a extensão do bloqueio independe do volume injetado.",
@@ -2767,7 +2767,7 @@
     "kind": "multipla-escolha",
     "topic": "Bases da anestesiologia",
     "subtopic": "ASA",
-    "stem": "Sobre a classificação ASA,\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre a classificação ASA, assinale a alternativa INCORRETA:",
     "options": [
       "A classificação ASA define a técnica anestésica a ser usada.",
       "ASA IV é doença sistêmica grave com ameaça constante à vida.",
@@ -2789,7 +2789,7 @@
     "kind": "multipla-escolha",
     "topic": "Bases da anestesiologia",
     "subtopic": "reversores",
-    "stem": "Sobre os fármacos reversores usados em anestesia,\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre os fármacos reversores usados em anestesia, assinale a alternativa INCORRETA:",
     "options": [
       "O flumazenil reverte benzodiazepínicos, com risco de ressedação.",
       "O sugamadex reverte rocurônio e vecurônio.",
@@ -2811,7 +2811,7 @@
     "kind": "multipla-escolha",
     "topic": "Bases da anestesiologia",
     "subtopic": "cefaleia pós-raqui",
-    "stem": "Sobre a cefaleia pós-punção dural,\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre a cefaleia pós-punção dural, assinale a alternativa INCORRETA:",
     "options": [
       "O tampão sanguíneo peridural é usado nos casos refratários.",
       "A cefaleia pós-raqui melhora ao sentar e piora ao deitar.",
@@ -2833,7 +2833,7 @@
     "kind": "multipla-escolha",
     "topic": "Bases da anestesiologia",
     "subtopic": "sequência rápida",
-    "stem": "Sobre a indução em sequência rápida no paciente com estômago cheio,\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre a indução em sequência rápida no paciente com estômago cheio, assinale a alternativa INCORRETA:",
     "options": [
       "Usa-se hipnótico e bloqueador de início rápido.",
       "Evita-se ventilar sob máscara antes da intubação.",
@@ -2965,7 +2965,7 @@
     "kind": "multipla-escolha",
     "topic": "Bases da anestesiologia",
     "subtopic": "neuroeixo",
-    "stem": "Sobre a anatomia do neuroeixo para a anestesia,\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre a anatomia do neuroeixo para a anestesia, assinale a alternativa INCORRETA:",
     "options": [
       "O cone medular termina em L4 no adulto.",
       "A linha de Tuffier (cristas ilíacas) corresponde a cerca de L4.",
@@ -2987,7 +2987,7 @@
     "kind": "multipla-escolha",
     "topic": "Queimaduras",
     "subtopic": "reposição",
-    "stem": "Sobre a reposição volêmica no queimado, segundo a aula,\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre a reposição volêmica no queimado, segundo a aula, assinale a alternativa INCORRETA:",
     "options": [
       "A queimadura elétrica recebe 4 mL × kg × %SCQ.",
       "A criança recebe 3 mL × kg × %SCQ.",
@@ -3097,7 +3097,7 @@
     "kind": "multipla-escolha",
     "topic": "Queimaduras",
     "subtopic": "lesão inalatória",
-    "stem": "Sobre a lesão inalatória,\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre a lesão inalatória, assinale a alternativa INCORRETA:",
     "options": [
       "A janela ideal para intubação é de 2 a 6 horas.",
       "SpO₂ normal afasta intoxicação por monóxido de carbono.",
@@ -3119,7 +3119,7 @@
     "kind": "multipla-escolha",
     "topic": "Queimaduras",
     "subtopic": "química",
-    "stem": "Sobre a queimadura química,\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre a queimadura química, assinale a alternativa INCORRETA:",
     "options": [
       "Deve-se neutralizar o ácido com uma base para reduzir a lesão.",
       "Remove-se o agente com luvas, protegendo a equipe.",
@@ -3141,7 +3141,7 @@
     "kind": "multipla-escolha",
     "topic": "Queimaduras",
     "subtopic": "elétrica",
-    "stem": "Sobre a queimadura elétrica,\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre a queimadura elétrica, assinale a alternativa INCORRETA:",
     "options": [
       "A CPK deve ser dosada de forma seriada.",
       "O ECG é obrigatório.",
@@ -3163,7 +3163,7 @@
     "kind": "multipla-escolha",
     "topic": "Queimaduras",
     "subtopic": "manejo",
-    "stem": "Sobre o tratamento do queimado,\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre o tratamento do queimado, assinale a alternativa INCORRETA:",
     "options": [
       "Deve-se fazer profilaxia antitetânica.",
       "AINE deve ser evitado no queimado extenso.",
@@ -3229,7 +3229,7 @@
     "kind": "multipla-escolha",
     "topic": "Cicatrização das feridas",
     "subtopic": "fases",
-    "stem": "Sobre as fases da cicatrização,\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre as fases da cicatrização, assinale a alternativa INCORRETA:",
     "options": [
       "O neutrófilo predomina nas primeiras 48 h.",
       "O macrófago é a célula indispensável da fase inflamatória.",
@@ -3251,7 +3251,7 @@
     "kind": "multipla-escolha",
     "topic": "Cicatrização das feridas",
     "subtopic": "colágeno",
-    "stem": "Sobre o colágeno na cicatrização,\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre o colágeno na cicatrização, assinale a alternativa INCORRETA:",
     "options": [
       "O colágeno tipo I é produzido primeiro e depois substituído pelo tipo III.",
       "A síntese exige vitamina C como cofator da hidroxilação.",
@@ -3273,7 +3273,7 @@
     "kind": "multipla-escolha",
     "topic": "Cicatrização das feridas",
     "subtopic": "fatores",
-    "stem": "Sobre os fatores que atrasam a cicatrização,\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre os fatores que atrasam a cicatrização, assinale a alternativa INCORRETA:",
     "options": [
       "O diabetes causa disfunção leucocitária e angiopatia.",
       "A infecção acima de 10⁵ UFC/g prejudica a cicatrização.",
@@ -3295,7 +3295,7 @@
     "kind": "multipla-escolha",
     "topic": "Cicatrização das feridas",
     "subtopic": "princípios do fechamento",
-    "stem": "Sobre os princípios cirúrgicos do fechamento das feridas (slide),\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre os princípios cirúrgicos do fechamento das feridas (slide), assinale a alternativa INCORRETA:",
     "options": [
       "Deve-se eliminar o espaço morto.",
       "Incisões perpendiculares às linhas de Langer reduzem a tensão.",
@@ -3317,7 +3317,7 @@
     "kind": "multipla-escolha",
     "topic": "Cicatrização das feridas",
     "subtopic": "deiscência",
-    "stem": "Sobre a deiscência de ferida,\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre a deiscência de ferida, assinale a alternativa INCORRETA:",
     "options": [
       "A tensão excessiva causa isquemia e necrose das bordas.",
       "Saída de líquido serossanguinolento é sinal típico.",
@@ -3405,7 +3405,7 @@
     "kind": "multipla-escolha",
     "topic": "Cicatrização das feridas",
     "subtopic": "queloide × hipertrófica",
-    "stem": "Sobre o queloide e a cicatriz hipertrófica,\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre o queloide e a cicatriz hipertrófica, assinale a alternativa INCORRETA:",
     "options": [
       "O TGF-β está muito elevado no queloide.",
       "A cicatriz hipertrófica fica nos limites da ferida original.",
@@ -3427,7 +3427,7 @@
     "kind": "multipla-escolha",
     "topic": "Cirurgia ambulatorial e anestesia local",
     "subtopic": "seleção",
-    "stem": "Sobre a seleção para cirurgia ambulatorial,\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre a seleção para cirurgia ambulatorial, assinale a alternativa INCORRETA:",
     "options": [
       "Pacientes ASA IV podem ser operados em centro ambulatorial.",
       "O paciente precisa de acompanhante e transporte.",
@@ -3449,7 +3449,7 @@
     "kind": "multipla-escolha",
     "topic": "Cirurgia ambulatorial e anestesia local",
     "subtopic": "anestésico local",
-    "stem": "Sobre os anestésicos locais,\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre os anestésicos locais, assinale a alternativa INCORRETA:",
     "options": [
       "pKa menor resulta em menor latência.",
       "Maior lipofilicidade aumenta potência e duração.",
@@ -3515,7 +3515,7 @@
     "kind": "multipla-escolha",
     "topic": "Cirurgia ambulatorial e anestesia local",
     "subtopic": "LAST",
-    "stem": "Sobre a toxicidade sistêmica dos anestésicos locais (LAST),\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre a toxicidade sistêmica dos anestésicos locais (LAST), assinale a alternativa INCORRETA:",
     "options": [
       "Convulsões são tratadas com midazolam.",
       "Zumbido e gosto metálico são sinais precoces.",
@@ -3537,7 +3537,7 @@
     "kind": "multipla-escolha",
     "topic": "Cirurgia ambulatorial e anestesia local",
     "subtopic": "LAST · conduta",
-    "stem": "Na conduta da LAST,\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Na conduta da LAST, assinale a alternativa INCORRETA:",
     "options": [
       "Usa-se propofol como antídoto no lugar do Intralipid.",
       "Faz-se Intralipid 20% em bolus.",
@@ -3603,7 +3603,7 @@
     "kind": "multipla-escolha",
     "topic": "Cirurgia ambulatorial e anestesia local",
     "subtopic": "vasoconstritor",
-    "stem": "Sobre o uso de epinefrina com anestésico local,\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre o uso de epinefrina com anestésico local, assinale a alternativa INCORRETA:",
     "options": [
       "Reduz o sangramento.",
       "Aumenta a duração em cerca de 50%.",
@@ -3691,7 +3691,7 @@
     "kind": "multipla-escolha",
     "topic": "Choque",
     "subtopic": "neurogênico",
-    "stem": "Sobre o choque distributivo,\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre o choque distributivo, assinale a alternativa INCORRETA:",
     "options": [
       "O choque neurogênico cursa com taquicardia e pele fria.",
       "O séptico tem resistência vascular baixa.",
@@ -3713,7 +3713,7 @@
     "kind": "multipla-escolha",
     "topic": "Choque",
     "subtopic": "conduta",
-    "stem": "Sobre a conduta no choque,\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre a conduta no choque, assinale a alternativa INCORRETA:",
     "options": [
       "Na anafilaxia, epinefrina IM na face anterior da coxa.",
       "No obstrutivo, corrigir a causa.",
@@ -3735,7 +3735,7 @@
     "kind": "multipla-escolha",
     "topic": "Choque",
     "subtopic": "reconhecimento",
-    "stem": "Sobre o reconhecimento do choque,\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre o reconhecimento do choque, assinale a alternativa INCORRETA:",
     "options": [
       "A hipotensão é sinal tardio.",
       "Tempo de enchimento capilar > 3 s sugere hipoperfusão.",
@@ -3845,7 +3845,7 @@
     "kind": "multipla-escolha",
     "topic": "Choque",
     "subtopic": "hemoderivados",
-    "stem": "Sobre a reposição no choque,\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre a reposição no choque, assinale a alternativa INCORRETA:",
     "options": [
       "O ácido tranexâmico é dado no trauma em até 3 h.",
       "Na hemorragia ativa faz-se transfusão 1:1:1.",
@@ -3867,7 +3867,7 @@
     "kind": "multipla-escolha",
     "topic": "Choque",
     "subtopic": "anafilaxia",
-    "stem": "Sobre o choque anafilático,\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre o choque anafilático, assinale a alternativa INCORRETA:",
     "options": [
       "Epinefrina 0,3–0,5 mg IM é a 1ª linha.",
       "A dose pode ser repetida em 5–15 min.",
@@ -3889,7 +3889,7 @@
     "kind": "multipla-escolha",
     "topic": "Terapia nutricional no paciente cirúrgico",
     "subtopic": "albumina",
-    "stem": "Sobre a avaliação nutricional no paciente cirúrgico,\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre a avaliação nutricional no paciente cirúrgico, assinale a alternativa INCORRETA:",
     "options": [
       "A pré-albumina tem meia-vida de cerca de 2 dias.",
       "A albumina cai com a inflamação.",
@@ -3911,7 +3911,7 @@
     "kind": "multipla-escolha",
     "topic": "Terapia nutricional no paciente cirúrgico",
     "subtopic": "jejum",
-    "stem": "Sobre o jejum pré-operatório (ERAS/ACERTO),\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre o jejum pré-operatório (ERAS/ACERTO), assinale a alternativa INCORRETA:",
     "options": [
       "Refeição leve até 6 h antes.",
       "Deve-se manter jejum de líquidos claros desde a meia-noite.",
@@ -3933,7 +3933,7 @@
     "kind": "multipla-escolha",
     "topic": "Terapia nutricional no paciente cirúrgico",
     "subtopic": "parenteral",
-    "stem": "Sobre a nutrição parenteral total (NPT),\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre a nutrição parenteral total (NPT), assinale a alternativa INCORRETA:",
     "options": [
       "Tem risco de infecção de cateter e hiperglicemia.",
       "Está indicada no intestino curto.",
@@ -3955,7 +3955,7 @@
     "kind": "multipla-escolha",
     "topic": "Terapia nutricional no paciente cirúrgico",
     "subtopic": "realimentação",
-    "stem": "Sobre a síndrome de realimentação,\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre a síndrome de realimentação, assinale a alternativa INCORRETA:",
     "options": [
       "Ocorre apenas quando a dieta é oferecida por via oral.",
       "Inicia-se com cerca de 50% da meta calórica.",
@@ -3977,7 +3977,7 @@
     "kind": "multipla-escolha",
     "topic": "Terapia nutricional no paciente cirúrgico",
     "subtopic": "enteral",
-    "stem": "Sobre a nutrição enteral,\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre a nutrição enteral, assinale a alternativa INCORRETA:",
     "options": [
       "Está contraindicada no choque refratário.",
       "É a via preferida se o TGI funciona.",
@@ -4087,7 +4087,7 @@
     "kind": "multipla-escolha",
     "topic": "Terapia nutricional no paciente cirúrgico",
     "subtopic": "resposta ao trauma",
-    "stem": "Sobre a resposta metabólica ao trauma,\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre a resposta metabólica ao trauma, assinale a alternativa INCORRETA:",
     "options": [
       "A fase flow cursa com hiperglicemia e catabolismo proteico.",
       "A fase ebb ocorre nas primeiras 24 h.",
@@ -4109,7 +4109,7 @@
     "kind": "multipla-escolha",
     "topic": "Infecção em cirurgia",
     "subtopic": "classes",
-    "stem": "Sobre a classificação da ferida operatória,\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre a classificação da ferida operatória, assinale a alternativa INCORRETA:",
     "options": [
       "A colecistectomia eletiva é limpa-contaminada.",
       "A apendicite não perfurada com extravasamento é contaminada.",
@@ -4131,7 +4131,7 @@
     "kind": "multipla-escolha",
     "topic": "Infecção em cirurgia",
     "subtopic": "profilaxia",
-    "stem": "Sobre a antibioticoprofilaxia,\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre a antibioticoprofilaxia, assinale a alternativa INCORRETA:",
     "options": [
       "Repete-se se o sangramento passar de 1.500 mL.",
       "Repete-se se a cirurgia passar de ~4 h.",
@@ -4153,7 +4153,7 @@
     "kind": "multipla-escolha",
     "topic": "Infecção em cirurgia",
     "subtopic": "tricotomia",
-    "stem": "Sobre a prevenção da infecção do sítio cirúrgico,\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre a prevenção da infecção do sítio cirúrgico, assinale a alternativa INCORRETA:",
     "options": [
       "Controle glicêmico reduz a infecção.",
       "A tricotomia com lâmina na véspera reduz a infecção.",
@@ -4175,7 +4175,7 @@
     "kind": "multipla-escolha",
     "topic": "Infecção em cirurgia",
     "subtopic": "notificação",
-    "stem": "Sobre a notificação da infecção do sítio cirúrgico,\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre a notificação da infecção do sítio cirúrgico, assinale a alternativa INCORRETA:",
     "options": [
       "A ISC só pode ser notificada com cultura positiva.",
       "A vigilância é de 30 dias.",
@@ -4197,7 +4197,7 @@
     "kind": "multipla-escolha",
     "topic": "Infecção em cirurgia",
     "subtopic": "fatores de risco",
-    "stem": "Sobre os fatores de risco para ISC,\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre os fatores de risco para ISC, assinale a alternativa INCORRETA:",
     "options": [
       "Diabetes é fator do paciente.",
       "Hipotermia é fator do procedimento.",
@@ -4263,7 +4263,7 @@
     "kind": "multipla-escolha",
     "topic": "Bases da anestesiologia",
     "subtopic": "indutores",
-    "stem": "Sobre os anestésicos venosos,\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre os anestésicos venosos, assinale a alternativa INCORRETA:",
     "options": [
       "O propofol causa hipotensão e é antiemético.",
       "A cetamina é broncodilatadora e eleva a PIC.",
@@ -4329,7 +4329,7 @@
     "kind": "multipla-escolha",
     "topic": "Bases da anestesiologia",
     "subtopic": "CAM",
-    "stem": "Sobre a concentração alveolar mínima (CAM),\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre a concentração alveolar mínima (CAM), assinale a alternativa INCORRETA:",
     "options": [
       "Quanto mais lipossolúvel, menor a CAM.",
       "O desflurano acorda mais rápido porque é o mais potente.",
@@ -4351,7 +4351,7 @@
     "kind": "multipla-escolha",
     "topic": "Bases da anestesiologia",
     "subtopic": "óxido nitroso",
-    "stem": "Sobre o óxido nitroso,\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre o óxido nitroso, assinale a alternativa INCORRETA:",
     "options": [
       "Não atinge 1 CAM sozinho.",
       "Aumenta náuseas e vômitos pós-operatórios.",
@@ -4395,7 +4395,7 @@
     "kind": "multipla-escolha",
     "topic": "Bases da anestesiologia",
     "subtopic": "via aérea",
-    "stem": "Sobre a avaliação da via aérea,\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre a avaliação da via aérea, assinale a alternativa INCORRETA:",
     "options": [
       "O Mallampati isolado tem baixo valor preditivo positivo.",
       "O Cormack-Lehane é avaliado no pré-operatório, com o paciente acordado.",
@@ -4439,7 +4439,7 @@
     "kind": "multipla-escolha",
     "topic": "Bases da anestesiologia",
     "subtopic": "monitorização",
-    "stem": "Sobre a monitorização mínima (CFM 2.174/2017),\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre a monitorização mínima (CFM 2.174/2017), assinale a alternativa INCORRETA:",
     "options": [
       "Cardioscopia e oximetria são contínuas.",
       "A temperatura é monitorada em procedimentos > 60 min.",
@@ -4505,7 +4505,7 @@
     "kind": "multipla-escolha",
     "topic": "Bases da anestesiologia",
     "subtopic": "balanceada",
-    "stem": "Sobre a anestesia geral balanceada,\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre a anestesia geral balanceada, assinale a alternativa INCORRETA:",
     "options": [
       "Os bloqueadores agem no receptor nicotínico da placa motora.",
       "Combina classes diferentes para reduzir doses e efeitos adversos.",
@@ -4527,7 +4527,7 @@
     "kind": "multipla-escolha",
     "topic": "Infecção em cirurgia",
     "subtopic": "conceitos",
-    "stem": "Sobre os conceitos em infecção cirúrgica (slides),\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre os conceitos em infecção cirúrgica (slides), assinale a alternativa INCORRETA:",
     "options": [
       "A ISC é a 3ª infecção hospitalar mais frequente.",
       "A colonização exige invasão tecidual e resposta clínica.",
@@ -4615,7 +4615,7 @@
     "kind": "multipla-escolha",
     "topic": "Infecção em cirurgia",
     "subtopic": "5 pilares",
-    "stem": "Sobre os 5 pilares de prevenção da ISC (slides),\n\nAssinale a alternativa INCORRETA:",
+    "stem": "Sobre os 5 pilares de prevenção da ISC (slides), assinale a alternativa INCORRETA:",
     "options": [
       "Temperatura ≥ 36 °C.",
       "Glicemia < 180 mg/dL.",

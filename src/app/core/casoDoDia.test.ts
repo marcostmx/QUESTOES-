@@ -41,7 +41,9 @@ describe('caso do dia', () => {
       expect(c.justificativa, c.estacao).not.toBe('');
       expect(c.opcoes.some(o => o.diag === c.resposta)).toBe(true);
       // as pistas não trazem instruções ao aluno
-      for (const p of c.pistas) expect(p, c.estacao).not.toMatch(/\bvocê\b|sua tarefa|o objetivo/i);
+      for (const p of c.pistas) expect(p, c.estacao).not.toMatch(/\bvocê\b|sua tarefa|o objetivo|avaliador solicita|a estação (exige|busca)|equipe deseja|examinador propõe/i);
+      // "Sr. Fulano" não vira uma pista só com "Sr."
+      for (const p of c.pistas) expect(p, c.estacao).not.toMatch(/^(Sra?|Dra?)\.$/);
     }
   });
   it('a última pista é o sistema', () => {
