@@ -1,6 +1,6 @@
 import crypto from 'crypto';
 import { describe, expect, it } from 'vitest';
-import { ehPremium, elegivelTeste, resumoAdmin, webhookValido } from './assinatura';
+import { ehAdmin, ehPremium, elegivelTeste, perfilDoToken, resumoAdmin, webhookValido } from './assinatura';
 
 describe('assinatura Mercado Pago', () => {
   it('valida a assinatura x-signature do webhook', () => {
@@ -37,5 +37,23 @@ describe('assinatura Mercado Pago', () => {
     expect(r.novos30d).toBe(2);
     expect(r.conversao).toBe(3);
     expect(r.recentes[0].uid).toBe('e');
+  });
+});
+
+describe('admin', () => {
+  it('só reconhece admin com e-mail verificado', () => {
+    const antes = process.env.ADMIN_EMAILS;
+    process.env.ADMIN_EMAILS = 'chefe@exemplo.com';
+    try {
+      const falso = perfilDoToken({ uid: 'x', email: 'Chefe@exemplo.com', email_verified: false });
+      expect(falso.emailVerificado).toBe(false);
+      expect(ehAdmin(falso)).toBe(false);
+      expect(ehAdmin(perfilDoToken({ uid: 'x', email: 'chefe@exemplo.com' }))).toBe(false);
+      expect(ehAdmin(perfilDoToken({ uid: 'y', email: 'Chefe@exemplo.com', email_verified: true }))).toBe(true);
+      expect(ehAdmin(perfilDoToken({ uid: 'z', email: 'outro@exemplo.com', email_verified: true }))).toBe(false);
+    } finally {
+      if (antes === undefined) delete process.env.ADMIN_EMAILS;
+      else process.env.ADMIN_EMAILS = antes;
+    }
   });
 });

@@ -256,7 +256,7 @@ export const PADROES: Padrao[] = [
   {
     id: 'bre', nome: 'Bloqueio de ramo esquerdo', grupo: 'Condução', fc: '75 bpm',
     achados: ['QRS ≥ 120 ms', 'V1 com QS ou rS profundo e largo', 'R alargada e entalhada em DI, aVL, V5 e V6, sem q septal; T discordante'],
-    pista: 'BRE novo com dor torácica: trate como equivalente de IAM com supra (critérios de Sgarbossa).',
+    pista: 'BRE novo com dor torácica: não é mais equivalente de IAM com supra por si só. Aplique os critérios de Sgarbossa (Smith modificado) e, se positivos ou instável, ative a hemodinâmica.',
     plano: () => sinusal(75, 0.16, 2.3),
     mod: (l, m) => {
       if (l === 'V1' || l === 'V2' || l === 'V3') return { ...m, r: 0.08, s: l === 'V3' ? 1.2 : 1.6, t: 0.35 };

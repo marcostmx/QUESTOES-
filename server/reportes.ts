@@ -62,7 +62,7 @@ export function rotasReportes() {
 
   r.get('/api/admin/reportes', async (req: Request, res: Response) => {
     const u = await usuario(req);
-    if (!u || !ehAdmin(u.email)) return res.status(403).json({ erro: 'Acesso restrito.' });
+    if (!u || !ehAdmin(u)) return res.status(403).json({ erro: 'Acesso restrito.' });
     try {
       const { db } = await admin();
       const snap = await db.collection('reportes').where('status', '==', 'aberto').limit(200).get();
@@ -79,7 +79,7 @@ export function rotasReportes() {
 
   r.post('/api/admin/reportes/:id', express.json({ limit: '1kb' }), async (req: Request, res: Response) => {
     const u = await usuario(req);
-    if (!u || !ehAdmin(u.email)) return res.status(403).json({ erro: 'Acesso restrito.' });
+    if (!u || !ehAdmin(u)) return res.status(403).json({ erro: 'Acesso restrito.' });
     const status = (req.body as { status?: string })?.status;
     if (!['resolvido', 'descartado'].includes(status ?? '') || !/^[\w-]{1,40}$/.test(String(req.params.id))) return res.status(400).end();
     try {
