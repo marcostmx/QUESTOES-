@@ -43,7 +43,7 @@
         "D"
       ],
       "gabarito_texto": "D",
-      "comentario": "VCM < 80 fL = microcitose; > 100 fL = macrocitose. HCM/CHCM refletem o **conteúdo/concentração de hemoglobina** (cor: hipocromia). Policitemia = **aumento** da massa eritrocitária. A Hb é medida diretamente; o Ht é calculado."
+      "comentario": "VCM < 80 fL = microcitose; > 100 fL = macrocitose. HCM/CHCM refletem o **conteúdo/concentração de hemoglobina** (cor: hipocromia). Policitemia = **aumento** da massa eritrocitária. A Hb é medida diretamente; o Ht é calculado.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. HCM e CHCM medem o conteúdo e a concentração de hemoglobina (a cor da hemácia); o índice de tamanho é o VCM.\n- **B)** Incorreta. Policitemia é aumento da massa eritrocitária; eritrocitopenia é o contrário.\n- **C)** Incorreta. Nos contadores automáticos a hemoglobina é medida diretamente, e o hematócrito é calculado (VCM × número de hemácias); a Hb é o parâmetro mais confiável.\n- **D)** Correta. O RDW mede a variação de tamanho entre as hemácias; aumentado indica anisocitose, típica da anemia ferropriva.\n- **E)** Incorreta. O VCM é índice de volume, mas VCM acima de 100 fL define macrocitose; microcitose é VCM abaixo de 80 fL."
     },
     {
       "id": "FISIO-PF-HEM-02",
@@ -83,7 +83,7 @@
         "C"
       ],
       "gabarito_texto": "C",
-      "comentario": "**Alternativa correta, por extenso:** Anemia ferropriva; reposição de sulfato ferroso e investigação/controle da causa do sangramento.\n\nMicrocítica, hipocrômica, RDW ↑, **ferritina ↓** e saturação ↓ = ferropriva. Na talassemia menor a ferritina é normal e o RDW costuma ser normal."
+      "comentario": "**Alternativa correta, por extenso:** Anemia ferropriva; reposição de sulfato ferroso e investigação/controle da causa do sangramento.\n\nMicrocítica, hipocrômica, RDW ↑, **ferritina ↓** e saturação ↓ = ferropriva. Na talassemia menor a ferritina é normal e o RDW costuma ser normal.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A anemia hemolítica seria normo ou macrocítica, com reticulócitos e bilirrubina indireta altos; aqui há microcitose com ferritina baixa.\n- **B)** Incorreta. A megaloblástica é macrocítica (VCM alto); o VCM de 70 fL indica microcitose.\n- **C)** Correta. Microcitose, hipocromia, RDW alto, ferritina e saturação de transferrina baixas, com perda menstrual intensa, definem anemia ferropriva; trata-se com sulfato ferroso e controle da causa do sangramento.\n- **D)** Incorreta. Na anemia aplásica há pancitopenia com anemia normocítica e reticulócitos baixos; o caso é microcítico com ferro baixo.\n- **E)** Incorreta. Na talassemia menor a ferritina é normal e o RDW costuma ser normal; aqui a ferritina é 8 ng/mL."
     },
     {
       "id": "FISIO-PF-HEM-03",
@@ -123,7 +123,7 @@
         "B"
       ],
       "gabarito_texto": "B",
-      "comentario": "Na ferropriva a transferrina/CTLF está **aumentada** (o organismo busca ferro); diminui na anemia de doença crônica."
+      "comentario": "Na ferropriva a transferrina/CTLF está **aumentada** (o organismo busca ferro); diminui na anemia de doença crônica.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A IV está certa, mas a I (hipocromia, microcitose e RDW alto) e a II (ferritina baixa, primeiro parâmetro a cair) também são verdadeiras.\n- **B)** Correta. I, II e IV são verdadeiras. A III é falsa: na ferropriva a transferrina e a capacidade total de ligação do ferro estão aumentadas (o organismo busca mais ferro); elas caem na anemia de doença crônica.\n- **C)** Incorreta. Inclui a III, que é falsa (a capacidade de ligação do ferro aumenta na ferropriva), e deixa de fora a IV, verdadeira.\n- **D)** Incorreta. I e II estão certas, mas falta a IV: no homem adulto a causa mais frequente é o sangramento oculto do trato gastrointestinal e, na mulher, a perda menstrual.\n- **E)** Incorreta. I e IV estão certas, mas falta a II: a ferritina, que reflete os estoques, cai e é o parâmetro que se altera primeiro."
     },
     {
       "id": "FISIO-PF-HEM-04",
@@ -163,7 +163,7 @@
         "A"
       ],
       "gabarito_texto": "A",
-      "comentario": "Na inflamação, a IL-6 **aumenta** a hepcidina, que bloqueia a ferroportina: o ferro fica retido nos macrófagos e o intestino absorve menos. Ferritina normal ou alta, ferro sérico baixo."
+      "comentario": "Na inflamação, a IL-6 **aumenta** a hepcidina, que bloqueia a ferroportina: o ferro fica retido nos macrófagos e o intestino absorve menos. Ferritina normal ou alta, ferro sérico baixo.\n\n**Comentário por alternativa**\n\n- **A)** Falsa (gabarito). Na inflamação a IL-6 aumenta, e não reduz, a hepcidina; ela bloqueia a ferroportina, prende o ferro nos macrófagos e reduz a absorção intestinal, diminuindo o ferro disponível para a eritropoese.\n- **B)** Verdadeira. O ferro heme (carnes) é absorvido de forma mais eficiente que o ferro não heme dos vegetais.\n- **C)** Verdadeira. Em crianças, baixa ingestão de ferro, desnutrição e parasitoses intestinais (perda crônica de sangue) causam anemia ferropriva.\n- **D)** Verdadeira. A ferritina reflete os estoques de ferro e é o primeiro parâmetro a cair, antes da anemia aparecer.\n- **E)** Verdadeira. Na hemólise extravascular as hemácias alteradas são retiradas pelos macrófagos, principalmente do baço."
     },
     {
       "id": "FISIO-PF-HEM-05",
@@ -203,7 +203,7 @@
         "E"
       ],
       "gabarito_texto": "E",
-      "comentario": "**Alternativa correta, por extenso:** Maturação nuclear atrasada em relação à citoplasmática, por defeito na síntese de DNA.\n\nB12 e folato são necessários à síntese de DNA: o núcleo amadurece devagar enquanto o citoplasma segue → megaloblastos e macrócitos; eritropoese ineficaz (LDH e BI ↑) e pancitopenia. A gastrectomia remove as células parietais (fator intrínseco). A falta de B12 também causa lesão neurológica (cordão posterior)."
+      "comentario": "**Alternativa correta, por extenso:** Maturação nuclear atrasada em relação à citoplasmática, por defeito na síntese de DNA.\n\nB12 e folato são necessários à síntese de DNA: o núcleo amadurece devagar enquanto o citoplasma segue → megaloblastos e macrócitos; eritropoese ineficaz (LDH e BI ↑) e pancitopenia. A gastrectomia remove as células parietais (fator intrínseco). A falta de B12 também causa lesão neurológica (cordão posterior).\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Diminuição da síntese de globina é o mecanismo das talassemias, que dão anemia microcítica, não macrocítica.\n- **B)** Incorreta. O problema não é excesso de hemoglobina; é o atraso do núcleo, enquanto a síntese de hemoglobina no citoplasma segue normal.\n- **C)** Incorreta. LDH e bilirrubina indireta altas aqui vêm da eritropoese ineficaz (megaloblastos destruídos na própria medula), e os reticulócitos estão baixos; destruição periférica não explica o VCM alto.\n- **D)** Incorreta. Falta de ferro para o heme causa anemia microcítica e hipocrômica; o caso tem VCM de 118 fL.\n- **E)** Correta. Sem B12 (a gastrectomia retirou as células parietais e o fator intrínseco), a síntese de DNA fica lenta: o núcleo amadurece com atraso em relação ao citoplasma, formando megaloblastos e macrócitos."
     },
     {
       "id": "FISIO-PF-HEM-06",
@@ -243,7 +243,7 @@
         "E"
       ],
       "gabarito_texto": "E",
-      "comentario": "Falciforme: mutação da β-globina (HbS) → polimerização na desoxigenação → hemácias rígidas, vaso-oclusão e hemólise. Esferocitose: espectrina/anquirina → esferócitos destruídos no baço (Coombs negativo). G6PD: menos NADPH/glutationa → oxidação da Hb (corpos de Heinz) após fármacos, infecções, favas."
+      "comentario": "Falciforme: mutação da β-globina (HbS) → polimerização na desoxigenação → hemácias rígidas, vaso-oclusão e hemólise. Esferocitose: espectrina/anquirina → esferócitos destruídos no baço (Coombs negativo). G6PD: menos NADPH/glutationa → oxidação da Hb (corpos de Heinz) após fármacos, infecções, favas.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Troca os mecanismos: a falciforme não é imunomediada (é polimerização da HbS), a esferocitose é defeito de membrana e a G6PD é falha da defesa antioxidante, não defeito de globina.\n- **B)** Incorreta. A falciforme é mutação da β-globina, não deficiência de G6PD; a esferocitose tem Coombs negativo (não é autoimune); e defeito de espectrina é da esferocitose.\n- **C)** Incorreta. A falciforme não depende de B12; o estresse oxidativo é da G6PD; e o sequestro de esferócitos é da esferocitose.\n- **D)** Incorreta. Polimerização da hemoglobina é da falciforme, defeito de proteínas de membrana é da esferocitose e redução de globinas é das talassemias; a correlação está toda trocada.\n- **E)** Correta. Falciforme: a HbS polimeriza quando desoxigenada e deforma as hemácias (vaso-oclusão e hemólise). Esferocitose: defeito de espectrina, anquirina ou banda 3, com esferócitos retidos no baço. G6PD: pouco NADPH e glutationa, e a hemácia não neutraliza o estresse oxidativo (ex.: sulfonamida)."
     },
     {
       "id": "FISIO-PF-HEM-07",
@@ -283,7 +283,7 @@
         "D"
       ],
       "gabarito_texto": "D",
-      "comentario": "Cromossomo Filadélfia t(9;22) → gene BCR-ABL (tirosinoquinase ativa) = **LMC**, neoplasia mieloproliferativa com granulócitos maduros e imaturos e esplenomegalia."
+      "comentario": "Cromossomo Filadélfia t(9;22) → gene BCR-ABL (tirosinoquinase ativa) = **LMC**, neoplasia mieloproliferativa com granulócitos maduros e imaturos e esplenomegalia.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A LLA é mais comum em crianças, com blastos linfoides na medula; não tem o cromossomo Filadélfia como marca típica nem granulócitos em todas as fases.\n- **B)** Incorreta. A LLC é proliferação de linfócitos B maduros em idosos, com linfocitose, não granulócitos em todas as fases com t(9;22).\n- **C)** Incorreta. O linfoma de Hodgkin é neoplasia de linfonodos com células de Reed-Sternberg, não leucocitose granulocítica com t(9;22).\n- **D)** Correta. Leucocitose acentuada com granulócitos em todas as fases de maturação, grande esplenomegalia e t(9;22) (cromossomo Filadélfia, gene BCR-ABL com tirosinoquinase ativa) definem a leucemia mieloide crônica.\n- **E)** Incorreta. A LMA tem predomínio de blastos mieloides (hiato leucêmico), não granulócitos em todas as fases de maturação, e o Filadélfia é marca da LMC."
     },
     {
       "id": "FISIO-PF-HEM-08",
@@ -323,7 +323,7 @@
         "B"
       ],
       "gabarito_texto": "B",
-      "comentario": "A LLC acomete **idosos**, com linfócitos B **maduros** e evolução indolente; blastos caracterizam as leucemias **agudas**."
+      "comentario": "A LLC acomete **idosos**, com linfócitos B **maduros** e evolução indolente; blastos caracterizam as leucemias **agudas**.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Inclui a II, que é falsa: a LLC é de idosos, com linfócitos B maduros e evolução indolente; blastos sem diferenciação são das leucemias agudas. E faltam a I e a IV, verdadeiras.\n- **B)** Correta. I (neoplasia de células-tronco da medula que se espalha pelo sangue), III (LLA e LMA; a LLA é o câncer mais comum da infância) e IV (falência medular: anemia, sangramento, infecção) são verdadeiras. A II é falsa: descreve leucemia aguda, não a LLC.\n- **C)** Incorreta. Inclui a II, que é falsa (a LLC é de linfócitos maduros em idosos), e deixa de fora a IV, verdadeira.\n- **D)** Incorreta. I e IV estão certas, mas falta a III: as leucemias agudas se dividem em LLA e LMA, e a LLA é o câncer mais comum da infância.\n- **E)** Incorreta. I e III estão certas, mas falta a IV: nas leucemias agudas os blastos substituem a medula e causam anemia, plaquetopenia com sangramentos e neutropenia com infecções."
     },
     {
       "id": "FISIO-PF-HEM-09",
@@ -363,7 +363,7 @@
         "C"
       ],
       "gabarito_texto": "C",
-      "comentario": "**Alternativa correta, por extenso:** Nas leucemias agudas há bloqueio da maturação da linhagem linfoide ou mieloide, com acúmulo de blastos; a leucemia linfoblástica aguda é o câncer mais comum da infância.\n\nEPO: produzida principalmente pelo **rim** (células intersticiais peritubulares). Plaquetas são **fragmentos anucleados** do citoplasma dos megacariócitos. Filadélfia = **LMC**. Hemácias são anucleadas e transportam O₂ e CO₂."
+      "comentario": "**Alternativa correta, por extenso:** Nas leucemias agudas há bloqueio da maturação da linhagem linfoide ou mieloide, com acúmulo de blastos; a leucemia linfoblástica aguda é o câncer mais comum da infância.\n\nEPO: produzida principalmente pelo **rim** (células intersticiais peritubulares). Plaquetas são **fragmentos anucleados** do citoplasma dos megacariócitos. Filadélfia = **LMC**. Hemácias são anucleadas e transportam O₂ e CO₂.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. No adulto a eritropoetina é produzida principalmente pelo rim (células intersticiais peritubulares); o fígado é a fonte principal no feto.\n- **B)** Incorreta. O cromossomo Filadélfia, t(9;22), é a marca da leucemia mieloide crônica, não da linfocítica crônica.\n- **C)** Correta. Nas leucemias agudas a maturação da linhagem linfoide ou mieloide é bloqueada e os blastos se acumulam na medula, substituindo as células normais.\n- **D)** Incorreta. As hemácias maduras são anucleadas e transportam oxigênio e também CO₂.\n- **E)** Incorreta. As plaquetas são fragmentos anucleados do citoplasma dos megacariócitos, não células nucleadas formadas por mitose."
     },
     {
       "id": "FISIO-PF-HEM-10",
@@ -403,7 +403,7 @@
         "A"
       ],
       "gabarito_texto": "A",
-      "comentario": "Distúrbios **plaquetários** dão sangramento **cutaneomucoso** (petéquias, epistaxe, gengivorragia); hemartrose e hematomas profundos são de distúrbios da **coagulação** (hemofilia)."
+      "comentario": "Distúrbios **plaquetários** dão sangramento **cutaneomucoso** (petéquias, epistaxe, gengivorragia); hemartrose e hematomas profundos são de distúrbios da **coagulação** (hemofilia).\n\n**Comentário por alternativa**\n\n- **A)** Correta. I (produção, destruição, sequestro, diluição), II (destruição imune após virose ou fármaco, como no caso) e IV (falha medular: aplasia, infiltração, falta de B12) são verdadeiras. A III é falsa: plaquetopenia dá sangramento cutaneomucoso; hemartrose e hematoma profundo são de distúrbios da coagulação.\n- **B)** Incorreta. Inclui a III, que é falsa (hemartroses e hematomas profundos são da hemofilia, não da plaquetopenia), e deixa de fora a IV, verdadeira.\n- **C)** Incorreta. A III é falsa: a plaquetopenia causa petéquias, epistaxe e gengivorragia, não hemartroses.\n- **D)** Incorreta. II e IV estão certas, mas falta a I: as causas de trombocitopenia se dividem em menor produção, menor sobrevida, sequestro esplênico e diluição.\n- **E)** Incorreta. I e II estão certas, mas falta a IV: aplasia, infiltração neoplásica e deficiência de B12 reduzem a produção de plaquetas."
     },
     {
       "id": "FISIO-PF-HEM-11",

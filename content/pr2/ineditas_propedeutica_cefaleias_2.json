@@ -43,7 +43,7 @@
         "A"
       ],
       "gabarito_texto": "A",
-      "comentario": "**Alternativa correta, por extenso:** Instalação súbita, atingindo intensidade máxima em segundos (\"a pior dor da vida\").\n\nModo de instalação súbito = cefaleia em trovoada → HSA até prova em contrário (TC sem contraste → punção lombar se normal)."
+      "comentario": "**Alternativa correta, por extenso:** Instalação súbita, atingindo intensidade máxima em segundos (\"a pior dor da vida\").\n\nModo de instalação súbito = cefaleia em trovoada → HSA até prova em contrário (TC sem contraste → punção lombar se normal).\n\n**Comentário por alternativa**\n\n- **A)** Correta. Instalação súbita, com intensidade máxima em segundos (\"a pior dor da vida\"), é a cefaleia em trovoada: hemorragia subaracnóidea até prova em contrário.\n- **B)** Incorreta. Dor frontal após esforço visual prolongado sugere causa ocular.\n- **C)** Incorreta. Dor em choque desencadeada pela mastigação sugere neuralgia do trigêmeo.\n- **D)** Incorreta. Dor em aperto, bilateral, ao fim do dia, é o padrão da cefaleia tensional.\n- **E)** Incorreta. Dor pulsátil unilateral que melhora em quarto escuro é o padrão da migrânea."
     },
     {
       "id": "PROPE-PF-CEF2-02",
@@ -83,7 +83,7 @@
         "C"
       ],
       "gabarito_texto": "C",
-      "comentario": "O diagnóstico da migrânea é **clínico**; neuroimagem só com sinais de alarme ou mudança do padrão."
+      "comentario": "O diagnóstico da migrânea é **clínico**; neuroimagem só com sinais de alarme ou mudança do padrão.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A I e a II estão certas, mas falta a III: a aura visual, como escotomas cintilantes, costuma preceder a dor.\n- **B)** Incorreta. A II e a III estão certas, mas falta a I, que descreve corretamente a crise de migrânea.\n- **C)** Correta. I: crises de 4 a 72 h, unilaterais, pulsáteis, moderadas a fortes, que pioram com atividade. II: náuseas, vômitos, fotofobia e fonofobia. III: aura visual antes da dor. A IV é falsa: o diagnóstico é clínico.\n- **D)** Incorreta. A III está certa, mas a I e a II também são verdadeiras.\n- **E)** Incorreta. A II está certa, mas a I e a III também são verdadeiras."
     },
     {
       "id": "PROPE-PF-CEF2-03",
@@ -123,7 +123,7 @@
         "E"
       ],
       "gabarito_texto": "E",
-      "comentario": "Tensional: bilateral, em aperto, leve a moderada, sem náusea (no máximo foto **ou** fono), não piora com atividade rotineira."
+      "comentario": "Tensional: bilateral, em aperto, leve a moderada, sem náusea (no máximo foto **ou** fono), não piora com atividade rotineira.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A migrânea sem aura é unilateral, pulsátil, moderada a forte, piora com a atividade física e vem com náuseas ou foto e fonofobia.\n- **B)** Incorreta. A cefaleia da hipertensão intracraniana é progressiva, pior pela manhã, com vômitos e papiledema; não surge no fim do expediente com exame normal.\n- **C)** Incorreta. A neuralgia do trigêmeo é dor em choque, unilateral, no território de um ramo do V, com zona-gatilho.\n- **D)** Incorreta. A cefaleia em salvas é unilateral, periorbitária, excruciante, com sinais autonômicos do lado da dor.\n- **E)** Correta. Dor bilateral em capacete, em pressão, leve a moderada, sem náuseas e sem piora com atividade física, com exame normal, é cefaleia do tipo tensional."
     },
     {
       "id": "PROPE-PF-CEF2-04",
@@ -163,7 +163,7 @@
         "D"
       ],
       "gabarito_texto": "D",
-      "comentario": "Salvas: periorbitária, excruciante, 15–180 min, em períodos (\"salvas\"), sinais autonômicos ipsilaterais, agitação; predomina em homens. O O₂ corta a crise."
+      "comentario": "Salvas: periorbitária, excruciante, 15–180 min, em períodos (\"salvas\"), sinais autonômicos ipsilaterais, agitação; predomina em homens. O O₂ corta a crise.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A neuralgia do trigêmeo dá choques de segundos no território de um ramo do V, com zona-gatilho e sem sinais autonômicos; não é dor retro-orbitária de 1 hora com lacrimejamento e ptose.\n- **B)** Incorreta. A cefaleia tensional é bilateral, em aperto, leve a moderada, sem sinais autonômicos.\n- **C)** Incorreta. Na migrânea o paciente busca repouso em quarto escuro e a crise dura 4 a 72 horas; na salvas a dor é periorbitária, mais curta, com sinais autonômicos, e o paciente fica agitado.\n- **D)** Correta. Dor excruciante atrás de um olho, de cerca de 1 hora, de madrugada, em períodos, com lacrimejamento, congestão nasal e ptose do mesmo lado e agitação, em homem: cefaleia em salvas. A inalação de O₂ corta a crise.\n- **E)** Incorreta. A hemorragia subaracnóidea causa cefaleia súbita, \"a pior da vida\", holocraniana, e não crises noturnas recorrentes com sinais autonômicos."
     },
     {
       "id": "PROPE-PF-CEF2-05",
@@ -205,7 +205,7 @@
         "D"
       ],
       "gabarito_texto": "A, C e D",
-      "comentario": "A refratariedade ao analgésico, sozinha, não é sinal de alarme."
+      "comentario": "A refratariedade ao analgésico, sozinha, não é sinal de alarme.\n\n**Comentário por alternativa**\n\n- **A)** Correta. Cefaleia que desperta do sono ou piora com tosse, espirro ou Valsalva é sinal de alarme (sugere hipertensão intracraniana).\n- **B)** Incorreta. A falha isolada do analgésico, em enxaqueca de padrão antigo e com exame normal, não é sinal de alarme e não indica exame complementar.\n- **C)** Correta. Início após os 50 anos (Older) e mudança do padrão habitual (Padrão novo) são sinais de alarme do SNOOP.\n- **D)** Correta. Febre, rigidez de nuca, papiledema e déficit focal são sinais sistêmicos e neurológicos de alarme.\n- **E)** Incorreta. As alternativas A, C e D estão corretas."
     },
     {
       "id": "PROPE-PF-CEF2-06",
@@ -245,7 +245,7 @@
         "B"
       ],
       "gabarito_texto": "B",
-      "comentario": "**Alternativa correta, por extenso:** Arterite temporal (de células gigantes), pelo risco de cegueira.\n\nCefaleia nova após os 50 anos é sinal de alarme (\"Older\"): pensar em arterite temporal (claudicação mandibular, VHS elevada, risco de amaurose) e em tumor."
+      "comentario": "**Alternativa correta, por extenso:** Arterite temporal (de células gigantes), pelo risco de cegueira.\n\nCefaleia nova após os 50 anos é sinal de alarme (\"Older\"): pensar em arterite temporal (claudicação mandibular, VHS elevada, risco de amaurose) e em tumor.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A sinusite frontal dá dor frontal com rinorreia purulenta e dor à compressão dos seios; não explica dor ao mastigar, perda visual transitória e artéria temporal endurecida.\n- **B)** Correta. Cefaleia temporal nova após os 50 anos, dor ao mastigar (claudicação mandibular), couro cabeludo dolorido, perda visual transitória e artéria temporal endurecida e pouco pulsátil: arterite temporal, urgência pelo risco de cegueira.\n- **C)** Incorreta. Cefaleia nova após os 50 anos é sinal de alarme e não deve ser atribuída a tensão; os achados apontam vasculite.\n- **D)** Incorreta. Cefaleia nova aos 72 anos não deve ser atribuída à migrânea; a perda visual monocular transitória aqui é isquêmica e a artéria endurecida aponta arterite.\n- **E)** Incorreta. A neuralgia do trigêmeo é dor em choque com zona-gatilho. A dor ao mastigar desta paciente é claudicação mandibular, que surge com o uso do músculo."
     },
     {
       "id": "PROPE-PF-CEF2-07",
@@ -285,7 +285,7 @@
         "E"
       ],
       "gabarito_texto": "E",
-      "comentario": "**Alternativa correta, por extenso:** É uma cefaleia secundária com sinais de alarme (febre e sinais meníngeos); exige investigação imediata, com exame do líquor, por suspeita de meningite.\n\nFebre + cefaleia + sinais meníngeos = síndrome meníngea → líquor (imagem antes se houver déficit focal, papiledema ou rebaixamento)."
+      "comentario": "**Alternativa correta, por extenso:** É uma cefaleia secundária com sinais de alarme (febre e sinais meníngeos); exige investigação imediata, com exame do líquor, por suspeita de meningite.\n\nFebre + cefaleia + sinais meníngeos = síndrome meníngea → líquor (imagem antes se houver déficit focal, papiledema ou rebaixamento).\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Febre com rigidez de nuca e Kernig e Brudzinski positivos é síndrome meníngea: a suspeita de meningite exige investigação imediata, não espera.\n- **B)** Incorreta. A cefaleia tensional é leve a moderada e não tem febre nem sinais meníngeos.\n- **C)** Incorreta. A migrânea não causa febre nem rigidez de nuca.\n- **D)** Incorreta. A rigidez de nuca é sinal de irritação meníngea e reforça a suspeita de meningite.\n- **E)** Correta. Cefaleia com febre e sinais meníngeos é secundária, com sinais de alarme: exige investigação imediata com exame do líquor (imagem antes se houver déficit focal, papiledema ou rebaixamento)."
     },
     {
       "id": "PROPE-PF-CEF2-08",
@@ -325,7 +325,7 @@
         "A"
       ],
       "gabarito_texto": "A",
-      "comentario": "No início a cefaleia da HIC pode ser ocasional e responder a analgésicos; o padrão progressivo e os sinais associados é que orientam."
+      "comentario": "No início a cefaleia da HIC pode ser ocasional e responder a analgésicos; o padrão progressivo e os sinais associados é que orientam.\n\n**Comentário por alternativa**\n\n- **A)** Correta. I: progressiva, holocraniana, pior pela manhã, piora com tosse e esforço. II: vômitos em jato sem náusea e papiledema. III: paralisia do VI par, sem valor localizatório. A IV é falsa: no início a cefaleia pode ser ocasional e responder a analgésicos.\n- **B)** Incorreta. A II e a III estão certas, mas falta a I, que descreve o padrão da cefaleia da HIC.\n- **C)** Incorreta. A II está certa, mas a IV é falsa: no início a cefaleia da HIC pode responder a analgésicos. Faltam a I e a III.\n- **D)** Incorreta. A IV é falsa (a cefaleia da HIC pode responder a analgésicos no início), e falta a II.\n- **E)** Incorreta. A III está certa, mas a IV é falsa, e faltam a I e a II."
     },
     {
       "id": "PROPE-PF-CEF2-09",
@@ -365,7 +365,7 @@
         "C"
       ],
       "gabarito_texto": "C",
-      "comentario": "Pré-síncope: sensação de desmaio iminente por hipoperfusão cerebral (hipotensão postural, arritmia, hipoglicemia). Medir PA deitado e em pé."
+      "comentario": "Pré-síncope: sensação de desmaio iminente por hipoperfusão cerebral (hipotensão postural, arritmia, hipoglicemia). Medir PA deitado e em pé.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O desequilíbrio aparece ao andar e melhora sentado ou deitado; não causa escurecimento visual e sudorese ao levantar.\n- **B)** Incorreta. Vertigem é sensação de rotação, de origem vestibular; o quadro aqui é de desmaio iminente.\n- **C)** Correta. Escurecimento visual, fraqueza e sudorese ao levantar, que melhoram ao deitar, são pré-síncope por hipoperfusão cerebral; com anti-hipertensivo recém-iniciado, a causa provável é hipotensão postural. Mede-se a PA deitado e em pé.\n- **D)** Incorreta. A tontura mal definida da ansiedade não tem relação clara com a mudança de posição nem com o anti-hipertensivo.\n- **E)** Incorreta. A vertigem central é sensação de rotação com ataxia e sinais de tronco ou cerebelo, e não escurecimento ao levantar que melhora ao deitar."
     },
     {
       "id": "PROPE-PF-CEF2-10",
@@ -405,7 +405,7 @@
         "D"
       ],
       "gabarito_texto": "D",
-      "comentario": "**Alternativa correta, por extenso:** Nistagmo vertical ou que muda de direção com o olhar, acompanhado de ataxia intensa, disartria ou outros déficits neurológicos.\n\nPeriférica: nistagmo horizontal-rotatório unidirecional, inibido pela fixação, sintomas auditivos possíveis, sem outros déficits. Central: nistagmo vertical/multidirecional, ataxia desproporcional, sinais de tronco."
+      "comentario": "**Alternativa correta, por extenso:** Nistagmo vertical ou que muda de direção com o olhar, acompanhado de ataxia intensa, disartria ou outros déficits neurológicos.\n\nPeriférica: nistagmo horizontal-rotatório unidirecional, inibido pela fixação, sintomas auditivos possíveis, sem outros déficits. Central: nistagmo vertical/multidirecional, ataxia desproporcional, sinais de tronco.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Zumbido e hipoacusia unilateral apontam o labirinto ou o VIII par, padrão periférico.\n- **B)** Incorreta. Nistagmo horizontal unidirecional, inibido pela fixação do olhar, é típico da vertigem periférica.\n- **C)** Incorreta. Vertigem posicional breve, com latência e fatigável, é a da vertigem posicional paroxística benigna, periférica.\n- **D)** Correta. Nistagmo vertical ou que muda de direção com o olhar sugere causa central (cerebelo, tronco), sobretudo com ataxia intensa, disartria ou outros déficits.\n- **E)** Incorreta. Náuseas e vômitos ocorrem nas duas formas (muitas vezes são até mais intensos na periférica) e não as diferenciam."
     },
     {
       "id": "PROPE-PF-CEF2-11",
@@ -445,7 +445,7 @@
         "B"
       ],
       "gabarito_texto": "B",
-      "comentario": "Vasovagal: gatilho (dor, sangue, ortostase prolongada), pródromos autonômicos, recuperação rápida ao deitar, sem confusão pós-evento. Epilepsia: confusão pós-ictal, mordedura de língua, liberação esfincteriana."
+      "comentario": "Vasovagal: gatilho (dor, sangue, ortostase prolongada), pródromos autonômicos, recuperação rápida ao deitar, sem confusão pós-evento. Epilepsia: confusão pós-ictal, mordedura de língua, liberação esfincteriana.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Na hipoglicemia os sintomas são graduais e persistentes e não melhoram só com o decúbito; aqui o gatilho foi a visão de sangue.\n- **B)** Correta. Gatilho emocional (sangue), pródromos autonômicos (calor, náusea, sudorese, escurecimento visual) e recuperação rápida ao deitar, sem confusão: síncope vasovagal, a mais comum.\n- **C)** Incorreta. A síncope da estenose aórtica ocorre ao esforço, em idoso com sopro sistólico aórtico; não tem gatilho emocional nem pródromos autonômicos.\n- **D)** Incorreta. A síndrome de Stokes-Adams é síncope súbita por bradiarritmia (BAVT), sem pródromos, em cardiopatas como os chagásicos.\n- **E)** Incorreta. Na crise epiléptica há confusão pós-ictal, mordedura de língua e liberação esfincteriana; aqui a recuperação foi rápida e sem confusão."
     },
     {
       "id": "PROPE-PF-CEF2-12",
@@ -485,7 +485,7 @@
         "B"
       ],
       "gabarito_texto": "B",
-      "comentario": "Abalos mioclônicos breves podem ocorrer em qualquer síncope por hipoperfusão (síncope convulsiva); o contexto e o pós-evento ajudam a diferenciar."
+      "comentario": "Abalos mioclônicos breves podem ocorrer em qualquer síncope por hipoperfusão (síncope convulsiva); o contexto e o pós-evento ajudam a diferenciar.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A IV é falsa: abalos musculares breves podem ocorrer em qualquer síncope por hipoperfusão cerebral (síncope convulsiva).\n- **B)** Correta. I: síncope ao esforço sugere obstrução (estenose aórtica, cardiomiopatia hipertrófica). II: palpitações ou cardiopatia estrutural exigem investigar arritmia. III: Stokes-Adams é síncope por BAVT, comum no Chagas. A IV é falsa.\n- **C)** Incorreta. A I está certa, mas a IV é falsa; faltam a II e a III.\n- **D)** Incorreta. A IV é falsa (abalos breves ocorrem em síncope por hipoperfusão) e falta a III, verdadeira.\n- **E)** Incorreta. A IV é falsa e falta a II: síncope com palpitações ou em cardiopata exige investigação de arritmia."
     },
     {
       "id": "PROPE-PF-CEF2-13",

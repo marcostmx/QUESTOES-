@@ -43,7 +43,7 @@
     "D"
    ],
    "gabarito_texto": "D",
-   "comentario": "Sem macrófagos a cicatrização não progride; sem neutrófilos ela ocorre (com mais risco de infecção)."
+   "comentario": "Sem macrófagos a cicatrização não progride; sem neutrófilos ela ocorre (com mais risco de infecção).\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O neutrófilo faz a limpeza inicial (0–48 h), mas é dispensável: sem ele a ferida cicatriza, com mais risco de infecção.\n- **B)** Incorreta. O mastócito libera histamina no início da inflamação, mas não comanda a progressão da cicatrização.\n- **C)** Incorreta. O eosinófilo não tem papel central no reparo das feridas.\n- **D)** Correta. O macrófago fagocita, libera PDGF, TGF-β, FGF e VEGF e coordena a passagem para a fase proliferativa; sem ele a cicatrização não progride.\n- **E)** Incorreta. O linfócito B (produção de anticorpos) não é essencial para a cicatrização."
   },
   {
    "id": "BC-PF2-02",
@@ -83,7 +83,7 @@
     "E"
    ],
    "gabarito_texto": "E",
-   "comentario": "Na maturação o tipo III é substituído pelo tipo I."
+   "comentario": "Na maturação o tipo III é substituído pelo tipo I.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O tipo V é um colágeno minoritário, que acompanha o tipo I; não predomina na granulação.\n- **B)** Incorreta. O tipo I é o da cicatriz madura e da derme normal: substitui o III na fase de maturação.\n- **C)** Incorreta. O tipo II é o colágeno da cartilagem.\n- **D)** Incorreta. O tipo IV forma as membranas basais, não a matriz do tecido de granulação.\n- **E)** Correta. O colágeno III é o primeiro a ser depositado pelos fibroblastos na fase proliferativa; depois é trocado pelo tipo I."
   },
   {
    "id": "BC-PF2-03",
@@ -123,7 +123,7 @@
     "C"
    ],
    "gabarito_texto": "C",
-   "comentario": "Cerca de 20% em 3 semanas; nunca volta a 100%."
+   "comentario": "Cerca de 20% em 3 semanas; nunca volta a 100%.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A cicatriz nunca recupera a força da pele íntegra.\n- **B)** Incorreta. A cicatriz nunca fica mais forte que a pele normal.\n- **C)** Correta. Depois da remodelação a cicatriz chega, no máximo, a 70–80% da força da pele íntegra.\n- **D)** Incorreta. Cerca de 20% é a força com 3 semanas, ainda no início da remodelação.\n- **E)** Incorreta. Com 6 semanas a força já é de cerca de 50%; o máximo, meses depois, chega a 70–80%."
   },
   {
    "id": "BC-PF2-04",
@@ -163,7 +163,7 @@
     "B"
    ],
    "gabarito_texto": "B",
-   "comentario": "Fibroblastos com actina de músculo liso."
+   "comentario": "Fibroblastos com actina de músculo liso.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Os adipócitos não participam da contração da ferida.\n- **B)** Correta. Os miofibroblastos, fibroblastos com α-actina de músculo liso induzidos pelo TGF-β, contraem a ferida que cicatriza por segunda intenção.\n- **C)** Incorreta. As plaquetas agem na hemostasia e liberam fatores de crescimento; não contraem a ferida.\n- **D)** Incorreta. Os neutrófilos fazem fagocitose e limpeza na fase inflamatória.\n- **E)** Incorreta. Os queratinócitos fazem a reepitelização a partir das bordas, não a contração."
   },
   {
    "id": "BC-PF2-05",
@@ -203,7 +203,7 @@
     "A"
    ],
    "gabarito_texto": "A",
-   "comentario": "Escorbuto: colágeno instável, deiscência, sangramentos."
+   "comentario": "Escorbuto: colágeno instável, deiscência, sangramentos.\n\n**Comentário por alternativa**\n\n- **A)** Correta. A vitamina C é cofator da prolil e da lisil-hidroxilase; sem ela o colágeno fica instável (escorbuto: ferida que não fecha e cicatriz que reabre).\n- **B)** Incorreta. O sangramento do escorbuto vem da fragilidade vascular por colágeno defeituoso, não de falha da agregação plaquetária.\n- **C)** Incorreta. O defeito central é a síntese de colágeno; a vitamina C não age \"exclusivamente\" na angiogênese.\n- **D)** Incorreta. A queratina não depende da hidroxilação pela vitamina C.\n- **E)** Incorreta. A migração de neutrófilos não é o mecanismo pelo qual a falta de vitamina C prejudica a cicatrização."
   },
   {
    "id": "BC-PF2-06",
@@ -243,7 +243,7 @@
     "A"
    ],
    "gabarito_texto": "A",
-   "comentario": "Corticoides inibem a fase inflamatória; a vitamina A estimula a resposta inflamatória e a síntese de colágeno."
+   "comentario": "Corticoides inibem a fase inflamatória; a vitamina A estimula a resposta inflamatória e a síntese de colágeno.\n\n**Comentário por alternativa**\n\n- **A)** Correta. A vitamina A restaura a resposta inflamatória e a síntese de colágeno, revertendo em parte o efeito do corticoide.\n- **B)** Incorreta. A vitamina E é antioxidante e não reverte o efeito do corticoide na cicatrização.\n- **C)** Incorreta. A vitamina D não é usada para reverter o efeito do corticoide sobre a ferida.\n- **D)** Incorreta. A vitamina K atua na síntese de fatores de coagulação, não na cicatrização sob corticoide.\n- **E)** Incorreta. A vitamina B12 é da hematopoese; o complexo B não está entre os fatores que mudam a cicatrização."
   },
   {
    "id": "BC-PF2-07",
@@ -283,7 +283,7 @@
     "B"
    ],
    "gabarito_texto": "B",
-   "comentario": "Hipóxia/isquemia, radiação e edema também prejudicam."
+   "comentario": "Hipóxia/isquemia, radiação e edema também prejudicam.\n\n**Comentário por alternativa**\n\n- **A)** Verdadeira. O hematoma é espaço morto e meio de cultura: favorece infecção e separa as bordas.\n- **B)** Falsa (gabarito). Boa perfusão ajuda a cicatrizar: leva O₂, cofator da hidroxilação do colágeno, e leucócitos. Prejudica é a isquemia.\n- **C)** Verdadeira. Tensão nas bordas causa isquemia, necrose e deiscência.\n- **D)** Verdadeira. Corpo estranho (fio, prótese) mantém inflamação crônica e abriga bactérias.\n- **E)** Verdadeira. Infecção (> 10⁵ UFC/g) prolonga a inflamação e destrói o tecido de granulação."
   },
   {
    "id": "BC-PF2-08",
@@ -323,7 +323,7 @@
     "C"
    ],
    "gabarito_texto": "C",
-   "comentario": "A hipertrófica fica nos limites da lesão e pode regredir; o queloide não regride e recidiva."
+   "comentario": "A hipertrófica fica nos limites da lesão e pode regredir; o queloide não regride e recidiva.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Queloide e cicatriz hipertrófica podem coçar; o prurido não distingue um do outro.\n- **B)** Incorreta. Ambos podem surgir após cirurgia ou qualquer trauma de pele.\n- **C)** Correta. O queloide ultrapassa os limites da ferida original e não regride; a hipertrófica fica dentro deles e tende a regredir.\n- **D)** Incorreta. Ambos têm excesso de colágeno; difere a organização (paralelo na hipertrófica, desorganizado com nódulos hialinos no queloide).\n- **E)** Incorreta. Ambos são elevados acima da pele."
   },
   {
    "id": "BC-PF2-09",
@@ -363,7 +363,7 @@
     "E"
    ],
    "gabarito_texto": "E",
-   "comentario": "Reduz a infecção em feridas contaminadas."
+   "comentario": "Reduz a infecção em feridas contaminadas.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Retalho é tecido transferido com o próprio pedículo vascular para cobrir um defeito; aqui as bordas da própria ferida foram suturadas.\n- **B)** Incorreta. Na segunda intenção a ferida fica aberta até o fim e fecha sozinha, por granulação, contração e epitelização, sem sutura.\n- **C)** Incorreta. Enxerto é pele retirada de outra área e colocada sobre o leito; não houve enxerto.\n- **D)** Incorreta. Primeira intenção é a sutura logo após a lesão. Aqui a sutura veio depois de dias de ferida aberta.\n- **E)** Correta. Deixar a ferida contaminada aberta por 3–5 dias e suturá-la quando limpa é a terceira intenção (fechamento primário retardado), que reduz a infecção."
   },
   {
    "id": "BC-PF2-10",
@@ -403,7 +403,7 @@
     "D"
    ],
    "gabarito_texto": "D",
-   "comentario": "Granulação: fase proliferativa."
+   "comentario": "Granulação: fase proliferativa.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Erra o item III: a epitelização (queratinócitos migrando das bordas) faz parte da fase proliferativa, então o III é verdadeiro.\n- **B)** Incorreta. Erra o I e o II. Os neutrófilos predominam de fato nas primeiras 24–48 h (I verdadeiro), e o tecido de granulação é da fase proliferativa, não da maturação (II falso).\n- **C)** Incorreta. Erra o item II: o tecido de granulação surge na fase proliferativa; na maturação o que ocorre é a troca do colágeno III pelo I.\n- **D)** Correta. I verdadeiro (neutrófilos nas primeiras 24–48 h), II falso (granulação é da fase proliferativa), III verdadeiro (epitelização na proliferativa) e IV verdadeiro (a remodelação dura até 1–2 anos).\n- **E)** Incorreta. Só o item II é falso. Os itens I, III e IV descrevem corretamente a cronologia da cicatrização."
   },
   {
    "id": "BC-PF2-11",
@@ -443,7 +443,7 @@
     "C"
    ],
    "gabarito_texto": "C",
-   "comentario": "Biopsiar úlceras crônicas que mudam de aspecto."
+   "comentario": "Biopsiar úlceras crônicas que mudam de aspecto.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O melanoma desmoplásico é uma variante de melanoma, sem relação com cicatriz de queimadura.\n- **B)** Incorreta. Queloide é proliferação benigna de colágeno; não existe \"queloide maligno\".\n- **C)** Correta. A úlcera de Marjolin é o carcinoma que surge em cicatriz crônica (queimadura, úlcera de longa data), quase sempre espinocelular. Úlcera crônica que muda de aspecto deve ser biopsiada.\n- **D)** Incorreta. O carcinoma que caracteriza a úlcera de Marjolin é o espinocelular; o basocelular é bem menos comum nesse contexto.\n- **E)** Incorreta. O sarcoma de Kaposi é tumor vascular ligado ao HHV-8, típico de imunossuprimidos, sem relação com cicatriz de queimadura."
   },
   {
    "id": "BC-PF2-12",
@@ -483,7 +483,7 @@
     "A"
    ],
    "gabarito_texto": "A",
-   "comentario": "Controle glicêmico perioperatório reduz infecção e deiscência."
+   "comentario": "Controle glicêmico perioperatório reduz infecção e deiscência.\n\n**Comentário por alternativa**\n\n- **A)** Correta. O diabetes causa microangiopatia (menos O₂), neuropatia (trauma sem percepção) e disfunção de neutrófilos (mais infecção), além de glicosilar o colágeno.\n- **B)** Incorreta. A vitamina C ajuda a cicatrizar, como cofator da hidroxilação do colágeno; o diabetes não causa excesso dela.\n- **C)** Incorreta. No diabetes o colágeno é glicosilado e de pior qualidade; não há excesso de colágeno tipo I.\n- **D)** Incorreta. A angiopatia diabética reduz a angiogênese e a perfusão da ferida.\n- **E)** Incorreta. O prejuízo é multifatorial (vascular, neurológico e imune); a coagulação não é o mecanismo principal."
   },
   {
    "id": "BC-PF2-13",
@@ -523,7 +523,7 @@
     "B"
    ],
    "gabarito_texto": "B",
-   "comentario": "Mantém o trofismo da mucosa e reduz infecções e custos."
+   "comentario": "Mantém o trofismo da mucosa e reduz infecções e custos.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Parenteral só quando a enteral é impossível ou insuficiente; com intestino funcionante, ela traz mais infecção e atrofia da mucosa.\n- **B)** Correta. \"Se o intestino funciona, use-o\": a enteral mantém o trofismo da mucosa e reduz infecção e custo.\n- **C)** Incorreta. Jejum prolongado agrava o catabolismo e a desnutrição e piora a cicatrização.\n- **D)** Incorreta. Soro venoso não oferece proteína nem calorias suficientes; não é suporte nutricional.\n- **E)** Incorreta. A parenteral central tem as mesmas limitações: é reservada a quem não pode usar o tubo digestivo."
   },
   {
    "id": "BC-PF2-14",
@@ -563,7 +563,7 @@
     "E"
    ],
    "gabarito_texto": "E",
-   "comentario": "A insulina leva fósforo, potássio e magnésio para dentro das células. Iniciar devagar e repor tiamina."
+   "comentario": "A insulina leva fósforo, potássio e magnésio para dentro das células. Iniciar devagar e repor tiamina.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O fósforo cai, não sobe: a insulina o leva para dentro da célula para formar ATP.\n- **B)** Incorreta. Hipercalcemia não faz parte da síndrome de realimentação.\n- **C)** Incorreta. Há retenção de sódio e água (edema, sobrecarga de volume), mas o distúrbio característico é a queda do fósforo.\n- **D)** Incorreta. O potássio cai (hipocalemia), entrando na célula junto com a glicose e a insulina.\n- **E)** Correta. A carga de glicose eleva a insulina, que leva fósforo, potássio e magnésio para dentro da célula: hipofosfatemia, com insuficiência respiratória e cardíaca."
   },
   {
    "id": "BC-PF2-15",
@@ -603,7 +603,7 @@
     "D"
    ],
    "gabarito_texto": "D",
-   "comentario": "Sólidos até 6 h."
+   "comentario": "Sólidos até 6 h.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Jejum de 12 h é desnecessário e aumenta a resistência insulínica e o catabolismo.\n- **B)** Incorreta. Seis horas é o jejum para refeição leve; para líquidos claros bastam 2 h.\n- **C)** Incorreta. Oito horas é o prazo da refeição completa, com carne e gordura.\n- **D)** Correta. Líquidos claros, inclusive a bebida com carboidrato (maltodextrina 12,5%), podem ser tomados até 2 h antes da anestesia.\n- **E)** Incorreta. Trinta minutos é pouco tempo para o esvaziamento gástrico; o mínimo é 2 h."
   },
   {
    "id": "BC-PF2-16",
@@ -643,7 +643,7 @@
     "D"
    ],
    "gabarito_texto": "D",
-   "comentario": "Albumina ~20 dias; transferrina ~8 dias. Todas caem na inflamação."
+   "comentario": "Albumina ~20 dias; transferrina ~8 dias. Todas caem na inflamação.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A albumina tem meia-vida de cerca de 21 dias e cai com inflamação: é marcador prognóstico, não de resposta rápida à dieta.\n- **B)** Incorreta. A transferrina tem meia-vida de cerca de 8 dias e depende também do estado do ferro.\n- **C)** Incorreta. A ferritina mede o estoque de ferro e sobe na inflamação; não acompanha a terapia nutricional.\n- **D)** Correta. A pré-albumina tem meia-vida de cerca de 2 dias e responde rápido à dieta; deve ser lida junto com a PCR, porque também cai na inflamação.\n- **E)** Incorreta. A hemoglobina não é proteína de meia-vida curta: a hemácia vive cerca de 120 dias, e a anemia tem muitas causas."
   },
   {
    "id": "BC-PF2-17",
@@ -683,7 +683,7 @@
     "A"
    ],
    "gabarito_texto": "A",
-   "comentario": "25 × 70 = 1.750 kcal; 1,5 × 70 = 105 g."
+   "comentario": "25 × 70 = 1.750 kcal; 1,5 × 70 = 105 g.\n\n**Comentário por alternativa**\n\n- **A)** Correta. 25 kcal × 70 kg = 1.750 kcal; 1,5 g × 70 kg = 105 g de proteína por dia.\n- **B)** Incorreta. 2.100 kcal corresponde a 30 kcal/kg, e 70 g a 1 g/kg; nenhum dos dois é a meta dada.\n- **C)** Incorreta. A energia está certa, mas 70 g é 1 g/kg; a meta de 1,5 g/kg dá 105 g.\n- **D)** Incorreta. A proteína está certa, mas 1.400 kcal corresponde a 20 kcal/kg, não a 25.\n- **E)** Incorreta. 2.450 kcal e 140 g correspondem a 35 kcal/kg e 2 g/kg, acima das metas pedidas."
   },
   {
    "id": "BC-PF2-18",
@@ -723,7 +723,7 @@
     "E"
    ],
    "gabarito_texto": "E",
-   "comentario": "Também: obstrução, íleo prolongado, intestino curto."
+   "comentario": "Também: obstrução, íleo prolongado, intestino curto.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Com TGI funcionante a via é oral ou enteral; desnutrição leve não indica parenteral.\n- **B)** Incorreta. Se a sonda nasoenteral funciona, a enteral é a via; disfagia não indica parenteral.\n- **C)** Incorreta. Quem aceita dieta oral plena não precisa de suporte artificial.\n- **D)** Incorreta. Colecistectomia sem complicação volta à dieta oral precoce.\n- **E)** Correta. Fístula enteral de alto débito impede o uso do intestino: indica parenteral, assim como obstrução, íleo prolongado e intestino curto."
   },
   {
    "id": "BC-PF2-19",
@@ -763,7 +763,7 @@
     "C"
    ],
    "gabarito_texto": "C",
-   "comentario": "Catecolaminas, cortisol e glucagon ↑; ADH e aldosterona retêm sódio e água."
+   "comentario": "Catecolaminas, cortisol e glucagon ↑; ADH e aldosterona retêm sódio e água.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. As catecolaminas sobem: a resposta ao trauma é ativação simpática.\n- **B)** Incorreta. Há hiperglicemia (gliconeogênese, resistência insulínica) e catabolismo proteico, não anabolismo.\n- **C)** Correta. Catecolaminas, cortisol e glucagon elevados causam hiperglicemia e catabolismo proteico, com balanço nitrogenado negativo.\n- **D)** Incorreta. ADH e aldosterona sobem e retêm sódio e água; a excreção de sódio cai.\n- **E)** Incorreta. O cortisol sobe, como parte da resposta neuroendócrina ao estresse."
   },
   {
    "id": "BC-PF2-20",
@@ -803,7 +803,7 @@
     "B"
    ],
    "gabarito_texto": "B",
-   "comentario": "Avaliação subjetiva global classe C também."
+   "comentario": "Avaliação subjetiva global classe C também.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Inclui o IV, que é falso (IMC 25–30 sem perda de peso não é risco grave), e deixa de fora o I e o III, que são critérios da ESPEN.\n- **B)** Correta. Perda > 10–15% em 6 meses (I), IMC < 18,5 (II) e albumina < 3,0 g/dL sem disfunção hepática ou renal (III) são critérios de risco nutricional grave. O IV não é.\n- **C)** Incorreta. O item IV é falso: sobrepeso sem perda de peso não indica risco nutricional grave.\n- **D)** Incorreta. O I está certo, mas o II e o III também são critérios da ESPEN.\n- **E)** Incorreta. Três itens (I, II e III) estão corretos."
   },
   {
    "id": "BC-PF2-21",
@@ -843,7 +843,7 @@
     "E"
    ],
    "gabarito_texto": "E",
-   "comentario": "Reduz complicações infecciosas."
+   "comentario": "Reduz complicações infecciosas.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Herniorrafia eletiva é cirurgia de pequeno porte e baixo risco: não há benefício da imunonutrição.\n- **B)** Incorreta. A imunonutrição não é para todos: o benefício está nos pacientes de alto risco e grande porte.\n- **C)** Incorreta. Cirurgia ambulatorial de pele é de baixo risco; não há indicação.\n- **D)** Incorreta. No choque séptico instável a nutrição enteral é adiada até a estabilização; não é o cenário da imunonutrição.\n- **E)** Correta. Na cirurgia oncológica de grande porte do aparelho digestivo, fórmulas com arginina, ômega-3 e nucleotídeos reduzem complicações infecciosas e tempo de internação."
   },
   {
    "id": "BC-PF2-22",
@@ -883,7 +883,7 @@
     "C"
    ],
    "gabarito_texto": "C",
-   "comentario": "Não aumenta deiscência e acelera a recuperação."
+   "comentario": "Não aumenta deiscência e acelera a recuperação.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Com intestino funcionante não há indicação de parenteral; a dieta oral precoce é segura.\n- **B)** Incorreta. Esperar 7 dias aumenta o catabolismo e atrasa a recuperação; o ERAS reintroduz a dieta em menos de 24 h.\n- **C)** Correta. Dieta oral precoce (< 24 h), mesmo sem ruídos intestinais, não aumenta a deiscência da anastomose e acelera a recuperação.\n- **D)** Incorreta. A retirada da sonda vesical não tem relação com a volta da dieta.\n- **E)** Incorreta. Esperar flatos é prática ultrapassada; a dieta começa antes disso."
   },
   {
    "id": "BC-PF2-23",
@@ -923,7 +923,7 @@
     "A"
    ],
    "gabarito_texto": "A",
-   "comentario": "Doença sistêmica grave, sem ameaça constante à vida."
+   "comentario": "Doença sistêmica grave, sem ameaça constante à vida.\n\n**Comentário por alternativa**\n\n- **A)** Correta. DM mal controlado e obesidade mórbida (IMC ≥ 40) são doença sistêmica grave, sem ameaça constante à vida: ASA III.\n- **B)** Incorreta. ASA IV é doença que ameaça a vida de forma constante (ex.: IAM recente, sepse); não é o caso.\n- **C)** Incorreta. ASA V é o moribundo, que não sobrevive sem a cirurgia.\n- **D)** Incorreta. ASA I é o paciente saudável, sem doença sistêmica.\n- **E)** Incorreta. ASA II seria doença leve e controlada (ex.: DM compensado, IMC 30–39,9). Diabetes mal controlado e IMC 42 passam para III."
   },
   {
    "id": "BC-PF2-24",
@@ -963,7 +963,7 @@
     "D"
    ],
    "gabarito_texto": "D",
-   "comentario": "Antagonista NMDA; efeitos: alucinações, sialorreia."
+   "comentario": "Antagonista NMDA; efeitos: alucinações, sialorreia.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O tiopental causa hipotensão e libera histamina; não é broncodilatador e é ruim no asmático.\n- **B)** Incorreta. O midazolam causa hipotensão no hipovolêmico e não tem ação broncodilatadora.\n- **C)** Incorreta. O remifentanil é opioide, não indutor hipnótico, e pode causar bradicardia e hipotensão.\n- **D)** Correta. A cetamina (antagonista NMDA) tem efeito simpatomimético que mantém a PA e é broncodilatadora: útil no asmático e no choque.\n- **E)** Incorreta. O propofol causa vasodilatação e depressão miocárdica, com hipotensão: é ruim no choque."
   },
   {
    "id": "BC-PF2-25",
@@ -1003,7 +1003,7 @@
     "B"
    ],
    "gabarito_texto": "B",
-   "comentario": "Efeito adverso: supressão adrenal transitória e mioclonias."
+   "comentario": "Efeito adverso: supressão adrenal transitória e mioclonias.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O etomidato não é broncodilatador; o indutor com essa ação é a cetamina.\n- **B)** Correta. O etomidato é o indutor com menor depressão cardiovascular, por isso é preferido no cardiopata instável.\n- **C)** Incorreta. Ao contrário: o etomidato inibe a 11β-hidroxilase e causa supressão adrenal transitória.\n- **D)** Incorreta. O etomidato não reduz náuseas; o indutor associado a menos NVPO é o propofol.\n- **E)** Incorreta. O etomidato é só hipnótico, sem efeito analgésico."
   },
   {
    "id": "BC-PF2-26",
@@ -1043,7 +1043,7 @@
     "A"
    ],
    "gabarito_texto": "A",
-   "comentario": "A CAM diminui com a idade, hipotermia e uso de opioides."
+   "comentario": "A CAM diminui com a idade, hipotermia e uso de opioides.\n\n**Comentário por alternativa**\n\n- **A)** Correta. A CAM é a concentração alveolar que impede o movimento em 50% dos pacientes sob estímulo padronizado: quanto menor a CAM, mais potente o agente.\n- **B)** Incorreta. Cada inalatório tem sua CAM, que varia muito (o sevoflurano está em torno de 2%; o óxido nitroso, acima de 100%).\n- **C)** Incorreta. A CAM mede potência. A velocidade de indução depende da solubilidade no sangue (coeficiente sangue/gás).\n- **D)** Incorreta. A CAM cai com a idade, além de cair com hipotermia, opioides e gestação.\n- **E)** Incorreta. É o inverso: CAM alta significa agente pouco potente, porque é preciso mais gás para o mesmo efeito."
   },
   {
    "id": "BC-PF2-27",
@@ -1083,7 +1083,7 @@
     "E"
    ],
    "gabarito_texto": "E",
-   "comentario": "Peridural: espaço epidural, maior volume, permite cateter."
+   "comentario": "Peridural: espaço epidural, maior volume, permite cateter.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O espaço epidural (peridural) é o da peridural: fica fora da dura-máter e recebe volume maior.\n- **B)** Incorreta. A injeção intradérmica é o botão anestésico da anestesia local.\n- **C)** Incorreta. O espaço subdural, entre a dura e a aracnoide, não é alvo de nenhuma técnica; a injeção ali é acidental.\n- **D)** Incorreta. O espaço paravertebral, fora do neuroeixo, é usado no bloqueio paravertebral dos nervos espinhais.\n- **E)** Correta. Na raqui a agulha perfura a dura e a aracnoide, e o anestésico vai no espaço subaracnóideo, misturado ao líquor."
   },
   {
    "id": "BC-PF2-28",
@@ -1123,7 +1123,7 @@
     "B"
    ],
    "gabarito_texto": "B",
-   "comentario": "Causada por perda de líquor pelo orifício dural."
+   "comentario": "Causada por perda de líquor pelo orifício dural.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A cefaleia pós-punção não é infecciosa; antibiótico não tem papel.\n- **B)** Correta. Cefaleia postural após raqui é perda de líquor pelo orifício da dura. Nos casos refratários, o tampão sanguíneo peridural (sangue do próprio paciente) veda o orifício.\n- **C)** Incorreta. Anticoagulação não trata a cefaleia e aumentaria o risco de hematoma no neuroeixo.\n- **D)** Incorreta. Corticoide intratecal não é tratamento da cefaleia pós-punção.\n- **E)** Incorreta. Nova punção lombar faria mais um orifício e pioraria a perda de líquor."
   },
   {
    "id": "BC-PF2-29",
@@ -1163,7 +1163,7 @@
     "C"
    ],
    "gabarito_texto": "C",
-   "comentario": "Tratar com volume e vasopressor (efedrina, fenilefrina)."
+   "comentario": "Tratar com volume e vasopressor (efedrina, fenilefrina).\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A raqui não causa sangramento obrigatório; a queda da PA é por vasodilatação, sem perda de volume.\n- **B)** Incorreta. A punção em si não causa hipotensão vagal relevante. A bradicardia da raqui alta vem do bloqueio das fibras cardioaceleradoras (acima de T4).\n- **C)** Correta. O anestésico bloqueia as fibras simpáticas: vasodilatação e menor retorno venoso. Trata-se com volume e vasopressor (efedrina, fenilefrina).\n- **D)** Incorreta. Reação alérgica ao anestésico local é rara; a hipotensão da raqui é efeito esperado do bloqueio simpático.\n- **E)** Incorreta. A dose da raqui é pequena e não causa toxicidade cardíaca direta; o mecanismo é o bloqueio simpático."
   },
   {
    "id": "BC-PF2-30",
@@ -1203,7 +1203,7 @@
     "D"
    ],
    "gabarito_texto": "D",
-   "comentario": "Classe III–IV sugere intubação difícil."
+   "comentario": "Classe III–IV sugere intubação difícil.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O bloqueio neuromuscular é medido com o estimulador de nervo (sequência de quatro estímulos, TOF).\n- **B)** Incorreta. O risco cardíaco é estimado por escores próprios (ex.: índice de Lee), não pelo Mallampati.\n- **C)** Incorreta. O estado físico é avaliado pela classificação ASA.\n- **D)** Correta. Com o paciente sentado, boca aberta e língua para fora, o Mallampati gradua o que se vê da orofaringe (palato mole, úvula, pilares); classes III–IV sugerem intubação difícil.\n- **E)** Incorreta. A profundidade anestésica é avaliada pela clínica e por monitores como o BIS."
   },
   {
    "id": "BC-PF2-31",
@@ -1243,7 +1243,7 @@
     "C"
    ],
    "gabarito_texto": "C",
-   "comentario": "Cirurgia de membros inferiores é indicação clássica."
+   "comentario": "Cirurgia de membros inferiores é indicação clássica.\n\n**Comentário por alternativa**\n\n- **A)** Verdadeira. Infecção no local da punção é contraindicação: a agulha levaria germes ao neuroeixo.\n- **B)** Verdadeira. Coagulopatia é contraindicação pelo risco de hematoma espinhal.\n- **C)** Falsa (gabarito). Cirurgia de membro inferior é indicação clássica da raquianestesia, não contraindicação.\n- **D)** Verdadeira. Na hipovolemia grave, o bloqueio simpático causaria colapso circulatório.\n- **E)** Verdadeira. A recusa do paciente é contraindicação absoluta."
   },
   {
    "id": "BC-PF2-32",
@@ -1283,7 +1283,7 @@
     "B"
    ],
    "gabarito_texto": "B",
-   "comentario": "MS = 9% + tronco anterior = 18% → 27%."
+   "comentario": "MS = 9% + tronco anterior = 18% → 27%.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. 45% somaria o tronco inteiro (anterior + posterior). Só a face anterior está queimada: 18%.\n- **B)** Correta. Membro superior inteiro (9%) + face anterior do tronco (18%) = 27%.\n- **C)** Incorreta. 18% é só a face anterior do tronco; falta o membro superior.\n- **D)** Incorreta. 9% é só o membro superior; falta o tronco anterior.\n- **E)** Incorreta. 36% conta 9% a mais do que há queimado; o certo é 9 + 18 = 27%."
   },
   {
    "id": "BC-PF2-33",
@@ -1323,7 +1323,7 @@
     "A"
    ],
    "gabarito_texto": "A",
-   "comentario": "2 × 80 × 30 = 4.800 mL em 24 h; metade (2.400 mL) nas primeiras 8 h após a queimadura."
+   "comentario": "2 × 80 × 30 = 4.800 mL em 24 h; metade (2.400 mL) nas primeiras 8 h após a queimadura.\n\n**Comentário por alternativa**\n\n- **A)** Correta. 2 × 80 × 30 = 4.800 mL em 24 h; metade, 2.400 mL, nas primeiras 8 h após a queimadura.\n- **B)** Incorreta. 9.600 mL é o volume de 24 h pela Parkland clássica (4 mL), não a fórmula do ATLS nem o volume das 8 h.\n- **C)** Incorreta. Não sai da fórmula: nas primeiras 8 h vai metade do total, 2.400 mL.\n- **D)** Incorreta. 1.200 mL é um quarto do total; a regra é metade nas primeiras 8 h.\n- **E)** Incorreta. 4.800 mL é o volume das 24 h; nas primeiras 8 h vai a metade."
   },
   {
    "id": "BC-PF2-34",
@@ -1363,7 +1363,7 @@
     "E"
    ],
    "gabarito_texto": "E",
-   "comentario": "4 × 60 × 40 = 9.600 mL; 4.800 mL nas primeiras 8 h."
+   "comentario": "4 × 60 × 40 = 9.600 mL; 4.800 mL nas primeiras 8 h.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. 7.200 mL usa 3 mL (fórmula da criança): 3 × 60 × 40.\n- **B)** Incorreta. 2.400 mL corresponde a 1 mL × kg × %SCQ.\n- **C)** Incorreta. 4.800 mL é o que vai nas primeiras 8 h (metade), ou o total com 2 mL; a pergunta pede o total da Parkland de 4 mL.\n- **D)** Incorreta. 12.000 mL corresponde a 5 mL × kg × %SCQ.\n- **E)** Correta. 4 × 60 × 40 = 9.600 mL em 24 h, com 4.800 mL nas primeiras 8 h."
   },
   {
    "id": "BC-PF2-35",
@@ -1403,7 +1403,7 @@
     "D"
    ],
    "gabarito_texto": "D",
-   "comentario": "Criança e queimadura elétrica: 1 mL/kg/h."
+   "comentario": "Criança e queimadura elétrica: 1 mL/kg/h.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. 2 mL/kg/h indica excesso de volume, com risco de edema e síndrome compartimental (\"fluid creep\").\n- **B)** Incorreta. A meta é por peso (mL/kg/h); um valor fixo ignora o tamanho do paciente.\n- **C)** Incorreta. 0,1 mL/kg/h é oligúria grave: sinal de reposição insuficiente.\n- **D)** Correta. No adulto com queimadura térmica a meta é 0,5 mL/kg/h (0,5–1); a infusão é ajustada pela diurese.\n- **E)** Incorreta. 5 mL/kg/h é poliúria e significaria reposição muito excessiva."
   },
   {
    "id": "BC-PF2-36",
@@ -1443,7 +1443,7 @@
     "A"
    ],
    "gabarito_texto": "A",
-   "comentario": "Destruição das terminações nervosas → indolor; requer enxerto."
+   "comentario": "Destruição das terminações nervosas → indolor; requer enxerto.\n\n**Comentário por alternativa**\n\n- **A)** Correta. Branca nacarada, seca, indolor e com aspecto de couro: a derme inteira foi destruída, com as terminações nervosas. É 3º grau, que não epiteliza e exige enxerto.\n- **B)** Incorreta. O 2º grau superficial tem bolhas, leito rosado e úmido e muita dor.\n- **C)** Incorreta. O 2º grau profundo é pálido ou mosqueado e menos doloroso, mas não é seco, indolor e acartonado como o 3º.\n- **D)** Incorreta. O 1º grau é só eritema, sem bolha, e dói.\n- **E)** Incorreta. A queimadura solar comum é de 1º grau: eritema doloroso."
   },
   {
    "id": "BC-PF2-37",
@@ -1483,7 +1483,7 @@
     "E"
    ],
    "gabarito_texto": "E",
-   "comentario": "O edema progride e torna a intubação tardia muito difícil."
+   "comentario": "O edema progride e torna a intubação tardia muito difícil.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Escarotomia é para escara circunferencial que restringe a ventilação ou a perfusão; a prioridade aqui é a via aérea.\n- **B)** Incorreta. O cálculo do volume vem depois: no ABCDE a via aérea é o primeiro passo.\n- **C)** Incorreta. Esperar o estridor é esperar o edema fechar a via aérea; depois disso a intubação fica muito difícil.\n- **D)** Incorreta. O curativo é medida tardia; não protege a via aérea ameaçada.\n- **E)** Correta. Ambiente fechado, vibrissas chamuscadas, escarro carbonáceo e rouquidão indicam lesão inalatória: intubação precoce, antes que o edema progrida."
   },
   {
    "id": "BC-PF2-38",
@@ -1523,7 +1523,7 @@
     "C"
    ],
    "gabarito_texto": "C",
-   "comentario": "A escara inelástica restringe a expansão torácica ou a perfusão dos membros."
+   "comentario": "A escara inelástica restringe a expansão torácica ou a perfusão dos membros.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Restringir líquido não alivia a escara e pioraria a hipovolemia do queimado.\n- **B)** Incorreta. Corticoide não amolece a escara e aumenta o risco de infecção.\n- **C)** Correta. A escara de 3º grau é inelástica e, quando circunferencial no tórax, impede a expansão: escarotomia (incisões até o subcutâneo) libera a ventilação.\n- **D)** Incorreta. O enxerto vem depois da excisão, com o paciente estável; não resolve a restrição ventilatória na hora.\n- **E)** Incorreta. Antibiótico profilático não é indicado no queimado e não muda a mecânica da escara."
   },
   {
    "id": "BC-PF2-39",
@@ -1563,7 +1563,7 @@
     "D"
    ],
    "gabarito_texto": "D",
-   "comentario": "Primeiro grau não entra no cálculo da SCQ."
+   "comentario": "Primeiro grau não entra no cálculo da SCQ.\n\n**Comentário por alternativa**\n\n- **A)** Verdadeira. Lesão inalatória é critério de transferência para centro de queimados.\n- **B)** Verdadeira. Face e mãos são áreas especiais (estéticas e funcionais) e indicam transferência.\n- **C)** Verdadeira. Qualquer queimadura de 3º grau, em qualquer extensão, é critério.\n- **D)** Falsa (gabarito). O 1º grau não entra no cálculo da SCQ e não é critério de transferência, mesmo em área extensa.\n- **E)** Verdadeira. A queimadura elétrica é critério: o dano interno é maior do que o visível."
   },
   {
    "id": "BC-PF2-40",
@@ -1603,7 +1603,7 @@
     "B"
    ],
    "gabarito_texto": "B",
-   "comentario": "Penetra o trato biliar de forma controlada."
+   "comentario": "Penetra o trato biliar de forma controlada.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A ferida limpa não penetra víscera oca; na colecistectomia a via biliar é aberta.\n- **B)** Correta. A colecistectomia eletiva abre a via biliar de forma controlada, sem extravasamento: potencialmente contaminada (limpa-contaminada).\n- **C)** Incorreta. Infectada exige pus, víscera perfurada ou tecido desvitalizado.\n- **D)** Incorreta. Contaminada exige extravasamento grosseiro, inflamação aguda ou trauma recente.\n- **E)** Incorreta. Suja é sinônimo de infectada: pus ou perfuração."
   },
   {
    "id": "BC-PF2-41",
@@ -1643,7 +1643,7 @@
     "C"
    ],
    "gabarito_texto": "C",
-   "comentario": "Exige tratamento antibiótico, não profilaxia."
+   "comentario": "Exige tratamento antibiótico, não profilaxia.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Potencialmente contaminada é a abertura controlada de víscera oca, sem inflamação nem pus.\n- **B)** Incorreta. Limpa não penetra víscera oca.\n- **C)** Correta. Perfuração com pus livre é ferida infectada (suja, classe IV): o antibiótico é tratamento, não profilaxia.\n- **D)** Incorreta. Contaminada é inflamação aguda sem pus ou derramamento; aqui já há perfuração e pus.\n- **E)** Incorreta. Limpa-contaminada é a abertura controlada, sem inflamação e sem derramamento."
   },
   {
    "id": "BC-PF2-42",
@@ -1683,7 +1683,7 @@
     "A"
    ],
    "gabarito_texto": "A",
-   "comentario": "Repetir em cirurgias longas; não estender além de 24 h."
+   "comentario": "Repetir em cirurgias longas; não estender além de 24 h.\n\n**Comentário por alternativa**\n\n- **A)** Correta. A dose vai 30–60 min antes da incisão, para haver nível tecidual no corte; repete-se em cirurgia longa e não se estende além de 24 h.\n- **B)** Incorreta. Sete dias não é profilaxia: não reduz infecção e seleciona resistência. O limite é 24 h.\n- **C)** Incorreta. Depois de fechada a pele, a contaminação já ocorreu; o antibiótico tem de estar no tecido antes da incisão.\n- **D)** Incorreta. Antibiótico por febre no pós-operatório é tratamento, não profilaxia.\n- **E)** Incorreta. Começar na véspera não aumenta a proteção e seleciona resistência."
   },
   {
    "id": "BC-PF2-43",
@@ -1723,7 +1723,7 @@
     "D"
    ],
    "gabarito_texto": "D",
-   "comentario": "Lâmina causa microlesões colonizadas."
+   "comentario": "Lâmina causa microlesões colonizadas.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Feita 24 h antes, a tricotomia deixa microlesões que se colonizam: aumenta a infecção.\n- **B)** Incorreta. Lâmina na véspera é a pior forma: microlesões colonizadas aumentam a ISC.\n- **C)** Incorreta. A tricotomia serve para expor o campo da incisão; no pós-operatório não tem função.\n- **D)** Correta. Só se os pelos atrapalharem, com tricotomizador (máquina) e imediatamente antes da cirurgia.\n- **E)** Incorreta. Não é obrigatória: só se faz quando os pelos atrapalham a incisão ou a sutura."
   },
   {
    "id": "BC-PF2-44",
@@ -1763,7 +1763,7 @@
     "B"
    ],
    "gabarito_texto": "B",
-   "comentario": "Wound (5º–7º dia)."
+   "comentario": "Wound (5º–7º dia).\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A febre da resposta inflamatória ao trauma ocorre no 1º–2º dia, sem secreção na ferida.\n- **B)** Correta. Febre no 5º–7º dia com hiperemia e secreção na incisão é o \"wound\" dos 5 W: infecção do sítio cirúrgico.\n- **C)** Incorreta. A atelectasia é causa de febre do 1º–2º dia (\"wind\") e não produz secreção na incisão.\n- **D)** Incorreta. A febre por fármacos costuma vir depois do 7º dia e não explica a secreção na ferida.\n- **E)** Incorreta. A reação transfusional imediata ocorre durante ou logo após a transfusão, sem relação com a ferida."
   },
   {
    "id": "BC-PF2-45",
@@ -1803,7 +1803,7 @@
     "E"
    ],
    "gabarito_texto": "E",
-   "comentario": "Flora da pele. Em cirurgias colorretais predominam gram-negativos e anaeróbios."
+   "comentario": "Flora da pele. Em cirurgias colorretais predominam gram-negativos e anaeróbios.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Candida raramente causa ISC de ferida limpa; aparece mais em imunossuprimidos e em uso prolongado de antibiótico.\n- **B)** Incorreta. Pseudomonas é gram-negativo mais ligado a queimados e infecção hospitalar, não ao sítio limpo típico.\n- **C)** Incorreta. E. coli predomina nas cirurgias que abrem o tubo digestivo, não nas limpas.\n- **D)** Incorreta. Bacteroides fragilis é anaeróbio das cirurgias colorretais.\n- **E)** Correta. Na ferida limpa o germe vem da pele: Staphylococcus aureus é o mais comum."
   },
   {
    "id": "BC-PF2-46",
@@ -1843,7 +1843,7 @@
     "D"
    ],
    "gabarito_texto": "D",
-   "comentario": "Hiperglicemia perioperatória aumenta a infecção."
+   "comentario": "Hiperglicemia perioperatória aumenta a infecção.\n\n**Comentário por alternativa**\n\n- **A)** Verdadeira. A desnutrição prejudica a imunidade e a cicatrização e aumenta a ISC.\n- **B)** Verdadeira. A obesidade aumenta a ISC (tecido adiposo pouco perfundido, cirurgia mais longa).\n- **C)** Verdadeira. O tabagismo causa vasoconstrição e hipóxia tecidual.\n- **D)** Falsa (gabarito). Fator de risco é a hiperglicemia; manter a glicemia normal (< 180 mg/dL) é medida de prevenção.\n- **E)** Verdadeira. A imunossupressão (corticoide, quimioterapia) aumenta a ISC."
   },
   {
    "id": "BC-PF2-47",
@@ -1883,7 +1883,7 @@
     "C"
    ],
    "gabarito_texto": "C",
-   "comentario": "Se inflamado: drenar e ressecar depois."
+   "comentario": "Se inflamado: drenar e ressecar depois.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Cauterizar a pele não remove a cápsula; o cisto volta.\n- **B)** Incorreta. Anestesia tópica não é suficiente para a exérese e não tem relação com a recidiva.\n- **C)** Correta. A recidiva vem da cápsula que fica; retirá-la íntegra evita que o cisto volte.\n- **D)** Incorreta. Só drenar esvazia o conteúdo, mas deixa a cápsula, que volta a encher. Drenar é a conduta só no cisto inflamado, com ressecção depois.\n- **E)** Incorreta. Deixar a ferida aberta não muda a recidiva; o que importa é retirar a cápsula."
   },
   {
    "id": "BC-PF2-48",
@@ -1923,7 +1923,7 @@
     "B"
    ],
    "gabarito_texto": "B",
-   "comentario": "Excisão fusiforme na proporção de cerca de 3:1."
+   "comentario": "Excisão fusiforme na proporção de cerca de 3:1.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A direção dos pelos não orienta a incisão; o que importa é a tensão da pele.\n- **B)** Correta. Incisões paralelas às linhas de tensão (Langer) ficam sob menos tensão e dão cicatriz mais fina e estética.\n- **C)** Incorreta. Não há regra de incisão vertical: a direção depende das linhas de tensão de cada região.\n- **D)** Incorreta. Perpendicular às linhas de tensão aumenta a tensão e alarga a cicatriz.\n- **E)** Incorreta. Os trajetos venosos não definem a direção da incisão."
   },
   {
    "id": "BC-PF2-49",
@@ -1963,7 +1963,7 @@
     "A"
    ],
    "gabarito_texto": "A",
-   "comentario": "4,5 × 60 = 270 mg. Solução a 1% = 10 mg/mL → 27 mL."
+   "comentario": "4,5 × 60 = 270 mg. Solução a 1% = 10 mg/mL → 27 mL.\n\n**Comentário por alternativa**\n\n- **A)** Correta. 4,5 mg/kg × 60 kg = 270 mg; a 1% há 10 mg/mL: 270 ÷ 10 = 27 mL.\n- **B)** Incorreta. 13,5 mL dividiu 270 mg por 20 mg/mL, a concentração da solução a 2%.\n- **C)** Incorreta. 2,7 mL dividiu por 100: errou a conversão. A 1% são 10 mg/mL.\n- **D)** Incorreta. 45 mL corresponde a 450 mg (7,5 mg/kg), acima do limite sem vasoconstritor.\n- **E)** Incorreta. 60 mL corresponde a 600 mg, mais que o dobro da dose máxima sem vasoconstritor."
   },
   {
    "id": "BC-PF2-50",
@@ -2003,7 +2003,7 @@
     "E"
    ],
    "gabarito_texto": "E",
-   "comentario": "Preferir bloqueio de campo ao redor da lesão."
+   "comentario": "Preferir bloqueio de campo ao redor da lesão.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A inflamação aumenta o fluxo sanguíneo local (hiperemia); o problema principal é o pH ácido.\n- **B)** Incorreta. O pus não \"inativa\" a amida. O meio ácido aumenta a forma ionizada, que não atravessa a membrana do nervo.\n- **C)** Incorreta. A região do abscesso é inervada, e muito dolorosa; por isso precisa de anestesia.\n- **D)** Incorreta. A adrenalina não é o fator; a falha é do anestésico, pelo pH ácido.\n- **E)** Correta. O pH ácido do tecido inflamado aumenta a fração ionizada, que não penetra a membrana do nervo. Por isso se prefere o bloqueio de campo ao redor da lesão."
   },
   {
    "id": "BC-PF2-51",
@@ -2043,7 +2043,7 @@
     "C"
    ],
    "gabarito_texto": "C",
-   "comentario": "O cisto epidérmico costuma ter um poro central."
+   "comentario": "O cisto epidérmico costuma ter um poro central.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Abscesso é doloroso, quente, hiperemiado e flutuante, de evolução rápida.\n- **B)** Incorreta. Melanoma nodular é lesão de pele, em geral pigmentada e endurecida, de crescimento rápido.\n- **C)** Correta. Nódulo subcutâneo mole, móvel, indolor, encapsulado e de crescimento lento é o quadro típico do lipoma.\n- **D)** Incorreta. Queloide é cicatriz elevada que surge sobre um trauma de pele, não um nódulo mole subcutâneo.\n- **E)** Incorreta. O cisto sebáceo (epidérmico) tem poro central, é preso à pele e tem consistência mais firme."
   },
   {
    "id": "BC-PF2-52",
@@ -2083,7 +2083,7 @@
     "D"
    ],
    "gabarito_texto": "D",
-   "comentario": "Classe III: queda da PA sistólica, taquicardia importante, confusão."
+   "comentario": "Classe III: queda da PA sistólica, taquicardia importante, confusão.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Na classe II a PA sistólica é normal e o paciente fica só ansioso. Aqui já há hipotensão e confusão.\n- **B)** Incorreta. Na classe IV a FC passa de 140 e a diurese é desprezível. FC 130 e diurese de 10 mL/h ficam na faixa da classe III.\n- **C)** Incorreta. Na classe I os sinais vitais são praticamente normais.\n- **D)** Correta. FC 120–140, PAS em queda, FR 30–40, diurese 5–15 mL/h e confusão: classe III, perda de 31–40%.\n- **E)** Incorreta. Taquicardia, hipotensão, oligúria e confusão após trauma indicam perda importante de sangue."
   },
   {
    "id": "BC-PF2-53",
@@ -2123,7 +2123,7 @@
     "A"
    ],
    "gabarito_texto": "A",
-   "comentario": "Perda do tônus simpático."
+   "comentario": "Perda do tônus simpático.\n\n**Comentário por alternativa**\n\n- **A)** Correta. Na lesão medular alta cai o tônus simpático: vasodilatação (pele quente) e bradicardia por ação vagal sem oposição. É choque neurogênico.\n- **B)** Incorreta. O hipovolêmico tem taquicardia e pele fria e pálida, não bradicardia com pele quente.\n- **C)** Incorreta. Não há infecção, e o séptico cursa com taquicardia; o termo \"frio\" ainda contradiz as extremidades quentes.\n- **D)** Incorreta. O obstrutivo cursa com taquicardia, pele fria e turgência jugular.\n- **E)** Incorreta. O cardiogênico é frio e congesto, sem relação com trauma raquimedular."
   },
   {
    "id": "BC-PF2-54",
@@ -2163,7 +2163,7 @@
     "E"
    ],
    "gabarito_texto": "E",
-   "comentario": "Tríade de Beck. Pericardiocentese/toracotomia."
+   "comentario": "Tríade de Beck. Pericardiocentese/toracotomia.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. No hipovolêmico as jugulares ficam vazias e as bulhas, normais.\n- **B)** Incorreta. Anafilaxia exige exposição a alérgeno, com urticária e broncoespasmo; não explica jugulares túrgidas após ferimento no tórax.\n- **C)** Incorreta. O neurogênico vem de lesão medular, com bradicardia e pele quente.\n- **D)** Incorreta. O séptico depende de infecção e é distributivo, sem turgência jugular nem abafamento de bulhas.\n- **E)** Correta. Hipotensão, turgência jugular e bulhas abafadas (tríade de Beck) após ferimento precordial indicam tamponamento: pericardiocentese ou toracotomia."
   },
   {
    "id": "BC-PF2-55",
@@ -2203,7 +2203,7 @@
     "B"
    ],
    "gabarito_texto": "B",
-   "comentario": "Meta: PAM ≥ 65 mmHg."
+   "comentario": "Meta: PAM ≥ 65 mmHg.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A dopamina tem uso restrito: causa mais arritmias que a noradrenalina e não é 1ª escolha.\n- **B)** Correta. Noradrenalina (α1 > β1) é a 1ª escolha no choque séptico que não responde a volume, com meta de PAM ≥ 65 mmHg.\n- **C)** Incorreta. A dobutamina é inotrópico (β1); pode piorar a hipotensão por vasodilatação β2. Entra só se houver baixo débito associado.\n- **D)** Incorreta. A fenilefrina (α1 puro) não é 1ª escolha; fica como alternativa em situações específicas.\n- **E)** Incorreta. O isoproterenol é agonista β que causa vasodilatação e taquicardia: piora a hipotensão."
   },
   {
    "id": "BC-PF2-56",
@@ -2243,7 +2243,7 @@
     "A"
    ],
    "gabarito_texto": "A",
-   "comentario": "Evitar cristaloide em excesso; aquecer; transfundir precocemente."
+   "comentario": "Evitar cristaloide em excesso; aquecer; transfundir precocemente.\n\n**Comentário por alternativa**\n\n- **A)** Correta. Hipotermia, acidose e coagulopatia se alimentam umas às outras. Evitar cristaloide em excesso, aquecer e transfundir cedo.\n- **B)** Incorreta. No choque hemorrágico a FC sobe (taquicardia), e essa tríade não é a \"tríade letal\".\n- **C)** Incorreta. Hiperglicemia e hipocalemia não compõem a tríade letal.\n- **D)** Incorreta. O paciente em choque esfria e fica acidótico; hipertermia e alcalose são o oposto.\n- **E)** Incorreta. Febre, leucocitose e taquicardia lembram resposta inflamatória ou infecção, não a tríade do choque hemorrágico."
   },
   {
    "id": "BC-PF2-57",
@@ -2283,7 +2283,7 @@
     "B"
    ],
    "gabarito_texto": "B",
-   "comentario": "Aδ: primeira dor, aguda e bem localizada."
+   "comentario": "Aδ: primeira dor, aguda e bem localizada.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. As Aδ mielinizadas conduzem a primeira dor: rápida, em pontada e bem localizada.\n- **B)** Correta. As fibras C amielínicas e lentas (0,5–2 m/s) conduzem a segunda dor, em queimação, difusa e persistente.\n- **C)** Incorreta. As Aβ conduzem tato e vibração e, pela teoria do portão, inibem a dor.\n- **D)** Incorreta. As fibras B são pré-ganglionares autonômicas, não conduzem dor.\n- **E)** Incorreta. As Aα são motoras e proprioceptivas, as mais grossas e rápidas."
   },
   {
    "id": "BC-PF2-58",
@@ -2323,7 +2323,7 @@
     "E"
    ],
    "gabarito_texto": "E",
-   "comentario": "Cruza na medula, sobe ao tálamo."
+   "comentario": "Cruza na medula, sobe ao tálamo.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O rubroespinal é trato motor descendente.\n- **B)** Incorreta. O corticoespinal é a via motora voluntária, descendente.\n- **C)** Incorreta. O fascículo grácil (coluna dorsal) leva tato fino, vibração e propriocepção.\n- **D)** Incorreta. O espinocerebelar leva propriocepção inconsciente ao cerebelo.\n- **E)** Correta. O espinotalâmico lateral leva dor e temperatura: a fibra cruza na medula pela comissura anterior e sobe até o tálamo."
   },
   {
    "id": "BC-PF2-59",
@@ -2363,7 +2363,7 @@
     "C"
    ],
    "gabarito_texto": "C",
-   "comentario": "Irritação diafragmática (C3–C5) referida ao ombro."
+   "comentario": "Irritação diafragmática (C3–C5) referida ao ombro.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Dor neuropática vem de lesão ou doença do sistema nervoso somatossensorial, o que não há aqui.\n- **B)** Incorreta. A dor é sentida no ombro, longe do órgão lesado; isso não é dor visceral pura.\n- **C)** Correta. O sangue irrita o diafragma, cuja inervação (frênico, C3–C5) converge no corno dorsal com a da pele do ombro: dor referida (sinal de Kehr).\n- **D)** Incorreta. Dor fantasma é a sentida num membro amputado.\n- **E)** Incorreta. Há causa orgânica clara (sangue sob o diafragma); não é dor psicogênica."
   },
   {
    "id": "BC-PF2-60",
@@ -2403,7 +2403,7 @@
     "D"
    ],
    "gabarito_texto": "D",
-   "comentario": "Definição da IASP."
+   "comentario": "Definição da IASP.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A dor nociceptiva transitória é breve e cessa com o estímulo.\n- **B)** Incorreta. Somática superficial descreve a origem (pele), não o tempo de duração.\n- **C)** Incorreta. Referida descreve onde a dor é sentida, longe do órgão, não a duração.\n- **D)** Correta. Pela IASP, dor crônica é a que persiste por mais de 3 meses ou além do tempo esperado de cicatrização.\n- **E)** Incorreta. A dor aguda tem lesão identificável e duração limitada, com função de alerta."
   }
  ]
 }

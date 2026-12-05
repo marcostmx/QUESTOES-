@@ -43,7 +43,7 @@
       ],
       "gabarito_texto": "C",
       "gabarito_oficial": "C",
-      "comentario": "DM mal controlado e IMC ≥ 40 = doença sistêmica grave → ASA III; eletiva, sem E. ASA II seria DM controlado, IMC 30–39,9, tabagista, gestante; ASA IV, IAM < 3 meses, sepse, choque. Dica: a banca troca \"grave\" por \"leve\" e \"mal controlada\" por \"controlada\"."
+      "comentario": "DM mal controlado e IMC ≥ 40 = doença sistêmica grave → ASA III; eletiva, sem E. ASA II seria DM controlado, IMC 30–39,9, tabagista, gestante; ASA IV, IAM < 3 meses, sepse, choque. Dica: a banca troca \"grave\" por \"leve\" e \"mal controlada\" por \"controlada\".\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. ASA I é o paciente saudável, sem doença sistêmica. Ela tem DM descompensado e obesidade mórbida.\n- **B)** Incorreta. ASA II seria doença leve e controlada (DM compensado, IMC 30–39,9). HbA1c de 10,2% e IMC 45 configuram doença sistêmica grave.\n- **C)** Correta. DM mal controlado e IMC ≥ 40 são doença sistêmica grave, com limitação: ASA III. Como a cirurgia é eletiva, não leva o sufixo E.\n- **D)** Incorreta. ASA IV é doença que ameaça a vida de forma constante (ex.: IAM recente, sepse, choque), o que ela não tem.\n- **E)** Incorreta. ASA V é o moribundo, que não sobrevive sem a cirurgia; não é o caso de uma colecistectomia eletiva."
     },
     {
       "id": "BC-ANEST-MAT-02",
@@ -83,7 +83,7 @@
       ],
       "gabarito_texto": "C",
       "gabarito_oficial": "C",
-      "comentario": "Café sem leite e suco coado sem polpa são líquidos claros: 2 h. A ingestão foi 2h30 antes → manter. Jejum longo não protege e causa ansiedade, desidratação, hipoglicemia e resistência insulínica. Dica: café com leite, suco com polpa ou pão → regra de 6–8 h."
+      "comentario": "Café sem leite e suco coado sem polpa são líquidos claros: 2 h. A ingestão foi 2h30 antes → manter. Jejum longo não protege e causa ansiedade, desidratação, hipoglicemia e resistência insulínica. Dica: café com leite, suco com polpa ou pão → regra de 6–8 h.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Líquidos claros exigem 2 h, não 4 h. O prazo de 4 h é o do leite materno.\n- **B)** Incorreta. O prazo de 6 h vale para refeição leve ou leite de fórmula. Café preto e suco coado sem polpa são líquidos claros: 2 h.\n- **C)** Correta. Café sem leite e suco sem polpa são líquidos claros, com jejum de 2 h. Ele bebeu 2h30 antes: mantém-se o horário.\n- **D)** Incorreta. Líquidos claros são permitidos até 2 h antes; o jejum prolongado não protege e causa desidratação, hipoglicemia e resistência insulínica.\n- **E)** Incorreta. Não há \"via aérea contaminada\": o jejum de líquidos claros foi cumprido, e a técnica anestésica não se escolhe por isso."
     },
     {
       "id": "BC-ANEST-MAT-03",
@@ -283,7 +283,7 @@
       ],
       "gabarito_texto": "C",
       "gabarito_oficial": "C",
-      "comentario": "Hipobárica sobe; hiperbárica (com glicose) desce; isobárica fica. (D) baricidade e dose mudam nível e duração; (E) dose maior aumenta a dispersão cefálica."
+      "comentario": "Hipobárica sobe; hiperbárica (com glicose) desce; isobárica fica. (D) baricidade e dose mudam nível e duração; (E) dose maior aumenta a dispersão cefálica.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. As hiperbáricas (preparadas com glicose) são mais densas que o LCR e descem por gravidade. Menos densa e que sobe é a hipobárica.\n- **B)** Incorreta. A isobárica tem a densidade do LCR e tende a ficar perto do ponto de injeção, quase sem influência da posição. Quem segue a gravidade é a hiperbárica.\n- **C)** Correta. A hipobárica é menos densa que o LCR e sobe em relação ao ponto de injeção; a posição do paciente define para onde ela vai.\n- **D)** Incorreta. A baricidade, junto com a posição e a dose, define a dispersão do anestésico e, com isso, o nível e a duração do bloqueio.\n- **E)** Incorreta. Dose maior aumenta a dispersão cefálica e eleva o nível do bloqueio."
     },
     {
       "id": "BC-ANEST-MAT-08",
@@ -323,7 +323,7 @@
       ],
       "gabarito_texto": "C",
       "gabarito_oficial": "C",
-      "comentario": "Início em 30–60 s, duração 5–10 min, K⁺ ↑ ~0,5 mEq/L, gatilho de HM. (B) contraindicada no queimado após 24–48 h; (D) neostigmina só reverte bloqueio parcial — profundo com rocurônio = sugamadex; (E) atracúrio = Hofmann."
+      "comentario": "Início em 30–60 s, duração 5–10 min, K⁺ ↑ ~0,5 mEq/L, gatilho de HM. (B) contraindicada no queimado após 24–48 h; (D) neostigmina só reverte bloqueio parcial — profundo com rocurônio = sugamadex; (E) atracúrio = Hofmann.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A succinilcolina é despolarizante, tem início ultrarrápido (30–60 s) e eleva o potássio sérico em cerca de 0,5 mEq/L.\n- **B)** Incorreta. No grande queimado, depois de 24–48 h, a succinilcolina é contraindicada: a proliferação de receptores extrajuncionais causa hipercalemia grave.\n- **C)** Correta. Despolarizante, de início ultrarrápido e curta duração, ideal para a sequência rápida. Riscos: hipercalemia e gatilho de hipertermia maligna.\n- **D)** Incorreta. A neostigmina só reverte bloqueio parcial e demora mais. O bloqueio profundo por rocurônio se reverte com sugamadex.\n- **E)** Incorreta. O atracúrio é degradado no plasma (eliminação de Hofmann e hidrólise por esterases), sem depender do fígado; por isso é útil na insuficiência hepática ou renal."
     },
     {
       "id": "BC-ANEST-MAT-09",
@@ -363,7 +363,7 @@
       ],
       "gabarito_texto": "B",
       "gabarito_oficial": "B",
-      "comentario": "Hipertermia maligna: retirar gatilhos, O₂ 100% e dantrolene. (D) a hipertermia é tardia; o primeiro sinal é o ETCO₂ refratário."
+      "comentario": "Hipertermia maligna: retirar gatilhos, O₂ 100% e dantrolene. (D) a hipertermia é tardia; o primeiro sinal é o ETCO₂ refratário.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Halogenado e succinilcolina são os gatilhos da hipertermia maligna: mantê-los agrava a crise.\n- **B)** Correta. Hipertermia maligna: retirar os gatilhos, hiperventilar com O₂ 100% e dar dantrolene 2,5 mg/kg IV, além de resfriar e tratar hipercalemia e acidose.\n- **C)** Incorreta. Naloxona reverte opioide e flumazenil reverte benzodiazepínico; nenhum dos dois age na crise hipermetabólica do músculo.\n- **D)** Incorreta. A hipertermia é sinal tardio; o mais precoce é o ETCO₂ que sobe sem resposta à ventilação. Só observar atrasa o dantrolene.\n- **E)** Incorreta. A succinilcolina é gatilho da crise; repeti-la piora a rigidez e a hipercalemia."
     },
     {
       "id": "BC-ANEST-MAT-10",
@@ -439,7 +439,7 @@
       ],
       "gabarito_texto": "B",
       "gabarito_oficial": "B",
-      "comentario": "Multiplicação sem sinais clínicos = colonização. Contaminação é só presença; infecção exige invasão e clínica."
+      "comentario": "Multiplicação sem sinais clínicos = colonização. Contaminação é só presença; infecção exige invasão e clínica.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Contaminação é só a presença do germe, sem multiplicação estabelecida. Aqui o S. aureus cresce no nariz de forma persistente.\n- **B)** Correta. O germe se multiplica no hospedeiro sem invadir tecido e sem sinais clínicos: é colonização.\n- **C)** Incorreta. ISC exige procedimento cirúrgico e sinais de infecção no sítio operado; este paciente não tem ferida nem flogose.\n- **D)** Incorreta. Sepse é disfunção orgânica causada por resposta desregulada a uma infecção. Não há infecção nem sinal sistêmico."
     },
     {
       "id": "BC-INFEC-GUIA-02",
@@ -475,7 +475,7 @@
       ],
       "gabarito_texto": "C",
       "gabarito_oficial": "C",
-      "comentario": "Inflamação aguda sem pus = contaminada (III). Com perfuração e pus seria IV."
+      "comentario": "Inflamação aguda sem pus = contaminada (III). Com perfuração e pus seria IV.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A ferida limpa não penetra víscera oca. Na apendicectomia o trato digestivo é aberto.\n- **B)** Incorreta. A limpa-contaminada penetra víscera oca de forma controlada, sem inflamação aguda. Aqui há inflamação aguda.\n- **C)** Correta. Inflamação aguda não purulenta põe a ferida na classe III, contaminada.\n- **D)** Incorreta. Infectada/suja exige pus, víscera perfurada ou tecido desvitalizado. Sem perfuração e sem pus, não chega à classe IV."
     },
     {
       "id": "BC-INFEC-GUIA-03",
@@ -511,7 +511,7 @@
       ],
       "gabarito_texto": "C",
       "gabarito_oficial": "C",
-      "comentario": "Coleção em cavidade manipulada = órgão/espaço (tipo 3). O prazo é de até 30 dias."
+      "comentario": "Coleção em cavidade manipulada = órgão/espaço (tipo 3). O prazo é de até 30 dias.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A ISC incisional superficial atinge só pele e subcutâneo da incisão. A coleção subfrênica está na cavidade.\n- **B)** Incorreta. A incisional profunda atinge fáscia e músculo da parede. Uma coleção subfrênica fica além da parede, na cavidade manipulada.\n- **C)** Correta. Coleção na cavidade abordada na cirurgia, dentro de 30 dias, é ISC de órgão/espaço.\n- **D)** Incorreta. A vigilância da ISC vai até 30 dias (90 com implante); no 10º dia ainda conta como ISC."
     },
     {
       "id": "BC-INFEC-GUIA-04",
@@ -547,7 +547,7 @@
       ],
       "gabarito_texto": "C",
       "gabarito_oficial": "C",
-      "comentario": "Profilaxia é na janela de 60–30 min, quase sempre dose única. Começar na véspera não protege mais."
+      "comentario": "Profilaxia é na janela de 60–30 min, quase sempre dose única. Começar na véspera não protege mais.\n\n**Comentário por alternativa**\n\n- **A)** Verdadeira. A dose vai 30–60 min antes da incisão, para haver nível tecidual no momento do corte; é conferida no time out.\n- **B)** Verdadeira. A cefazolina, em dose única de 2 g IV, é a 1ª escolha na profilaxia da maioria das cirurgias, inclusive no trato gastrointestinal (na colorretal costuma-se associar cobertura anaeróbia).\n- **C)** Falsa (gabarito). Começar na véspera não aumenta a proteção: só seleciona resistência. A profilaxia começa 30–60 min antes da incisão e vai até, no máximo, 24 h.\n- **D)** Verdadeira. Na alergia a β-lactâmico em cirurgia com prótese, a vancomicina (15 mg/kg) é a alternativa, iniciada com antecedência por causa da infusão lenta."
     },
     {
       "id": "BC-INFEC-GUIA-05",
@@ -583,7 +583,7 @@
       ],
       "gabarito_texto": "C",
       "gabarito_oficial": "C",
-      "comentario": "Lâmina causa microlesões (porta de entrada). Se precisar, tricotomizador."
+      "comentario": "Lâmina causa microlesões (porta de entrada). Se precisar, tricotomizador.\n\n**Comentário por alternativa**\n\n- **A)** Verdadeira. Glicemia perioperatória < 180 mg/dL é um dos 5 pilares: a hiperglicemia prejudica a função dos neutrófilos.\n- **B)** Verdadeira. Normotermia (≥ 36 °C) é pilar: a hipotermia causa vasoconstrição e menos oxigênio na ferida.\n- **C)** Falsa (gabarito). Lâmina causa microlesões que viram porta de entrada e aumentam a ISC. Se necessário, usa-se tricotomizador imediatamente antes.\n- **D)** Verdadeira. Clorexidina alcoólica é o antisséptico recomendado para o preparo da pele."
     },
     {
       "id": "BC-INFEC-GUIA-06",
@@ -619,7 +619,7 @@
       ],
       "gabarito_texto": "B",
       "gabarito_oficial": "B",
-      "comentario": "Controle do foco primeiro; ATB só com celulite extensa ou sinais sistêmicos (conduta do caso de abertura)."
+      "comentario": "Controle do foco primeiro; ATB só com celulite extensa ou sinais sistêmicos (conduta do caso de abertura).\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Antibiótico sem abrir a ferida não controla o foco: o pus continua coletado. Sem celulite extensa nem sinais sistêmicos, nem é preciso antibiótico.\n- **B)** Correta. Na ISC superficial o tratamento é controlar o foco: abrir, drenar, desbridar e fazer curativo. Antibiótico só se houver celulite extensa ou sinais sistêmicos.\n- **C)** Incorreta. Laparotomia é para infecção de órgão/espaço ou complicação intra-abdominal; um abscesso de parede se resolve abrindo a própria ferida.\n- **D)** Incorreta. Observar deixa a coleção crescer. Abscesso tem de ser drenado."
     },
     {
       "id": "BC-INFEC-GUIA-07",
@@ -655,7 +655,7 @@
       ],
       "gabarito_texto": "C",
       "gabarito_oficial": "C",
-      "comentario": "qSOFA: FR ≥ 22, alteração mental, PAS ≤ 100. Lactato entra no pacote da 1ª hora, não no qSOFA."
+      "comentario": "qSOFA: FR ≥ 22, alteração mental, PAS ≤ 100. Lactato entra no pacote da 1ª hora, não no qSOFA.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O lactato não entra no qSOFA: faz parte do pacote da 1ª hora e da definição de choque séptico (lactato > 2 com vasopressor).\n- **B)** Incorreta. FC > 90 é critério de SIRS, não de qSOFA.\n- **C)** Correta. O qSOFA tem três itens: FR ≥ 22 irpm, alteração do estado mental e PAS ≤ 100 mmHg.\n- **D)** Incorreta. Leucócitos > 12.000 é critério de SIRS. O qSOFA usa só dados de beira de leito, sem exame laboratorial."
     },
     {
       "id": "BC-INFEC-GUIA-08",
@@ -691,7 +691,7 @@
       ],
       "gabarito_texto": "C",
       "gabarito_oficial": "C",
-      "comentario": "S. aureus nasal é fator do paciente."
+      "comentario": "S. aureus nasal é fator do paciente.\n\n**Comentário por alternativa**\n\n- **A)** Verdadeira. Cirurgia longa aumenta o tempo de exposição da ferida e é fator de risco do procedimento.\n- **B)** Verdadeira. A hipotermia intraoperatória causa vasoconstrição e menos oxigênio no tecido; é fator do procedimento.\n- **C)** Falsa (gabarito). A colonização nasal por S. aureus é fator de risco do paciente, não do procedimento.\n- **D)** Verdadeira. Cirurgia de urgência, sem preparo adequado, é fator de risco do procedimento."
     }
   ]
 }

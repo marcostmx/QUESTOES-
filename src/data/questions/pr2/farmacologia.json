@@ -515,7 +515,7 @@
       "Adrenalina, que reduz a pressão por estímulo β2."
     ],
     "answerIndex": 3,
-    "explanation": "**Gabarito: D**\n\n**Alternativa correta, por extenso:** Metildopa, convertida em metilnoradrenalina, que estimula receptores α2 centrais (falso transmissor) e reduz o tônus simpático, com longa experiência de segurança na gestação.\n\nMetildopa: escolha na gestante (a aula cita o \"falso transmissor\"; o livro, o agonismo α2 central — cubra as duas versões). A clonidina exige retirada gradual pelo risco de hipertensão de rebote.",
+    "explanation": "**Gabarito: D**\n\n**Alternativa correta, por extenso:** Metildopa, convertida em metilnoradrenalina, que estimula receptores α2 centrais (falso transmissor) e reduz o tônus simpático, com longa experiência de segurança na gestação.\n\nMetildopa: escolha na gestante (a aula cita o \"falso transmissor\"; o livro, o agonismo α2 central — cubra as duas versões). A clonidina exige retirada gradual pelo risco de hipertensão de rebote.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A clonidina (agonista alfa-2 central) não pode ser suspensa de uma vez: a retirada abrupta libera o tônus simpático e causa hipertensão de rebote. Também não é a escolha clássica na gestação.\n- **B)** Incorreta. Propranolol é beta-bloqueador não seletivo, mas não é isento de efeito fetal (restrição de crescimento, bradicardia e hipoglicemia neonatais). A escolha clássica da gestante é a metildopa.\n- **C)** Incorreta. A prazosina é antagonista alfa-1: causa vasodilatação e REDUZ a resistência periférica (troca clássica da banca). Também não é a escolha na gestação.\n- **D)** Correta. A metildopa é pró-fármaco convertido em metilnoradrenalina, que age como falso transmissor/agonista alfa-2 central e reduz o tônus simpático. É a escolha clássica na hipertensão da gestante, pela longa experiência de segurança.\n- **E)** Incorreta. A adrenalina é agonista alfa e beta e eleva a pressão (alfa-1 vasoconstringe, beta-1 aumenta o débito). Não é anti-hipertensivo.",
     "source": "Guia de estudo PR2 de Farmacologia 2026.2 (Drive, pasta PR2; aulas das Profs. Maria Alice e Fernando Vanraj, Goodman & Gilman) · 06 Adrenérgica (agonistas α2 e gestação)",
     "origin": "inedita",
     "ref": "FARM-PF-25"
@@ -552,7 +552,7 @@
       true
     ],
     "tfStyle": "check",
-    "explanation": "**Gabarito: Miose; Sialorreia e broncorreia; Bradicardia; Fasciculações musculares; Diarreia e incontinência urinária**\n\nOrganofosforado inibe a AChE de forma **irreversível** → excesso de ACh: muscarínico (DUMBELS: diarreia, micção, miose, bradicardia, broncorreia/broncoespasmo, êmese, lacrimejamento, salivação), nicotínico (fasciculações → paralisia) e central (confusão, convulsão). Tratamento: atropina até secar a broncorreia + pralidoxima precoce.",
+    "explanation": "**Gabarito: Miose; Sialorreia e broncorreia; Bradicardia; Fasciculações musculares; Diarreia e incontinência urinária**\n\nOrganofosforado inibe a AChE de forma **irreversível** → excesso de ACh: muscarínico (DUMBELS: diarreia, micção, miose, bradicardia, broncorreia/broncoespasmo, êmese, lacrimejamento, salivação), nicotínico (fasciculações → paralisia) e central (confusão, convulsão). Tratamento: atropina até secar a broncorreia + pralidoxima precoce.\n\n**Comentário por afirmativa**\n\n- **1)** Verdadeira. O excesso de ACh ativa o M3 do esfíncter da íris: miose puntiforme, sinal típico da intoxicação.\n- **2)** Falsa. Midríase é sinal de bloqueio muscarínico ou de estímulo alfa-1; no organofosforado a pupila fica puntiforme.\n- **3)** Verdadeira. A ACh acumulada estimula as glândulas via M3: salivação e secreção brônquica abundante, alvo da titulação da atropina.\n- **4)** Falsa. Boca seca é efeito anticolinérgico; no organofosforado há o oposto, sialorreia.\n- **5)** Verdadeira. A ACh ativa o M2 do nó sinoatrial (Gi): reduz a frequência e a condução AV.\n- **6)** Falsa. Taquicardia é do bloqueio muscarínico; no organofosforado o efeito cardíaco é bradicardia.\n- **7)** Verdadeira. Efeito nicotínico na placa motora: a ACh acumulada despolariza o receptor e causa fasciculações, depois fraqueza.\n- **8)** Falsa. O M3 brônquico contrai o músculo liso: há broncoespasmo e broncorreia, não broncodilatação.\n- **9)** Verdadeira. Pelo M3 a ACh aumenta o peristaltismo e contrai o detrusor: diarreia e micção involuntária.",
     "source": "Guia de estudo PR2 de Farmacologia 2026.2 (Drive, pasta PR2; aulas das Profs. Maria Alice e Fernando Vanraj, Goodman & Gilman) · 07 Colinérgica (intoxicação por organofosforado)",
     "origin": "inedita",
     "ref": "FARM-PF-26"
@@ -589,7 +589,7 @@
       true
     ],
     "tfStyle": "check",
-    "explanation": "**Gabarito: Midríase e visão turva; Xerostomia (boca seca); Taquicardia; Retenção urinária e constipação; Pele seca, rubor e hipertermia**\n\n\"Seco como osso, cego como morcego, vermelho como beterraba, quente como lebre, louco como chapeleiro\": boca/pele secas, midríase, rubor, febre, delírio, taquicardia, retenção urinária e constipação.",
+    "explanation": "**Gabarito: Midríase e visão turva; Xerostomia (boca seca); Taquicardia; Retenção urinária e constipação; Pele seca, rubor e hipertermia**\n\n\"Seco como osso, cego como morcego, vermelho como beterraba, quente como lebre, louco como chapeleiro\": boca/pele secas, midríase, rubor, febre, delírio, taquicardia, retenção urinária e constipação.\n\n**Comentário por afirmativa**\n\n- **1)** Verdadeira. Bloquear o M3 da íris causa midríase, e bloquear o M3 do ciliar causa cicloplegia e visão turva (cego como morcego).\n- **2)** Falsa. Miose é efeito de agonista muscarínico ou anticolinesterásico; o antimuscarínico dilata a pupila.\n- **3)** Verdadeira. Bloquear o M3 das glândulas salivares reduz a secreção: boca seca (seco como osso).\n- **4)** Falsa. Sialorreia é sinal de excesso colinérgico; a atropina faz o contrário.\n- **5)** Verdadeira. Bloquear o M2 do nó sinoatrial retira o freio vagal: taquicardia.\n- **6)** Falsa. Bradicardia seria efeito de estímulo muscarínico; o bloqueio M2 acelera o coração.\n- **7)** Verdadeira. Bloquear o M3 do detrusor e do TGI causa retenção urinária e constipação.\n- **8)** Falsa. O antimuscarínico reduz o peristaltismo; quem o aumenta é o agonista muscarínico.\n- **9)** Verdadeira. Pele seca (sem sudorese, por bloqueio das glândulas), rubor e hipertermia compõem o quadro anticolinérgico (vermelho como beterraba, quente como lebre).",
     "source": "Guia de estudo PR2 de Farmacologia 2026.2 (Drive, pasta PR2; aulas das Profs. Maria Alice e Fernando Vanraj, Goodman & Gilman) · 07 Colinérgica (\"seco como osso\")",
     "origin": "inedita",
     "ref": "FARM-PF-27"
@@ -611,7 +611,7 @@
       "I, III e IV, apenas."
     ],
     "answerIndex": 4,
-    "explanation": "**Gabarito: E**\n\nO betanecol **estimula** o peristaltismo e a micção (retenção urinária pós-operatória, íleo). A banca já inverteu tropicamida e escopolamina.",
+    "explanation": "**Gabarito: E**\n\nO betanecol **estimula** o peristaltismo e a micção (retenção urinária pós-operatória, íleo). A banca já inverteu tropicamida e escopolamina.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Inclui a I e a IV (corretas), mas deixa de fora a III (neostigmina na miastenia e na reversão), também correta.\n- **B)** Incorreta. Marca a II, que é falsa: o betanecol ESTIMULA o peristaltismo e a micção, não trata diarreia.\n- **C)** Incorreta. A III está certa, mas a I e a IV também estão (pilocarpina agonista M direto; tropicamida midriática, escopolamina na cólica).\n- **D)** Incorreta. Marca a II (falsa) e deixa de fora a I e a III, que são corretas.\n- **E)** Correta. I, III e IV são verdadeiras; a II é a única falsa, pois o betanecol estimula (não inibe) o peristaltismo.",
     "source": "Guia de estudo PR2 de Farmacologia 2026.2 (Drive, pasta PR2; aulas das Profs. Maria Alice e Fernando Vanraj, Goodman & Gilman) · 07 Colinérgica (agonistas, anticolinesterásicos, antagonistas)",
     "origin": "inedita",
     "ref": "FARM-PF-28"
@@ -633,7 +633,7 @@
       "O rocurônio é despolarizante e causa fasciculações intensas antes da paralisia."
     ],
     "answerIndex": 1,
-    "explanation": "**Gabarito: B**\n\n**Alternativa correta, por extenso:** A succinilcolina é agonista nicotínico despolarizante: causa fasciculações seguidas de paralisia, pode elevar o potássio sérico e desencadear hipertermia maligna, tratada com dantroleno.\n\nSuccinilcolina: despolarizante, início rápido, metabolizada pela pseudocolinesterase, sem reversão (a neostigmina **potencializa**). Rocurônio e cia: antagonistas competitivos, sem fasciculação; reversão com neostigmina (+ atropina) ou **sugamadex** (encapsula rocurônio/vecurônio).",
+    "explanation": "**Gabarito: B**\n\n**Alternativa correta, por extenso:** A succinilcolina é agonista nicotínico despolarizante: causa fasciculações seguidas de paralisia, pode elevar o potássio sérico e desencadear hipertermia maligna, tratada com dantroleno.\n\nSuccinilcolina: despolarizante, início rápido, metabolizada pela pseudocolinesterase, sem reversão (a neostigmina **potencializa**). Rocurônio e cia: antagonistas competitivos, sem fasciculação; reversão com neostigmina (+ atropina) ou **sugamadex** (encapsula rocurônio/vecurônio).\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O sugamadex não inibe a pseudocolinesterase nem reverte a succinilcolina: ele encapsula aminoesteroides (rocurônio, vecurônio).\n- **B)** Correta. A succinilcolina é agonista nicotínico despolarizante: causa fasciculações e depois paralisia, pode elevar o potássio e desencadear hipertermia maligna.\n- **C)** Incorreta. Os não despolarizantes (rocurônio, vecurônio) são antagonistas competitivos do receptor nicotínico da placa, não agonistas M2.\n- **D)** Incorreta. A neostigmina não reverte a succinilcolina: ela POTENCIALIZA o bloqueio despolarizante (mais ACh acumulada).\n- **E)** Incorreta. O rocurônio é não despolarizante: causa paralisia flácida SEM fasciculações.",
     "source": "Guia de estudo PR2 de Farmacologia 2026.2 (Drive, pasta PR2; aulas das Profs. Maria Alice e Fernando Vanraj, Goodman & Gilman) · 07 Colinérgica (bloqueadores neuromusculares)",
     "origin": "inedita",
     "ref": "FARM-PF-29"
@@ -655,7 +655,7 @@
       "O fármaco é agonista muscarínico e contrai a musculatura lisa da pálpebra."
     ],
     "answerIndex": 2,
-    "explanation": "**Gabarito: C**\n\n**Alternativa correta, por extenso:** O fármaco inibe a acetilcolinesterase, aumentando a ACh na fenda da placa motora do músculo esquelético, que passa a ativar os receptores nicotínicos que restaram após o ataque autoimune.\n\nNa miastenia, anticorpos destroem receptores nicotínicos da **placa motora (músculo esquelético)**. Erro corrigido em prova: \"contração da musculatura lisa\". Tratamento: piridostigmina + imunossupressão; dose excessiva → crise colinérgica.",
+    "explanation": "**Gabarito: C**\n\n**Alternativa correta, por extenso:** O fármaco inibe a acetilcolinesterase, aumentando a ACh na fenda da placa motora do músculo esquelético, que passa a ativar os receptores nicotínicos que restaram após o ataque autoimune.\n\nNa miastenia, anticorpos destroem receptores nicotínicos da **placa motora (músculo esquelético)**. Erro corrigido em prova: \"contração da musculatura lisa\". Tratamento: piridostigmina + imunossupressão; dose excessiva → crise colinérgica.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O edrofônio não reativa a enzima; além disso, na miastenia a AChE não está inibida, e sim o receptor nicotínico destruído por anticorpos.\n- **B)** Incorreta. O edrofônio não age na colina acetiltransferase; ele inibe a AChE.\n- **C)** Correta. O edrofônio inibe a acetilcolinesterase, aumenta a ACh na placa motora e os receptores nicotínicos remanescentes voltam a ser ativados: a ptose melhora em segundos.\n- **D)** Incorreta. Ele não bloqueia o receptor nicotínico; ao contrário, aumenta a ACh que o estimula.\n- **E)** Incorreta. Não é agonista muscarínico e a placa motora é de músculo esquelético, não liso (erro já corrigido em prova).",
     "source": "Guia de estudo PR2 de Farmacologia 2026.2 (Drive, pasta PR2; aulas das Profs. Maria Alice e Fernando Vanraj, Goodman & Gilman) · 07 Colinérgica (miastenia gravis) e Discursivas 87–88",
     "origin": "inedita",
     "ref": "FARM-PF-30"
@@ -691,7 +691,7 @@
       "Nicotínicos Nm do miocárdio."
     ],
     "answerIndex": 1,
-    "explanation": "**Gabarito: B**\n\nM2 (acoplado a Gi): abre canais de K⁺ e reduz o AMPc → ↓ FC e condução AV.",
+    "explanation": "**Gabarito: B**\n\nM2 (acoplado a Gi): abre canais de K⁺ e reduz o AMPc → ↓ FC e condução AV.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Os gânglios usam receptores nicotínicos (NN), não M1, e não comandam a bradicardia sinusal.\n- **B)** Correta. A bradicardia vem do M2 do nó sinoatrial (Gi): abre canais de K+, reduz o AMPc e diminui a frequência e a condução AV.\n- **C)** Incorreta. O beta-1 do nó sinoatrial ACELERA o coração; não é alvo da ACh.\n- **D)** Incorreta. O coração responde à ACh sobretudo pelo M2 nodal; o M3 miocárdico tem papel menor e não explica a bradicardia da questão.\n- **E)** Incorreta. Não há receptor nicotínico Nm funcional no miocárdio controlando a frequência; o Nm é da placa motora esquelética.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · receptores M2",
     "origin": "inedita",
     "ref": "FARM-PF2-01"
@@ -713,7 +713,7 @@
       "Dilata a pupila e abre o ângulo."
     ],
     "answerIndex": 3,
-    "explanation": "**Gabarito: D**\n\nAgonista M3: miose e contração do ciliar → abre a malha trabecular. Timolol (β-bloqueador) e acetazolamida reduzem a produção.",
+    "explanation": "**Gabarito: D**\n\nAgonista M3: miose e contração do ciliar → abre a malha trabecular. Timolol (β-bloqueador) e acetazolamida reduzem a produção.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A pilocarpina não bloqueia a anidrase carbônica (isso é a acetazolamida); ela age como agonista muscarínico.\n- **B)** Incorreta. A pilocarpina é agonista M direto, não anticolinesterásico.\n- **C)** Incorreta. Ela não bloqueia receptores beta; os beta-bloqueadores (timolol) reduzem a produção de humor aquoso por outro mecanismo.\n- **D)** Correta. Como agonista M3, a pilocarpina contrai o músculo ciliar e o esfíncter da íris (miose), tracionando e abrindo a malha trabecular: aumenta a drenagem do humor aquoso.\n- **E)** Incorreta. A pilocarpina causa miose, não midríase; a dilatação pupilar pioraria o glaucoma de ângulo fechado.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · agonistas muscarínicos",
     "origin": "inedita",
     "ref": "FARM-PF2-02"
@@ -735,7 +735,7 @@
       "É irreversível e mais duradoura."
     ],
     "answerIndex": 0,
-    "explanation": "**Gabarito: A**\n\nNeostigmina e piridostigmina são quaternárias (não entram no SNC) — usadas na miastenia e para reverter bloqueio neuromuscular.",
+    "explanation": "**Gabarito: A**\n\nNeostigmina e piridostigmina são quaternárias (não entram no SNC) — usadas na miastenia e para reverter bloqueio neuromuscular.\n\n**Comentário por alternativa**\n\n- **A)** Correta. A fisostigmina é amina terciária, atravessa a barreira hematoencefálica e reverte os sintomas centrais (delirium) da intoxicação anticolinérgica.\n- **B)** Incorreta. A fisostigmina é anticolinesterásico (aumenta a ACh), não agonista muscarínico direto.\n- **C)** Incorreta. Ela age na AChE em vários sítios, inclusive na junção neuromuscular; isso não é o motivo da escolha.\n- **D)** Incorreta. Essa descrição é da neostigmina (quaternária, periférica), justamente a que NÃO serve aqui por não entrar no SNC.\n- **E)** Incorreta. A fisostigmina é inibidor reversível; o irreversível é o organofosforado.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · anticolinesterásicos",
     "origin": "inedita",
     "ref": "FARM-PF2-03"
@@ -757,7 +757,7 @@
       "I, II e IV, apenas."
     ],
     "answerIndex": 4,
-    "explanation": "**Gabarito: E**\n\nA atropina bloqueia só os efeitos **muscarínicos**; a fraqueza (nicotínica) melhora com pralidoxima antes do \"envelhecimento\" da enzima.",
+    "explanation": "**Gabarito: E**\n\nA atropina bloqueia só os efeitos **muscarínicos**; a fraqueza (nicotínica) melhora com pralidoxima antes do \"envelhecimento\" da enzima.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A II está certa, mas a I (síndrome muscarínica) e a IV (pralidoxima) também estão corretas.\n- **B)** Incorreta. A II está certa, mas a III é falsa: a atropina bloqueia só os efeitos muscarínicos, não reverte a paralisia nicotínica.\n- **C)** Incorreta. Inclui a III, que é falsa (a atropina não reverte a paralisia muscular).\n- **D)** Incorreta. As afirmativas I, II e IV são verdadeiras; dizer que nenhuma está correta é errado.\n- **E)** Correta. I (quadro muscarínico), II (fasciculações nicotínicas) e IV (pralidoxima precoce reativa a AChE) são verdadeiras; só a III é falsa.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · intoxicação",
     "origin": "inedita",
     "ref": "FARM-PF2-04"
@@ -779,7 +779,7 @@
       "Pode causar retenção urinária."
     ],
     "answerIndex": 2,
-    "explanation": "**Gabarito: C**\n\nAntimuscarínico: midríase, boca seca, taquicardia, retenção urinária, constipação, hipertermia.",
+    "explanation": "**Gabarito: C**\n\nAntimuscarínico: midríase, boca seca, taquicardia, retenção urinária, constipação, hipertermia.\n\n**Comentário por alternativa**\n\n- **A)** Verdadeira. A atropina bloqueia o M3 das glândulas brônquicas e reduz as secreções (uso pré-anestésico).\n- **B)** Verdadeira. Bloquear o M2 do nó sinoatrial retira o freio vagal e acelera o coração: taquicardia.\n- **C)** Falsa (gabarito). Antimuscarínico causa midríase e BOCA SECA, não miose nem aumento de salivação (o oposto do descrito).\n- **D)** Verdadeira. Bloquear o M3 do ciliar causa cicloplegia, e o da íris, midríase.\n- **E)** Verdadeira. Bloquear o M3 do detrusor relaxa a bexiga: pode causar retenção urinária.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · antimuscarínicos",
     "origin": "inedita",
     "ref": "FARM-PF2-05"
@@ -801,7 +801,7 @@
       "Doença de Parkinson."
     ],
     "answerIndex": 3,
-    "explanation": "**Gabarito: D**\n\nA midríase fecha o ângulo e eleva a pressão intraocular. Outras cautelas: hiperplasia prostática (retenção) e íleo.",
+    "explanation": "**Gabarito: D**\n\nA midríase fecha o ângulo e eleva a pressão intraocular. Outras cautelas: hiperplasia prostática (retenção) e íleo.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O antimuscarínico piora a asma pouco, mas o problema maior é outro; o broncoespasmo em si não é a contraindicação clássica da escopolamina.\n- **B)** Incorreta. Na bradicardia o antimuscarínico ajudaria (acelera o coração), não é contraindicação.\n- **C)** Incorreta. A cinetose é justamente uma indicação da escopolamina, não contraindicação.\n- **D)** Correta. No glaucoma de ângulo fechado a midríase causada pelo antimuscarínico fecha o ângulo e eleva a pressão intraocular: deve ser evitado.\n- **E)** Incorreta. Antimuscarínicos centrais são até usados no Parkinson (tremor); não é contraindicação formal como o glaucoma de ângulo fechado.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · antimuscarínicos",
     "origin": "inedita",
     "ref": "FARM-PF2-06"
@@ -823,7 +823,7 @@
       "Vecurônio, por causar fasciculações."
     ],
     "answerIndex": 2,
-    "explanation": "**Gabarito: C**\n\nQueimados, trauma extenso, imobilização e denervação aumentam receptores extrajuncionais → efluxo maciço de K⁺ com succinilcolina.",
+    "explanation": "**Gabarito: C**\n\nQueimados, trauma extenso, imobilização e denervação aumentam receptores extrajuncionais → efluxo maciço de K⁺ com succinilcolina.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Cisatracúrio sofre eliminação de Hofmann e é seguro mesmo com disfunção hepática; não é o que se evita no queimado.\n- **B)** Incorreta. O rocurônio não desencadeia hipertermia maligna (gatilhos são succinilcolina e halogenados); não é o fármaco a evitar aqui.\n- **C)** Correta. No grande queimado há proliferação de receptores nicotínicos extrajuncionais; a succinilcolina provoca efluxo maciço de K+ e hipercalemia grave, com risco de parada.\n- **D)** Incorreta. O motivo de evitar a succinilcolina é a hipercalemia, não a reversão: a neostigmina não reverte a succinilcolina, a potencializa.\n- **E)** Incorreta. O vecurônio é não despolarizante e NÃO causa fasciculações.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · bloqueadores despolarizantes",
     "origin": "inedita",
     "ref": "FARM-PF2-07"
@@ -845,7 +845,7 @@
       "Dantroleno."
     ],
     "answerIndex": 4,
-    "explanation": "**Gabarito: E**\n\nHipertermia maligna: liberação descontrolada de Ca²⁺ (receptor de rianodina). Dantroleno bloqueia essa liberação.",
+    "explanation": "**Gabarito: E**\n\nHipertermia maligna: liberação descontrolada de Ca²⁺ (receptor de rianodina). Dantroleno bloqueia essa liberação.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Sugamadex reverte rocurônio/vecurônio, não trata hipertermia maligna.\n- **B)** Incorreta. Atropina trata bradicardia; não age na hipertermia maligna.\n- **C)** Incorreta. Neostigmina reverte bloqueio não despolarizante; não trata hipertermia maligna.\n- **D)** Incorreta. Naloxona reverte opioides; sem papel aqui.\n- **E)** Correta. O quadro é hipertermia maligna (liberação descontrolada de Ca2+ pelo receptor de rianodina); o dantroleno bloqueia essa liberação e é o tratamento específico.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · succinilcolina",
     "origin": "inedita",
     "ref": "FARM-PF2-08"
@@ -867,7 +867,7 @@
       "Inibe a acetilcolinesterase."
     ],
     "answerIndex": 0,
-    "explanation": "**Gabarito: A**\n\nCiclodextrina que forma complexo com aminoesteroides. A neostigmina age aumentando a ACh e exige atropina/glicopirrolato.",
+    "explanation": "**Gabarito: A**\n\nCiclodextrina que forma complexo com aminoesteroides. A neostigmina age aumentando a ACh e exige atropina/glicopirrolato.\n\n**Comentário por alternativa**\n\n- **A)** Correta. O sugamadex é uma ciclodextrina que encapsula o aminoesteroide (rocurônio ou vecurônio) no plasma, retirando-o da placa motora.\n- **B)** Incorreta. Ele não bloqueia a pseudocolinesterase; atua sequestrando o bloqueador, não interferindo na metabolização da succinilcolina.\n- **C)** Incorreta. Ele não antagoniza a succinilcolina (bloqueador despolarizante), só os aminoesteroides.\n- **D)** Incorreta. Não é agonista nicotínico; é um quelante que inativa o fármaco.\n- **E)** Incorreta. Quem inibe a acetilcolinesterase é a neostigmina; o sugamadex age por encapsulamento.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · reversão do bloqueio",
     "origin": "inedita",
     "ref": "FARM-PF2-09"
@@ -889,7 +889,7 @@
       "Rocurônio."
     ],
     "answerIndex": 1,
-    "explanation": "**Gabarito: B**\n\nAtracúrio/cisatracúrio sofrem eliminação de Hofmann (degradação espontânea no plasma), independente de rim e fígado.",
+    "explanation": "**Gabarito: B**\n\nAtracúrio/cisatracúrio sofrem eliminação de Hofmann (degradação espontânea no plasma), independente de rim e fígado.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A succinilcolina não é usada em infusão contínua de manutenção e depende da pseudocolinesterase; não é a melhor opção com disfunção renal e hepática.\n- **B)** Correta. O cisatracúrio sofre eliminação de Hofmann (degradação espontânea no plasma, independente de rim e fígado): é o preferido nessa situação.\n- **C)** Incorreta. O pancurônio tem excreção renal importante: acumula na insuficiência renal.\n- **D)** Incorreta. O vecurônio tem metabolismo hepático e excreção renal/biliar: acumula na disfunção desses órgãos.\n- **E)** Incorreta. O rocurônio depende de eliminação hepática/biliar e renal: não é o ideal aqui.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · não despolarizantes",
     "origin": "inedita",
     "ref": "FARM-PF2-10"
@@ -911,7 +911,7 @@
       "F, V, F, V"
     ],
     "answerIndex": 3,
-    "explanation": "**Gabarito: D**\n\nMiastênicos são resistentes à succinilcolina e muito sensíveis aos não despolarizantes.",
+    "explanation": "**Gabarito: D**\n\nMiastênicos são resistentes à succinilcolina e muito sensíveis aos não despolarizantes.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Erra a I (a piridostigmina de fato aumenta a ACh na placa, é verdadeira) e a IV (corticoides fazem parte do tratamento, verdadeira).\n- **B)** Incorreta. Marca a III como verdadeira, mas a succinilcolina NÃO é o bloqueador de escolha na miastenia (o miastênico é resistente a ela e muito sensível aos não despolarizantes).\n- **C)** Incorreta. Diz que nada é verdadeiro, mas a I, a II e a IV são corretas.\n- **D)** Correta. I (piridostigmina aumenta ACh), II (aminoglicosídeos pioram a fraqueza) e IV (corticoides/imunossupressores no tratamento) são verdadeiras; só a III é falsa.\n- **E)** Incorreta. Erra a I, que é verdadeira (a piridostigmina aumenta a ACh disponível na placa).",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · miastenia gravis",
     "origin": "inedita",
     "ref": "FARM-PF2-11"
@@ -933,7 +933,7 @@
       "Estimula receptores β2 brônquicos."
     ],
     "answerIndex": 2,
-    "explanation": "**Gabarito: C**\n\nAntimuscarínico de longa ação (LAMA), quaternário, pouco absorvido → poucos efeitos sistêmicos.",
+    "explanation": "**Gabarito: C**\n\nAntimuscarínico de longa ação (LAMA), quaternário, pouco absorvido → poucos efeitos sistêmicos.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O tiotrópio não inibe a fosfodiesterase 4 (isso é o roflumilaste).\n- **B)** Incorreta. Ele não tem ação anti-inflamatória eosinofílica; é um antimuscarínico.\n- **C)** Correta. O tiotrópio é antimuscarínico de longa ação (LAMA): bloqueia o M3 brônquico e causa broncodilatação na DPOC.\n- **D)** Incorreta. Ele bloqueia (não ativa) receptores muscarínicos; ativar o M2 pré-sináptico reduziria a liberação de ACh, não é o mecanismo.\n- **E)** Incorreta. Ele não estimula beta-2; isso é dos beta-2-agonistas (salbutamol, formoterol).",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · antimuscarínicos inalatórios",
     "origin": "inedita",
     "ref": "FARM-PF2-12"
@@ -955,7 +955,7 @@
       "Intoxicação por organofosforado."
     ],
     "answerIndex": 0,
-    "explanation": "**Gabarito: A**\n\nAgonista muscarínico resistente à colinesterase, seletivo para bexiga e TGI. Contraindicado na obstrução.",
+    "explanation": "**Gabarito: A**\n\nAgonista muscarínico resistente à colinesterase, seletivo para bexiga e TGI. Contraindicado na obstrução.\n\n**Comentário por alternativa**\n\n- **A)** Correta. O betanecol é agonista muscarínico resistente à colinesterase, seletivo para bexiga e TGI: usado na retenção urinária não obstrutiva pós-operatória e no íleo.\n- **B)** Incorreta. Na asma o betanecol pioraria o quadro (M3 contrai o brônquio); é contraindicado.\n- **C)** Incorreta. Para bradicardia usa-se atropina (antimuscarínico); o betanecol reduziria ainda mais a frequência.\n- **D)** Incorreta. Não é primeira escolha no glaucoma; os agonistas M usados no olho são pilocarpina/carbacol.\n- **E)** Incorreta. No organofosforado já há excesso de ACh; dar agonista muscarínico agravaria a intoxicação.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · agonistas muscarínicos",
     "origin": "inedita",
     "ref": "FARM-PF2-13"
@@ -986,7 +986,7 @@
       true
     ],
     "tfStyle": "check",
-    "explanation": "**Gabarito: Miose; Bradicardia; Broncorreia; Diarreia**\n\nPele seca, midríase e taquicardia são da síndrome **anticolinérgica**.",
+    "explanation": "**Gabarito: Miose; Bradicardia; Broncorreia; Diarreia**\n\nPele seca, midríase e taquicardia são da síndrome **anticolinérgica**.\n\n**Comentário por afirmativa**\n\n- **1)** Verdadeira. O estímulo do M3 da íris contrai o esfíncter: miose.\n- **2)** Falsa. Midríase é efeito anticolinérgico (atropina); na síndrome muscarínica a pupila fica miótica.\n- **3)** Verdadeira. O estímulo do M2 do nó sinoatrial reduz a frequência: bradicardia.\n- **4)** Verdadeira. O M3 das glândulas brônquicas aumenta a secreção: broncorreia.\n- **5)** Falsa. Pele seca e quente é da síndrome anticolinérgica; na muscarínica há sudorese e salivação.\n- **6)** Verdadeira. O M3 do TGI aumenta o peristaltismo: diarreia.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · intoxicação colinérgica",
     "origin": "inedita",
     "ref": "FARM-PF2-14"
@@ -1022,7 +1022,7 @@
       "Inibe a fosfolipase A2."
     ],
     "answerIndex": 1,
-    "explanation": "**Gabarito: B**\n\nIM na face anterolateral da coxa. Anti-H1 e corticoide são adjuvantes.",
+    "explanation": "**Gabarito: B**\n\nIM na face anterolateral da coxa. Anti-H1 e corticoide são adjuvantes.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A adrenalina não bloqueia a liberação de IgE; age nos receptores adrenérgicos.\n- **B)** Correta. A adrenalina ativa alfa-1 (vasoconstrição, eleva a PA e reduz o edema), beta-1 (aumenta o débito) e beta-2 (broncodilata e reduz a liberação de mediadores dos mastócitos): por isso reverte a anafilaxia.\n- **C)** Incorreta. Ela não age só no beta-2; a ação alfa-1 é essencial para corrigir a hipotensão.\n- **D)** Incorreta. Não é anti-H1; o anti-H1 é apenas adjuvante na anafilaxia.\n- **E)** Incorreta. Ela não inibe a fosfolipase A2 (isso é mecanismo do corticoide).",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · agonistas",
     "origin": "inedita",
     "ref": "FARM-PF2-16"
@@ -1044,7 +1044,7 @@
       "A vasoconstrição α1 eleva a PA e ativa o barorreflexo vagal."
     ],
     "answerIndex": 4,
-    "explanation": "**Gabarito: E**\n\nApesar do efeito β1 direto, a resposta vagal reflexa à hipertensão predomina.",
+    "explanation": "**Gabarito: E**\n\nApesar do efeito β1 direto, a resposta vagal reflexa à hipertensão predomina.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A noradrenalina não causa bradicardia por ativar alfa-2 no nó sinusal; o mecanismo é reflexo barorreceptor.\n- **B)** Incorreta. Ela não ativa o M2 diretamente; a resposta vagal é reflexa.\n- **C)** Incorreta. A hipocalemia é efeito beta-2 (salbutamol) e não explica a bradicardia da noradrenalina.\n- **D)** Incorreta. A noradrenalina estimula (não bloqueia) o beta-1; o efeito direto seria taquicardia.\n- **E)** Correta. A vasoconstrição alfa-1 eleva a PA e dispara o barorreflexo vagal, que predomina sobre o efeito beta-1 direto: bradicardia reflexa.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · agonistas",
     "origin": "inedita",
     "ref": "FARM-PF2-17"
@@ -1066,7 +1066,7 @@
       "Dobutamina."
     ],
     "answerIndex": 4,
-    "explanation": "**Gabarito: E**\n\nDobutamina: β1 (inotrópico), discreto β2. Fenilefrina: α1 puro.",
+    "explanation": "**Gabarito: E**\n\nDobutamina: β1 (inotrópico), discreto β2. Fenilefrina: α1 puro.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A noradrenalina em dose baixa age sobretudo em alfa-1 (vasoconstritor), não é o inotrópico beta-1 preferencial do choque cardiogênico.\n- **B)** Incorreta. Salbutamol é beta-2 (broncodilatador), não inotrópico.\n- **C)** Incorreta. Clonidina é agonista alfa-2 central (reduz o simpático); pioraria o débito.\n- **D)** Incorreta. Fenilefrina é alfa-1 puro (vasoconstritor), sem efeito inotrópico.\n- **E)** Correta. A dobutamina age predominantemente em beta-1: aumenta a contratilidade e o débito, sendo o inotrópico do choque cardiogênico.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · inotrópicos",
     "origin": "inedita",
     "ref": "FARM-PF2-18"
@@ -1088,7 +1088,7 @@
       "Apenas receptores β2."
     ],
     "answerIndex": 3,
-    "explanation": "**Gabarito: D**\n\nDose baixa: vasodilatação renal/mesentérica (D1); intermediária: inotropismo (β1); alta: vasoconstrição (α1).",
+    "explanation": "**Gabarito: D**\n\nDose baixa: vasodilatação renal/mesentérica (D1); intermediária: inotropismo (β1); alta: vasoconstrição (α1).\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A sequência não começa por beta-2 nem termina em alfa-2.\n- **B)** Incorreta. A dopamina não ativa receptores colinérgicos.\n- **C)** Incorreta. A ordem está invertida: começa pelo D1, não pelo alfa-1.\n- **D)** Correta. Em dose baixa a dopamina ativa D1 (vasodilatação renal/mesentérica), em dose intermediária beta-1 (inotropismo) e em dose alta alfa-1 (vasoconstrição).\n- **E)** Incorreta. Ela não age apenas em beta-2; recruta D1, beta-1 e alfa-1 conforme a dose.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · dopamina",
     "origin": "inedita",
     "ref": "FARM-PF2-19"
@@ -1110,7 +1110,7 @@
       "Bradicardia extrema."
     ],
     "answerIndex": 1,
-    "explanation": "**Gabarito: B**\n\nAgonista α2 central (↓ tônus simpático). A retirada súbita libera o simpático → rebote.",
+    "explanation": "**Gabarito: B**\n\nAgonista α2 central (↓ tônus simpático). A retirada súbita libera o simpático → rebote.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A clonidina retirada abrupta causa rebote hipertensivo, não hipotensão grave.\n- **B)** Correta. A clonidina é agonista alfa-2 central (reduz o tônus simpático); a suspensão súbita libera o simpático e causa crise hipertensiva de rebote.\n- **C)** Incorreta. A retirada não causa hipoglicemia.\n- **D)** Incorreta. Broncoespasmo não é efeito da retirada da clonidina.\n- **E)** Incorreta. O rebote cursa com hipertensão e taquicardia, não bradicardia extrema.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · α2-agonistas",
     "origin": "inedita",
     "ref": "FARM-PF2-20"
@@ -1132,7 +1132,7 @@
       "Tosse seca."
     ],
     "answerIndex": 0,
-    "explanation": "**Gabarito: A**\n\nIniciar com dose baixa à noite. Usados em HPB (relaxam o colo vesical) e HAS.",
+    "explanation": "**Gabarito: A**\n\nIniciar com dose baixa à noite. Usados em HPB (relaxam o colo vesical) e HAS.\n\n**Comentário por alternativa**\n\n- **A)** Correta. A hipotensão postural com síncope é o clássico efeito da primeira dose dos alfa-1-bloqueadores (prazosina, doxazosina); por isso iniciam-se em dose baixa à noite.\n- **B)** Incorreta. Broncoespasmo não é efeito dos alfa-1-bloqueadores.\n- **C)** Incorreta. Hipercalemia não é efeito desses fármacos.\n- **D)** Incorreta. Eles tendem a causar taquicardia reflexa, não bradicardia.\n- **E)** Incorreta. Tosse seca é efeito dos IECA, não dos alfa-1-bloqueadores.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · α1-bloqueadores",
     "origin": "inedita",
     "ref": "FARM-PF2-21"
@@ -1154,7 +1154,7 @@
       "Propranolol, por ser não seletivo."
     ],
     "answerIndex": 2,
-    "explanation": "**Gabarito: C**\n\nBloqueio β2 brônquico causa broncoespasmo. A seletividade β1 é relativa (cautela em doses altas).",
+    "explanation": "**Gabarito: C**\n\nBloqueio β2 brônquico causa broncoespasmo. A seletividade β1 é relativa (cautela em doses altas).\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O timolol não é broncodilatador; é beta-bloqueador e por via ocular/sistêmica pode causar broncoespasmo.\n- **B)** Incorreta. Afirmar que nenhum beta-bloqueador tem seletividade é falso: existem os beta-1-seletivos.\n- **C)** Correta. No asmático prefere-se beta-1-seletivo (atenolol, metoprolol), pelo menor risco de bloquear o beta-2 brônquico e causar broncoespasmo.\n- **D)** Incorreta. O carvedilol bloqueia beta-2 (além de alfa-1 e beta-1): é justamente o que se evita no asmático.\n- **E)** Incorreta. O propranolol é não seletivo e contraindicado no asmático.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · β-bloqueadores",
     "origin": "inedita",
     "ref": "FARM-PF2-22"
@@ -1176,7 +1176,7 @@
       "Provocar taquicardia na hipoglicemia."
     ],
     "answerIndex": 2,
-    "explanation": "**Gabarito: C**\n\nTaquicardia e tremor são mascarados; a sudorese (simpática colinérgica) persiste. O bloqueio β2 também retarda a recuperação da glicemia.",
+    "explanation": "**Gabarito: C**\n\nTaquicardia e tremor são mascarados; a sudorese (simpática colinérgica) persiste. O bloqueio β2 também retarda a recuperação da glicemia.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A hiperglicemia grave não é efeito obrigatório; o beta-bloqueador tem efeito modesto e inconstante sobre a glicemia.\n- **B)** Incorreta. Ele não aumenta a absorção da insulina.\n- **C)** Correta. Os beta-bloqueadores mascaram os sintomas adrenérgicos da hipoglicemia (taquicardia, tremor) e podem retardar a recuperação da glicemia (bloqueio beta-2): risco no diabético insulinizado.\n- **D)** Incorreta. A sudorese (colinérgica simpática) PERSISTE e pode até ser o único sinal de alerta restante.\n- **E)** Incorreta. Na hipoglicemia a taquicardia é justamente mascarada pelo beta-bloqueador, não provocada.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · β-bloqueadores",
     "origin": "inedita",
     "ref": "FARM-PF2-23"
@@ -1198,7 +1198,7 @@
       "I, III e IV, apenas."
     ],
     "answerIndex": 4,
-    "explanation": "**Gabarito: E**\n\nβ2 causa broncodilatação, vasodilatação muscular, tremor e entrada de K⁺ nas células.",
+    "explanation": "**Gabarito: E**\n\nβ2 causa broncodilatação, vasodilatação muscular, tremor e entrada de K⁺ nas células.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A I está certa, mas a III e a IV também estão corretas; a resposta não pode ser só a III.\n- **B)** Incorreta. A I e a III estão certas, mas falta a IV (beta-1 aumenta a renina), também correta.\n- **C)** Incorreta. Inclui a II, que é falsa: beta-2 causa broncoDILATAÇÃO, não broncoconstrição.\n- **D)** Incorreta. Inclui a II (falsa); nem todas as afirmativas estão corretas.\n- **E)** Correta. I (alfa-1 vasoconstringe e dá midríase), III (alfa-2 pré-sináptico reduz a liberação de NA) e IV (beta-1 aumenta a renina) são verdadeiras; só a II é falsa.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · receptores adrenérgicos",
     "origin": "inedita",
     "ref": "FARM-PF2-24"
@@ -1220,7 +1220,7 @@
       "Aumenta a excreção renal de potássio por bloqueio da aldosterona."
     ],
     "answerIndex": 0,
-    "explanation": "**Gabarito: A**\n\nEfeito usado no tratamento da hipercalemia. Outros efeitos: tremor, taquicardia, hiperglicemia.",
+    "explanation": "**Gabarito: A**\n\nEfeito usado no tratamento da hipercalemia. Outros efeitos: tremor, taquicardia, hiperglicemia.\n\n**Comentário por alternativa**\n\n- **A)** Correta. O beta-2 estimula a Na+/K+-ATPase e desloca o potássio para dentro das células: por isso o salbutamol causa hipocalemia (e é usado na hipercalemia).\n- **B)** Incorreta. Ele não inibe a absorção intestinal de potássio.\n- **C)** Incorreta. A hipocalemia vem do deslocamento transcelular de K+, não de vômitos.\n- **D)** Incorreta. Ele não age em receptores M3 renais.\n- **E)** Incorreta. O mecanismo é a captação celular de K+, não aumento da excreção renal nem bloqueio da aldosterona.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · β2-agonistas",
     "origin": "inedita",
     "ref": "FARM-PF2-25"
@@ -1242,7 +1242,7 @@
       "β2-agonista de longa ação isolado."
     ],
     "answerIndex": 3,
-    "explanation": "**Gabarito: D**\n\nCorticoide inalatório reduz inflamação, sintomas, crises e mortalidade. LABA só associado ao corticoide.",
+    "explanation": "**Gabarito: D**\n\nCorticoide inalatório reduz inflamação, sintomas, crises e mortalidade. LABA só associado ao corticoide.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O anti-H1 não controla a inflamação da asma; é usado em alergia respiratória, não como base do tratamento.\n- **B)** Incorreta. O beta-2 de curta ação regular é só resgate; não é controlador e seu uso frequente indica asma mal controlada.\n- **C)** Incorreta. A teofilina é fármaco de segunda linha, com janela estreita; não é a base do controle.\n- **D)** Correta. O corticoide inalatório é a base do tratamento de manutenção: reduz a inflamação, os sintomas, as crises e a mortalidade.\n- **E)** Incorreta. O beta-2 de longa ação isolado é contraindicado na asma (mais crises graves e mortes); só se usa associado ao corticoide inalatório.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · asma",
     "origin": "inedita",
     "ref": "FARM-PF2-26"
@@ -1264,7 +1264,7 @@
       "São contraindicados com corticoide."
     ],
     "answerIndex": 1,
-    "explanation": "**Gabarito: B**\n\nLABA em monoterapia na asma associou-se a mais crises graves e mortes.",
+    "explanation": "**Gabarito: B**\n\nLABA em monoterapia na asma associou-se a mais crises graves e mortes.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Os LABA causam, sim, tremor e taquicardia (efeitos beta).\n- **B)** Correta. Os beta-2 de longa ação não devem ser usados sem corticoide inalatório: em monoterapia na asma associaram-se a mais crises graves e mortes.\n- **C)** Incorreta. Eles agem como agonistas beta-2, não bloqueando o M3.\n- **D)** Incorreta. Não são base em monoterapia; sempre associados ao corticoide inalatório.\n- **E)** Incorreta. Não são contraindicados com corticoide; ao contrário, a associação é justamente a recomendada.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · asma",
     "origin": "inedita",
     "ref": "FARM-PF2-27"
@@ -1286,7 +1286,7 @@
       "Janela terapêutica estreita, com risco de arritmias e convulsões."
     ],
     "answerIndex": 4,
-    "explanation": "**Gabarito: E**\n\nInibe fosfodiesterases e antagoniza adenosina. Níveis alterados por CYP1A2 (ciprofloxacino, eritromicina ↑; tabaco ↓).",
+    "explanation": "**Gabarito: E**\n\nInibe fosfodiesterases e antagoniza adenosina. Níveis alterados por CYP1A2 (ciprofloxacino, eritromicina ↑; tabaco ↓).\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A teofilina tem, sim, efeito broncodilatador; o problema é outro.\n- **B)** Incorreta. Ela não causa hipoglicemia grave.\n- **C)** Incorreta. A teofilina não é antagonista beta-2.\n- **D)** Incorreta. Pode ser usada por via oral; não exige via intramuscular.\n- **E)** Correta. O uso é limitado pela janela terapêutica estreita: níveis elevados causam arritmias, convulsões e vômitos, exigindo monitoração.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · metilxantinas",
     "origin": "inedita",
     "ref": "FARM-PF2-28"
@@ -1308,7 +1308,7 @@
       "Teofilina oral isolada."
     ],
     "answerIndex": 1,
-    "explanation": "**Gabarito: B**\n\nSulfato de magnésio IV nos casos graves refratários.",
+    "explanation": "**Gabarito: B**\n\nSulfato de magnésio IV nos casos graves refratários.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O propranolol (beta-bloqueador não seletivo) é contraindicado na crise asmática: bloqueia o beta-2 e piora o broncoespasmo.\n- **B)** Correta. Na crise grave a base é beta-2 de curta ação + ipratrópio inalatórios, corticoide sistêmico e oxigênio (magnésio IV nos casos refratários).\n- **C)** Incorreta. Anti-histamínico e montelucaste não revertem a crise aguda.\n- **D)** Incorreta. LABA isolado não é tratamento de crise e é contraindicado em monoterapia.\n- **E)** Incorreta. Teofilina oral isolada não é a conduta da crise grave.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · crise asmática",
     "origin": "inedita",
     "ref": "FARM-PF2-29"
@@ -1330,7 +1330,7 @@
       "Estimulando receptores β2."
     ],
     "answerIndex": 3,
-    "explanation": "**Gabarito: D**\n\nÚtil na asma induzida por exercício/aspirina e na rinite alérgica; menos eficaz que o corticoide inalatório.",
+    "explanation": "**Gabarito: D**\n\nÚtil na asma induzida por exercício/aspirina e na rinite alérgica; menos eficaz que o corticoide inalatório.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O montelucaste não inibe a COX-2.\n- **B)** Incorreta. Ele não inibe a fosfolipase A2 (isso é o corticoide).\n- **C)** Incorreta. Ele não bloqueia receptores H1 (isso é dos anti-histamínicos).\n- **D)** Correta. O montelucaste bloqueia os receptores de leucotrienos cisteinílicos (CysLT1), reduzindo broncoconstrição e inflamação.\n- **E)** Incorreta. Ele não estimula o beta-2 (isso é do salbutamol).",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · antileucotrienos",
     "origin": "inedita",
     "ref": "FARM-PF2-30"
@@ -1352,7 +1352,7 @@
       "V, V, F, V"
     ],
     "answerIndex": 0,
-    "explanation": "**Gabarito: A**\n\nIsoproterenol: β1 + β2. No choque séptico, o vasopressor de escolha é a noradrenalina.",
+    "explanation": "**Gabarito: A**\n\nIsoproterenol: β1 + β2. No choque séptico, o vasopressor de escolha é a noradrenalina.\n\n**Comentário por alternativa**\n\n- **A)** Correta. A I e a III são verdadeiras (fenilefrina alfa-1 descongestionante; adrenalina prolonga o anestésico local), a II e a IV são falsas: isoproterenol é agonista beta (não alfa puro) e a dobutamina não é vasopressor do choque séptico.\n- **B)** Incorreta. Marca tudo falso, mas a I e a III são verdadeiras.\n- **C)** Incorreta. Diz a II verdadeira (isoproterenol alfa puro, falso) e a I falsa (ela é verdadeira).\n- **D)** Incorreta. Diz a IV verdadeira (dobutamina para vasoconstrição no choque séptico, falso) e a III falsa (ela é verdadeira).\n- **E)** Incorreta. Marca a II (isoproterenol alfa puro) e a IV (dobutamina no choque séptico) como verdadeiras, mas ambas são falsas.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · agonistas",
     "origin": "inedita",
     "ref": "FARM-PF2-31"
@@ -1374,7 +1374,7 @@
       "Bloqueia receptores α2."
     ],
     "answerIndex": 2,
-    "explanation": "**Gabarito: C**\n\nTambém é anestésico local (bloqueio de canais de Na⁺). β-bloqueador isolado é evitado na intoxicação (α sem oposição).",
+    "explanation": "**Gabarito: C**\n\nTambém é anestésico local (bloqueio de canais de Na⁺). β-bloqueador isolado é evitado na intoxicação (α sem oposição).\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A cocaína não libera acetilcolina.\n- **B)** Incorreta. Ela não inibe a MAO; esse é o mecanismo de outros simpatomiméticos.\n- **C)** Correta. A cocaína bloqueia a recaptação de noradrenalina pelo NET: a NA se acumula na fenda e causa hipertensão, taquicardia e vasoconstrição coronária.\n- **D)** Incorreta. Ela não estimula diretamente o beta-2; age indiretamente, acumulando NA.\n- **E)** Incorreta. Ela não bloqueia o alfa-2; o efeito é por bloqueio da recaptação de NA.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · simpatomiméticos indiretos",
     "origin": "inedita",
     "ref": "FARM-PF2-32"
@@ -1396,7 +1396,7 @@
       "Inibir a 5α-redutase."
     ],
     "answerIndex": 1,
-    "explanation": "**Gabarito: B**\n\nAção rápida; menos hipotensão que prazosina. A finasterida (5α-redutase) reduz o volume da próstata em meses.",
+    "explanation": "**Gabarito: B**\n\nAção rápida; menos hipotensão que prazosina. A finasterida (5α-redutase) reduz o volume da próstata em meses.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A tansulosina não estimula receptores muscarínicos vesicais.\n- **B)** Correta. A tansulosina bloqueia os receptores alfa-1A da próstata e do colo vesical, relaxando o músculo liso e melhorando o fluxo urinário na HPB.\n- **C)** Incorreta. Ela não ativa beta-3 (isso é da mirabegrona, para bexiga hiperativa).\n- **D)** Incorreta. A tansulosina não reduz o volume prostático; quem faz isso é a finasterida, em meses.\n- **E)** Incorreta. Ela não inibe a 5-alfa-redutase (isso é a finasterida).",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · α1A",
     "origin": "inedita",
     "ref": "FARM-PF2-33"
@@ -1418,7 +1418,7 @@
       "Losartana."
     ],
     "answerIndex": 2,
-    "explanation": "**Gabarito: C**\n\nPró-fármaco → α-metilnoradrenalina (agonista α2 central). IECA e BRA são contraindicados na gestação.",
+    "explanation": "**Gabarito: C**\n\nPró-fármaco → α-metilnoradrenalina (agonista α2 central). IECA e BRA são contraindicados na gestação.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O enalapril (IECA) é contraindicado na gestação (fetotoxicidade).\n- **B)** Incorreta. O propranolol não é a escolha tradicional de ação central na gestante.\n- **C)** Correta. A metildopa é o anti-hipertensivo de ação central seguro e tradicional na gestação (pró-fármaco da alfa-metilnoradrenalina, agonista alfa-2 central).\n- **D)** Incorreta. A fenilefrina é agonista alfa-1 (vasoconstritor/descongestionante), não anti-hipertensivo.\n- **E)** Incorreta. A losartana (BRA) é contraindicada na gestação.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · anti-hipertensivos simpatolíticos",
     "origin": "inedita",
     "ref": "FARM-PF2-34"
@@ -1454,7 +1454,7 @@
       "Os coxibes inibem mais a COX-1."
     ],
     "answerIndex": 3,
-    "explanation": "**Gabarito: D**\n\nCOX-1: estômago, plaquetas (TXA2), rim. COX-2: induzível na inflamação; constitutiva no rim e no endotélio (PGI2).",
+    "explanation": "**Gabarito: D**\n\nCOX-1: estômago, plaquetas (TXA2), rim. COX-2: induzível na inflamação; constitutiva no rim e no endotélio (PGI2).\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A COX-1 é constitutiva (presente o tempo todo), não aparece só na inflamação.\n- **B)** Incorreta. A COX das plaquetas é a COX-1 (produz o tromboxano), não a COX-2.\n- **C)** Incorreta. Quem produz o tromboxano A2 plaquetário é a COX-1.\n- **D)** Correta. A COX-1 é constitutiva e protege a mucosa gástrica (além de plaquetas e rim); a COX-2 é sobretudo induzível na inflamação.\n- **E)** Incorreta. Os coxibes inibem preferencialmente a COX-2, não a COX-1.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · isoformas",
     "origin": "inedita",
     "ref": "FARM-PF3-01"
@@ -1476,7 +1476,7 @@
       "Bloqueia o receptor P2Y12 de forma reversível."
     ],
     "answerIndex": 2,
-    "explanation": "**Gabarito: C**\n\nA plaqueta não tem núcleo para sintetizar nova enzima; o efeito dura a vida da plaqueta.",
+    "explanation": "**Gabarito: C**\n\nA plaqueta não tem núcleo para sintetizar nova enzima; o efeito dura a vida da plaqueta.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O AAS não tem eliminação renal lenta; o efeito longo vem da inibição irreversível da enzima plaquetária.\n- **B)** Incorreta. O AAS antiagregante não age inibindo a síntese hepática de fatores de coagulação (isso é a varfarina).\n- **C)** Correta. O AAS acetila a COX-1 plaquetária de forma irreversível; como a plaqueta não tem núcleo para sintetizar nova enzima, o efeito dura toda a vida da plaqueta (7 a 10 dias).\n- **D)** Incorreta. O efeito antiagregante vem da inibição irreversível da COX-1, não de bloqueio reversível da COX-2.\n- **E)** Incorreta. Bloqueio do receptor P2Y12 é o mecanismo do clopidogrel, não do AAS.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · ácido acetilsalicílico",
     "origin": "inedita",
     "ref": "FARM-PF3-02"
@@ -1498,7 +1498,7 @@
       "Síndrome de Reye."
     ],
     "answerIndex": 4,
-    "explanation": "**Gabarito: E**\n\nEncefalopatia aguda com esteatose hepática microvesicular.",
+    "explanation": "**Gabarito: E**\n\nEncefalopatia aguda com esteatose hepática microvesicular.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Hipertermia maligna é desencadeada por halogenados e succinilcolina, não pelo AAS.\n- **B)** Incorreta. Agranulocitose é o risco grave da dipirona, não do AAS na criança.\n- **C)** Incorreta. A Stevens-Johnson não é o risco clássico do AAS em criança com virose.\n- **D)** Incorreta. A síndrome serotoninérgica se associa a fármacos serotoninérgicos (tramadol, ISRS), não ao AAS.\n- **E)** Correta. Em crianças com varicela ou influenza o AAS associa-se à síndrome de Reye (encefalopatia aguda com esteatose hepática microvesicular): por isso é evitado.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · AAS em crianças",
     "origin": "inedita",
     "ref": "FARM-PF3-03"
@@ -1520,7 +1520,7 @@
       "Naloxona, que antagoniza o paracetamol."
     ],
     "answerIndex": 0,
-    "explanation": "**Gabarito: A**\n\nO NAPQI (via CYP2E1) causa necrose centrolobular quando a glutationa se esgota. Etilistas e jejum têm maior risco.",
+    "explanation": "**Gabarito: A**\n\nO NAPQI (via CYP2E1) causa necrose centrolobular quando a glutationa se esgota. Etilistas e jejum têm maior risco.\n\n**Comentário por alternativa**\n\n- **A)** Correta. A N-acetilcisteína repõe a glutationa e neutraliza o NAPQI, o metabólito tóxico (via CYP2E1) que causa a necrose hepática.\n- **B)** Incorreta. O carvão ativado reduz a absorção se precoce, mas não reverte a necrose hepática já instalada.\n- **C)** Incorreta. A vitamina K corrige coagulopatia por deficiência de fatores dependentes dela; não é o antídoto do paracetamol.\n- **D)** Incorreta. O flumazenil reverte benzodiazepínicos, não o paracetamol.\n- **E)** Incorreta. A naloxona antagoniza opioides; não age no paracetamol.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · paracetamol",
     "origin": "inedita",
     "ref": "FARM-PF3-04"
@@ -1542,7 +1542,7 @@
       "Ibuprofeno."
     ],
     "answerIndex": 1,
-    "explanation": "**Gabarito: B**\n\nAINEs e AAS aumentam o risco de sangramento (antiagregação, lesão gástrica) e devem ser evitados na dengue.",
+    "explanation": "**Gabarito: B**\n\nAINEs e AAS aumentam o risco de sangramento (antiagregação, lesão gástrica) e devem ser evitados na dengue.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O cetoprofeno é AINE e deve ser evitado na dengue (risco de sangramento).\n- **B)** Correta. Na dengue usam-se paracetamol ou dipirona, que não afetam plaquetas nem mucosa gástrica.\n- **C)** Incorreta. O AAS é contraindicado na dengue (antiagregação e lesão gástrica aumentam o risco hemorrágico).\n- **D)** Incorreta. O diclofenaco é AINE e deve ser evitado na dengue.\n- **E)** Incorreta. O ibuprofeno é AINE e deve ser evitado na dengue.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · escolha do antitérmico",
     "origin": "inedita",
     "ref": "FARM-PF3-05"
@@ -1564,7 +1564,7 @@
       "Vasodilatação da arteríola eferente."
     ],
     "answerIndex": 1,
-    "explanation": "**Gabarito: B**\n\n\"Triplo golpe\": IECA (dilata a eferente) + diurético (hipovolemia) + AINE (contrai a aferente) → queda da filtração.",
+    "explanation": "**Gabarito: B**\n\n\"Triplo golpe\": IECA (dilata a eferente) + diurético (hipovolemia) + AINE (contrai a aferente) → queda da filtração.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Não há glomerulonefrite por imunocomplexos aqui; a lesão é hemodinâmica.\n- **B)** Correta. O AINE inibe as prostaglandinas que dilatam a arteríola aferente; somado ao IECA (dilata a eferente) e ao diurético (hipovolemia), configura o triplo golpe e derruba a filtração.\n- **C)** Incorreta. O diclofenaco não forma cristais obstrutivos nos túbulos.\n- **D)** Incorreta. O AINE reduz (não aumenta) a excreção de sódio, o que contribui para edema e hipertensão.\n- **E)** Incorreta. Quem dilata a eferente é o IECA; o AINE contrai a aferente.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · nefrotoxicidade",
     "origin": "inedita",
     "ref": "FARM-PF3-06"
@@ -1586,7 +1586,7 @@
       "Redução da prostaciclina endotelial com tromboxano preservado."
     ],
     "answerIndex": 4,
-    "explanation": "**Gabarito: E**\n\nDesequilíbrio pró-trombótico (↓ PGI2 vasodilatadora e antiagregante; TXA2 plaquetário intacto).",
+    "explanation": "**Gabarito: E**\n\nDesequilíbrio pró-trombótico (↓ PGI2 vasodilatadora e antiagregante; TXA2 plaquetário intacto).\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Os coxibes REDUZEM a prostaciclina endotelial, não a aumentam.\n- **B)** Incorreta. Os coxibes quase não inibem a COX-1 plaquetária; o tromboxano fica preservado, o que agrava o risco.\n- **C)** Incorreta. Eles não aumentam o óxido nítrico.\n- **D)** Incorreta. Eles não bloqueiam receptores beta-1.\n- **E)** Correta. Os coxibes reduzem a prostaciclina endotelial (antiagregante e vasodilatadora, via COX-2) sem reduzir o tromboxano plaquetário (via COX-1): balanço pró-trombótico, com IAM e AVC.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · inibidores seletivos da COX-2",
     "origin": "inedita",
     "ref": "FARM-PF3-07"
@@ -1608,7 +1608,7 @@
       "I, II, III e IV."
     ],
     "answerIndex": 2,
-    "explanation": "**Gabarito: C**\n\nAINEs elevam a PA e antagonizam anti-hipertensivos (retenção de Na⁺).",
+    "explanation": "**Gabarito: C**\n\nAINEs elevam a PA e antagonizam anti-hipertensivos (retenção de Na⁺).\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A II e a IV estão certas, mas falta a I (úlcera e sangramento GI), também verdadeira.\n- **B)** Incorreta. A I e a II estão certas, mas falta a IV (retenção de sódio e edema), também verdadeira.\n- **C)** Correta. I (úlcera/sangramento), II (broncoespasmo em asmáticos sensíveis à aspirina) e IV (retenção de sódio e edema) são verdadeiras; só a III é falsa.\n- **D)** Incorreta. A II está certa, mas a I e a IV também estão corretas.\n- **E)** Incorreta. Inclui a III, que é falsa: os AINEs ELEVAM a pressão e antagonizam anti-hipertensivos, não a reduzem.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · efeitos adversos dos AINEs",
     "origin": "inedita",
     "ref": "FARM-PF3-08"
@@ -1630,7 +1630,7 @@
       "Neutraliza o ácido no lúmen."
     ],
     "answerIndex": 0,
-    "explanation": "**Gabarito: A**\n\nReduz secreção ácida e aumenta muco/bicarbonato. Contraindicado na gestação (contrações uterinas).",
+    "explanation": "**Gabarito: A**\n\nReduz secreção ácida e aumenta muco/bicarbonato. Contraindicado na gestação (contrações uterinas).\n\n**Comentário por alternativa**\n\n- **A)** Correta. O misoprostol é análogo da PGE1: repõe a prostaglandina protetora, reduz a secreção ácida e aumenta muco e bicarbonato, protegendo a mucosa gástrica.\n- **B)** Incorreta. Ele não inibe a bomba de prótons (isso é o omeprazol); age como análogo de prostaglandina.\n- **C)** Incorreta. Ele não bloqueia receptores H2.\n- **D)** Incorreta. Ele não aumenta a absorção do AINE.\n- **E)** Incorreta. Ele não age neutralizando ácido no lúmen (isso são os antiácidos).",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · análogos de prostaglandinas",
     "origin": "inedita",
     "ref": "FARM-PF3-09"
@@ -1652,7 +1652,7 @@
       "Fibrose pulmonar."
     ],
     "answerIndex": 3,
-    "explanation": "**Gabarito: D**\n\nOutros: hipotensão (infusão rápida) e reações alérgicas.",
+    "explanation": "**Gabarito: D**\n\nOutros: hipotensão (infusão rápida) e reações alérgicas.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Ototoxicidade associa-se a salicilato em dose alta e aminoglicosídeos, não é o efeito grave clássico da dipirona.\n- **B)** Incorreta. Síndrome de Reye liga-se ao AAS em crianças, não à dipirona.\n- **C)** Incorreta. Necrose hepática centrolobular é da intoxicação por paracetamol.\n- **D)** Correta. O efeito adverso grave e raro da dipirona é a agranulocitose (também pode causar hipotensão em infusão rápida).\n- **E)** Incorreta. Fibrose pulmonar não é efeito típico da dipirona.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · dipirona",
     "origin": "inedita",
     "ref": "FARM-PF3-10"
@@ -1674,7 +1674,7 @@
       "Alcalose metabólica isolada."
     ],
     "answerIndex": 0,
-    "explanation": "**Gabarito: A**\n\nEstímulo direto do centro respiratório + desacoplamento da fosforilação oxidativa. Zumbido é sinal precoce. Tratamento: alcalinização urinária, diálise se grave.",
+    "explanation": "**Gabarito: A**\n\nEstímulo direto do centro respiratório + desacoplamento da fosforilação oxidativa. Zumbido é sinal precoce. Tratamento: alcalinização urinária, diálise se grave.\n\n**Comentário por alternativa**\n\n- **A)** Correta. Na intoxicação por AAS o adulto faz alcalose respiratória inicial (estímulo direto do centro respiratório) seguida de acidose metabólica (desacoplamento da fosforilação oxidativa).\n- **B)** Incorreta. Não é acidose respiratória pura: há hiperventilação (alcalose respiratória) no início.\n- **C)** Incorreta. A acidose metabólica do AAS cursa com ânion gap AUMENTADO, não normal.\n- **D)** Incorreta. Há, sim, distúrbio ácido-base característico.\n- **E)** Incorreta. Não é alcalose metabólica isolada; o padrão é misto (alcalose respiratória + acidose metabólica).",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · AAS",
     "origin": "inedita",
     "ref": "FARM-PF3-11"
@@ -1696,7 +1696,7 @@
       "Redução da PGE2 no hipotálamo."
     ],
     "answerIndex": 4,
-    "explanation": "**Gabarito: E**\n\nPirógenos (IL-1, IL-6, TNF) induzem COX-2 hipotalâmica → PGE2 eleva o ponto de ajuste térmico.",
+    "explanation": "**Gabarito: E**\n\nPirógenos (IL-1, IL-6, TNF) induzem COX-2 hipotalâmica → PGE2 eleva o ponto de ajuste térmico.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Os antipiréticos reduzem (não aumentam) a produção de calor; o efeito é central, sobre o ponto de ajuste.\n- **B)** Incorreta. A antipirese não se deve a vasoconstrição periférica.\n- **C)** Incorreta. Eles não bloqueiam receptores de IL-1; agem a jusante, reduzindo a PGE2.\n- **D)** Incorreta. Eles não inibem o TNF-alfa dos macrófagos.\n- **E)** Correta. O efeito antitérmico vem da redução da PGE2 no hipotálamo (os pirógenos induzem COX-2 e a PGE2 eleva o ponto de ajuste térmico).",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · antipirese",
     "origin": "inedita",
     "ref": "FARM-PF3-12"
@@ -1718,7 +1718,7 @@
       "V, F, F, F"
     ],
     "answerIndex": 2,
-    "explanation": "**Gabarito: C**\n\nO álcool induz CYP2E1 (mais NAPQI) e reduz a glutationa → mais hepatotoxicidade.",
+    "explanation": "**Gabarito: C**\n\nO álcool induz CYP2E1 (mais NAPQI) e reduz a glutationa → mais hepatotoxicidade.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Erra a I (o paracetamol TEM boa ação analgésica e antitérmica, é verdadeira) e a IV (o etilismo AUMENTA, não reduz, a hepatotoxicidade).\n- **B)** Incorreta. Erra a I, que é verdadeira (boa ação analgésica e antitérmica).\n- **C)** Correta. I (boa ação analgésica e antitérmica) e III (seguro para a mucosa em dose terapêutica) são verdadeiras; II (potente anti-inflamatório periférico) e IV (etilismo reduz a hepatotoxicidade) são falsas.\n- **D)** Incorreta. Marca tudo falso, mas a I e a III são verdadeiras.\n- **E)** Incorreta. Acerta a I verdadeira, mas erra a III (o paracetamol É seguro para a mucosa em dose terapêutica, portanto verdadeira).",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · paracetamol",
     "origin": "inedita",
     "ref": "FARM-PF3-13"
@@ -1740,7 +1740,7 @@
       "Agem como diuréticos."
     ],
     "answerIndex": 1,
-    "explanation": "**Gabarito: B**\n\nA PGE mantém o canal pérvio (alprostadil é usado quando se quer mantê-lo aberto).",
+    "explanation": "**Gabarito: B**\n\nA PGE mantém o canal pérvio (alprostadil é usado quando se quer mantê-lo aberto).\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A indometacina/ibuprofeno não dilatam o canal; ao reduzir as prostaglandinas, favorecem seu fechamento.\n- **B)** Correta. A PGE mantém o canal arterial pérvio; inibir a COX reduz a PGE e favorece o fechamento do canal no prematuro.\n- **C)** Incorreta. É o contrário: as prostaglandinas MANTÊM o canal aberto, não o fecham.\n- **D)** Incorreta. Esses fármacos não bloqueiam receptores beta-1.\n- **E)** Incorreta. O efeito não é diurético; é a queda das prostaglandinas que mantêm o canal.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · usos especiais",
     "origin": "inedita",
     "ref": "FARM-PF3-14"
@@ -1762,7 +1762,7 @@
       "Inibem a ciclo-oxigenase."
     ],
     "answerIndex": 3,
-    "explanation": "**Gabarito: D**\n\nA indução de lipocortina (anexina-1) e a inibição da fosfolipase A2 são mecanismos dos **corticoides**.",
+    "explanation": "**Gabarito: D**\n\nA indução de lipocortina (anexina-1) e a inibição da fosfolipase A2 são mecanismos dos **corticoides**.\n\n**Comentário por alternativa**\n\n- **A)** Verdadeira. Os AINEs têm efeito analgésico, antipirético e anti-inflamatório (o paracetamol é exceção quanto ao anti-inflamatório).\n- **B)** Verdadeira. Os AINEs podem causar lesão renal (reduzem as prostaglandinas que mantêm a perfusão renal).\n- **C)** Verdadeira. Ao inibir a COX, reduzem a síntese de prostaglandinas e de tromboxanos.\n- **D)** Falsa (gabarito). Induzir a lipocortina e inibir a fosfolipase A2 é mecanismo dos CORTICOIDES; o AINE age inibindo a ciclo-oxigenase.\n- **E)** Verdadeira. O mecanismo central dos AINEs é inibir a ciclo-oxigenase.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · AINEs",
     "origin": "inedita",
     "ref": "FARM-PF3-15"
@@ -1784,7 +1784,7 @@
       "Aumento de prostaglandinas broncodilatadoras."
     ],
     "answerIndex": 1,
-    "explanation": "**Gabarito: B**\n\nMais leucotrienos (broncoconstritores). Associa-se a pólipos nasais e rinossinusite (doença respiratória exacerbada por aspirina).",
+    "explanation": "**Gabarito: B**\n\nMais leucotrienos (broncoconstritores). Associa-se a pólipos nasais e rinossinusite (doença respiratória exacerbada por aspirina).\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A asma por AAS não depende obrigatoriamente de IgE; o mecanismo é farmacológico (desvio de via).\n- **B)** Correta. Com a COX bloqueada, o ácido araquidônico é desviado para a 5-lipoxigenase, gerando mais leucotrienos broncoconstritores: broncoespasmo.\n- **C)** Incorreta. Não é estímulo vagal direto.\n- **D)** Incorreta. O AAS não bloqueia receptores beta-2.\n- **E)** Incorreta. Não há aumento de prostaglandinas broncodilatadoras; ao contrário, há desvio para leucotrienos.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · asma induzida por aspirina",
     "origin": "inedita",
     "ref": "FARM-PF3-16"
@@ -1815,7 +1815,7 @@
       false
     ],
     "tfStyle": "check",
-    "explanation": "**Gabarito: Úlcera péptica prévia; Doença renal crônica; Uso de anticoagulante; Insuficiência cardíaca**\n\nEm IC os AINEs retêm sódio e descompensam a doença.",
+    "explanation": "**Gabarito: Úlcera péptica prévia; Doença renal crônica; Uso de anticoagulante; Insuficiência cardíaca**\n\nEm IC os AINEs retêm sódio e descompensam a doença.\n\n**Comentário por afirmativa**\n\n- **1)** Verdadeira. Úlcera péptica prévia é situação clássica de risco com AINE (sangramento digestivo).\n- **2)** Verdadeira. Na doença renal crônica o AINE reduz a perfusão renal e piora a função: exige cautela.\n- **3)** Falsa. Cefaleia tensional em jovem saudável é uso comum e de baixo risco; não contraindica o AINE.\n- **4)** Verdadeira. Com anticoagulante o AINE soma risco de sangramento (lesão de mucosa e antiagregação).\n- **5)** Verdadeira. Na insuficiência cardíaca o AINE retém sódio e água e pode descompensar a doença.\n- **6)** Falsa. Dor muscular leve sem comorbidades é uso habitual e seguro por poucos dias; não é situação a evitar.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · uso seguro de AINEs",
     "origin": "inedita",
     "ref": "FARM-PF3-17"
@@ -1851,7 +1851,7 @@
       "Aldosterona."
     ],
     "answerIndex": 2,
-    "explanation": "**Gabarito: C**\n\nDexametasona/betametasona: ~25–30× a hidrocortisona; usadas no edema cerebral vasogênico e na maturação pulmonar fetal.",
+    "explanation": "**Gabarito: C**\n\nDexametasona/betametasona: ~25–30× a hidrocortisona; usadas no edema cerebral vasogênico e na maturação pulmonar fetal.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A prednisona tem potência intermediária e ainda algum efeito mineralocorticoide; não é a de maior potência sem mineralocorticoide.\n- **B)** Incorreta. A fludrocortisona é potente MINERALOCORTICOIDE (retém sódio), o oposto do pedido.\n- **C)** Correta. A dexametasona tem alta potência anti-inflamatória (cerca de 25 a 30 vezes a hidrocortisona) e praticamente sem efeito mineralocorticoide.\n- **D)** Incorreta. A hidrocortisona tem baixa potência anti-inflamatória e efeito mineralocorticoide significativo.\n- **E)** Incorreta. A aldosterona é o mineralocorticoide puro, sem ação anti-inflamatória relevante.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · potência",
     "origin": "inedita",
     "ref": "FARM-PF3-19"
@@ -1873,7 +1873,7 @@
       "Fludrocortisona, para repor o efeito mineralocorticoide."
     ],
     "answerIndex": 4,
-    "explanation": "**Gabarito: E**\n\nNa doença de Addison falta aldosterona (zona glomerulosa) além do cortisol.",
+    "explanation": "**Gabarito: E**\n\nNa doença de Addison falta aldosterona (zona glomerulosa) além do cortisol.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O cetoconazol inibe a síntese de esteroides (usado no Cushing), não é reposição na insuficiência adrenal.\n- **B)** Incorreta. Dar prednisona em dose alta não repõe o mineralocorticoide que falta na Addison.\n- **C)** Incorreta. A espironolactona é antagonista mineralocorticoide: agravaria a falta de aldosterona.\n- **D)** Incorreta. A dexametasona não tem efeito mineralocorticoide, logo não repõe a aldosterona.\n- **E)** Correta. Na insuficiência adrenal primária (Addison) falta também a aldosterona; associa-se a fludrocortisona para repor o efeito mineralocorticoide.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · mineralocorticoides",
     "origin": "inedita",
     "ref": "FARM-PF3-20"
@@ -1895,7 +1895,7 @@
       "Hipertensão por excesso de cortisol."
     ],
     "answerIndex": 0,
-    "explanation": "**Gabarito: A**\n\nO corticoide exógeno suprime CRH/ACTH e atrofia o córtex adrenal → desmame gradual.",
+    "explanation": "**Gabarito: A**\n\nO corticoide exógeno suprime CRH/ACTH e atrofia o córtex adrenal → desmame gradual.\n\n**Comentário por alternativa**\n\n- **A)** Correta. A suspensão abrupta após uso prolongado causa insuficiência adrenal aguda, pois o corticoide exógeno suprimiu o eixo HHA e atrofiou o córtex adrenal.\n- **B)** Incorreta. O risco da RETIRADA não é hiperglicemia; essa seria do uso continuado.\n- **C)** Incorreta. O Cushing resulta do excesso (uso crônico), não da suspensão.\n- **D)** Incorreta. Na retirada não há excesso de aldosterona nem hipercalemia por esse mecanismo.\n- **E)** Incorreta. A suspensão retira o cortisol exógeno; não causa hipertensão por excesso de cortisol.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · supressão do eixo HHA",
     "origin": "inedita",
     "ref": "FARM-PF3-21"
@@ -1917,7 +1917,7 @@
       "I, III e IV, apenas."
     ],
     "answerIndex": 3,
-    "explanation": "**Gabarito: D**\n\nCausam **miopatia** proximal (catabolismo proteico).",
+    "explanation": "**Gabarito: D**\n\nCausam **miopatia** proximal (catabolismo proteico).\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A IV está certa, mas a I (hiperglicemia) e a II (osteoporose) também são verdadeiras.\n- **B)** Incorreta. Inclui a III, que é falsa: o corticoide causa MIOPATIA proximal (catabolismo), não ganho de massa muscular.\n- **C)** Incorreta. Inclui a III (falsa) e omite a II e a IV, que são verdadeiras.\n- **D)** Correta. I (hiperglicemia por gliconeogênese), II (osteoporose) e IV (mais infecções) são verdadeiras; só a III é falsa.\n- **E)** Incorreta. Inclui a III, que é falsa (há perda, não ganho, de massa muscular proximal).",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · uso crônico",
     "origin": "inedita",
     "ref": "FARM-PF3-22"
@@ -1939,7 +1939,7 @@
       "Bloquear receptores H1."
     ],
     "answerIndex": 0,
-    "explanation": "**Gabarito: A**\n\nInibem NF-κB e AP-1 (↓ citocinas, COX-2), induzem anexina-1 (↓ fosfolipase A2).",
+    "explanation": "**Gabarito: A**\n\nInibem NF-κB e AP-1 (↓ citocinas, COX-2), induzem anexina-1 (↓ fosfolipase A2).\n\n**Comentário por alternativa**\n\n- **A)** Correta. O glicocorticoide liga-se a receptor intracelular e altera a transcrição gênica (inibe NF-kB e AP-1, reduz citocinas e COX-2, induz anexina-1).\n- **B)** Incorreta. Inibir a COX de forma irreversível é mecanismo do AAS, não do corticoide.\n- **C)** Incorreta. Antagonizar receptores de leucotrienos é do montelucaste.\n- **D)** Incorreta. Ativar receptores beta-2 de membrana é dos beta-2-agonistas.\n- **E)** Incorreta. Bloquear receptores H1 é dos anti-histamínicos.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · mecanismo de ação",
     "origin": "inedita",
     "ref": "FARM-PF3-23"
@@ -1961,7 +1961,7 @@
       "Neutrofilia com linfopenia e eosinopenia."
     ],
     "answerIndex": 4,
-    "explanation": "**Gabarito: E**\n\nNeutrofilia por desmarginação e liberação medular; redistribuição de linfócitos e eosinófilos.",
+    "explanation": "**Gabarito: E**\n\nNeutrofilia por desmarginação e liberação medular; redistribuição de linfócitos e eosinófilos.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O corticoide causa neutroFILIA (não neutropenia) e linfoPENIA (não linfocitose).\n- **B)** Incorreta. O corticoide causa eosinoPENIA, não eosinofilia.\n- **C)** Incorreta. Plaquetopenia grave não é efeito esperado.\n- **D)** Incorreta. Anemia hemolítica não é o achado do corticoide em dose alta.\n- **E)** Correta. Espera-se neutrofilia (desmarginação e liberação medular) com linfopenia e eosinopenia (redistribuição).",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · efeitos hematológicos",
     "origin": "inedita",
     "ref": "FARM-PF3-24"
@@ -1983,7 +1983,7 @@
       "Suspender o corticoide."
     ],
     "answerIndex": 1,
-    "explanation": "**Gabarito: B**\n\nTambém reduz disfonia e absorção sistêmica.",
+    "explanation": "**Gabarito: B**\n\nTambém reduz disfonia e absorção sistêmica.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Não se usa antifúngico profilático contínuo de rotina; a medida é higiene e técnica inalatória.\n- **B)** Correta. Usar espaçador e lavar a boca após a inalação reduz a candidíase oral, a disfonia e a absorção sistêmica.\n- **C)** Incorreta. Inalar sem enxaguar não previne a candidíase; o enxágue é parte da orientação.\n- **D)** Incorreta. Trocar por corticoide oral aumenta os efeitos sistêmicos, não resolve o problema local.\n- **E)** Incorreta. Não se deve suspender o corticoide inalatório (base do controle da asma) por causa de candidíase.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · corticoide inalatório",
     "origin": "inedita",
     "ref": "FARM-PF3-25"
@@ -2005,7 +2005,7 @@
       "V, V, V, V"
     ],
     "answerIndex": 3,
-    "explanation": "**Gabarito: D**\n\nNa anafilaxia a primeira escolha é adrenalina IM; corticoide é adjuvante.",
+    "explanation": "**Gabarito: D**\n\nNa anafilaxia a primeira escolha é adrenalina IM; corticoide é adjuvante.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Marca a III (anafilaxia) como verdadeira, mas o corticoide NÃO é primeira escolha isolada na anafilaxia (é a adrenalina IM).\n- **B)** Incorreta. Erra a II (maturação pulmonar fetal, que é verdadeira) e acerta errado a III como verdadeira.\n- **C)** Incorreta. Marca a I (edema cerebral) como falsa, sendo verdadeira, e a III como verdadeira, sendo falsa.\n- **D)** Correta. I (edema cerebral vasogênico), II (maturação pulmonar fetal) e IV (exacerbação de DPOC) são usos corretos; só a III é falsa (anafilaxia é adrenalina).\n- **E)** Incorreta. Marca a III como verdadeira; o corticoide é apenas adjuvante na anafilaxia, não a primeira escolha.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · usos clínicos",
     "origin": "inedita",
     "ref": "FARM-PF3-26"
@@ -2027,7 +2027,7 @@
       "ACTH baixo e cortisol endógeno alto."
     ],
     "answerIndex": 2,
-    "explanation": "**Gabarito: C**\n\nO corticoide exógeno faz feedback negativo. Na doença de Cushing (adenoma hipofisário), ACTH e cortisol estão altos.",
+    "explanation": "**Gabarito: C**\n\nO corticoide exógeno faz feedback negativo. Na doença de Cushing (adenoma hipofisário), ACTH e cortisol estão altos.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. No Cushing iatrogênico os níveis não estão normais; há supressão.\n- **B)** Incorreta. ACTH e cortisol altos ocorrem na doença de Cushing (adenoma hipofisário), não no iatrogênico.\n- **C)** Correta. O corticoide exógeno faz feedback negativo: ACTH e cortisol endógeno ficam baixos.\n- **D)** Incorreta. ACTH alto e cortisol baixo sugerem insuficiência adrenal primária, não Cushing iatrogênico.\n- **E)** Incorreta. Não há ACTH baixo com cortisol endógeno alto; o cortisol endógeno está suprimido.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · eixo hipotálamo-hipófise-adrenal",
     "origin": "inedita",
     "ref": "FARM-PF3-27"
@@ -2049,7 +2049,7 @@
       "Cortisona."
     ],
     "answerIndex": 0,
-    "explanation": "**Gabarito: A**\n\nEm hepatopatas graves prefere-se a prednisolona.",
+    "explanation": "**Gabarito: A**\n\nEm hepatopatas graves prefere-se a prednisolona.\n\n**Comentário por alternativa**\n\n- **A)** Correta. A prednisona é pró-fármaco ativado no fígado em prednisolona (por isso se prefere prednisolona no hepatopata grave).\n- **B)** Incorreta. Ela não é convertida em hidrocortisona.\n- **C)** Incorreta. Ela não origina fludrocortisona.\n- **D)** Incorreta. Ela não é convertida em dexametasona.\n- **E)** Incorreta. Cortisona é outro pró-fármaco (vira cortisol); não é o produto da prednisona.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · farmacocinética",
     "origin": "inedita",
     "ref": "FARM-PF3-28"
@@ -2071,7 +2071,7 @@
       "Apenas anti-inflamatório não esteroidal."
     ],
     "answerIndex": 2,
-    "explanation": "**Gabarito: C**\n\nGlicocorticoides inibem osteoblastos e a absorção de cálcio — principal causa de osteoporose secundária.",
+    "explanation": "**Gabarito: C**\n\nGlicocorticoides inibem osteoblastos e a absorção de cálcio — principal causa de osteoporose secundária.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Estrogênio não é indicado a todos; a profilaxia da osteoporose por corticoide é cálcio, vitamina D e bisfosfonato.\n- **B)** Incorreta. Fludrocortisona é mineralocorticoide, não previne a osteoporose induzida por corticoide.\n- **C)** Correta. Em uso prolongado de dose significativa deve-se dar cálcio e vitamina D e avaliar bisfosfonato, pois o corticoide é a principal causa de osteoporose secundária.\n- **D)** Incorreta. Não se deve suspender bruscamente o corticoide (risco de insuficiência adrenal); a questão é prevenir a osteoporose.\n- **E)** Incorreta. AINE isolado não previne a perda óssea do corticoide.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · efeitos ósseos",
     "origin": "inedita",
     "ref": "FARM-PF3-29"
@@ -2107,7 +2107,7 @@
       "Depressão respiratória."
     ],
     "answerIndex": 3,
-    "explanation": "**Gabarito: D**\n\nMiose e constipação persistem — prescrever laxante em uso crônico.",
+    "explanation": "**Gabarito: D**\n\nMiose e constipação persistem — prescrever laxante em uso crônico.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A analgesia desenvolve tolerância (é preciso aumentar a dose).\n- **B)** Incorreta. A euforia desenvolve tolerância com o uso repetido.\n- **C)** Incorreta. A náusea costuma diminuir (tolerância) após os primeiros dias.\n- **D)** Correta. A constipação (e a miose) praticamente não desenvolve tolerância: persiste em uso crônico, por isso se prescreve laxante junto.\n- **E)** Incorreta. A depressão respiratória desenvolve tolerância parcial com o uso continuado.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · receptores",
     "origin": "inedita",
     "ref": "FARM-PF3-31"
@@ -2129,7 +2129,7 @@
       "O metabólito ativo morfina-6-glicuronídeo se acumula."
     ],
     "answerIndex": 4,
-    "explanation": "**Gabarito: E**\n\nPreferir fentanil ou metadona com ajuste na doença renal.",
+    "explanation": "**Gabarito: E**\n\nPreferir fentanil ou metadona com ajuste na doença renal.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O rim não converte morfina em naloxona.\n- **B)** Incorreta. A sedação prolongada não se deve a falha de absorção.\n- **C)** Incorreta. Não há indução do CYP2D6 explicando o acúmulo; o problema é renal.\n- **D)** Incorreta. A morfina não passa a ser eliminada pela bile na insuficiência renal.\n- **E)** Correta. Na insuficiência renal grave acumula-se o metabólito ativo morfina-6-glicuronídeo, de excreção renal, prolongando a sedação; preferem-se fentanil ou metadona.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · farmacocinética",
     "origin": "inedita",
     "ref": "FARM-PF3-32"
@@ -2151,7 +2151,7 @@
       "Não sofre metabolismo hepático."
     ],
     "answerIndex": 1,
-    "explanation": "**Gabarito: B**\n\nMetabolizadores ultrarrápidos → excesso de morfina (mortes em crianças); lentos → pouca analgesia.",
+    "explanation": "**Gabarito: B**\n\nMetabolizadores ultrarrápidos → excesso de morfina (mortes em crianças); lentos → pouca analgesia.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A codeína não é eliminada inalterada pelos pulmões.\n- **B)** Correta. A codeína é pró-fármaco convertido em morfina pelo CYP2D6, cuja atividade varia geneticamente: lentos têm pouca analgesia, ultrarrápidos têm excesso de morfina (risco de intoxicação).\n- **C)** Incorreta. A codeína é agonista (fraco), não antagonista mu.\n- **D)** Incorreta. Ela não age apenas em receptores kappa; o efeito vem da morfina (mu).\n- **E)** Incorreta. Ela sofre metabolismo hepático (justamente a conversão pelo CYP2D6).",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · codeína",
     "origin": "inedita",
     "ref": "FARM-PF3-33"
@@ -2173,7 +2173,7 @@
       "Provoca hipoglicemia."
     ],
     "answerIndex": 3,
-    "explanation": "**Gabarito: D**\n\nTambém interage com IMAO (síndrome serotoninérgica).",
+    "explanation": "**Gabarito: D**\n\nTambém interage com IMAO (síndrome serotoninérgica).\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A meperidina não é antagonista da naloxona (a naloxona a reverte, como a outros opioides).\n- **B)** Incorreta. Ela não causa miose irreversível.\n- **C)** Incorreta. A meperidina tem, sim, efeito analgésico.\n- **D)** Correta. O uso repetido é desaconselhado porque o metabólito normeperidina se acumula e causa excitação do SNC e convulsões (também interage com IMAO).\n- **E)** Incorreta. Ela não provoca hipoglicemia como efeito limitante.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · meperidina",
     "origin": "inedita",
     "ref": "FARM-PF3-34"
@@ -2195,7 +2195,7 @@
       "Bloqueia canais de sódio como anestésico local."
     ],
     "answerIndex": 2,
-    "explanation": "**Gabarito: C**\n\nRisco de convulsões e síndrome serotoninérgica (com ISRS).",
+    "explanation": "**Gabarito: C**\n\nRisco de convulsões e síndrome serotoninérgica (com ISRS).\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O tramadol não inibe a COX-2.\n- **B)** Incorreta. Ele não é antagonista NMDA potente.\n- **C)** Correta. Além do agonismo mu fraco, o tramadol inibe a recaptação de serotonina e noradrenalina (daí o risco de convulsões e de síndrome serotoninérgica com ISRS).\n- **D)** Incorreta. Ele não bloqueia receptores H1.\n- **E)** Incorreta. Ele não bloqueia canais de sódio como anestésico local.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · tramadol",
     "origin": "inedita",
     "ref": "FARM-PF3-35"
@@ -2217,7 +2217,7 @@
       "V, F, V, F"
     ],
     "answerIndex": 4,
-    "explanation": "**Gabarito: E**\n\nA naloxona dura 30–90 min, menos que muitos opioides → ressedação.",
+    "explanation": "**Gabarito: E**\n\nA naloxona dura 30–90 min, menos que muitos opioides → ressedação.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Acerta a I (tríade), mas erra a II (a naloxona dura MENOS que a metadona) e a IV (o achado é miose, não midríase).\n- **B)** Incorreta. Marca a II como verdadeira, mas a naloxona tem meia-vida MENOR que a metadona.\n- **C)** Incorreta. Marca a I como falsa, sendo verdadeira (a tríade coma + depressão respiratória + miose existe).\n- **D)** Incorreta. Marca a I como falsa; ela é verdadeira.\n- **E)** Correta. I (tríade) e III (pode ser preciso repetir a naloxona) são verdadeiras; II (naloxona dura mais que a metadona) e IV (midríase típica) são falsas.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · intoxicação por opioides",
     "origin": "inedita",
     "ref": "FARM-PF3-36"
@@ -2239,7 +2239,7 @@
       "Bradicardia e hipotermia."
     ],
     "answerIndex": 1,
-    "explanation": "**Gabarito: B**\n\nQuadro oposto à intoxicação; desconfortável, raramente fatal.",
+    "explanation": "**Gabarito: B**\n\nQuadro oposto à intoxicação; desconfortável, raramente fatal.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Miose, bradipneia e sonolência são da INTOXICAÇÃO, não da abstinência.\n- **B)** Correta. A abstinência de opioides cursa com midríase, lacrimejamento, rinorreia, diarreia e piloereção (quadro oposto ao da intoxicação).\n- **C)** Incorreta. Constipação e retenção urinária são efeitos do uso do opioide, não da abstinência.\n- **D)** Incorreta. Rigidez de nuca e febre alta sugerem meningite, não abstinência.\n- **E)** Incorreta. Na abstinência há taquicardia e hipertensão, não bradicardia e hipotermia.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · dependência",
     "origin": "inedita",
     "ref": "FARM-PF3-37"
@@ -2261,7 +2261,7 @@
       "Difenidramina."
     ],
     "answerIndex": 0,
-    "explanation": "**Gabarito: A**\n\nSegunda geração: pouca passagem pela barreira hematoencefálica → pouca sedação e sem efeito anticolinérgico.",
+    "explanation": "**Gabarito: A**\n\nSegunda geração: pouca passagem pela barreira hematoencefálica → pouca sedação e sem efeito anticolinérgico.\n\n**Comentário por alternativa**\n\n- **A)** Correta. Fexofenadina e loratadina são anti-H1 de segunda geração: quase não entram no SNC, causam pouca sedação e não têm efeito anticolinérgico, ideais para quem dirige.\n- **B)** Incorreta. Hidroxizina é de primeira geração: sedativa.\n- **C)** Incorreta. Dexclorfeniramina é de primeira geração: sedativa.\n- **D)** Incorreta. Prometazina é de primeira geração: bastante sedativa.\n- **E)** Incorreta. Difenidramina é de primeira geração: sedativa e anticolinérgica.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · anti-H1",
     "origin": "inedita",
     "ref": "FARM-PF3-38"
@@ -2283,7 +2283,7 @@
       "Aumento da permeabilidade vascular."
     ],
     "answerIndex": 2,
-    "explanation": "**Gabarito: C**\n\nH1: broncoconstrição, prurido, edema, vasodilatação. H2: secreção ácida, ↑ FC.",
+    "explanation": "**Gabarito: C**\n\nH1: broncoconstrição, prurido, edema, vasodilatação. H2: secreção ácida, ↑ FC.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A contração do músculo liso intestinal é mediada pelo H1, não pelo H2.\n- **B)** Incorreta. Prurido é efeito H1.\n- **C)** Correta. O H2 (Gs) na célula parietal aumenta o AMPc e estimula a secreção ácida gástrica (também aumenta a FC).\n- **D)** Incorreta. Broncoconstrição é efeito H1.\n- **E)** Incorreta. O aumento da permeabilidade vascular é efeito H1.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · receptores",
     "origin": "inedita",
     "ref": "FARM-PF3-39"
@@ -2305,7 +2305,7 @@
       "Ser mais potente que os IBP."
     ],
     "answerIndex": 0,
-    "explanation": "**Gabarito: A**\n\nGinecomastia e interações (varfarina, fenitoína, teofilina).",
+    "explanation": "**Gabarito: A**\n\nGinecomastia e interações (varfarina, fenitoína, teofilina).\n\n**Comentário por alternativa**\n\n- **A)** Correta. A cimetidina se diferencia por inibir o citocromo P450 (várias interações) e por ter efeito antiandrogênico (ginecomastia).\n- **B)** Incorreta. Os anti-H2 reduzem ácido; não são antialérgicos e não é esse o diferencial da cimetidina.\n- **C)** Incorreta. A cimetidina tem, sim, muitas interações medicamentosas (varfarina, fenitoína, teofilina).\n- **D)** Incorreta. Ela bloqueia o H2, não o H1.\n- **E)** Incorreta. A cimetidina é menos potente que os inibidores da bomba de prótons, não mais.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · anti-H2",
     "origin": "inedita",
     "ref": "FARM-PF3-40"
@@ -2327,7 +2327,7 @@
       "I, II e IV, apenas."
     ],
     "answerIndex": 4,
-    "explanation": "**Gabarito: E**\n\nNa anafilaxia são apenas adjuvantes (aliviam prurido e urticária).",
+    "explanation": "**Gabarito: E**\n\nNa anafilaxia são apenas adjuvantes (aliviam prurido e urticária).\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A I está certa, mas falta a II e a IV, também verdadeiras.\n- **B)** Incorreta. A I e a IV estão certas, mas inclui a III, que é falsa (não substituem a adrenalina na anafilaxia).\n- **C)** Incorreta. A I está certa, mas a II e a IV também estão corretas.\n- **D)** Incorreta. A IV está certa, mas inclui a III (falsa) e omite a I e a II.\n- **E)** Correta. I (sedação), II (efeitos anticolinérgicos) e IV (úteis na cinetose) são verdadeiras; só a III é falsa (são adjuvantes, não substituem a adrenalina).",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · anti-H1 de 1ª geração",
     "origin": "inedita",
     "ref": "FARM-PF3-41"
@@ -2349,7 +2349,7 @@
       "Hemólise imune."
     ],
     "answerIndex": 3,
-    "explanation": "**Gabarito: D**\n\nSíndrome do homem vermelho: reduzir a velocidade de infusão; anti-H1 pode prevenir.",
+    "explanation": "**Gabarito: D**\n\nSíndrome do homem vermelho: reduzir a velocidade de infusão; anti-H1 pode prevenir.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A síndrome do homem vermelho não depende de IgE; é liberação direta de histamina.\n- **B)** Incorreta. Não há bloqueio de receptores H2 envolvido.\n- **C)** Incorreta. Deficiência de G6PD causa hemólise oxidativa, não o rubor da vancomicina.\n- **D)** Correta. A infusão rápida de vancomicina causa liberação direta de histamina pelos mastócitos (síndrome do homem vermelho): reduz-se a velocidade de infusão; o anti-H1 pode prevenir.\n- **E)** Incorreta. Não é hemólise imune; é liberação de histamina.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · liberação de histamina",
     "origin": "inedita",
     "ref": "FARM-PF3-42"
@@ -2371,7 +2371,7 @@
       "As amidas são hidrolisadas pela pseudocolinesterase."
     ],
     "answerIndex": 1,
-    "explanation": "**Gabarito: B**\n\nAmidas (lidocaína, bupivacaína, ropivacaína): metabolismo hepático.",
+    "explanation": "**Gabarito: B**\n\nAmidas (lidocaína, bupivacaína, ropivacaína): metabolismo hepático.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A lidocaína é uma amida, não um éster.\n- **B)** Correta. Os ésteres são hidrolisados no plasma (pseudocolinesterase) e liberam PABA, associado a maior frequência de alergia.\n- **C)** Incorreta. A benzocaína é um éster, não uma amida.\n- **D)** Incorreta. As amidas causam MENOS alergia que os ésteres.\n- **E)** Incorreta. As amidas são metabolizadas no fígado (CYP), não pela pseudocolinesterase.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · classes",
     "origin": "inedita",
     "ref": "FARM-PF3-43"
@@ -2393,7 +2393,7 @@
       "A propriocepção."
     ],
     "answerIndex": 1,
-    "explanation": "**Gabarito: B**\n\nFibras finas (C, Aδ) bloqueiam primeiro: dor → temperatura → tato → pressão → motor.",
+    "explanation": "**Gabarito: B**\n\nFibras finas (C, Aδ) bloqueiam primeiro: dor → temperatura → tato → pressão → motor.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O tato grosseiro é perdido depois da dor (fibras mais calibrosas caem mais tarde).\n- **B)** Correta. As fibras finas (C e A-delta, da dor) são bloqueadas primeiro: a dor é a primeira sensação perdida (depois temperatura, tato, pressão e motor).\n- **C)** Incorreta. A função motora (fibras grossas A-alfa) é a última a ser bloqueada.\n- **D)** Incorreta. A pressão profunda cai depois da dor.\n- **E)** Incorreta. A propriocepção é bloqueada tardiamente, não primeiro.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · fibras",
     "origin": "inedita",
     "ref": "FARM-PF3-44"
@@ -2415,7 +2415,7 @@
       "Procaína."
     ],
     "answerIndex": 0,
-    "explanation": "**Gabarito: A**\n\nAlta lipossolubilidade e ligação prolongada aos canais de Na⁺ cardíacos.",
+    "explanation": "**Gabarito: A**\n\nAlta lipossolubilidade e ligação prolongada aos canais de Na⁺ cardíacos.\n\n**Comentário por alternativa**\n\n- **A)** Correta. A bupivacaína é o anestésico local mais cardiotóxico (alta lipossolubilidade e ligação prolongada aos canais de Na+ cardíacos); a toxicidade se trata com emulsão lipídica a 20%.\n- **B)** Incorreta. A benzocaína associa-se a metemoglobinemia, não é a mais cardiotóxica.\n- **C)** Incorreta. A lidocaína é menos cardiotóxica (é inclusive antiarrítmico IB).\n- **D)** Incorreta. A prilocaína associa-se a metemoglobinemia, não é a mais cardiotóxica.\n- **E)** Incorreta. A procaína (éster) é de baixa cardiotoxicidade.",
     "source": "Plano de Farmacologia 2026.2 · Goodman & Gilman / Katzung · aulas da PR2 · toxicidade",
     "origin": "inedita",
     "ref": "FARM-PF3-45"
@@ -2436,7 +2436,7 @@
       "Agonista inverso."
     ],
     "answerIndex": 4,
-    "explanation": "**Gabarito: E**\n\nO receptor H1 tem atividade constitutiva: sinaliza um pouco mesmo sem histamina. Todos os “anti-H1” disponíveis estabilizam a conformação inativa e reduzem essa atividade basal — por definição, são agonistas inversos. Na clínica o efeito se parece com o de um antagonista competitivo reversível (por isso a alternativa A é o distrator mais forte), mas a banca cobra a classificação farmacológica exata. Agonista parcial/total ativariam o receptor, o que produziria efeitos histamínicos.",
+    "explanation": "**Gabarito: E**\n\nO receptor H1 tem atividade constitutiva: sinaliza um pouco mesmo sem histamina. Todos os “anti-H1” disponíveis estabilizam a conformação inativa e reduzem essa atividade basal — por definição, são agonistas inversos. Na clínica o efeito se parece com o de um antagonista competitivo reversível (por isso a alternativa A é o distrator mais forte), mas a banca cobra a classificação farmacológica exata. Agonista parcial/total ativariam o receptor, o que produziria efeitos histamínicos.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A loratadina não é antagonista reversível clássico; na clínica parece um, mas a classificação exata é outra (este é o distrator mais forte).\n- **B)** Incorreta. Ela não é antagonista irreversível.\n- **C)** Incorreta. Agonista parcial ativaria o receptor em parte, produzindo efeitos histamínicos: não é o caso.\n- **D)** Incorreta. Agonista total ativaria plenamente o receptor: o oposto do efeito antialérgico.\n- **E)** Correta. O H1 tem atividade constitutiva; os anti-H1 disponíveis estabilizam a conformação inativa e reduzem a atividade basal: por definição, são agonistas inversos.",
     "source": "PR2 2025.2 · Q10",
     "origin": "prova",
     "ref": "FARM-001"
@@ -2456,7 +2456,7 @@
       "Bilastina"
     ],
     "answerIndex": 1,
-    "explanation": "**Gabarito: B**\n\nA cinetose depende de vias vestibulares centrais (H1 e M1). Só um anti-H1 de 1ª geração, lipofílico e que atravessa a barreira hematoencefálica, age nesse nível; a difenidramina ainda tem efeito antimuscarínico, que soma ao antiemético. Cetirizina, loratadina e bilastina são de 2ª geração: tratam a rinite, mas quase não entram no SNC, então não previnem a náusea. Outros de 1ª geração úteis em cinetose: dimenidrinato e prometazina.",
+    "explanation": "**Gabarito: B**\n\nA cinetose depende de vias vestibulares centrais (H1 e M1). Só um anti-H1 de 1ª geração, lipofílico e que atravessa a barreira hematoencefálica, age nesse nível; a difenidramina ainda tem efeito antimuscarínico, que soma ao antiemético. Cetirizina, loratadina e bilastina são de 2ª geração: tratam a rinite, mas quase não entram no SNC, então não previnem a náusea. Outros de 1ª geração úteis em cinetose: dimenidrinato e prometazina.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A cetirizina é de segunda geração: trata a rinite, mas quase não entra no SNC, então não previne a cinetose.\n- **B)** Correta. A difenidramina é anti-H1 de primeira geração, lipofílica, que atravessa a barreira hematoencefálica e ainda tem efeito antimuscarínico: serve para a rinite e previne a náusea do movimento.\n- **C)** Incorreta. A loratadina é de segunda geração: trata a rinite, mas não previne a cinetose (não age nas vias vestibulares centrais).\n- **D)** Incorreta. A bilastina é de segunda geração: sem ação central, não previne a cinetose.",
     "source": "Monitoria 2025.1 e 2025.2 · Q23",
     "origin": "prova",
     "ref": "FARM-002"
@@ -2476,7 +2476,7 @@
       "Os anti-histamínicos H2 (ex.: cimetidina) podem ser indicados para inibir a secreção gástrica em casos de gastrite e úlcera."
     ],
     "answerIndex": 0,
-    "explanation": "**Gabarito: A**\n\nA frase verdadeira (que caiu na PR2 2023) diz que os anti-H1 bloqueiam eficazmente o aumento da permeabilidade, o edema e a urtica — efeitos mediados por H1. A banca trocou “eficazmente” por “de forma ineficaz”. O que os anti-H1 não resolvem sozinhos é a anafilaxia (broncoconstrição e choque dependem de vários mediadores; a droga de escolha é adrenalina IM). B: correta — 2ª geração quase não seda. D: correta — H2 (Gs) na célula parietal estimula ácido.\n\n⚠️ ATENÇÃO: A alternativa C é tratada como verdadeira pela monitoria, mas é uma generalização: na gestação, loratadina e cetirizina são as opções com mais dados de segurança, e mesmo assim devem ser usadas só quando necessárias. Na prova, siga o gabarito (A).",
+    "explanation": "**Gabarito: A**\n\nA frase verdadeira (que caiu na PR2 2023) diz que os anti-H1 bloqueiam eficazmente o aumento da permeabilidade, o edema e a urtica — efeitos mediados por H1. A banca trocou “eficazmente” por “de forma ineficaz”. O que os anti-H1 não resolvem sozinhos é a anafilaxia (broncoconstrição e choque dependem de vários mediadores; a droga de escolha é adrenalina IM). B: correta — 2ª geração quase não seda. D: correta — H2 (Gs) na célula parietal estimula ácido.\n\n⚠️ ATENÇÃO: A alternativa C é tratada como verdadeira pela monitoria, mas é uma generalização: na gestação, loratadina e cetirizina são as opções com mais dados de segurança, e mesmo assim devem ser usadas só quando necessárias. Na prova, siga o gabarito (A).\n\n**Comentário por alternativa**\n\n- **A)** Falsa (gabarito). A frase está invertida: os anti-H1 bloqueiam EFICAZMENTE o aumento da permeabilidade, o edema e a urtica (efeitos mediados por H1). O que não resolvem sozinhos é a anafilaxia.\n- **B)** Verdadeira. Os anti-H1 de segunda geração causam pouca ou nenhuma sonolência (ex.: loratadina).\n- **C)** Verdadeira. Loratadina e cetirizina estão entre as opções com mais dados de segurança na gestação (usadas quando necessárias).\n- **D)** Verdadeira. Os anti-H2 (cimetidina) reduzem a secreção ácida e são indicados em gastrite e úlcera.",
     "source": "Monitoria 2025.1 e 2025.2 · Q24",
     "origin": "prova",
     "ref": "FARM-003"
@@ -2497,7 +2497,7 @@
       "I e IV"
     ],
     "answerIndex": 2,
-    "explanation": "**Gabarito: C**\n\nTodas as afirmativas foram consideradas corretas. I resume os usos (alergia, urticária, adjuvante na anafilaxia, náusea/cinetose e insônia com os de 1ª geração) e o papel do anti-H2 na secreção ácida. II é a definição de agonista inverso (H1 tem atividade constitutiva). III é a versão correta do distrator da monitoria. IV: 2ª geração = menos lipofílica e substrato da glicoproteína-P → pouco SNC.\n\n⚠️ ATENÇÃO: A ranitidina foi retirada do mercado em 2020 (contaminação por nitrosamina). A frase continua “certa” como farmacologia; hoje os anti-H2 disponíveis são cimetidina e famotidina.",
+    "explanation": "**Gabarito: C**\n\nTodas as afirmativas foram consideradas corretas. I resume os usos (alergia, urticária, adjuvante na anafilaxia, náusea/cinetose e insônia com os de 1ª geração) e o papel do anti-H2 na secreção ácida. II é a definição de agonista inverso (H1 tem atividade constitutiva). III é a versão correta do distrator da monitoria. IV: 2ª geração = menos lipofílica e substrato da glicoproteína-P → pouco SNC.\n\n⚠️ ATENÇÃO: A ranitidina foi retirada do mercado em 2020 (contaminação por nitrosamina). A frase continua “certa” como farmacologia; hoje os anti-H2 disponíveis são cimetidina e famotidina.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A I está correta, mas não é a única: II, III e IV também estão certas.\n- **B)** Incorreta. A II e a III estão certas, mas a I e a IV também estão.\n- **C)** Correta. Todas (I a IV) foram consideradas corretas: usos dos anti-H1 e papel do anti-H2 (I), definição de agonista inverso (II), bloqueio eficaz da permeabilidade/edema (III) e menos sonolência na segunda geração (IV).\n- **D)** Incorreta. A III está certa, mas não é a única verdadeira.\n- **E)** Incorreta. A I e a IV estão certas, mas a II e a III também estão.",
     "source": "PR2 2023 (Wilton/Alice, turma 4001) · Q10",
     "origin": "prova",
     "ref": "FARM-004"
@@ -2518,7 +2518,7 @@
       "Inibição reversível da cicloxigenase (COX-1 e COX-2), bloqueando a síntese de prostaglandinas, promovendo o efeito analgésico central."
     ],
     "answerIndex": 0,
-    "explanation": "**Gabarito: A**\n\nReceptores μ, κ e δ são GPCR acoplados a Gi/o: (1) αi inibe a adenilil ciclase → ↓AMPc; (2) βγ pré-sináptico fecha canais de Ca²⁺ → ↓ liberação de glutamato e substância P; (3) βγ pós-sináptico abre canais de K⁺ → hiperpolarização. O mesmo mecanismo no tronco cerebral (↓ resposta ao CO₂) e no plexo mioentérico explica depressão respiratória e constipação. Cada distrator é o mecanismo de outra classe: B = anestésico local; C = antidepressivos (e um mecanismo adicional só do tramadol); E = AINE; D é o oposto do efeito inibitório.",
+    "explanation": "**Gabarito: A**\n\nReceptores μ, κ e δ são GPCR acoplados a Gi/o: (1) αi inibe a adenilil ciclase → ↓AMPc; (2) βγ pré-sináptico fecha canais de Ca²⁺ → ↓ liberação de glutamato e substância P; (3) βγ pós-sináptico abre canais de K⁺ → hiperpolarização. O mesmo mecanismo no tronco cerebral (↓ resposta ao CO₂) e no plexo mioentérico explica depressão respiratória e constipação. Cada distrator é o mecanismo de outra classe: B = anestésico local; C = antidepressivos (e um mecanismo adicional só do tramadol); E = AINE; D é o oposto do efeito inibitório.\n\n**Comentário por alternativa**\n\n- **A)** Correta. Receptores mu, kappa e delta são GPCR acoplados a Gi/o: reduzem o AMPc, fecham canais de Ca2+ (menos exocitose de glutamato e substância P) e abrem canais de K+ (hiperpolarização); o mesmo mecanismo no tronco e no plexo mioentérico dá depressão respiratória e constipação.\n- **B)** Incorreta. Bloquear canais de sódio é o mecanismo dos anestésicos locais, não dos opioides.\n- **C)** Incorreta. Inibir a recaptação de serotonina e noradrenalina é de antidepressivos (e, em parte, do tramadol), não o mecanismo principal dos opioides.\n- **D)** Incorreta. Os opioides inibem (não aumentam) a liberação de neurotransmissores; o descrito é o oposto do efeito.\n- **E)** Incorreta. Inibir a ciclo-oxigenase é o mecanismo dos AINEs.",
     "source": "PR2 2025.2 · Q4",
     "origin": "prova",
     "ref": "FARM-005"
@@ -2538,7 +2538,7 @@
       "Os receptores opioides são acoplados à proteína G inibitória, levando à diminuição do influxo de cálcio e menor liberação de neurotransmissores envolvidos na dor. Além disso, abrem os canais de K⁺, promovendo hiperpolarização e, portanto, inibem os neurônios pós-sinápticos."
     ],
     "answerIndex": 2,
-    "explanation": "**Gabarito: C**\n\nA lógica da escada analgésica está certa, mas os exemplos estão invertidos: a metadona é opioide forte (3º degrau, meia-vida longa) e a codeína é opioide fraco (2º degrau, pró-fármaco ativado pela CYP2D6 em morfina). Escada da OMS: dor leve → não opioide; moderada → opioide fraco (codeína, tramadol) ± não opioide; intensa → opioide forte (morfina, metadona, oxicodona, fentanil). A, B e D estão corretas — a D é exatamente o mecanismo cobrado na 2025.2.",
+    "explanation": "**Gabarito: C**\n\nA lógica da escada analgésica está certa, mas os exemplos estão invertidos: a metadona é opioide forte (3º degrau, meia-vida longa) e a codeína é opioide fraco (2º degrau, pró-fármaco ativado pela CYP2D6 em morfina). Escada da OMS: dor leve → não opioide; moderada → opioide fraco (codeína, tramadol) ± não opioide; intensa → opioide forte (morfina, metadona, oxicodona, fentanil). A, B e D estão corretas — a D é exatamente o mecanismo cobrado na 2025.2.\n\n**Comentário por alternativa**\n\n- **A)** Verdadeira. A naloxona é antagonista opioide e reverte a depressão respiratória na intoxicação.\n- **B)** Verdadeira. O uso repetido gera tolerância (perda de eficácia, exige dose maior) e dependência física.\n- **C)** Falsa (gabarito). Os exemplos estão invertidos: a metadona é opioide FORTE e a codeína é FRACA. Inicia-se pelos menos potentes conforme a intensidade da dor.\n- **D)** Verdadeira. Os receptores opioides são Gi: reduzem o influxo de cálcio e a liberação de neurotransmissores álgicos e abrem canais de K+ (hiperpolarização pós-sináptica).",
     "source": "Monitoria 2025.1/2025.2 · Q14 = PR2 Fármaco 1 · Q12",
     "origin": "prova",
     "ref": "FARM-006"
@@ -2558,7 +2558,7 @@
       "Os receptores opioides são acoplados à proteína G inibitória, levando à diminuição do influxo de cálcio e menor liberação de neurotransmissores envolvidos na dor. Além disso, promovem a abertura de canais de K⁺, promovendo hiperpolarização e, portanto, inibindo os neurônios pós-sinápticos."
     ],
     "answerIndex": 3,
-    "explanation": "**Gabarito: D**\n\nMesma questão com o comando invertido e três distratores. A: potências trocadas (metadona é forte; codeína é fraca). B: errado duas vezes — o efeito GI típico é constipação (sem tolerância, por isso se prescreve laxante junto) e o efeito cardiovascular é discreto: bradicardia (vagal) e hipotensão leve (liberação de histamina pela morfina). A loperamida, agonista μ periférico, é usada justamente como antidiarreico. C: a naloxona é antagonista competitivo; reverte analgesia e depressão respiratória.",
+    "explanation": "**Gabarito: D**\n\nMesma questão com o comando invertido e três distratores. A: potências trocadas (metadona é forte; codeína é fraca). B: errado duas vezes — o efeito GI típico é constipação (sem tolerância, por isso se prescreve laxante junto) e o efeito cardiovascular é discreto: bradicardia (vagal) e hipotensão leve (liberação de histamina pela morfina). A loperamida, agonista μ periférico, é usada justamente como antidiarreico. C: a naloxona é antagonista competitivo; reverte analgesia e depressão respiratória.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. As potências estão trocadas: a metadona é forte e a codeína é fraca.\n- **B)** Incorreta. No TGI o efeito típico é a CONSTIPAÇÃO (não diarreia), e no cardiovascular é bradicardia e hipotensão leve (não taquicardia).\n- **C)** Incorreta. A naloxona é ANTAGONISTA (não agonista); reverte analgesia e depressão respiratória, não trata dor.\n- **D)** Correta. Os receptores opioides são Gi: reduzem o influxo de cálcio e a liberação de neurotransmissores álgicos e abrem canais de K+, hiperpolarizando o neurônio pós-sináptico.",
     "source": "PR2 Farmacologia Médica (Microsoft Forms) · Q6",
     "origin": "prova",
     "ref": "FARM-007"
@@ -2579,7 +2579,7 @@
       "Apenas II e III estão corretos."
     ],
     "answerIndex": 2,
-    "explanation": "**Gabarito: Pela literatura: II, IV e V são verdadeiras (nenhuma alternativa exata) · marque C**\n\nI: falso — canal de cloreto é o GABA-A (benzodiazepínicos, barbitúricos); opioide age em GPCR Gi/o. III: falso — cefaleia e cólica respondem a AINE, dipirona, paracetamol, antiespasmódicos. IV e V: corretos. II é verdadeiro pelo Goodman & Gilman: opioides em altas doses (fentanil, sufentanil) são usados como anestésico principal em cirurgias cardiovasculares e outras de alto risco, porque deprimem pouco o miocárdio; no dia a dia entram na anestesia balanceada.\n\n⚠️ ATENÇÃO: A monitoria trata II como falso e dá C. Como nenhuma alternativa traz “II, IV e V”, C é a única opção sem item falso — marque C. Se a questão vier em V/F, o item II é verdadeiro.\n\n**Gabarito oficial:** C (IV e V)",
+    "explanation": "**Gabarito: Pela literatura: II, IV e V são verdadeiras (nenhuma alternativa exata) · marque C**\n\nI: falso — canal de cloreto é o GABA-A (benzodiazepínicos, barbitúricos); opioide age em GPCR Gi/o. III: falso — cefaleia e cólica respondem a AINE, dipirona, paracetamol, antiespasmódicos. IV e V: corretos. II é verdadeiro pelo Goodman & Gilman: opioides em altas doses (fentanil, sufentanil) são usados como anestésico principal em cirurgias cardiovasculares e outras de alto risco, porque deprimem pouco o miocárdio; no dia a dia entram na anestesia balanceada.\n\n⚠️ ATENÇÃO: A monitoria trata II como falso e dá C. Como nenhuma alternativa traz “II, IV e V”, C é a única opção sem item falso — marque C. Se a questão vier em V/F, o item II é verdadeiro.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Inclui a I, que é falsa: o receptor opioide é GPCR Gi/o, não canal de cloreto (canal de cloreto é o GABA-A).\n- **B)** Incorreta. A V está certa, mas a IV também está correta.\n- **C)** Correta. IV (receptores delta, mu e kappa acoplados a Gi/o) e V (codeína e morfina são opioides) são corretas; é a única opção sem nenhum item falso (I e III são falsas; II é defensável mas não há opção que a inclua com IV e V).\n- **D)** Incorreta. Nem todos os itens são incorretos: IV e V são verdadeiros.\n- **E)** Incorreta. Inclui a III, que é falsa (cefaleia e cólica têm outras opções: AINE, dipirona, antiespasmódicos).\n\n**Gabarito oficial:** C (IV e V)",
     "source": "Monitoria 2025.1 e 2025.2 · Q5",
     "origin": "prova",
     "ref": "FARM-008"
@@ -2632,7 +2632,7 @@
       "A adição de um vasoconstritor ao anestésico local diminui a perfusão da área e a velocidade de absorção sistêmica, reduzindo a toxicidade clínica do anestésico e o risco de superdosagem."
     ],
     "answerIndex": 2,
-    "explanation": "**Gabarito: C**\n\nNo coração, o mesmo bloqueio de canais de Na⁺ deprime tudo: ↓ excitabilidade, ↓ velocidade de condução e ↓ contratilidade → bradicardia, bloqueios, arritmias e parada (a lidocaína é antiarrítmico classe IB; a bupivacaína é a mais cardiotóxica). Toxicidade sistêmica: primeiro SNC (gosto metálico, parestesia perioral, zumbido → convulsão), depois depressão cardiovascular. A: ésteres → pseudocolinesterase plasmática, curtos. B: amidas → fígado (lidocaína, bupivacaína). D: adrenalina (α1) prolonga o bloqueio e reduz pico plasmático.",
+    "explanation": "**Gabarito: C**\n\nNo coração, o mesmo bloqueio de canais de Na⁺ deprime tudo: ↓ excitabilidade, ↓ velocidade de condução e ↓ contratilidade → bradicardia, bloqueios, arritmias e parada (a lidocaína é antiarrítmico classe IB; a bupivacaína é a mais cardiotóxica). Toxicidade sistêmica: primeiro SNC (gosto metálico, parestesia perioral, zumbido → convulsão), depois depressão cardiovascular. A: ésteres → pseudocolinesterase plasmática, curtos. B: amidas → fígado (lidocaína, bupivacaína). D: adrenalina (α1) prolonga o bloqueio e reduz pico plasmático.\n\n**Comentário por alternativa**\n\n- **A)** Verdadeira. Os ésteres têm menor duração porque são hidrolisados por esterases plasmáticas.\n- **B)** Verdadeira. Na insuficiência hepática há maior risco com amidas, que dependem do metabolismo hepático.\n- **C)** Falsa (gabarito). No coração o anestésico local DEPRIME (bloqueia canais de Na+): reduz excitabilidade, condução e contratilidade (bradicardia, bloqueios, parada); não excita o miocárdio.\n- **D)** Verdadeira. O vasoconstritor (adrenalina) reduz a perfusão e a absorção sistêmica, diminuindo a toxicidade e o risco de superdosagem.",
     "source": "PR2 Farmacologia Médica (Microsoft Forms) · Q7",
     "origin": "prova",
     "ref": "FARM-011"
@@ -2653,7 +2653,7 @@
       "O ácido mefenâmico é um fármaco amplamente prescrito no alívio de cólicas menstruais."
     ],
     "answerIndex": 1,
-    "explanation": "**Gabarito: B**\n\nNenhum AINE é isento de risco gástrico e renal. A nimesulida é preferencial (não totalmente seletiva) pela COX-2 e ainda inibe COX-1; além disso, a COX-2 é constitutiva no rim (perfusão da arteríola aferente, excreção de Na⁺) — por isso até os coxibes mantêm nefrotoxicidade. A: verdadeira (dipirona proibida nos EUA desde 1977). C: a banca considera verdadeira a hipótese da “COX-3” (variante da COX-1 no SNC). D: AAS 75–100 mg é antiagregante. E: o ácido mefenâmico reduz PGF2α uterina (dismenorreia).\n\n⚠️ ATENÇÃO: A “COX-3” é uma hipótese antiga e controversa em humanos; o consenso atual é que o paracetamol inibe a COX onde o tônus de peróxidos é baixo (SNC). Na prova, a banca trata a frase como verdadeira — não a marque como incorreta.",
+    "explanation": "**Gabarito: B**\n\nNenhum AINE é isento de risco gástrico e renal. A nimesulida é preferencial (não totalmente seletiva) pela COX-2 e ainda inibe COX-1; além disso, a COX-2 é constitutiva no rim (perfusão da arteríola aferente, excreção de Na⁺) — por isso até os coxibes mantêm nefrotoxicidade. A: verdadeira (dipirona proibida nos EUA desde 1977). C: a banca considera verdadeira a hipótese da “COX-3” (variante da COX-1 no SNC). D: AAS 75–100 mg é antiagregante. E: o ácido mefenâmico reduz PGF2α uterina (dismenorreia).\n\n⚠️ ATENÇÃO: A “COX-3” é uma hipótese antiga e controversa em humanos; o consenso atual é que o paracetamol inibe a COX onde o tônus de peróxidos é baixo (SNC). Na prova, a banca trata a frase como verdadeira — não a marque como incorreta.\n\n**Comentário por alternativa**\n\n- **A)** Verdadeira. A dipirona é analgésica potente e foi retirada dos EUA (desde 1977) pelo risco de agranulocitose (supressão medular).\n- **B)** Falsa (gabarito). Nenhum AINE é isento de risco: a nimesulida ainda inibe a COX-1 e a COX-2 é constitutiva no rim, então há risco gástrico e renal. Além disso, afirmar que não há risco cardiovascular está errado.\n- **C)** Verdadeira. A banca considera verdadeira a hipótese da COX-3 (variante no SNC), ligada ao efeito antitérmico do paracetamol.\n- **D)** Verdadeira. O AAS em dose baixa é antiagregante, usado na prevenção de eventos trombóticos.\n- **E)** Verdadeira. O ácido mefenâmico reduz a PGF2-alfa uterina e é usado na cólica menstrual.",
     "source": "PR2 2025.2 · Q6",
     "origin": "prova",
     "ref": "FARM-012"
@@ -2674,7 +2674,7 @@
       "O ácido acetilsalicílico é um anti-inflamatório seletivo COX-2 de prescrição controlada que deve ser evitado em pacientes cardiopatas."
     ],
     "answerIndex": 4,
-    "explanation": "**Gabarito: E**\n\nO AAS é não seletivo (acetila COX-1 e COX-2, com preferência pela COX-1 em dose baixa), é isento de prescrição e é justamente cardioprotetor. Repare que esta é a matriz da questão da 2025.2: a professora reaproveitou as alternativas e trocou só a “incorreta” (aqui o AAS, lá a nimesulida). Memorize cada frase verdadeira — elas voltam.\n\n⚠️ ATENÇÃO: A alternativa A também é discutível pela literatura: a “COX-3” (variante de splicing da COX-1) não tem papel comprovado em humanos, e o paracetamol não tem “seletividade superior” por ela — o mecanismo aceito é a inibição da COX em ambiente com pouco peróxido (SNC). Mas E é falsa em três pontos ao mesmo tempo (seletividade, prescrição controlada, cardiopatas), então é a resposta.",
+    "explanation": "**Gabarito: E**\n\nO AAS é não seletivo (acetila COX-1 e COX-2, com preferência pela COX-1 em dose baixa), é isento de prescrição e é justamente cardioprotetor. Repare que esta é a matriz da questão da 2025.2: a professora reaproveitou as alternativas e trocou só a “incorreta” (aqui o AAS, lá a nimesulida). Memorize cada frase verdadeira — elas voltam.\n\n⚠️ ATENÇÃO: A alternativa A também é discutível pela literatura: a “COX-3” (variante de splicing da COX-1) não tem papel comprovado em humanos, e o paracetamol não tem “seletividade superior” por ela — o mecanismo aceito é a inibição da COX em ambiente com pouco peróxido (SNC). Mas E é falsa em três pontos ao mesmo tempo (seletividade, prescrição controlada, cardiopatas), então é a resposta.\n\n**Comentário por alternativa**\n\n- **A)** Verdadeira. A banca aceita a hipótese da COX-3 hipotalâmica ligada ao efeito antitérmico do paracetamol.\n- **B)** Verdadeira. O ácido mefenâmico é usado no alívio de cólicas menstruais (reduz PGF2-alfa).\n- **C)** Verdadeira. O AAS em dose baixa é antiagregante, usado na prevenção de eventos trombóticos.\n- **D)** Verdadeira. A dipirona foi proscrita nos EUA há décadas pelo risco de agranulocitose.\n- **E)** Falsa (gabarito). O AAS NÃO é seletivo COX-2 nem de prescrição controlada, e não é contraindicado em cardiopatas (ao contrário, é cardioprotetor em dose baixa): frase falsa em três pontos.",
     "source": "Monitoria 2025.1 e 2025.2 · Q1",
     "origin": "prova",
     "ref": "FARM-013"
@@ -2695,7 +2695,7 @@
       "Ibuprofeno (600 mg) de 8/8 h por 3 a 5 dias."
     ],
     "answerIndex": 2,
-    "explanation": "**Gabarito: C**\n\nNa dengue, AAS e AINEs são contraindicados: antiagregação + lesão de mucosa em um quadro que já tem plaquetopenia e fragilidade capilar → risco hemorrágico. O paracetamol não afeta plaquetas nem mucosa e é o antitérmico de escolha na gestação. B: a dipirona é opção na dengue, mas a posologia está absurda (3/3 h por 15 dias). D: dengue é viral — antibiótico não tem papel. E: ibuprofeno é AINE e ainda deve ser evitado na gestação (especialmente após 20 semanas: oligoâmnio, fechamento do canal arterial no 3º trimestre).",
+    "explanation": "**Gabarito: C**\n\nNa dengue, AAS e AINEs são contraindicados: antiagregação + lesão de mucosa em um quadro que já tem plaquetopenia e fragilidade capilar → risco hemorrágico. O paracetamol não afeta plaquetas nem mucosa e é o antitérmico de escolha na gestação. B: a dipirona é opção na dengue, mas a posologia está absurda (3/3 h por 15 dias). D: dengue é viral — antibiótico não tem papel. E: ibuprofeno é AINE e ainda deve ser evitado na gestação (especialmente após 20 semanas: oligoâmnio, fechamento do canal arterial no 3º trimestre).\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O AAS é contraindicado na dengue (antiagregação e lesão gástrica aumentam o risco hemorrágico), e a posologia (6/6 h por 30 dias) é absurda.\n- **B)** Incorreta. A dipirona até é opção na dengue, mas a posologia (3/3 h por 15 dias) está errada e perigosa.\n- **C)** Correta. O paracetamol é o antitérmico/analgésico de escolha na dengue e na gestação: não afeta plaquetas nem mucosa gástrica; 500 mg de 6/6 h por 3 a 5 dias é adequado.\n- **D)** Incorreta. A dengue é viral; antibiótico (amoxicilina) não tem papel.\n- **E)** Incorreta. O ibuprofeno é AINE, contraindicado na dengue e a ser evitado na gestação (sobretudo após 20 semanas).",
     "source": "Monitoria 2025.1 e 2025.2 · Q2",
     "origin": "prova",
     "ref": "FARM-014"
@@ -2716,7 +2716,7 @@
       "O diclofenaco possui certo grau de seletividade para COX-2; portanto, ocorre redução do risco de problemas gástricos como efeitos colaterais."
     ],
     "answerIndex": 1,
-    "explanation": "**Gabarito: B**\n\nB é a incorreta: nem todo AINE serve para as três coisas — o paracetamol é analgésico/antipirético com efeito anti-inflamatório insignificante, o cetorolaco é usado como analgésico (no máximo 5 dias) e o AAS em dose baixa é usado como antiagregante. E é verdadeira: o diclofenaco tem seletividade pela COX-2 semelhante à do celecoxibe (Goodman & Gilman), e as metanálises (CNT Collaboration, Lancet 2013) mostram risco de complicação GI alta próximo ao dos coxibes e menor que o de ibuprofeno e naproxeno em dose plena — o preço é o risco cardiovascular, parecido com o dos coxibes. A, C e D são aceitáveis (nimesulida é preferencial pela COX-2; rofecoxibe foi retirado em 2004).\n\n⚠️ ATENÇÃO: A monitoria marca E. Pela literatura a frase do diclofenaco está correta e a falsa é B. Na prova, se esta questão reaparecer igual, saiba defender B; se o professor mantiver E, o argumento dele é que o diclofenaco “ainda inibe COX-1” — o que não torna a frase falsa.\n\n**Gabarito oficial:** E",
+    "explanation": "**Gabarito: B**\n\nB é a incorreta: nem todo AINE serve para as três coisas — o paracetamol é analgésico/antipirético com efeito anti-inflamatório insignificante, o cetorolaco é usado como analgésico (no máximo 5 dias) e o AAS em dose baixa é usado como antiagregante. E é verdadeira: o diclofenaco tem seletividade pela COX-2 semelhante à do celecoxibe (Goodman & Gilman), e as metanálises (CNT Collaboration, Lancet 2013) mostram risco de complicação GI alta próximo ao dos coxibes e menor que o de ibuprofeno e naproxeno em dose plena — o preço é o risco cardiovascular, parecido com o dos coxibes. A, C e D são aceitáveis (nimesulida é preferencial pela COX-2; rofecoxibe foi retirado em 2004).\n\n⚠️ ATENÇÃO: A monitoria marca E. Pela literatura a frase do diclofenaco está correta e a falsa é B. Na prova, se esta questão reaparecer igual, saiba defender B; se o professor mantiver E, o argumento dele é que o diclofenaco “ainda inibe COX-1” — o que não torna a frase falsa.\n\n**Comentário por alternativa**\n\n- **A)** Verdadeira. Os AINEs inibem as COX e reduzem prostaglandinas (dor, febre, inflamação); a COX-1 é constitutiva e a COX-2, induzida.\n- **B)** Falsa (gabarito). Nem todo AINE serve para dor, febre E inflamação: o paracetamol tem anti-inflamatório insignificante, o cetorolaco é usado como analgésico e o AAS em dose baixa é só antiagregante.\n- **C)** Verdadeira. Celecoxibe e nimesulida são preferenciais pela COX-2 (menor risco gástrico), e vários coxibes foram retirados por aumentar o risco de infarto.\n- **D)** Verdadeira. O AAS foi o primeiro AINE; em dose baixa é cardioprotetor (antiagregante) e deve ser suspenso perto do parto e antes de cirurgia (risco de sangramento).\n- **E)** Verdadeira. O diclofenaco tem seletividade parcial pela COX-2, com menor risco gástrico (o preço é o risco cardiovascular, semelhante ao dos coxibes).\n\n**Gabarito oficial:** E",
     "source": "Monitoria 2025.1 e 2025.2 · Q7",
     "origin": "prova",
     "ref": "FARM-015"
@@ -2737,7 +2737,7 @@
       "Celecoxibe e etoricoxibe são AINEs seletivos para COX-2; portanto reduzem bastante o risco de problemas gástricos ou renais como efeitos colaterais, pois a COX-1 não será inibida. Entretanto, vários fármacos desta classe foram retirados do mercado por aumentar o risco de infarto."
     ],
     "answerIndex": 0,
-    "explanation": "**Gabarito: A**\n\nA é a mais grosseiramente falsa: os AINEs diferem em seletividade (não seletivos × preferenciais × coxibes), em potência anti- inflamatória (paracetamol quase nula; indometacina alta), em meia-vida e em perfil de efeitos adversos (piroxicam = mais GI; coxibes = mais CV; dipirona = agranulocitose; paracetamol = hepatotoxicidade). B e C estão corretas.\n\n⚠️ ATENÇÃO: D e E também contêm erro: seletividade para COX-2 não reduz o risco renal (a COX-2 é constitutiva no rim). Como a questão pede uma só, marque A — mas guarde que “reduz o risco renal” é falso.",
+    "explanation": "**Gabarito: A**\n\nA é a mais grosseiramente falsa: os AINEs diferem em seletividade (não seletivos × preferenciais × coxibes), em potência anti- inflamatória (paracetamol quase nula; indometacina alta), em meia-vida e em perfil de efeitos adversos (piroxicam = mais GI; coxibes = mais CV; dipirona = agranulocitose; paracetamol = hepatotoxicidade). B e C estão corretas.\n\n⚠️ ATENÇÃO: D e E também contêm erro: seletividade para COX-2 não reduz o risco renal (a COX-2 é constitutiva no rim). Como a questão pede uma só, marque A — mas guarde que “reduz o risco renal” é falso.\n\n**Comentário por alternativa**\n\n- **A)** Falsa (gabarito). Os AINEs NÃO são todos igualmente eficazes nem têm o mesmo perfil de efeitos adversos: variam em seletividade, potência anti-inflamatória, meia-vida e riscos (GI, CV, hepático, medular).\n- **B)** Verdadeira. Os AINEs inibem as COX e reduzem prostaglandinas; a COX-1 é constitutiva e a COX-2, induzida.\n- **C)** Verdadeira. O AAS foi o primeiro AINE; em dose baixa é cardioprotetor (antiagregante) e deve ser suspenso perto do parto e antes de cirurgia.\n- **D)** Verdadeira. O diclofenaco é parcialmente seletivo pela COX-2, com menor risco gástrico.\n- **E)** Verdadeira. Celecoxibe e etoricoxibe são seletivos COX-2 (menor risco gástrico), e vários coxibes foram retirados por aumentar o risco de infarto.",
     "source": "PR2 07/11/2023 (Wilton/Alice) · Q7",
     "origin": "prova",
     "ref": "FARM-016"
@@ -2757,7 +2757,7 @@
       "Os inibidores seletivos da COX-2, além de inibirem a cicloxigenase, também apresentam ação sobre a lipoxigenase, aumentando sua eficácia terapêutica."
     ],
     "answerIndex": 2,
-    "explanation": "**Gabarito: C**\n\nCorticoide + AINE soma risco de úlcera e sangramento (o corticoide prejudica a cicatrização e reduz prostaglandinas; o AINE retira a proteção da COX-1). A: descreve a COX-1. B: descreve o mecanismo genômico dos corticoides (receptor intracelular → núcleo); AINE é inibidor enzimático. D: coxibes não inibem a lipoxigenase — e a via 5-LOX desviada é justamente o que gera broncoespasmo na asma induzida por AAS.",
+    "explanation": "**Gabarito: C**\n\nCorticoide + AINE soma risco de úlcera e sangramento (o corticoide prejudica a cicatrização e reduz prostaglandinas; o AINE retira a proteção da COX-1). A: descreve a COX-1. B: descreve o mecanismo genômico dos corticoides (receptor intracelular → núcleo); AINE é inibidor enzimático. D: coxibes não inibem a lipoxigenase — e a via 5-LOX desviada é justamente o que gera broncoespasmo na asma induzida por AAS.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A descrição é da COX-1 (constitutiva, de manutenção), não da COX-2.\n- **B)** Incorreta. Esse mecanismo genômico (receptor intracelular que vai ao núcleo) é dos corticoides; o AINE é inibidor enzimático.\n- **C)** Correta. Corticoide combinado com AINE aumenta a frequência e a gravidade das complicações gastrintestinais (soma de lesão de mucosa e prejuízo da cicatrização).\n- **D)** Incorreta. Os coxibes não agem sobre a lipoxigenase; essa via desviada é justamente a que gera broncoespasmo na asma por AAS.",
     "source": "Monitoria 2025.1/2025.2 · Q9 = PR2 Fármaco 1 · Q3",
     "origin": "prova",
     "ref": "FARM-017"
@@ -2778,7 +2778,7 @@
       "F, V, V, F, F"
     ],
     "answerIndex": 4,
-    "explanation": "**Gabarito: E**\n\n1º F: a primeira frase (fisiologia) está certa, mas a conclusão é absurda — coxibes não aumentam PGE2/PGI2, e seu efeito adverso de destaque é cardiovascular. 2º V: frase-modelo do AAS. 3º V: interações clássicas (varfarina; IECA/BRA/diuréticos → falha anti-hipertensiva e lesão renal). 4º F: invertido — piroxicam está entre os de maior risco GI; ibuprofeno em dose baixa é dos menores. 5º F: o paracetamol tem efeito anti-inflamatório insignificante; o diclofenaco é potente.",
+    "explanation": "**Gabarito: E**\n\n1º F: a primeira frase (fisiologia) está certa, mas a conclusão é absurda — coxibes não aumentam PGE2/PGI2, e seu efeito adverso de destaque é cardiovascular. 2º V: frase-modelo do AAS. 3º V: interações clássicas (varfarina; IECA/BRA/diuréticos → falha anti-hipertensiva e lesão renal). 4º F: invertido — piroxicam está entre os de maior risco GI; ibuprofeno em dose baixa é dos menores. 5º F: o paracetamol tem efeito anti-inflamatório insignificante; o diclofenaco é potente.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Erra o 1º item: acaba considerando algo falso como verdadeiro; a sequência correta é F, V, V, F, F e esta opção não bate.\n- **B)** Incorreta. Marca o 1º item como verdadeiro, mas ele é falso (coxibes não aumentam PGE2/PGI2; seu efeito de destaque é cardiovascular), e marca o 4º e o 5º errados.\n- **C)** Incorreta. Marca o 3º item (interações com varfarina e IECA) como falso, sendo verdadeiro, e o 4º como verdadeiro, sendo falso.\n- **D)** Incorreta. Marca o 2º item (frase-modelo do AAS) como falso, sendo verdadeiro.\n- **E)** Correta. 1º F (conclusão sobre coxibes é absurda), 2º V (AAS irreversível), 3º V (interações com varfarina e IECA), 4º F (piroxicam é de alto risco GI, não baixo), 5º F (paracetamol tem anti-inflamatório insignificante, diferente do diclofenaco).",
     "source": "Monitoria 2025.1/2025.2 · Q12 = PR2 Fármaco 1 · Q10",
     "origin": "prova",
     "ref": "FARM-018"
@@ -2798,7 +2798,7 @@
       "Os AINEs não seletivos da COX inibem a produção de prostaglandinas na mucosa gastrointestinal, podendo causar úlcera."
     ],
     "answerIndex": 2,
-    "explanation": "**Gabarito: C**\n\nCoxibes reduzem (não zeram) a lesão gástrica e aumentam o risco cardiovascular: inibem a PGI2 endotelial (antiagregante, vasodilatadora, via COX-2) sem inibir o TXA2 plaquetário (via COX-1) → balanço pró-trombótico → IAM e AVC. Por isso são contraindicados em coronariopatas e pós-AVC — o oposto do que a alternativa diz. A, B e D são frases-modelo verdadeiras.",
+    "explanation": "**Gabarito: C**\n\nCoxibes reduzem (não zeram) a lesão gástrica e aumentam o risco cardiovascular: inibem a PGI2 endotelial (antiagregante, vasodilatadora, via COX-2) sem inibir o TXA2 plaquetário (via COX-1) → balanço pró-trombótico → IAM e AVC. Por isso são contraindicados em coronariopatas e pós-AVC — o oposto do que a alternativa diz. A, B e D são frases-modelo verdadeiras.\n\n**Comentário por alternativa**\n\n- **A)** Verdadeira. Na dengue o AAS é contraindicado: inibe de forma irreversível o tromboxano plaquetário e aumenta o risco de sangramento.\n- **B)** Verdadeira. Os AINEs pioram a função renal (inibem PGE2/PGI2 que mantêm a vasodilatação intrarrenal): cautela no uso crônico.\n- **C)** Falsa (gabarito). Os coxibes NÃO são isentos de risco: reduzem (não zeram) a lesão gástrica e AUMENTAM o risco cardiovascular (IAM, AVC); por isso são contraindicados em coronariopatas e pós-AVC, o oposto do que a frase diz.\n- **D)** Verdadeira. Os AINEs não seletivos inibem as prostaglandinas protetoras da mucosa gastrointestinal, podendo causar úlcera.",
     "source": "PR2 Farmacologia Médica (Microsoft Forms) · Q9",
     "origin": "prova",
     "ref": "FARM-019"
