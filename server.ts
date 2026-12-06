@@ -22,7 +22,8 @@ async function startServer() {
   const PORT = Number(process.env.PORT) || 3000;
 
   configurarProxy(app);
-  cabecalhosSeguranca(app);
+  // em produção, CSP completa com o hash do script inline do build
+  cabecalhosSeguranca(app, { indexHtml: process.env.NODE_ENV === 'production' ? path.join(process.cwd(), 'dist/index.html') : undefined });
   // gzip/brotli não vêm do Cloud Run: comprime JSON (questões), JS e CSS aqui (≈ 5× menos dados)
   app.use(compression({ threshold: 1024 }));
   app.use(rotasAssinatura());
