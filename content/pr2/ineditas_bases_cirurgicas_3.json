@@ -2763,7 +2763,7 @@
     "A"
    ],
    "gabarito_texto": "A",
-   "comentario": "Ocorre por **qualquer via** (mais na parenteral)."
+   "comentario": "Ocorre por **qualquer via** (mais na parenteral).\n\n**Comentário por alternativa**\n\n- **A)** Correta. É a afirmativa falsa pedida: a síndrome de realimentação ocorre por qualquer via, e é mais comum na parenteral.\n- **B)** Incorreta. A afirmativa é verdadeira: inicia-se com cerca de 50% da meta calórica e progride devagar.\n- **C)** Incorreta. A afirmativa é verdadeira: a hipofosfatemia é o distúrbio característico.\n- **D)** Incorreta. A afirmativa é verdadeira: dá-se tiamina antes da glicose para evitar encefalopatia de Wernicke.\n- **E)** Incorreta. A afirmativa é verdadeira: hipocalemia e hipomagnesemia também ocorrem."
   },
   {
    "id": "BC-PF3-70",
@@ -2803,7 +2803,7 @@
     "E"
    ],
    "gabarito_texto": "E",
-   "comentario": "Fístula de **alto** débito contraindica."
+   "comentario": "Fístula de **alto** débito contraindica.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A afirmativa é verdadeira: o choque refratário contraindica a nutrição enteral pelo risco de isquemia intestinal.\n- **B)** Incorreta. A afirmativa é verdadeira: se o TGI funciona, a enteral é a via preferida.\n- **C)** Incorreta. A afirmativa é verdadeira: a sonda pós-pilórica tem menos aspiração que a gástrica.\n- **D)** Incorreta. A afirmativa é verdadeira: a jejunostomia é via de alimentação após gastrectomia.\n- **E)** Correta. É a afirmativa falsa pedida: quem contraindica a enteral é a fístula de alto débito, não a de baixo débito."
   },
   {
    "id": "BC-PF3-71",
@@ -2843,7 +2843,7 @@
     "B"
    ],
    "gabarito_texto": "B",
-   "comentario": "Todos os pacientes na admissão; +1 se ≥ 70 anos."
+   "comentario": "Todos os pacientes na admissão; +1 se ≥ 70 anos.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Pontuação 1 ou 2 não indica risco; reavalia-se semanalmente.\n- **B)** Correta. Na NRS-2002, pontuação ≥ 3 indica risco nutricional e necessidade de intervenção.\n- **C)** Incorreta. O corte de risco é 3, não apenas ≥ 5.\n- **D)** Incorreta. 7 é a pontuação máxima; o risco começa em 3.\n- **E)** Incorreta. Abaixo de 3 não há risco pela NRS-2002."
   },
   {
    "id": "BC-PF3-72",
@@ -2883,7 +2883,7 @@
     "D"
    ],
    "gabarito_texto": "D",
-   "comentario": "Fenotípicos: perda de peso, IMC baixo, massa muscular reduzida. Etiológicos: ingestão reduzida, inflamação."
+   "comentario": "Fenotípicos: perda de peso, IMC baixo, massa muscular reduzida. Etiológicos: ingestão reduzida, inflamação.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. IMC isolado não fecha o diagnóstico, e < 30 nem é critério de baixo peso.\n- **B)** Incorreta. O GLIM exige ao menos um critério fenotípico além do etiológico.\n- **C)** Incorreta. Albumina não é critério do GLIM.\n- **D)** Correta. O GLIM exige triagem positiva, pelo menos um critério fenotípico (perda de peso, IMC baixo, massa muscular reduzida) e um etiológico (ingestão reduzida, inflamação).\n- **E)** Incorreta. Perda de 1% do peso não é critério; e um fenotípico sozinho não basta."
   },
   {
    "id": "BC-PF3-73",
@@ -2923,7 +2923,7 @@
     "E"
    ],
    "gabarito_texto": "E",
-   "comentario": "Caso da aula: fórmula imunomoduladora, dieta oral precoce no pós-operatório."
+   "comentario": "Caso da aula: fórmula imunomoduladora, dieta oral precoce no pós-operatório.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Com desnutrição grave (22% de perda, NRS 5), operar de imediato aumenta as complicações; deve-se adiar para terapia nutricional.\n- **B)** Incorreta. Albumina venosa não trata desnutrição.\n- **C)** Incorreta. Jejum prolongado agrava a desnutrição.\n- **D)** Incorreta. O tempo recomendado é 7–14 dias, de preferência por via enteral/oral; 30 dias de NPT não é a conduta.\n- **E)** Correta. Desnutrição grave com cirurgia eletiva: adiar e fazer terapia nutricional por 7–14 dias, com fórmula imunomoduladora."
   },
   {
    "id": "BC-PF3-74",
@@ -2963,7 +2963,7 @@
     "A"
    ],
    "gabarito_texto": "A",
-   "comentario": "Proteína: 1,2–1,5 g/kg/dia no cirúrgico estável."
+   "comentario": "Proteína: 1,2–1,5 g/kg/dia no cirúrgico estável.\n\n**Comentário por alternativa**\n\n- **A)** Correta. Pós-operatório eletivo 25–30 kcal/kg/dia (C), queimado > 30% 35–40 (A), fase aguda inicial da UTI < 20 (D) e obeso 11–14 pelo peso real (B).\n- **B)** Incorreta. O pós-operatório eletivo recebe 25–30 kcal/kg/dia, e < 20 é a fase aguda inicial da UTI.\n- **C)** Incorreta. Troca o pós-operatório eletivo (25–30) pelo queimado (35–40) e o queimado pelo obeso.\n- **D)** Incorreta. O pós-operatório eletivo não é 11–14 kcal/kg/dia (valor do obeso), e o queimado precisa de 35–40.\n- **E)** Incorreta. A UTI na fase aguda inicial recebe < 20 kcal/kg/dia, não 35–40."
   },
   {
    "id": "BC-PF3-75",
@@ -3003,7 +3003,7 @@
     "C"
    ],
    "gabarito_texto": "C",
-   "comentario": "Ebb é **hipodinâmica** (↓ DC, ↓ temperatura); flow é hipermetabólica."
+   "comentario": "Ebb é **hipodinâmica** (↓ DC, ↓ temperatura); flow é hipermetabólica.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A afirmativa é verdadeira: a fase flow cursa com hiperglicemia e catabolismo proteico.\n- **B)** Incorreta. A afirmativa é verdadeira: a fase ebb ocorre nas primeiras 24 h.\n- **C)** Correta. É a afirmativa falsa pedida: a fase ebb é hipodinâmica (↓ débito cardíaco, ↓ temperatura); hipermetabólica é a fase flow.\n- **D)** Incorreta. A afirmativa é verdadeira: o catabolismo deixa o balanço nitrogenado negativo.\n- **E)** Incorreta. A afirmativa é verdadeira: há resistência insulínica na fase flow."
   },
   {
    "id": "BC-PF3-76",
@@ -3043,7 +3043,7 @@
     "E"
    ],
    "gabarito_texto": "E",
-   "comentario": "Penetrar víscera de forma controlada = **limpa-contaminada**."
+   "comentario": "Penetrar víscera de forma controlada = **limpa-contaminada**.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A afirmativa é verdadeira: a colecistectomia eletiva abre a via biliar de forma controlada, ferida limpa-contaminada.\n- **B)** Incorreta. A afirmativa é verdadeira: apendicite não perfurada com extravasamento é ferida contaminada.\n- **C)** Incorreta. A afirmativa é verdadeira: a herniorrafia não penetra víscera, ferida limpa.\n- **D)** Incorreta. A afirmativa é verdadeira: apendicite perfurada é ferida suja/infectada.\n- **E)** Correta. É a afirmativa falsa pedida: penetrar víscera oca de forma controlada define ferida limpa-contaminada, não limpa."
   },
   {
    "id": "BC-PF3-77",
@@ -3083,7 +3083,7 @@
     "D"
    ],
    "gabarito_texto": "D",
-   "comentario": "\"Cefazolina 30–60 antes, repete em 4 h, para em 24 h.\""
+   "comentario": "\"Cefazolina 30–60 antes, repete em 4 h, para em 24 h.\"\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A afirmativa é verdadeira: repete-se a dose se o sangramento passar de 1.500 mL.\n- **B)** Incorreta. A afirmativa é verdadeira: repete-se a cefazolina se a cirurgia passar de cerca de 4 h.\n- **C)** Incorreta. A afirmativa é verdadeira: cirurgia limpa com prótese tem indicação de profilaxia.\n- **D)** Correta. É a afirmativa falsa pedida: a profilaxia começa 30–60 min antes da incisão e não passa de 24 h.\n- **E)** Incorreta. A afirmativa é verdadeira: a cefazolina é dada 30–60 min antes da incisão."
   },
   {
    "id": "BC-PF3-78",
@@ -3123,7 +3123,7 @@
     "B"
    ],
    "gabarito_texto": "B",
-   "comentario": "Tricotomia só se necessária, com tricotomizador, imediatamente antes."
+   "comentario": "Tricotomia só se necessária, com tricotomizador, imediatamente antes.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A afirmativa é verdadeira: o controle glicêmico reduz a infecção do sítio cirúrgico.\n- **B)** Correta. É a afirmativa falsa pedida: tricotomia com lâmina na véspera aumenta a infecção; só se necessária, com tricotomizador, imediatamente antes.\n- **C)** Incorreta. A afirmativa é verdadeira: manter a normotermia reduz a infecção.\n- **D)** Incorreta. A afirmativa é verdadeira: drenos e cateteres devem sair o quanto antes.\n- **E)** Incorreta. A afirmativa é verdadeira: a clorexidina alcoólica é usada no preparo da pele."
   },
   {
    "id": "BC-PF3-79",
@@ -3163,7 +3163,7 @@
     "A"
    ],
    "gabarito_texto": "A",
-   "comentario": "Cultura não é obrigatória."
+   "comentario": "Cultura não é obrigatória.\n\n**Comentário por alternativa**\n\n- **A)** Correta. É a afirmativa falsa pedida: a cultura não é obrigatória para notificar ISC; o diagnóstico do cirurgião também é critério.\n- **B)** Incorreta. A afirmativa é verdadeira: a vigilância padrão é de 30 dias.\n- **C)** Incorreta. A afirmativa é verdadeira: com implante, a vigilância se estende a 90 dias.\n- **D)** Incorreta. A afirmativa é verdadeira: abscesso de ponto não é notificado como ISC.\n- **E)** Incorreta. A afirmativa é verdadeira: o diagnóstico do cirurgião é critério válido."
   },
   {
    "id": "BC-PF3-80",
@@ -3203,7 +3203,7 @@
     "C"
    ],
    "gabarito_texto": "C",
-   "comentario": "Antissepsia inadequada é fator do **ambiente**."
+   "comentario": "Antissepsia inadequada é fator do **ambiente**.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A afirmativa é verdadeira: diabetes é fator de risco do paciente.\n- **B)** Incorreta. A afirmativa é verdadeira: hipotermia é fator do procedimento.\n- **C)** Correta. É a afirmativa falsa pedida: antissepsia cutânea inadequada é fator do ambiente, não do paciente.\n- **D)** Incorreta. A afirmativa é verdadeira: tabagismo é fator do paciente.\n- **E)** Incorreta. A afirmativa é verdadeira: duração longa é fator do procedimento."
   },
   {
    "id": "BC-PF3-81",
@@ -3243,7 +3243,7 @@
     "B"
    ],
    "gabarito_texto": "B",
-   "comentario": "Atelectasia é causa **não infecciosa**."
+   "comentario": "Atelectasia é causa **não infecciosa**.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Nos primeiros dias a causa típica é atelectasia/resposta inflamatória, não infecção urinária.\n- **B)** Correta. 1º–2º dia atelectasia/resposta inflamatória (wind), 3º–5º infecção urinária (water), 5º–7º ferida (wound) e após o 7º fármacos e coleções intra-abdominais.\n- **C)** Incorreta. A infecção da ferida não aparece no 1º–2º dia; ela é típica do 5º–7º.\n- **D)** Incorreta. Infecção da ferida no 1º–2º dia e atelectasia no 5º–7º invertem a sequência.\n- **E)** Incorreta. A ferida não é causa do 1º–2º dia, e atelectasia não é causa tardia."
   },
   {
    "id": "BC-PF3-82",
@@ -3283,7 +3283,7 @@
     "C"
    ],
    "gabarito_texto": "C",
-   "comentario": "Conduta: abrir e drenar, cultura, antibiótico se celulite/sinais sistêmicos, notificar à CCIH."
+   "comentario": "Conduta: abrir e drenar, cultura, antibiótico se celulite/sinais sistêmicos, notificar à CCIH.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A ferida é limpa-contaminada, mas com fáscia íntegra a infecção é superficial, não de órgão/espaço.\n- **B)** Incorreta. Colectomia penetra o cólon de forma controlada (limpa-contaminada), e a infecção é superficial.\n- **C)** Correta. Colectomia eletiva é limpa-contaminada, e pus pela incisão com fáscia íntegra é ISC incisional superficial.\n- **D)** Incorreta. A cirurgia eletiva não é suja, e com fáscia íntegra a infecção não é profunda.\n- **E)** Incorreta. A colectomia eletiva não é contaminada, e pus pela incisão com hiperemia e febre é ISC, não abscesso de ponto."
   }
  ]
 }
