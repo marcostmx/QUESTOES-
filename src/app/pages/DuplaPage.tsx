@@ -7,7 +7,7 @@ import { osceHistory } from '../../osce/history';
 import { foraDoMaterial, type EstacaoIndice } from '../../osce/indice';
 import { pode } from '../core/acesso';
 import { useAssinatura } from '../core/assinatura';
-import { idToken, login, useSync } from '../core/sync';
+import { idToken, login, usePrepararLogin, useSync } from '../core/sync';
 import { href } from '../router';
 import { Badge, Button, Card, Chip, cx, PageHeader, Ring, Spinner, toast } from '../ui';
 
@@ -38,6 +38,7 @@ async function api<T>(caminho: string, corpo?: unknown): Promise<T> {
 
 export default function DuplaPage({ codigo }: { codigo?: string }) {
   const { user, ready } = useSync();
+  usePrepararLogin(ready && !user);
   if (!ready) return <div className="py-20 text-center"><Spinner /></div>;
   if (!user) {
     return (

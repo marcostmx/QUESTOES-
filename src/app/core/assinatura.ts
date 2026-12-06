@@ -4,7 +4,7 @@
  * Sem servidor de pagamentos configurado (vendas = false), tudo fica liberado.
  */
 import { useEffect, useSyncExternalStore } from 'react';
-import { idToken, login, useSync } from './sync';
+import { idToken, login, usuarioAtual, useSync } from './sync';
 import { recarregarBanco } from './bank';
 
 export interface EstadoAssinatura {
@@ -68,7 +68,8 @@ export async function carregarAssinatura(sync = false) {
 
 /** Abre o checkout do Mercado Pago (faz login antes, se preciso). Devolve mensagem de erro, se houver. */
 export async function assinar(): Promise<string | null> {
-  if (!(await idToken())) {
+  // sem esperar nada antes do login: no iPhone o pop-up só abre logo após o toque
+  if (!usuarioAtual()) {
     const e = await login();
     if (e) return e;
   }

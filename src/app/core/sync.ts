@@ -3,7 +3,7 @@
  * Documento: users/{uid}/sync/study-v2  →  { userId, progress, dailyHistory, rpg, lastDevice, updatedAt }
  * Os nomes dos campos seguem as regras de segurança em firestore.rules.
  */
-import { useSyncExternalStore } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
 import type { User } from 'firebase/auth';
 import type { StudyData } from './study';
 import { study } from './store';
@@ -27,10 +27,42 @@ const set = (patch: Partial<SyncState>) => {
 const DOC_ID = 'study-v2';
 
 // Firebase é carregado sob demanda para não pesar a abertura do app.
-const fb = () =>
+const carregar = () =>
   Promise.all([import('../../firebase'), import('firebase/auth'), import('firebase/firestore')]).then(
     ([base, auth, store]) => ({ ...base, ...auth, ...store }),
   );
+type Fb = Awaited<ReturnType<typeof carregar>>;
+let fbPromessa: Promise<Fb> | null = null;
+/** módulos já carregados e login pronto (sessão restaurada; no Safari/celular o Firebase já prepara o pop-up) */
+let fbPronto: Fb | null = null;
+const fb = () =>
+  (fbPromessa ??= carregar().then(
+    async m => {
+      await m.auth.authStateReady?.().catch(() => {});
+      return (fbPronto = m);
+    },
+    e => {
+      fbPromessa = null; // tenta de novo no próximo pedido
+      throw e;
+    },
+  ));
+
+/**
+ * Baixa o Firebase antes do toque em "Entrar". O Safari do iPhone só deixa abrir o pop-up de login logo após o
+ * toque; se o app ainda precisar baixar ~800 KB nesse meio-tempo, a janela é bloqueada. Chame ao mostrar um botão de login.
+ */
+export function prepararLogin() {
+  fb().catch(() => {});
+}
+
+/** prepara o login enquanto um botão de "Entrar" está na tela (depois de 1,5 s, para não atrasar a abertura da página) */
+export function usePrepararLogin(ativo: boolean) {
+  useEffect(() => {
+    if (!ativo) return;
+    const t = setTimeout(prepararLogin, 1500);
+    return () => clearTimeout(t);
+  }, [ativo]);
+}
 
 const deviceName = () => {
   const ua = navigator.userAgent;
@@ -166,15 +198,19 @@ export function startSync() {
 }
 
 export async function login(): Promise<string | null> {
+  const esperou = !fbPronto;
   try {
     ouvirAuth();
-    const { auth, googleProvider, signInWithPopup } = await fb();
-    await signInWithPopup(auth, googleProvider);
+    // com o Firebase já pronto, o pop-up abre ainda dentro do toque (sem esperar nada antes)
+    const m = fbPronto ?? (await fb());
+    await m.signInWithPopup(m.auth, m.googleProvider);
     marcarLogado(true);
     return null;
   } catch (e: any) {
     const code = e?.code ?? '';
     if (code.includes('popup-closed') || code.includes('cancelled-popup')) return 'Login cancelado.';
+    // o carregamento demorou e o navegador deixou de considerar o toque: agora já está pronto
+    if (code.includes('popup-blocked') && esperou) return 'Login preparado. Toque em "Entrar" de novo para abrir a janela do Google.';
     if (code.includes('popup-blocked')) return 'O navegador bloqueou a janela de login. Permita pop-ups e tente de novo.';
     if (code.includes('unauthorized-domain')) return 'Este endereço não está autorizado no Firebase (Authentication → Domínios autorizados).';
     if (code.includes('network')) return 'Sem conexão com a internet.';
@@ -191,6 +227,9 @@ export async function syncNow() {
   if (pushTimer) clearTimeout(pushTimer);
   await push(study.get());
 }
+
+/** usuário logado agora (sem esperar o Firebase) */
+export const usuarioAtual = () => state.user;
 
 export function useSync(): SyncState {
   return useSyncExternalStore(
