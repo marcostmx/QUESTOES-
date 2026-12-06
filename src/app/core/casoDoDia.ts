@@ -125,7 +125,8 @@ export function casoDoNumero(numero: number, grupos: GrupoDiag[], estacoes: Map<
     sistema: e.sistema,
     pistas: pistasDe(e),
     resposta: escolhido.diag,
-    justificativa: cmd?.gabarito.join(' ') ?? '',
+    // itens do gabarito sem ponto final viravam uma frase emendada na outra
+    justificativa: cmd?.gabarito.map(g => g.trim().replace(/([^.!?])$/, '$1.')).join(' ') ?? '',
     pontoChave: e.pontoChave ?? '',
     opcoes,
   };

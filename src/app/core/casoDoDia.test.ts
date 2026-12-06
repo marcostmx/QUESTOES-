@@ -39,6 +39,9 @@ describe('caso do dia', () => {
       expect(c.pistas.length).toBeGreaterThanOrEqual(3);
       expect(c.pistas.length).toBeLessThanOrEqual(MAX_PALPITES);
       expect(c.justificativa, c.estacao).not.toBe('');
+      // cada item do gabarito termina em ponto, sem frases emendadas ("...Adamkiewicz Flacidez...")
+      expect(c.justificativa, c.estacao).toMatch(/[.!?]$/);
+      expect(c.justificativa, c.estacao).not.toMatch(/[a-zà-ú0-9)] (?=[A-ZÁÉÍÓÚ][a-zà-ú])(?!Graham|Steell|Levine|Babinski|Romberg|Parkinson|Lasègue|Weber|Wallenberg|Brown|Adamkiewicz|Quincke|Argyll|Lewy|Broca)/);
       expect(c.opcoes.some(o => o.diag === c.resposta)).toBe(true);
       // as pistas não trazem instruções ao aluno
       for (const p of c.pistas) expect(p, c.estacao).not.toMatch(/\bvocê\b|sua tarefa|o objetivo|avaliador solicita|a estação (exige|busca)|equipe deseja|examinador propõe/i);
