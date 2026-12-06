@@ -6,14 +6,18 @@
  */
 import express, { type Request, type Response } from 'express';
 import { admin } from './assinatura';
+import { idsQuestoes } from './conteudo';
 
 export const MIN_N = 10;
 const ID = /^[\w.-]{1,80}$/;
 const LIMITE_DIA = 600; // respostas por IP por dia
 const LOTE = 60;
 
-/** valida o lote enviado pelo aplicativo: [{ id, o }] com o = índice da alternativa (0–9) */
-export function validarLote(corpo: unknown): { id: string; o: number }[] | null {
+/**
+ * valida o lote enviado pelo aplicativo: [{ id, o }] com o = índice da alternativa (0–9).
+ * Ids que não existem no banco são descartados: sem isso, qualquer um criaria documentos à vontade em estat_questoes.
+ */
+export function validarLote(corpo: unknown, existe: (id: string) => boolean = () => true): { id: string; o: number }[] | null {
   const r = (corpo as { r?: unknown })?.r;
   if (!Array.isArray(r) || !r.length || r.length > LOTE) return null;
   const vistos = new Set<string>();
@@ -21,7 +25,7 @@ export function validarLote(corpo: unknown): { id: string; o: number }[] | null 
   for (const x of r) {
     const { id, o } = (x ?? {}) as { id?: unknown; o?: unknown };
     if (typeof id !== 'string' || !ID.test(id) || typeof o !== 'number' || !Number.isInteger(o) || o < 0 || o > 9) return null;
-    if (vistos.has(id)) continue; // uma resposta por questão em cada lote
+    if (vistos.has(id) || !existe(id)) continue; // uma resposta por questão em cada lote; só questões do banco
     vistos.add(id);
     out.push({ id, o });
   }
@@ -79,8 +83,9 @@ export function rotasRespostas() {
 
   // aceita text/plain para funcionar com navigator.sendBeacon ao fechar a página
   r.post('/api/questoes/respostas', express.json({ limit: '8kb', type: ['application/json', 'text/plain'] }), (req: Request, res: Response) => {
-    const lote = validarLote(req.body);
+    const lote = validarLote(req.body, id => idsQuestoes().has(id));
     if (!lote) return res.status(400).end();
+    if (!lote.length) return res.status(204).end();
     const dia = new Date().toISOString().slice(0, 10);
     const chave = String(req.ip);
     const uso = usoDia.get(chave);
