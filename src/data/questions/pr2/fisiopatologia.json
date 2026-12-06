@@ -4375,30 +4375,16 @@
     "ref": "FISIO-PF-SNC-10"
   },
   {
-    "id": "fis-a7edad95",
-    "subject": "fisiopatologia",
-    "exam": "PR2",
-    "format": "open",
-    "kind": "discursiva",
-    "topic": "Fisio do sistema nervoso",
-    "subtopic": "Alzheimer × Parkinson",
-    "stem": "Diferencie os aspectos fisiopatológicos da doença de Alzheimer e da doença de Parkinson (0,5 ponto).",
-    "explanation": "**Alzheimer**: neurodegeneração cortical (hipocampo, córtex associativo), com **placas neuríticas de β-amiloide** (extracelulares, derivadas da APP) e **emaranhados neurofibrilares de tau hiperfosforilada** (intracelulares); perda de neurônios colinérgicos e atrofia cortical com dilatação ventricular. Clínica: demência progressiva começando pela memória recente.\n\n**Parkinson**: perda de **neurônios dopaminérgicos da substância negra** (parte compacta), com **corpúsculos de Lewy** (α-sinucleína); a falta de dopamina no estriado desequilibra a via nigroestriatal. Clínica: tremor de repouso, rigidez em roda denteada, bradicinesia e instabilidade postural.",
-    "source": "Resumo FISIOPATOLOGIA - PR2 (Drive), Sistema Nervoso Central · Robbins cap. SNC · temas recorrentes nas provas do Prof. Fernando · doenças neurodegenerativas",
-    "origin": "inedita",
-    "ref": "FISIO-PF-SNC-11"
-  },
-  {
     "id": "fis-74c96211",
     "subject": "fisiopatologia",
     "exam": "PR2",
     "format": "open",
     "kind": "discursiva",
     "topic": "Fisio do sistema nervoso",
-    "subtopic": "tipos de edema e HIC",
-    "stem": "Explique as diferenças fisiopatológicas entre os tipos de edema cerebral e cite as principais causas de aumento da pressão intracraniana e os tipos de herniação.",
-    "explanation": "**Vasogênico**: ruptura da barreira hematoencefálica e ↑ permeabilidade → líquido no espaço **extracelular** (tumor, abscesso, inflamação, trauma).\n**Citotóxico**: falência da Na⁺/K⁺-ATPase por falta de ATP → Na⁺ e água **dentro das células** (isquemia, hipóxia).\n**Osmótico**: plasma hipo-osmolar (hiponatremia) → água entra nas células com BHE íntegra.\n**Intersticial (hidrocefálico)**: líquor transuda para a substância branca periventricular na hidrocefalia.\n\n**Causas de HIC**: edema, massas (tumor, abscesso, hematomas), hemorragias, hidrocefalia, meningite.\n\n**Herniações**: **subfalcina** (giro do cíngulo sob a foice; compressão da ACA); **transtentorial/uncal** (úncus sob o tentório; compressão do III par — midríase ipsilateral — e da ACP; hemorragias de Duret no tronco); **tonsilar** (amígdalas cerebelares no forame magno; compressão do bulbo, parada cardiorrespiratória).",
-    "source": "Resumo FISIOPATOLOGIA - PR2 (Drive), Sistema Nervoso Central · Robbins cap. SNC · temas recorrentes nas provas do Prof. Fernando · edema cerebral, HIC, herniações",
+    "subtopic": "tipos de edema cerebral",
+    "stem": "Explique as diferenças fisiopatológicas entre os tipos de edema cerebral, indicando em que compartimento o líquido se acumula em cada um e uma causa típica.",
+    "explanation": "**Vasogênico**: ruptura da barreira hematoencefálica e ↑ permeabilidade → líquido no espaço **extracelular** (tumor, abscesso, inflamação, trauma).\n**Citotóxico**: falência da Na⁺/K⁺-ATPase por falta de ATP → Na⁺ e água **dentro das células** (isquemia, hipóxia).\n**Osmótico**: plasma hipo-osmolar (hiponatremia) → água entra nas células com BHE íntegra.\n**Intersticial (hidrocefálico)**: líquor transuda para a substância branca periventricular na hidrocefalia.",
+    "source": "Resumo FISIOPATOLOGIA - PR2 (Drive), Sistema Nervoso Central · Robbins cap. SNC · temas recorrentes nas provas do Prof. Fernando · edema cerebral",
     "origin": "inedita",
     "ref": "FISIO-PF-SNC-12"
   },
@@ -5323,20 +5309,6 @@
     "source": "Robbins & Cotran, Patologia, cap. Sistema Nervoso Central · Silbernagl, Fisiopatologia: texto e atlas · resumo FISIOPATOLOGIA - PR2 (Prof. Fernando Vanraj) · doença cerebrovascular",
     "origin": "inedita",
     "ref": "FISIO-PF-SNC3-21"
-  },
-  {
-    "id": "fis-df25aad8",
-    "subject": "fisiopatologia",
-    "exam": "PR2",
-    "format": "open",
-    "kind": "discursiva",
-    "topic": "Fisio do sistema nervoso",
-    "subtopic": "lesão neuronal · histopatologia",
-    "stem": "Descreva as características histopatológicas das lesões no sistema nervoso central, citando as reações dos neurônios, astrócitos, micróglia e oligodendrócitos.",
-    "explanation": "- **Neurônios**: lesão aguda irreversível (hipóxia/isquemia) → **neurônio vermelho** (12–24 h): retração do corpo celular, picnose nuclear, perda da substância de Nissl, citoplasma intensamente eosinofílico. Lesão axonal → cromatólise central e esferoides axonais. Doenças degenerativas → inclusões (emaranhados de tau, corpúsculos de Lewy).\n- **Astrócitos**: **gliose** reativa — hipertrofia e hiperplasia, com aumento da GFAP; principal indicador histológico de lesão do SNC; forma a cicatriz glial. Edema astrocitário na hipóxia.\n- **Micróglia**: células derivadas da medula óssea; ativam-se, proliferam, formam **nódulos microgliais** (encefalites virais) e fagocitam restos (neuronofagia).\n- **Oligodendrócitos**: produzem a mielina; sua lesão causa **desmielinização** (esclerose múltipla, leucoencefalopatia multifocal progressiva).\n- **Epêndima**: lesão leva a granulações ependimárias.",
-    "source": "Robbins & Cotran, Patologia, cap. Sistema Nervoso Central · Silbernagl, Fisiopatologia: texto e atlas · resumo FISIOPATOLOGIA - PR2 (Prof. Fernando Vanraj) · lesão celular no SNC",
-    "origin": "inedita",
-    "ref": "FISIO-PF-SNC3-22"
   },
   {
     "id": "fis-0173cc11",

@@ -821,23 +821,6 @@
       "gabarito": null,
       "resposta_modelo": "**AVE isquêmico (~80%)**: interrupção do fluxo sanguíneo por **trombose** (aterosclerose de grandes artérias, arteriolosclerose hialina das pequenas — infartos lacunares) ou **embolia** (fibrilação atrial, IAM, placas carotídeas). A isquemia leva à queda de ATP, falha da bomba de sódio, excitotoxicidade por glutamato e influxo de cálcio → morte neuronal. Centro: necrose liquefativa; ao redor: **penumbra** recuperável se houver reperfusão. Os déficits correspondem ao território arterial (ACM: face e braço contralaterais, afasia no hemisfério dominante). Evolução: necrose → macrófagos → cavidade com gliose.\n\n**AVE hemorrágico**: (1) **intraparenquimatoso**, sobretudo hipertensivo (microaneurismas de Charcot-Bouchard nas penetrantes: núcleos da base, tálamo, ponte, cerebelo) ou por angiopatia amiloide (lobar, idosos); lesão pela destruição tecidual e **efeito de massa**, edema e HIC. (2) **Subaracnóideo**, pela ruptura de aneurisma sacular do polígono de Willis: cefaleia súbita intensa, meningismo; complicações: ressangramento, vasoespasmo, hidrocefalia.",
       "comentario": null
-    },
-    {
-      "id": "FISIO-PF-SNC3-22",
-      "materia": "Fisiopatologia (SOP IV)",
-      "prova": "PR2",
-      "tema": "Fisio do sistema nervoso",
-      "subtema": "lesão neuronal · histopatologia",
-      "origem": "inédita",
-      "fonte": "Robbins & Cotran, Patologia, cap. Sistema Nervoso Central · Silbernagl, Fisiopatologia: texto e atlas · resumo FISIOPATOLOGIA - PR2 (Prof. Fernando Vanraj) · lesão celular no SNC",
-      "imagem": null,
-      "gabarito_oficial": null,
-      "tipo": "discursiva",
-      "enunciado": "Descreva as características histopatológicas das lesões no sistema nervoso central, citando as reações dos neurônios, astrócitos, micróglia e oligodendrócitos.",
-      "alternativas": [],
-      "gabarito": null,
-      "resposta_modelo": "- **Neurônios**: lesão aguda irreversível (hipóxia/isquemia) → **neurônio vermelho** (12–24 h): retração do corpo celular, picnose nuclear, perda da substância de Nissl, citoplasma intensamente eosinofílico. Lesão axonal → cromatólise central e esferoides axonais. Doenças degenerativas → inclusões (emaranhados de tau, corpúsculos de Lewy).\n- **Astrócitos**: **gliose** reativa — hipertrofia e hiperplasia, com aumento da GFAP; principal indicador histológico de lesão do SNC; forma a cicatriz glial. Edema astrocitário na hipóxia.\n- **Micróglia**: células derivadas da medula óssea; ativam-se, proliferam, formam **nódulos microgliais** (encefalites virais) e fagocitam restos (neuronofagia).\n- **Oligodendrócitos**: produzem a mielina; sua lesão causa **desmielinização** (esclerose múltipla, leucoencefalopatia multifocal progressiva).\n- **Epêndima**: lesão leva a granulações ependimárias.",
-      "comentario": null
     }
   ]
 }

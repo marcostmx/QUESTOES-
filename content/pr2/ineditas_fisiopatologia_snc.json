@@ -406,37 +406,20 @@
       "comentario": "Neurônios praticamente **não se regeneram**; a área infartada vira cavidade cercada por gliose."
     },
     {
-      "id": "FISIO-PF-SNC-11",
-      "materia": "Fisiopatologia (SOP IV)",
-      "prova": "PR2",
-      "tema": "Fisio do sistema nervoso",
-      "subtema": "Alzheimer × Parkinson",
-      "origem": "inédita",
-      "fonte": "Resumo FISIOPATOLOGIA - PR2 (Drive), Sistema Nervoso Central · Robbins cap. SNC · temas recorrentes nas provas do Prof. Fernando · doenças neurodegenerativas",
-      "imagem": null,
-      "gabarito_oficial": null,
-      "tipo": "discursiva",
-      "enunciado": "Diferencie os aspectos fisiopatológicos da doença de Alzheimer e da doença de Parkinson (0,5 ponto).",
-      "alternativas": [],
-      "gabarito": null,
-      "resposta_modelo": "**Alzheimer**: neurodegeneração cortical (hipocampo, córtex associativo), com **placas neuríticas de β-amiloide** (extracelulares, derivadas da APP) e **emaranhados neurofibrilares de tau hiperfosforilada** (intracelulares); perda de neurônios colinérgicos e atrofia cortical com dilatação ventricular. Clínica: demência progressiva começando pela memória recente.\n\n**Parkinson**: perda de **neurônios dopaminérgicos da substância negra** (parte compacta), com **corpúsculos de Lewy** (α-sinucleína); a falta de dopamina no estriado desequilibra a via nigroestriatal. Clínica: tremor de repouso, rigidez em roda denteada, bradicinesia e instabilidade postural.",
-      "comentario": null
-    },
-    {
       "id": "FISIO-PF-SNC-12",
       "materia": "Fisiopatologia (SOP IV)",
       "prova": "PR2",
       "tema": "Fisio do sistema nervoso",
-      "subtema": "tipos de edema e HIC",
+      "subtema": "tipos de edema cerebral",
       "origem": "inédita",
-      "fonte": "Resumo FISIOPATOLOGIA - PR2 (Drive), Sistema Nervoso Central · Robbins cap. SNC · temas recorrentes nas provas do Prof. Fernando · edema cerebral, HIC, herniações",
+      "fonte": "Resumo FISIOPATOLOGIA - PR2 (Drive), Sistema Nervoso Central · Robbins cap. SNC · temas recorrentes nas provas do Prof. Fernando · edema cerebral",
       "imagem": null,
       "gabarito_oficial": null,
       "tipo": "discursiva",
-      "enunciado": "Explique as diferenças fisiopatológicas entre os tipos de edema cerebral e cite as principais causas de aumento da pressão intracraniana e os tipos de herniação.",
+      "enunciado": "Explique as diferenças fisiopatológicas entre os tipos de edema cerebral, indicando em que compartimento o líquido se acumula em cada um e uma causa típica.",
       "alternativas": [],
       "gabarito": null,
-      "resposta_modelo": "**Vasogênico**: ruptura da barreira hematoencefálica e ↑ permeabilidade → líquido no espaço **extracelular** (tumor, abscesso, inflamação, trauma).\n**Citotóxico**: falência da Na⁺/K⁺-ATPase por falta de ATP → Na⁺ e água **dentro das células** (isquemia, hipóxia).\n**Osmótico**: plasma hipo-osmolar (hiponatremia) → água entra nas células com BHE íntegra.\n**Intersticial (hidrocefálico)**: líquor transuda para a substância branca periventricular na hidrocefalia.\n\n**Causas de HIC**: edema, massas (tumor, abscesso, hematomas), hemorragias, hidrocefalia, meningite.\n\n**Herniações**: **subfalcina** (giro do cíngulo sob a foice; compressão da ACA); **transtentorial/uncal** (úncus sob o tentório; compressão do III par — midríase ipsilateral — e da ACP; hemorragias de Duret no tronco); **tonsilar** (amígdalas cerebelares no forame magno; compressão do bulbo, parada cardiorrespiratória).",
+      "resposta_modelo": "**Vasogênico**: ruptura da barreira hematoencefálica e ↑ permeabilidade → líquido no espaço **extracelular** (tumor, abscesso, inflamação, trauma).\n**Citotóxico**: falência da Na⁺/K⁺-ATPase por falta de ATP → Na⁺ e água **dentro das células** (isquemia, hipóxia).\n**Osmótico**: plasma hipo-osmolar (hiponatremia) → água entra nas células com BHE íntegra.\n**Intersticial (hidrocefálico)**: líquor transuda para a substância branca periventricular na hidrocefalia.",
       "comentario": null
     }
   ]

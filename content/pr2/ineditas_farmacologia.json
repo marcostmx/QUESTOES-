@@ -600,23 +600,6 @@
       "comentario": null
     },
     {
-      "id": "FARM-PF-17",
-      "materia": "Farmacologia",
-      "prova": "PR2",
-      "tema": "Eicosanoides, AINEs e antitérmicos",
-      "subtema": "paracetamol",
-      "origem": "inédita",
-      "fonte": "Guia de estudo PR2 de Farmacologia 2026.2 (Drive, pasta PR2; aulas das Profs. Maria Alice e Fernando Vanraj, Goodman & Gilman) · 04 AINEs e Discursiva 30",
-      "imagem": null,
-      "gabarito_oficial": null,
-      "tipo": "discursiva",
-      "enunciado": "Por que o paracetamol apresenta pouco efeito anti-inflamatório e qual é o seu principal efeito adverso? Explique o mecanismo desse efeito adverso.",
-      "alternativas": [],
-      "gabarito": null,
-      "resposta_modelo": "**Pouco anti-inflamatório**: o paracetamol inibe a COX principalmente no **SNC** (hipotálamo — antipirético e analgésico). Nos tecidos inflamados, os **peróxidos** produzidos pelos leucócitos oxidam a enzima e anulam a ação do paracetamol, que por isso quase não tem efeito periférico (também não lesa o estômago nem a plaqueta).\n\n**Efeito adverso principal**: **hepatotoxicidade**. Uma fração é metabolizada pelo **CYP2E1** em **NAPQI**, metabólito tóxico normalmente conjugado com **glutationa**. Em doses altas (acima de 4 g/dia), jejum ou etilismo, a glutationa se esgota, o NAPQI se liga às proteínas dos hepatócitos e causa **necrose hepática**. Antídoto: **N-acetilcisteína**.",
-      "comentario": null
-    },
-    {
       "id": "FARM-PF-18",
       "materia": "Farmacologia",
       "prova": "PR2",
@@ -695,23 +678,6 @@
       ],
       "gabarito_texto": "E",
       "comentario": "Espironolactona é **antagonista mineralocorticoide** (diurético). Corticoide + AINE **aumenta** o risco de úlcera e sangramento.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Seria F, F, V, V, F: nega a I (é verdadeira, o eixo HHA fica suprimido e exige desmame) e a II (também verdadeira, a prednisona precisa de ativação hepática) e dá a III como verdadeira (é falsa, a espironolactona é antagonista mineralocorticoide, não glicocorticoide).\n- **B)** Incorreta. Seria F, V, V, V, F: nega a I (verdadeira) e dá a III como verdadeira (falsa, espironolactona é diurético).\n- **C)** Incorreta. Seria F, F, F, V, V: nega I e II (ambas verdadeiras) e dá a V como verdadeira (é falsa, corticoide + AINE aumenta o risco de úlcera).\n- **D)** Incorreta. Seria V, F, F, F, V: nega a II (verdadeira, prednisolona é preferível no hepatopata) e a IV (verdadeira, candidíase oral e disfonia) e dá a V como verdadeira (é falsa).\n- **E)** Correta. A sequência certa é V, V, F, V, F: I, II e IV verdadeiras (desmame pelo eixo HHA; prednisolona no hepatopata; candidíase/disfonia com corticoide inalatório); III falsa (espironolactona é antagonista mineralocorticoide, diurético) e V falsa (corticoide + AINE aumenta o risco de úlcera e sangramento)."
-    },
-    {
-      "id": "FARM-PF-20",
-      "materia": "Farmacologia",
-      "prova": "PR2",
-      "tema": "Corticoides (anti-inflamatórios esteroidais)",
-      "subtema": "efeitos adversos crônicos",
-      "origem": "inédita",
-      "fonte": "Guia de estudo PR2 de Farmacologia 2026.2 (Drive, pasta PR2; aulas das Profs. Maria Alice e Fernando Vanraj, Goodman & Gilman) · 05 Corticoides e Discursivas 45–46",
-      "imagem": null,
-      "gabarito_oficial": null,
-      "tipo": "discursiva",
-      "enunciado": "Explique a farmacologia dos efeitos adversos dos anti-inflamatórios esteroidais usados de forma crônica e cite dois fármacos dessa classe.",
-      "alternativas": [],
-      "gabarito": null,
-      "resposta_modelo": "Os glicocorticoides agem em receptores intracelulares de quase todas as células, por isso os efeitos adversos são amplos e dose/tempo-dependentes:\n\n- **Metabólicos**: ↑ gliconeogênese e resistência à insulina → **hiperglicemia**/diabetes; redistribuição de gordura (face em lua cheia, giba) → **síndrome de Cushing iatrogênica**.\n- **Catabolismo proteico** → miopatia, atrofia da pele, estrias, má cicatrização; ↓ formação óssea e ↓ absorção de cálcio → **osteoporose**.\n- **Imunossupressão** → infecções oportunistas e reativação de tuberculose.\n- **Ação mineralocorticoide** (alguns) → retenção de sódio e água, HAS, hipocalemia.\n- **Supressão do eixo HHA** (feedback negativo sobre CRH/ACTH) → atrofia adrenal e **insuficiência adrenal** se suspensos abruptamente: exigem desmame.\n- Outros: úlcera (sobretudo com AINE), catarata, glaucoma, alterações de humor.\n\n**Exemplos**: prednisona, prednisolona, dexametasona, betametasona, hidrocortisona, metilprednisolona.",
-      "comentario": null
     },
     {
       "id": "FARM-PF-21",

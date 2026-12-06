@@ -336,20 +336,6 @@
     "ref": "FARM-PF-16"
   },
   {
-    "id": "far-9422d3c3",
-    "subject": "farmacologia",
-    "exam": "PR2",
-    "format": "open",
-    "kind": "discursiva",
-    "topic": "Eicosanoides, AINEs e antitérmicos",
-    "subtopic": "paracetamol",
-    "stem": "Por que o paracetamol apresenta pouco efeito anti-inflamatório e qual é o seu principal efeito adverso? Explique o mecanismo desse efeito adverso.",
-    "explanation": "**Pouco anti-inflamatório**: o paracetamol inibe a COX principalmente no **SNC** (hipotálamo — antipirético e analgésico). Nos tecidos inflamados, os **peróxidos** produzidos pelos leucócitos oxidam a enzima e anulam a ação do paracetamol, que por isso quase não tem efeito periférico (também não lesa o estômago nem a plaqueta).\n\n**Efeito adverso principal**: **hepatotoxicidade**. Uma fração é metabolizada pelo **CYP2E1** em **NAPQI**, metabólito tóxico normalmente conjugado com **glutationa**. Em doses altas (acima de 4 g/dia), jejum ou etilismo, a glutationa se esgota, o NAPQI se liga às proteínas dos hepatócitos e causa **necrose hepática**. Antídoto: **N-acetilcisteína**.",
-    "source": "Guia de estudo PR2 de Farmacologia 2026.2 (Drive, pasta PR2; aulas das Profs. Maria Alice e Fernando Vanraj, Goodman & Gilman) · 04 AINEs e Discursiva 30",
-    "origin": "inedita",
-    "ref": "FARM-PF-17"
-  },
-  {
     "id": "far-992b7a05",
     "subject": "farmacologia",
     "exam": "PR2",
@@ -392,20 +378,6 @@
     "source": "Guia de estudo PR2 de Farmacologia 2026.2 (Drive, pasta PR2; aulas das Profs. Maria Alice e Fernando Vanraj, Goodman & Gilman) · 05 Corticoides (princípios da corticoterapia)",
     "origin": "inedita",
     "ref": "FARM-PF-19"
-  },
-  {
-    "id": "far-b18c376d",
-    "subject": "farmacologia",
-    "exam": "PR2",
-    "format": "open",
-    "kind": "discursiva",
-    "topic": "Corticoides (anti-inflamatórios esteroidais)",
-    "subtopic": "efeitos adversos crônicos",
-    "stem": "Explique a farmacologia dos efeitos adversos dos anti-inflamatórios esteroidais usados de forma crônica e cite dois fármacos dessa classe.",
-    "explanation": "Os glicocorticoides agem em receptores intracelulares de quase todas as células, por isso os efeitos adversos são amplos e dose/tempo-dependentes:\n\n- **Metabólicos**: ↑ gliconeogênese e resistência à insulina → **hiperglicemia**/diabetes; redistribuição de gordura (face em lua cheia, giba) → **síndrome de Cushing iatrogênica**.\n- **Catabolismo proteico** → miopatia, atrofia da pele, estrias, má cicatrização; ↓ formação óssea e ↓ absorção de cálcio → **osteoporose**.\n- **Imunossupressão** → infecções oportunistas e reativação de tuberculose.\n- **Ação mineralocorticoide** (alguns) → retenção de sódio e água, HAS, hipocalemia.\n- **Supressão do eixo HHA** (feedback negativo sobre CRH/ACTH) → atrofia adrenal e **insuficiência adrenal** se suspensos abruptamente: exigem desmame.\n- Outros: úlcera (sobretudo com AINE), catarata, glaucoma, alterações de humor.\n\n**Exemplos**: prednisona, prednisolona, dexametasona, betametasona, hidrocortisona, metilprednisolona.",
-    "source": "Guia de estudo PR2 de Farmacologia 2026.2 (Drive, pasta PR2; aulas das Profs. Maria Alice e Fernando Vanraj, Goodman & Gilman) · 05 Corticoides e Discursivas 45–46",
-    "origin": "inedita",
-    "ref": "FARM-PF-20"
   },
   {
     "id": "far-8b258518",

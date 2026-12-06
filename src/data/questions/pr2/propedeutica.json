@@ -1525,20 +1525,6 @@
     "ref": "PROPE-PF-CP-07"
   },
   {
-    "id": "pro-e685d8cc",
-    "subject": "propedeutica",
-    "exam": "PR2",
-    "format": "open",
-    "kind": "discursiva",
-    "topic": "Cabeça, pescoço e linfonodos",
-    "subtopic": "palpação linfonodal",
-    "stem": "Descreva como se realiza a palpação dos linfonodos cervicais e quais características devem ser descritas.",
-    "explanation": "**Técnica**: boa luz, região despida, comparando os dois lados; examinador preferencialmente atrás do paciente, cabeça levemente inclinada para o lado examinado (relaxa os músculos); polpas do indicador, médio e anelar, em movimentos circulares, trazendo os tecidos contra uma estrutura rígida (mandíbula, ECM). Seguir sempre a mesma sequência: occipital → retroauricular → pré-auricular → submandibular → submentoniana → cervical anterior → cervical posterior → supraclavicular.\n\n**Descrever**: localização, tamanho, consistência (borrachosa, endurecida, pétrea, flutuante), mobilidade (móvel × aderido), sensibilidade (doloroso × indolor), coalescência e sinais flogísticos/fístula.",
-    "source": "SOP IV Guia PR2 · 02 Cabeça e pescoço (aula Prof. Renato Leal + Porto caps. 12 e 15) · temas recorrentes nas provas · 11 Linfonodos (lista dissertativa)",
-    "origin": "inedita",
-    "ref": "PROPE-PF-CP-08"
-  },
-  {
     "id": "pro-25c3bcaa",
     "subject": "propedeutica",
     "exam": "PR2",
@@ -2738,20 +2724,6 @@
     "ref": "PROPE-PF-ECT-04"
   },
   {
-    "id": "pro-9ec54f5a",
-    "subject": "propedeutica",
-    "exam": "PR2",
-    "format": "open",
-    "kind": "discursiva",
-    "topic": "Ectoscopia e pele",
-    "subtopic": "desidratação · sinais",
-    "stem": "Um adulto jovem apresenta episódios frequentes de diarreia aquosa e vômitos há três dias. Cite no mínimo cinco sinais clínicos que você poderia observar no exame físico que indicassem desidratação.",
-    "explanation": "Quaisquer cinco: **sede**; **perda abrupta de peso**; **mucosas secas**, sem brilho; **pele seca**, com elasticidade e **turgor diminuídos (sinal da prega positivo)**; **olhos fundos** (enoftalmia) e hipotônicos; **enchimento capilar lentificado** (> 2–3 s); taquicardia e hipotensão; **oligúria**; alteração do estado geral e da consciência (excitação psíquica ou abatimento); na criança, fontanelas deprimidas.",
-    "source": "SOP IV Guia PR2 · 01 Ectoscopia (aula Prof. Renato + Porto caps. 10–11) · temas recorrentes nas provas · 4 Hidratação (lista dissertativa)",
-    "origin": "inedita",
-    "ref": "PROPE-PF-ECT-05"
-  },
-  {
     "id": "pro-8226f6b3",
     "subject": "propedeutica",
     "exam": "PR2",
@@ -2951,20 +2923,6 @@
     "source": "SOP IV Guia PR2 · 01 Ectoscopia (aula Prof. Renato + Porto caps. 10–11) · temas recorrentes nas provas · 14–15 Pele e Nas provas (Q7)",
     "origin": "inedita",
     "ref": "PROPE-PF-ECT-14"
-  },
-  {
-    "id": "pro-5d29b40c",
-    "subject": "propedeutica",
-    "exam": "PR2",
-    "format": "open",
-    "kind": "discursiva",
-    "topic": "Ectoscopia e pele",
-    "subtopic": "fotodermatite de contato",
-    "stem": "Paciente refere lesões e reação na pele após exposição ao sol depois de manipular limão. Cite cinco sinais que você poderia identificar no exame físico de uma fotodermatite de contato.",
-    "explanation": "Quaisquer cinco: **eritema** e **edema** restritos à área exposta ao sol; **limites nítidos**, poupando as áreas cobertas; **vesículas e bolhas** na fase aguda; **crostas e escoriações** depois; **descamação e liquenificação** na fase crônica; **hiperpigmentação residual** (fitofotodermatose); ardor/prurido local.",
-    "source": "SOP IV Guia PR2 · 01 Ectoscopia (aula Prof. Renato + Porto caps. 10–11) · temas recorrentes nas provas · Complemento das provas antigas (fotodermatite)",
-    "origin": "inedita",
-    "ref": "PROPE-PF-ECT-15"
   },
   {
     "id": "pro-943d4c00",
