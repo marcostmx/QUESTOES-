@@ -60,9 +60,10 @@ export function notaDe(itens: Item[], marcas: Record<string, Marca>): number {
   return Math.round((feito / total) * 100);
 }
 
-/** o que cada papel pode ver */
+/** o que cada papel pode ver (quem não entrou na sala não vê nada: null) */
 export function vista(s: Sala, uid: string, agora = Date.now()) {
-  const papel = s.membros[uid]?.papel ?? null;
+  const papel = s.membros[uid]?.papel;
+  if (!papel) return null;
   const e = estacao(s.estacaoId);
   const itens = e ? itensDe(e) : [];
   const fim = s.fase === 'fim';
@@ -222,8 +223,11 @@ export function rotasSala() {
       const s = await ler(codigo);
       if (!s) return res.status(404).json({ erro: 'Sala não encontrada ou expirada.' });
       res.setHeader('Cache-Control', 'no-store');
+      // sem ser membro, o código não dá acesso ao caso nem ao checklist (estações Premium)
+      const v = vista(s, u.uid);
+      if (!v) return res.status(403).json({ erro: 'Você não está nesta sala.' });
       if (Number(req.query.v) === s.versao) return res.json({ igual: true, agora: Date.now() });
-      res.json(vista(s, u.uid));
+      res.json(v);
     } catch (e) {
       console.error('ler sala', e);
       res.status(502).json({ erro: 'Falha ao ler a sala.' });
