@@ -179,6 +179,33 @@ export function webhookValido(secret: string, dataId: string, requestId: string,
   return esperado.length === partes.v1.length && crypto.timingSafeEqual(Buffer.from(esperado), Buffer.from(partes.v1));
 }
 
+/**
+ * Consultas disparadas por webhook: avisos repetidos do mesmo id enquanto a consulta anda viram uma só repetição
+ * no fim (nunca perde o último status), e no máximo `porMinuto` consultas por minuto no total — sem
+ * MP_WEBHOOK_SECRET qualquer um pode chamar o webhook, e cada chamada gastaria a cota da API do Mercado Pago.
+ */
+export function filaWebhook(porMinuto = 120) {
+  const emCurso = new Map<string, boolean>(); // chave → chegou outro aviso durante a consulta
+  let inicio = 0;
+  let n = 0;
+  return async (chave: string, consultar: () => Promise<void>, agora = Date.now()): Promise<'feito' | 'juntado' | 'limite'> => {
+    if (emCurso.has(chave)) return emCurso.set(chave, true), 'juntado';
+    if (agora - inicio >= 60_000) (inicio = agora), (n = 0);
+    if (n >= porMinuto) return 'limite';
+    n++;
+    emCurso.set(chave, false);
+    try {
+      do {
+        emCurso.set(chave, false);
+        await consultar();
+      } while (emCurso.get(chave));
+    } finally {
+      emCurso.delete(chave);
+    }
+    return 'feito';
+  };
+}
+
 /** Este pedido vem de um assinante Premium? (sem vendas configuradas, todos são) — cache de 60 s por usuário */
 const cachePremium = new Map<string, { premium: boolean; ate: number }>();
 export async function acessoPremium(req: Request): Promise<boolean> {
@@ -204,6 +231,10 @@ export const esquecerPremium = (uid: string) => cachePremium.delete(uid);
 export function rotasAssinatura() {
   const r = express.Router();
   r.use(express.json({ limit: '50kb' }));
+  const fila = filaWebhook();
+  if (vendasAtivas() && !env('MP_WEBHOOK_SECRET')) {
+    console.warn('assinatura: MP_WEBHOOK_SECRET não configurado — o webhook do Mercado Pago aceita avisos sem assinatura');
+  }
 
   // estado do usuário (sync=1 força consulta ao Mercado Pago, usado na volta do checkout)
   r.get('/api/assinatura', async (req: Request, res: Response) => {
@@ -288,7 +319,7 @@ export function rotasAssinatura() {
         usuarios = (await db.collection('users').count().get()).data().count;
       } catch { /* contagem indisponível */ }
       res.setHeader('Cache-Control', 'no-store');
-      res.json({ vendas: vendasAtivas(), preco: preco(), ...resumoAdmin(docs, preco(), usuarios) });
+      res.json({ vendas: vendasAtivas(), webhookAssinado: !!env('MP_WEBHOOK_SECRET'), preco: preco(), ...resumoAdmin(docs, preco(), usuarios) });
     } catch (e) {
       console.error('admin', e);
       res.status(502).json({ erro: 'Não foi possível ler as assinaturas.' });
@@ -304,18 +335,20 @@ export function rotasAssinatura() {
       return res.status(401).end();
     }
     res.status(200).end(); // responde logo; o processamento segue
-    if (!vendasAtivas() || !dataId) return;
+    if (!vendasAtivas() || !/^[\w-]{1,64}$/.test(dataId)) return;
+    if (tipo !== 'subscription_preapproval' && tipo !== 'subscription_authorized_payment') return;
     try {
-      if (tipo === 'subscription_preapproval') {
-        const p = await mp<Preapproval>(`/preapproval/${encodeURIComponent(dataId)}`);
-        if (p.external_reference) await salvar(p.external_reference, p);
-      } else if (tipo === 'subscription_authorized_payment') {
-        const pag = await mp<{ preapproval_id?: string }>(`/authorized_payments/${encodeURIComponent(dataId)}`);
-        if (pag.preapproval_id) {
-          const p = await mp<Preapproval>(`/preapproval/${pag.preapproval_id}`);
-          if (p.external_reference) await salvar(p.external_reference, p);
+      const fim = await fila(`${tipo}:${dataId}`, async () => {
+        let id = dataId;
+        if (tipo === 'subscription_authorized_payment') {
+          const pag = await mp<{ preapproval_id?: string }>(`/authorized_payments/${encodeURIComponent(dataId)}`);
+          if (!pag.preapproval_id) return;
+          id = pag.preapproval_id;
         }
-      }
+        const p = await mp<Preapproval>(`/preapproval/${encodeURIComponent(id)}`);
+        if (p.external_reference) await salvar(p.external_reference, p);
+      });
+      if (fim === 'limite') console.warn('webhook: limite de consultas por minuto atingido; aviso ignorado');
     } catch (e) {
       console.error('webhook', e);
     }

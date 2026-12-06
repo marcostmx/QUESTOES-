@@ -7,7 +7,7 @@ import { precoBRL, useAssinatura } from '../core/assinatura';
 import { Badge, Button, Card, Empty, IconButton, Loading, PageHeader, Section, toast } from '../ui';
 
 interface Resumo {
-  vendas: boolean; preco: number;
+  vendas: boolean; webhookAssinado?: boolean; preco: number;
   ativos: number; emTeste: number; pendentes: number; pausados: number; cancelados: number; cancelados30d: number; novos30d: number;
   receitaMensal: number; usuarios: number | null; conversao: number | null;
   recentes: { uid: string; email?: string; status: string; proximaCobranca?: string | null; atualizadoEm?: string }[];
@@ -53,6 +53,14 @@ export default function AdminPage() {
       <PageHeader eyebrow="Administração" title="Painel de assinaturas" actions={<Button icon={<RefreshCw className="size-4" />} onClick={carregar}>Atualizar</Button>}>
         {r.vendas ? 'Dados das assinaturas do Mercado Pago gravadas pelo servidor.' : 'As vendas ainda não estão configuradas (sem token do Mercado Pago no servidor).'}
       </PageHeader>
+      {r.vendas && r.webhookAssinado === false && (
+        <Card className="mb-4 border-warn/40 bg-warn-soft p-4 text-[13.5px]">
+          <p className="font-semibold">Webhook do Mercado Pago sem assinatura secreta</p>
+          <p className="mt-1 text-ink-2">
+            Configure a variável MP_WEBHOOK_SECRET no Cloud Run com a "assinatura secreta" do painel do Mercado Pago (Suas integrações → Webhooks). Sem ela, o servidor aceita avisos de qualquer origem — o status continua vindo sempre da API do Mercado Pago, mas avisos falsos gastam a cota de consultas.
+          </p>
+        </Card>
+      )}
       <div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-5">
         {cards.map(([t, v, d]) => (
           <Card key={t} className="p-4">
