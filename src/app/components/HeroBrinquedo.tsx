@@ -62,7 +62,7 @@ export default function HeroBrinquedo({ className }: { className?: string }) {
         brilhoTela.position.set(0, 0, 0.031);
         tela.add(brilhoTela);
 
-        const [paciente, medico] = await Promise.all([Pessoa.criar('paciente-f'), Pessoa.criar('aluno')]);
+        const [paciente, medico] = await Promise.all([Pessoa.criar('paciente-f', { leve: true }), Pessoa.criar('aluno', { leve: true })]);
         if (!vivo) return;
         const quadril = paciente.alturaQuadril;
         paciente.sentar();
