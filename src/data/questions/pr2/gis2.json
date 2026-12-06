@@ -2834,28 +2834,6 @@
     "ref": "GIS-IN-56"
   },
   {
-    "id": "gis-9befcf33",
-    "subject": "gis2",
-    "exam": "PR2",
-    "format": "mcq",
-    "kind": "multipla-escolha",
-    "topic": "Estudos caso-controle",
-    "subtopic": "cálculo de OR · câncer de esôfago",
-    "stem": "Um estudo selecionou 200 casos de câncer de esôfago e 400 controles sem a doença. Relataram consumo frequente de bebidas muito quentes 120 casos e 160 controles.\n\n| | Casos | Controles | Total |\n| --- | --- | --- | --- |\n| Expostos | 120 | 160 | 280 |\n| Não expostos | 80 | 240 | 320 |\n\nO delineamento e a medida de associação são, respectivamente:",
-    "options": [
-      "Caso-controle; OR = 0,44 (fator de proteção).",
-      "Coorte; RR = 2,25.",
-      "Transversal; razão de prevalência = 2,25.",
-      "Caso-controle; RR = 1,71.",
-      "Caso-controle; OR = 2,25 (fator de risco)."
-    ],
-    "answerIndex": 4,
-    "explanation": "**Gabarito: E**\n\nParte-se do desfecho (casos × controles) e investiga-se a exposição no passado → **caso-controle**.\n\nOR = (a × d)/(b × c) = (120 × 240)/(160 × 80) = **2,25** → fator de risco.\n\nNão se calcula RR: o número de casos e de controles é fixado pelo pesquisador, então a incidência não é estimável. Em doenças raras, a OR aproxima o RR.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. 0,44 é a OR invertida (b·c/a·d). A exposição foi mais frequente entre os casos: OR = 2,25, fator de risco.\n- **B)** Incorreta. A coorte parte da exposição e segue no tempo. Aqui partiu-se da doença (casos e controles); e 2,25 é a OR, não um RR.\n- **C)** Incorreta. O transversal mede tudo num só momento numa amostra da população. Aqui o pesquisador fixou o número de casos e controles: não há prevalência a calcular, e 2,25 é a OR.\n- **D)** Incorreta. 1,71 é um \"RR\" feito pelas linhas (120/280 ÷ 80/320), como se fosse coorte. No caso-controle o número de casos e controles é fixado pelo pesquisador, então não há incidência nem RR.\n- **E)** Correta. Grupos definidos pela doença (com e sem câncer de esôfago) e exposição investigada no passado: caso-controle. OR = (120 × 240)/(160 × 80) = 2,25 > 1: fator de risco.",
-    "source": "Aulas de Epidemiologia II (GIS 2) · Fletcher, Epidemiologia Clínica · Medronho, Epidemiologia · odds ratio",
-    "origin": "inedita",
-    "ref": "GIS-IN-57"
-  },
-  {
     "id": "gis-106a0afb",
     "subject": "gis2",
     "exam": "PR2",
