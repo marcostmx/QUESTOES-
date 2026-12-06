@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Medal, Users } from 'lucide-react';
 import { useOsceHistory } from '../../osce/history';
 import { storage, usePrefs, useStudy } from '../core/store';
-import { idToken, login, useSync } from '../core/sync';
+import { idToken, login, usePrepararLogin, useSync } from '../core/sync';
 import { Button, Card, cx, toast } from '../ui';
 import { pontosDaSemana, semanaRanking } from '../core/ranking';
 
@@ -12,7 +12,8 @@ interface Placar { semana: string; top: { apelido: string; pontos: number }[]; t
 
 export function RankingSemanal() {
   const { modoFoco } = usePrefs();
-  const { user } = useSync();
+  const { user, ready } = useSync();
+  usePrepararLogin(ready && !user && !modoFoco);
   const data = useStudy();
   const osce = useOsceHistory();
   const [cfg, setCfg] = useState(() => storage.read<{ apelido: string }>(KEY));

@@ -2,10 +2,13 @@ import { lazy, Suspense, useState, type ReactNode } from 'react';
 import { Crown, Lock } from 'lucide-react';
 import { assinar, precoBRL, useAssinatura } from '../core/assinatura';
 import { pode, type Recurso } from '../core/acesso';
+import { usePrepararLogin, useSync } from '../core/sync';
 import { Button, Spinner } from '../ui';
 
 export function BotaoAssinar({ className, children }: { className?: string; children?: ReactNode }) {
   const a = useAssinatura();
+  const { user, ready } = useSync();
+  usePrepararLogin(a.vendas && ready && !user);
   const [ocupado, setOcupado] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
   return (

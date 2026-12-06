@@ -3,13 +3,14 @@ import { Cloud, CloudOff, Download, LogOut, RefreshCw, Trash2, Upload } from 'lu
 import { useBank } from '../core/bank';
 import type { StudyData } from '../core/study';
 import { preferences, study, usePrefs, useStudy, type ThemePref } from '../core/store';
-import { login, logout, syncNow, useSync } from '../core/sync';
+import { login, logout, syncNow, usePrepararLogin, useSync } from '../core/sync';
 import { activeSubjects } from '../subjects';
 import { Button, Card, cx, Dialog, PageHeader, Section, Spinner, toast } from '../ui';
 import { AppLembretes } from '../components/AppLembretes';
 
 export default function AccountPage() {
   const sync = useSync();
+  usePrepararLogin(sync.ready && !sync.user);
   const prefs = usePrefs();
   const data = useStudy();
   const bank = useBank();
