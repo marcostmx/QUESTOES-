@@ -123,7 +123,7 @@
       ],
       "gabarito_texto": "B",
       "gabarito_oficial": "B",
-      "comentario": "Barba, edentulismo, AOS e partes moles aumentadas dificultam a vedação da máscara. (A) nenhum teste isolado confirma; (C) < 6 cm prediz intubação difícil; (D) Cormack-Lehane é feito durante a laringoscopia; (E) difícil é abertura < 3 cm."
+      "comentario": "Barba, edentulismo, AOS e partes moles aumentadas dificultam a vedação da máscara. (A) nenhum teste isolado confirma; (C) < 6 cm prediz intubação difícil; (D) Cormack-Lehane é feito durante a laringoscopia; (E) difícil é abertura < 3 cm.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Nenhum teste isolado confirma intubação difícil; Mallampati IV apenas aumenta a probabilidade.\n- **B)** Correta. Barba, edentulismo, apneia obstrutiva do sono e partes moles aumentadas dificultam a vedação da máscara e predizem ventilação difícil.\n- **C)** Incorreta. Distância tireomentoniana < 6 cm prediz intubação difícil, não fácil.\n- **D)** Incorreta. Cormack-Lehane é a classificação da visão durante a laringoscopia, não um exame pré-operatório com o paciente acordado.\n- **E)** Incorreta. É a abertura bucal < 3 cm que sugere via aérea difícil."
     },
     {
       "id": "BC-ANEST-MAT-04",
@@ -163,7 +163,7 @@
       ],
       "gabarito_texto": "C",
       "gabarito_oficial": "C",
-      "comentario": "Etomidato: o mais estável, mas inibe a 11β-hidroxilase (cortisol ↓ até 24 h). (A) propofol não é analgésico; (B) cetamina eleva a PIC; (D) tiopental libera histamina; (E) midazolam causa hipotensão no hipovolêmico."
+      "comentario": "Etomidato: o mais estável, mas inibe a 11β-hidroxilase (cortisol ↓ até 24 h). (A) propofol não é analgésico; (B) cetamina eleva a PIC; (D) tiopental libera histamina; (E) midazolam causa hipotensão no hipovolêmico.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O propofol não tem efeito analgésico.\n- **B)** Incorreta. A cetamina eleva a PIC; não é a escolha na hipertensão intracraniana.\n- **C)** Correta. O etomidato é o indutor mais estável hemodinamicamente, mas inibe a 11β-hidroxilase e reduz o cortisol por até 24 h.\n- **D)** Incorreta. O tiopental libera histamina, o que o torna inadequado na asma grave.\n- **E)** Incorreta. O midazolam causa hipotensão no hipovolêmico."
     },
     {
       "id": "BC-ANEST-MAT-05",
@@ -203,7 +203,7 @@
       ],
       "gabarito_texto": "B",
       "gabarito_oficial": "B",
-      "comentario": "A CAM é aditiva: 60–70% de N₂O reduz em ~metade a CAM do halogenado. (A) idade reduz; (C) hipotermia e hipotensão reduzem; (D) é 50%; (E) potência acompanha a lipossolubilidade; solubilidade sanguínea muda a velocidade."
+      "comentario": "A CAM é aditiva: 60–70% de N₂O reduz em ~metade a CAM do halogenado. (A) idade reduz; (C) hipotermia e hipotensão reduzem; (D) é 50%; (E) potência acompanha a lipossolubilidade; solubilidade sanguínea muda a velocidade.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A CAM diminui com a idade.\n- **B)** Correta. A CAM é aditiva: 60–70% de N₂O reduz em cerca de metade a CAM do halogenado.\n- **C)** Incorreta. Hipotermia e hipotensão grave reduzem a CAM.\n- **D)** Incorreta. A CAM é a concentração que impede o movimento em 50% dos pacientes ao estímulo padronizado, não em 100%.\n- **E)** Incorreta. A potência (CAM) acompanha a lipossolubilidade; a solubilidade sanguínea muda a velocidade de indução e despertar."
     },
     {
       "id": "BC-ANEST-MAT-06",
@@ -243,7 +243,7 @@
       ],
       "gabarito_texto": "B",
       "gabarito_oficial": "B",
-      "comentario": "Amida = fígado; éster = plasma e PABA (alergia). (A) inverte tudo; (C) adrenalina reduz a absorção; (D) bupivacaína é a mais cardiotóxica; (E) o início depende também do pKa. Dica: éster = alergia · amida = fígado · bupivacaína = coração."
+      "comentario": "Amida = fígado; éster = plasma e PABA (alergia). (A) inverte tudo; (C) adrenalina reduz a absorção; (D) bupivacaína é a mais cardiotóxica; (E) o início depende também do pKa. Dica: éster = alergia · amida = fígado · bupivacaína = coração.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Inverte tudo: os ésteres são hidrolisados no plasma e têm maior potencial alergênico (PABA).\n- **B)** Correta. Amidas (lidocaína, bupivacaína, ropivacaína) são metabolizadas no fígado; ésteres são hidrolisados pela pseudocolinesterase e geram PABA, com mais alergia.\n- **C)** Incorreta. A adrenalina prolonga o bloqueio justamente porque reduz a absorção sistêmica.\n- **D)** Incorreta. A bupivacaína é a amida mais cardiotóxica.\n- **E)** Incorreta. O início de ação depende também do pKa, não só da concentração."
     },
     {
       "id": "BC-ANEST-MAT-07",
@@ -403,7 +403,7 @@
       ],
       "gabarito_texto": "B",
       "gabarito_oficial": "B",
-      "comentario": "Oxigenação, ventilação (capnografia), circulação e temperatura. (A/E) capnografia vale também para máscara laríngea e facial; (C) alta com 8–9 (maioria ≥ 9); (D) temperatura em procedimentos > 60 min. Dica: oximetria normal não descarta intubação esofágica; o Aldrete não avalia dor nem náusea."
+      "comentario": "Oxigenação, ventilação (capnografia), circulação e temperatura. (A/E) capnografia vale também para máscara laríngea e facial; (C) alta com 8–9 (maioria ≥ 9); (D) temperatura em procedimentos > 60 min. Dica: oximetria normal não descarta intubação esofágica; o Aldrete não avalia dor nem náusea.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A capnografia vale também para máscara laríngea e máscara facial, não só para intubação.\n- **B)** Correta. A monitorização mínima cobre oxigenação, ventilação (capnografia), circulação (FC, PA, ECG) e temperatura.\n- **C)** Incorreta. A alta pelo Aldrete exige 8–9 pontos (a maioria dos serviços ≥ 9), não 4.\n- **D)** Incorreta. A temperatura é monitorada em procedimentos com mais de 60 min.\n- **E)** Incorreta. A ausculta não substitui a capnografia, que também se aplica à máscara laríngea."
     },
     {
       "id": "BC-INFEC-GUIA-01",
