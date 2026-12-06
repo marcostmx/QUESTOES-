@@ -2,7 +2,7 @@
 import { useMemo, useState } from 'react';
 import { ArrowRight, CalendarDays, ChevronDown, Lock, Route as RouteIcon } from 'lucide-react';
 import data from '../../data/osce/indice.json';
-import { nomeSistema } from '../../osce/engine';
+import { nomeSistema } from '../../osce/sistemas';
 import { foraDoMaterial, type EstacaoIndice } from '../../osce/indice';
 import { useOsceHistory } from '../../osce/history';
 import { proxima, resumo, ritmo, trilha, type StatusEstacao } from '../../osce/trilha';

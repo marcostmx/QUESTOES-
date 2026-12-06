@@ -2,7 +2,7 @@
 import fs from 'fs';
 import data from '../src/data/osce/stations.json';
 import type { Estacao } from '../src/osce/engine';
-import { gerarIndice } from '../src/osce/indice';
+import { gerarIndice } from '../src/osce/engine';
 import anamnese from '../src/data/osce/anamnese.json';
 import { indiceAnamnese, type CasoAnamnese } from '../src/osce/anamnese';
 

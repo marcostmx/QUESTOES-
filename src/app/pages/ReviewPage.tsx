@@ -4,7 +4,7 @@ import indiceOsce from '../../data/osce/indice.json';
 import { foraDoMaterial, type EstacaoIndice } from '../../osce/indice';
 import { useOsceHistory } from '../../osce/history';
 import { trilha } from '../../osce/trilha';
-import { nomeSistema } from '../../osce/engine';
+import { nomeSistema } from '../../osce/sistemas';
 import { montarBaralho, useFlashEstados, vence } from '../core/flashcards';
 import { subjectMeta } from '../subjects';
 import { href } from '../router';

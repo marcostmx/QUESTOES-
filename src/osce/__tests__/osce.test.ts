@@ -124,7 +124,7 @@ describe('estações OSCE', () => {
 });
 
 import indice from '../../data/osce/indice.json';
-import { gerarIndice } from '../indice';
+import { gerarIndice } from '../engine';
 describe('índice público do OSCE', () => {
   it('está em dia com stations.json (rode npm run indice-osce)', () => {
     expect(indice).toEqual(JSON.parse(JSON.stringify(gerarIndice(data as unknown as Estacao[]))));
