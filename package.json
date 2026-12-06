@@ -23,7 +23,7 @@
     "compression": "^1.8.2",
     "express": "^4.21.2",
     "firebase": "^12.18.0",
-    "firebase-admin": "^13.10.0",
+    "firebase-admin": "^14.5.1",
     "lucide-react": "^0.546.0",
     "react": "^19.0.1",
     "react-dom": "^19.0.1",
