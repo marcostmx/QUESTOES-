@@ -97,6 +97,6 @@ describe('catálogo da anatomia 3D', () => {
   it('o catálogo gerado registra a origem fixa dos modelos', () => {
     const j = JSON.parse(readFileSync('src/data/anatomia/catalogo.json', 'utf8'));
     expect(j.origem).toBe('abussola-med-models@1.2.0');
-    expect(existsSync('public/anatomia/v1/ATTRIBUTION.md')).toBe(true);
+    expect(existsSync('public/anatomia/v2/ATTRIBUTION.md')).toBe(true);
   });
 });
