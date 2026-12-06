@@ -76,6 +76,34 @@ function material(tex: THREE.DataTexture, fantasma: boolean, opacidade: number) 
   return m;
 }
 
+/**
+ * Monta a MeshBVH num worker (no celular levava ~0,5 s travando a tela por camada). Como na montagem local, a
+ * árvore reordena os triângulos só na cópia da CPU (a da GPU não muda). Sem worker, monta aqui mesmo.
+ */
+function arvoreDeBusca(geo: THREE.BufferGeometry) {
+  const local = () => void (geo.boundsTree ??= new MeshBVH(geo));
+  const idx = geo.index!;
+  let w: Worker;
+  try {
+    w = new Worker(new URL('./bvh.worker.ts', import.meta.url), { type: 'module' });
+  } catch {
+    return void setTimeout(local, 50);
+  }
+  w.onmessage = ({ data }: MessageEvent<ReturnType<typeof MeshBVH.serialize>>) => {
+    w.terminate();
+    if (geo.boundsTree) return;
+    (idx.array as Uint32Array).set(data.index as Uint32Array);
+    geo.boundsTree = MeshBVH.deserialize(data, geo, { setIndex: false });
+  };
+  w.onerror = () => {
+    w.terminate();
+    local();
+  };
+  const position = (geo.getAttribute('position').array as Float32Array).slice();
+  const index = (idx.array as Uint32Array).slice();
+  w.postMessage({ position, index }, [position.buffer, index.buffer]);
+}
+
 /** Junta as malhas de um glTF numa geometria só, em coordenadas do mundo, com o atributo `parte`. */
 function achatar(gltf: GLTF, indice: (nome: string) => number, deslocamento: number): THREE.BufferGeometry[] {
   const out: THREE.BufferGeometry[] = [];
@@ -394,9 +422,7 @@ export class Visor {
     this.aplicarCorte();
     // árvore de busca para o toque ser rápido mesmo com centenas de milhares de triângulos
     malha.raycast = acceleratedRaycast;
-    setTimeout(() => {
-      if (!geo.boundsTree) geo.boundsTree = new MeshBVH(geo);
-    }, 50);
+    arvoreDeBusca(geo);
   }
 
   private enviar(c: CamadaVis) {

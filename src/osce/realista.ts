@@ -74,7 +74,7 @@ export class CorpoRealista {
     ancoras?: Map<string, THREE.Object3D>,
   ) {
     // pontos de exame: do boneco para a anatomia da pessoa (antes de ela entrar na cena, em repouso)
-    if (ancoras) for (const [nome, o3] of ancoras) this.reposicionar(nome, o3);
+    if (ancoras) p.comPoseFixa(() => ancoras.forEach((o3, nome) => this.reposicionar(nome, o3)));
     // esconde o boneco (continua clicável: o raio ignora material.visible)
     b.root.traverse(o => {
       const m = o as THREE.Mesh;

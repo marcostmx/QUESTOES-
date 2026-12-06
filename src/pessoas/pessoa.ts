@@ -49,6 +49,24 @@ const PADROES: Record<Osso, RegExp> = {
 };
 const ORDEM: Osso[] = ['quadril', 'coluna', 'coluna2', 'pescoco', 'cabeca', 'bracoE', 'bracoD', 'antebracoE', 'antebracoD', 'maoE', 'maoD', 'coxaE', 'coxaD', 'pernaE', 'pernaD'];
 
+/** Cópia estática da malha na pose do momento (posições já com esqueleto e expressões), só para raios. */
+function congelar(sk: THREE.SkinnedMesh) {
+  const pos = sk.geometry.attributes.position;
+  const arr = new Float32Array(pos.count * 3);
+  const v = new THREE.Vector3();
+  for (let i = 0; i < pos.count; i++) sk.getVertexPosition(i, v).toArray(arr, i * 3);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(arr, 3));
+  if (sk.geometry.attributes.uv) g.setAttribute('uv', sk.geometry.attributes.uv);
+  g.setIndex(sk.geometry.index);
+  g.groups = sk.geometry.groups;
+  const m = new THREE.Mesh(g, sk.material);
+  m.matrixWorld.copy(sk.matrixWorld);
+  m.layers.mask = sk.layers.mask;
+  m.userData.original = sk;
+  return m;
+}
+
 const X = new THREE.Vector3(1, 0, 0);
 const Y = new THREE.Vector3(0, 1, 0);
 const Z = new THREE.Vector3(0, 0, 1);
@@ -336,14 +354,36 @@ export class Pessoa {
   /** Raio contra malhas escolhidas; devolve a interseção completa (ponto, uv, malha). */
   tocar(origem: THREE.Vector3, dir: THREE.Vector3, alvos: THREE.Object3D[]) {
     this.raiz.updateMatrixWorld(true);
+    const fixas = this.poseFixa;
     for (const o of alvos) {
       const sk = o as THREE.SkinnedMesh;
-      if (sk.isSkinnedMesh) {
+      if (sk.isSkinnedMesh && !fixas?.has(sk)) {
         sk.skeleton.update();
-        sk.computeBoundingSphere();
+        if (fixas) fixas.set(sk, congelar(sk));
+        else sk.computeBoundingSphere();
       }
     }
-    return new THREE.Raycaster(origem, dir.clone().normalize(), 0, 2).intersectObjects(alvos, false)[0] ?? null;
+    const raio = new THREE.Raycaster(origem, dir.clone().normalize(), 0, 2);
+    if (!fixas) return raio.intersectObjects(alvos, false)[0] ?? null;
+    const hit = raio.intersectObjects(alvos.map(o => fixas.get(o) ?? o), false)[0];
+    if (hit?.object.userData.original) hit.object = hit.object.userData.original;
+    return hit ?? null;
+  }
+
+  /** malhas com a pose congelada, enquanto roda comPoseFixa */
+  private poseFixa: Map<THREE.Object3D, THREE.Mesh> | null = null;
+
+  /**
+   * Roda fn com a pose atual congelada: cada malha com esqueleto vira geometria estática uma vez só, e os raios
+   * de fn não refazem o skinning de todos os vértices a cada chamada. A pose não pode mudar dentro de fn.
+   */
+  comPoseFixa<T>(fn: () => T): T {
+    this.poseFixa = new Map();
+    try {
+      return fn();
+    } finally {
+      this.poseFixa = null;
+    }
   }
 
   /**
