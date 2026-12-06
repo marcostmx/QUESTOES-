@@ -380,7 +380,7 @@
       "alternativas": [
         {
           "letra": "A",
-          "texto": "No recém-nascido predominam estreptococo do grupo B, Escherichia coli e Listeria; em adolescentes e adultos jovens, o meningococo; em adultos e idosos, o pneumococo (e Listeria nos idosos)."
+          "texto": "No recém-nascido predominam estreptococo do grupo B, Escherichia coli e Listeria."
         },
         {
           "letra": "B",
@@ -512,7 +512,7 @@
         },
         {
           "letra": "D",
-          "texto": "Príons; demência rápida com mioclonias."
+          "texto": "É causada por príons e cursa com demência rapidamente progressiva e mioclonias."
         },
         {
           "letra": "E",
@@ -556,7 +556,7 @@
         },
         {
           "letra": "E",
-          "texto": "Guillain-Barré (mimetismo molecular)."
+          "texto": "Lesão autoimune dos nervos periféricos por mimetismo molecular (Guillain-Barré)."
         }
       ],
       "gabarito": [

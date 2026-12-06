@@ -1616,7 +1616,7 @@
     "options": [
       "A enoftalmia é o achado típico da doença de Graves.",
       "O nistagmo é sempre congênito e sem significado clínico.",
-      "A enoftalmia unilateral pode ocorrer na síndrome de Horner; bilateral, na desidratação grave e na caquexia.",
+      "A enoftalmia unilateral pode ocorrer na síndrome de Horner.",
       "O estrabismo convergente decorre da paralisia do reto medial (III par).",
       "A exoftalmia bilateral é típica do hipotireoidismo."
     ],
@@ -3182,7 +3182,7 @@
     "options": [
       "Indica icterícia leve, mais bem vista nas mucosas descoradas.",
       "Indica desidratação moderada, que deve ser avaliada pela coloração das mucosas.",
-      "Indica palidez das mucosas por redução da hemoglobina (anemia); a intensidade é graduada em cruzes.",
+      "Indica palidez das mucosas por redução da hemoglobina, como na anemia.",
       "Confirma anemia ferropriva, dispensando o hemograma.",
       "Indica poliglobulia por hipóxia crônica."
     ],
@@ -3761,7 +3761,7 @@
       "A candidíase forma placas que não se destacam à raspagem.",
       "A leucoplasia é sempre infecciosa e regride com antifúngico.",
       "A linha alba é lesão pré-maligna.",
-      "Placa branca que não se destaca à raspagem; potencialmente maligna.",
+      "A leucoplasia é placa branca que não se destaca à raspagem e é potencialmente maligna.",
       "Os grânulos de Fordyce são placas de leucoplasia."
     ],
     "answerIndex": 3,
@@ -5986,7 +5986,7 @@
       "Romberg negativo, típico de síndrome cerebelar.",
       "Romberg positivo de padrão proprioceptivo, com queda imediata para qualquer lado.",
       "Achado normal, pois todos oscilam ao fechar os olhos.",
-      "Romberg vestibular: queda para o lado lesado, após latência."
+      "Romberg positivo de padrão vestibular, com queda para o lado lesado após latência."
     ],
     "answerIndex": 4,
     "explanation": "**Gabarito: E**\n\n**Alternativa correta, por extenso:** Romberg positivo de padrão vestibular, com queda lateralizada para o lado da lesão labiríntica, após latência.\n\nProprioceptivo: queda imediata, para qualquer lado. Vestibular: após latência, sempre para o mesmo lado (o da lesão). Cerebelar: Romberg negativo.",
@@ -6616,7 +6616,7 @@
       "Marcha em pequenos passos — Parkinson.",
       "Marcha ceifante — AVC.",
       "Marcha talonante — tabes dorsalis.",
-      "Anserina (miopatia)."
+      "Marcha anserina — miopatia."
     ],
     "answerIndex": 4,
     "explanation": "**Gabarito: E**\n\n**Alternativa correta, por extenso:** Marcha anserina — miopatia (como a distrofia muscular de Duchenne).\n\nAnserina (\"de pato\"): fraqueza da cintura pélvica; o sinal de Gowers (levantar-se apoiando as mãos nas coxas) reforça a miopatia proximal.",
@@ -7540,7 +7540,7 @@
     "stem": "Ictus no 6º EIC esquerdo, lateral à LHC, com 3 polpas e impulso sustentado. Qual afirmação é correta?",
     "options": [
       "Deslocado e sustentado são sinônimos.",
-      "Deslocamento/extensão sugerem aumento do VE; o caráter sustentado sugere sobrecarga pressórica/hipertrofia.",
+      "O caráter sustentado sugere hipertrofia (sobrecarga pressórica).",
       "A palpação define a etiologia (hipertensiva).",
       "Ictus de 3 polpas é normal."
     ],
@@ -7960,7 +7960,7 @@
     "stem": "Diferença-chave entre Lemos-Torres e Mathieu:",
     "options": [
       "Lemos-Torres usa dedos em garra.",
-      "Em Mathieu o examinador fica voltado para os pés, com os dedos em garra; em Lemos-Torres, voltado para a cabeça.",
+      "Em Mathieu o examinador fica voltado para os pés e usa os dedos em garra.",
       "Mathieu é feito em decúbito ventral.",
       "Lemos-Torres dispensa coordenação respiratória."
     ],
@@ -8044,7 +8044,7 @@
     "stem": "Pesquisa de macicez móvel positiva indica:",
     "options": [
       "Ascite de grande volume obrigatoriamente.",
-      "Líquido livre intraperitoneal; compatível com ascite de volume moderado.",
+      "Líquido livre, compatível com ascite moderada.",
       "Bexigoma.",
       "Visceromegalia."
     ],
@@ -8233,7 +8233,7 @@
     "stem": "Paciente com AVC há 3 horas: hemiparesia flácida e hiporreflexia à direita, com Babinski à direita. Conclusão correta:",
     "options": [
       "Lesão de 2º neurônio, pois há flacidez.",
-      "Lesão piramidal em fase de choque; a liberação aparece depois.",
+      "Lesão piramidal em fase de choque.",
       "Exame inconclusivo até surgir espasticidade.",
       "Lesão medular, pela hiporreflexia."
     ],
@@ -8612,7 +8612,7 @@
     "options": [
       "Ambas deixam cicatriz.",
       "A erosão atinge a derme.",
-      "A úlcera atinge a derme e deixa cicatriz; a erosão é epidérmica e não deixa.",
+      "A úlcera atinge a derme e deixa cicatriz.",
       "Escoriação é úlcera traumática."
     ],
     "answerIndex": 2,
@@ -8694,7 +8694,7 @@
     "subtopic": "cabeça e pescoço",
     "stem": "“Os 4 rela 6, o resto é 3” significa que:",
     "options": [
-      "Oblíquo superior é inervado pelo IV e reto lateral pelo VI; os demais pelo III.",
+      "Oblíquo superior pelo IV, reto lateral pelo VI e os demais pelo III.",
       "Reto medial pelo IV e reto lateral pelo VI.",
       "Oblíquo inferior pelo IV.",
       "Todos os retos pelo III, inclusive o lateral."
@@ -9241,7 +9241,7 @@
     "stem": "Na síndrome nefrótica, a ausência de turgência jugular e de HAS se explica porque:",
     "options": [
       "A TFG está muito reduzida.",
-      "O líquido está no interstício; o volume intravascular é normal ou reduzido.",
+      "O volume intravascular é normal ou reduzido.",
       "Há perda de sódio na urina.",
       "Há insuficiência cardíaca associada."
     ],

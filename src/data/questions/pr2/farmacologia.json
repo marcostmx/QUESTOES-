@@ -10,7 +10,7 @@
     "stem": "Motorista de aplicativo de 35 anos, com rinite alérgica persistente, procura atendimento pedindo um antialérgico que \"não dê sono\", pois trabalha dirigindo. Qual a escolha mais adequada e a justificativa?",
     "options": [
       "Difenidramina, anti-H1 de primeira geração, que não atravessa a barreira hematoencefálica.",
-      "Loratadina, anti-H1 de segunda geração.",
+      "Loratadina, anti-H1 de segunda geração, que pouco atravessa a barreira hematoencefálica.",
       "Prometazina, anti-H1 de segunda geração, sem efeitos anticolinérgicos.",
       "Cimetidina, antagonista H1 seletivo, sem ação no sistema nervoso central.",
       "Dimenidrinato, por ser o anti-H1 com menor efeito sedativo disponível."
@@ -391,7 +391,7 @@
     "options": [
       "Propranolol, que reduz o consumo de oxigênio do miocárdio.",
       "Isoproterenol, agonista β não seletivo que aumenta a resistência periférica.",
-      "Noradrenalina, agonista α1 e β1.",
+      "Noradrenalina, que ativa os receptores α1 e β1 e eleva a resistência periférica.",
       "Noradrenalina, que bloqueia os receptores α1 e β1 e reduz a frequência cardíaca.",
       "Prazosina, antagonista α1 que aumenta a pré-carga."
     ],
@@ -622,7 +622,7 @@
     "options": [
       "O fármaco reativa a acetilcolinesterase inibida por anticorpos.",
       "O fármaco aumenta a síntese de ACh pela colina acetiltransferase.",
-      "O fármaco inibe a acetilcolinesterase.",
+      "O fármaco inibe a acetilcolinesterase e aumenta a ACh na placa motora.",
       "O fármaco bloqueia os receptores nicotínicos e reduz a fadiga muscular.",
       "O fármaco é agonista muscarínico e contrai a musculatura lisa da pálpebra."
     ],

@@ -380,7 +380,7 @@
       "alternativas": [
         {
           "letra": "A",
-          "texto": "Má absorção de B12 e de sais biliares."
+          "texto": "A doença do íleo terminal causa má absorção de B12 e de sais biliares."
         },
         {
           "letra": "B",
@@ -432,7 +432,7 @@
         },
         {
           "letra": "D",
-          "texto": "Doença celíaca (glúten; HLA-DQ2/DQ8)."
+          "texto": "É doença celíaca, desencadeada pelo glúten e associada ao HLA-DQ2/DQ8."
         },
         {
           "letra": "E",
@@ -864,7 +864,7 @@
         },
         {
           "letra": "B",
-          "texto": "Esteatose, hepatite alcoólica e cirrose."
+          "texto": "Compreende três formas que se sobrepõem: esteatose, hepatite alcoólica e cirrose."
         },
         {
           "letra": "C",

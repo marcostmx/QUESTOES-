@@ -2073,7 +2073,7 @@
     "subtopic": "fator de proteção · diabetes tipo 2",
     "stem": "Uma coorte acompanhou por 10 anos 2.000 adultos que praticam atividade física regular e 2.000 sedentários, todos sem diabetes tipo 2 no início. Desenvolveram diabetes tipo 2 60 expostos e 120 não expostos.\n\n| | Doentes | Sadios | Total |\n| --- | --- | --- | --- |\n| Expostos | 60 | 1.940 | 2.000 |\n| Não expostos | 120 | 1.880 | 2.000 |\n\nAssinale a interpretação CORRETA:",
     "options": [
-      "RR = 0,50: a exposição é fator de proteção, com redução de risco relativo de 50%; cerca de 33 pessoas precisam estar expostas para evitar 1 caso.",
+      "RR = 0,50: a exposição é fator de proteção, com redução de risco relativo de 50%.",
       "RR = 2,00: a exposição é fator de risco.",
       "RR = 0,50: a exposição é fator de risco, porque o RR é diferente de 1.",
       "OR = 0,50, medida própria do estudo de coorte.",
@@ -2097,7 +2097,7 @@
     "options": [
       "RR = 5,00: a exposição é fator de risco.",
       "RR = 0,20: a exposição é fator de risco, porque o RR é diferente de 1.",
-      "RR = 0,20: a exposição é fator de proteção, com redução de risco relativo de 80%; cerca de 25 pessoas precisam estar expostas para evitar 1 caso.",
+      "RR = 0,20: a exposição é fator de proteção, com redução de risco relativo de 80%.",
       "OR = 0,20, medida própria do estudo de coorte.",
       "RR = 0,20: não há associação, porque o RR é menor que 1."
     ],
@@ -2121,7 +2121,7 @@
       "RR = 0,33: a exposição é fator de risco, porque o RR é diferente de 1.",
       "OR = 0,33, medida própria do estudo de coorte.",
       "RR = 0,33: não há associação, porque o RR é menor que 1.",
-      "RR = 0,33: a exposição é fator de proteção, com redução de risco relativo de 67%; cerca de 13 pessoas precisam estar expostas para evitar 1 caso."
+      "RR = 0,33: a exposição é fator de proteção, com redução de risco relativo de 67%."
     ],
     "answerIndex": 4,
     "explanation": "**Gabarito: E**\n\nIncidência nos expostos = 20/500 = 4,0%. Incidência nos não expostos = 60/500 = 12,0%.\n\n**RR = 4,0% / 12,0% = 0,33**.\n\nRR < 1 → **proteção**. Redução de risco relativo = 1 − RR = **67%**. Redução de risco absoluto = 12,0% − 4,0% = 8,0% → NNT = 1/RRA ≈ **13**.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. 3,00 é o RR invertido (12,0% ÷ 4,0%, sem capacete sobre com capacete). Quem usa capacete teve menos trauma: RR = 0,33, proteção.\n- **B)** Incorreta. RR diferente de 1 indica associação, mas RR < 1 é proteção, não risco.\n- **C)** Incorreta. 0,33 é o RR; a OR seria (20 × 440)/(480 × 60) ≈ 0,31. E a medida própria da coorte é o RR, não a OR.\n- **D)** Incorreta. Ausência de associação é RR = 1. RR menor que 1 indica associação negativa, isto é, proteção.\n- **E)** Correta. Iₑ = 20/500 = 4,0%; Iₙₑ = 60/500 = 12,0%; RR = 0,33. Redução de risco relativo = 1 − RR ≈ 67%; redução absoluta = 8,0% → NNT = 1/0,08 = 12,5 ≈ 13.",
@@ -2756,7 +2756,7 @@
     "stem": "Uma coorte acompanhou por 12 anos 3.000 adultos que consomem dieta rica em vegetais e 3.000 que consomem pouco, todos sem câncer colorretal no início. Desenvolveram câncer colorretal 30 expostos e 60 não expostos.\n\n| | Doentes | Sadios | Total |\n| --- | --- | --- | --- |\n| Expostos | 30 | 2.970 | 3.000 |\n| Não expostos | 60 | 2.940 | 3.000 |\n\nAssinale a interpretação CORRETA:",
     "options": [
       "RR = 2,00: a exposição é fator de risco.",
-      "RR = 0,50: a exposição é fator de proteção, com redução de risco relativo de 50%; cerca de 100 pessoas precisam estar expostas para evitar 1 caso.",
+      "RR = 0,50: a exposição é fator de proteção, com redução de risco relativo de 50%.",
       "RR = 0,50: a exposição é fator de risco, porque o RR é diferente de 1.",
       "OR = 0,50, medida própria do estudo de coorte.",
       "RR = 0,50: não há associação, porque o RR é menor que 1."
@@ -2780,7 +2780,7 @@
       "RR = 2,50: a exposição é fator de risco.",
       "RR = 0,40: a exposição é fator de risco, porque o RR é diferente de 1.",
       "OR = 0,40, medida própria do estudo de coorte.",
-      "RR = 0,40: a exposição é fator de proteção, com redução de risco relativo de 60%; cerca de 33 pessoas precisam estar expostas para evitar 1 caso.",
+      "RR = 0,40: a exposição é fator de proteção, com redução de risco relativo de 60%.",
       "RR = 0,40: não há associação, porque o RR é menor que 1."
     ],
     "answerIndex": 3,

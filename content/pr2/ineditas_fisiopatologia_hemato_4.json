@@ -184,7 +184,7 @@
         },
         {
           "letra": "B",
-          "texto": "Esquizócitos (hemácias fragmentadas) — anemias hemolíticas microangiopáticas; drepanócitos — anemia falciforme; corpúsculos de Howell-Jolly — asplenia; dacriócitos (em lágrima) — mielofibrose."
+          "texto": "Esquizócitos (hemácias fragmentadas) — anemias hemolíticas microangiopáticas."
         },
         {
           "letra": "C",
@@ -220,7 +220,7 @@
       "alternativas": [
         {
           "letra": "A",
-          "texto": "O Coombs direto detecta anticorpos ou complemento ligados à superfície das hemácias do paciente (anemia hemolítica autoimune, doença hemolítica do recém-nascido); o indireto detecta anticorpos livres no soro (provas pré-transfusionais e pré-natal)."
+          "texto": "O Coombs direto detecta anticorpos ou complemento ligados às hemácias do paciente."
         },
         {
           "letra": "B",

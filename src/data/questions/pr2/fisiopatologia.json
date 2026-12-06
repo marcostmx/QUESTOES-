@@ -419,7 +419,7 @@
     "subtopic": "Crohn · complicações",
     "stem": "Paciente de 25 anos com doença de Crohn ileal de longa data apresenta diarreia gordurosa, anemia macrocítica e cálculos biliares. A explicação fisiopatológica é:",
     "options": [
-      "Má absorção de B12 e de sais biliares.",
+      "A doença do íleo terminal causa má absorção de B12 e de sais biliares.",
       "Os cálculos são de bilirrubinato por hemólise.",
       "A doença causa aumento da absorção de gorduras e de B12.",
       "O acometimento do estômago impede a secreção de fator intrínseco.",
@@ -444,7 +444,7 @@
       "É síndrome do intestino irritável, sem alteração histológica.",
       "É doença de Crohn com granulomas.",
       "É intolerância à lactose, com lesão grave das vilosidades.",
-      "Doença celíaca (glúten; HLA-DQ2/DQ8).",
+      "É doença celíaca, desencadeada pelo glúten e associada ao HLA-DQ2/DQ8.",
       "É giardíase, que nunca causa atrofia de vilosidades."
     ],
     "answerIndex": 3,
@@ -684,7 +684,7 @@
     "stem": "Sobre a doença hepática alcoólica, assinale a correta:",
     "options": [
       "O álcool não interfere no metabolismo dos lipídeos hepáticos.",
-      "Esteatose, hepatite alcoólica e cirrose.",
+      "Compreende três formas que se sobrepõem: esteatose, hepatite alcoólica e cirrose.",
       "A esteatose alcoólica é irreversível desde as primeiras semanas.",
       "A hepatite alcoólica cursa com fígado reduzido, nodular e indolor.",
       "Os corpúsculos de Mallory-Denk são típicos da hepatite A."
@@ -1577,7 +1577,7 @@
     "options": [
       "É sempre causado por vírus.",
       "Causa fígado reduzido e nodular.",
-      "Piogênico ou amebiano.",
+      "Pode ser piogênico ou amebiano.",
       "O abscesso amebiano chega ao fígado por via linfática a partir do pulmão.",
       "Não causa febre."
     ],
@@ -2827,7 +2827,7 @@
     "stem": "Sobre o padrão de sangramento nos distúrbios da hemostasia, assinale a correta:",
     "options": [
       "As petéquias são típicas da hemofilia A.",
-      "Plaquetário: mucosas e petéquias; fatores: hematomas e hemartroses.",
+      "Defeitos plaquetários causam petéquias; defeitos de fatores, hematomas e hemartroses.",
       "A hemartrose é o sangramento característico da púrpura trombocitopênica imune.",
       "Na trombocitopenia o TTPa está sempre prolongado.",
       "O tempo de protrombina avalia a função plaquetária."
@@ -3521,7 +3521,7 @@
     "stem": "Assinale a associação CORRETA entre a alteração do esfregaço e sua causa:",
     "options": [
       "Drepanócitos — talassemia minor sempre.",
-      "Esquizócitos (hemácias fragmentadas) — anemias hemolíticas microangiopáticas; drepanócitos — anemia falciforme; corpúsculos de Howell-Jolly — asplenia; dacriócitos (em lágrima) — mielofibrose.",
+      "Esquizócitos (hemácias fragmentadas) — anemias hemolíticas microangiopáticas.",
       "Dacriócitos — deficiência de G6PD.",
       "Corpúsculos de Howell-Jolly — esferocitose com baço normal.",
       "Esquizócitos — anemia ferropriva leve."
@@ -3542,7 +3542,7 @@
     "subtopic": "Coombs",
     "stem": "Sobre os testes de antiglobulina (Coombs), assinale a correta:",
     "options": [
-      "O Coombs direto detecta anticorpos ou complemento ligados à superfície das hemácias do paciente (anemia hemolítica autoimune, doença hemolítica do recém-nascido); o indireto detecta anticorpos livres no soro (provas pré-transfusionais e pré-natal).",
+      "O Coombs direto detecta anticorpos ou complemento ligados às hemácias do paciente.",
       "O Coombs indireto é usado para diagnosticar talassemia.",
       "O Coombs direto detecta anticorpos livres no soro.",
       "O Coombs é positivo na esferocitose hereditária.",
@@ -4297,7 +4297,7 @@
     "stem": "Estudante de 19 anos, morador de alojamento universitário, apresenta febre alta, cefaleia intensa, vômitos, rigidez de nuca e confusão há 18 horas. O líquor é turvo, com 2.800 células/mm³ (predomínio de neutrófilos), proteína elevada e glicose muito baixa. Assinale a alternativa correta:",
     "options": [
       "A glicose baixa no líquor é explicada por hipoglicemia sistêmica, sem relação com a infecção meníngea.",
-      "Meningite bacteriana aguda (piogênica).",
+      "O quadro é de meningite bacteriana aguda (piogênica), com exsudato neutrofílico.",
       "O predomínio de neutrófilos indica meningite tuberculosa crônica.",
       "O agente chega ao SNC exclusivamente por extensão direta de uma sinusite, nunca por via hematogênica.",
       "O quadro é de meningite viral (asséptica), caracterizada por líquor turvo com neutrófilos e glicose baixa."
@@ -4578,7 +4578,7 @@
       "A hidrocefalia comunicante decorre de obstrução do aqueduto de Sylvius.",
       "Na criança, após o fechamento das suturas, ocorre macrocrania progressiva.",
       "Na hidrocefalia ex vacuo há aumento da pressão intracraniana por excesso de produção de líquor.",
-      "Acúmulo de líquor nos ventrículos; obstrutiva quando há bloqueio interno."
+      "É o acúmulo de líquor nos ventrículos, obstrutiva quando há bloqueio no sistema ventricular."
     ],
     "answerIndex": 4,
     "explanation": "**Gabarito: E**\n\n**Alternativa correta, por extenso:** É o acúmulo de líquor no sistema ventricular; na forma não comunicante (obstrutiva) há bloqueio do fluxo dentro do sistema ventricular, como na estenose do aqueduto cerebral.\n\nComunicante: falha na reabsorção (granulações aracnóideas, ex.: após meningite/HSA). Ex vacuo: dilatação compensatória por perda de parênquima (atrofia), sem HIC. Macrocrania ocorre **antes** do fechamento das suturas.",
@@ -5064,7 +5064,7 @@
     "subtopic": "meningite · agentes por idade",
     "stem": "Sobre os agentes da meningite bacteriana conforme a faixa etária, assinale a correta:",
     "options": [
-      "No recém-nascido predominam estreptococo do grupo B, Escherichia coli e Listeria; em adolescentes e adultos jovens, o meningococo; em adultos e idosos, o pneumococo (e Listeria nos idosos).",
+      "No recém-nascido predominam estreptococo do grupo B, Escherichia coli e Listeria.",
       "Haemophilus influenzae continua sendo o principal agente em todas as idades, apesar da vacinação.",
       "O meningococo é raro em adultos jovens.",
       "No recém-nascido, o principal agente é o pneumococo.",
@@ -5133,7 +5133,7 @@
       "Os príons são destruídos facilmente pela esterilização convencional.",
       "É causada por um vírus RNA envelopado e responde a antivirais.",
       "Evolui lentamente ao longo de décadas, como o Alzheimer.",
-      "Príons; demência rápida com mioclonias.",
+      "É causada por príons e cursa com demência rapidamente progressiva e mioclonias.",
       "Causa placas de β-amiloide idênticas às do Alzheimer."
     ],
     "answerIndex": 3,
@@ -5156,7 +5156,7 @@
       "Lesão medular com nível sensitivo.",
       "Infecção direta da medula pelo Campylobacter.",
       "Bloqueio pós-sináptico do receptor de acetilcolina.",
-      "Guillain-Barré (mimetismo molecular)."
+      "Lesão autoimune dos nervos periféricos por mimetismo molecular (Guillain-Barré)."
     ],
     "answerIndex": 4,
     "explanation": "**Gabarito: E**\n\n**Alternativa correta, por extenso:** Polirradiculoneuropatia desmielinizante inflamatória aguda (síndrome de Guillain-Barré), autoimune, por mimetismo molecular entre antígenos do agente e componentes da mielina/nervo periférico.\n\nRisco: insuficiência respiratória. Líquor: dissociação proteíno-citológica (proteína alta, células normais).",
@@ -5345,7 +5345,7 @@
       "A obstrução do aqueduto causa hidrocefalia comunicante.",
       "É produzido pelas granulações aracnóideas e absorvido pelos plexos coroides.",
       "Circula do quarto ventrículo para os ventrículos laterais.",
-      "Produzido nos plexos coroides e absorvido nas granulações aracnóideas.",
+      "É produzido pelos plexos coroides e absorvido pelas granulações aracnóideas.",
       "O aqueduto cerebral liga os ventrículos laterais ao terceiro ventrículo."
     ],
     "answerIndex": 3,
@@ -5478,7 +5478,7 @@
       "Causa meningite bacteriana purulenta.",
       "Os corpúsculos de Negri são típicos do Alzheimer.",
       "O período de incubação é sempre de poucas horas.",
-      "Ascende por transporte axonal; corpúsculos de Negri."
+      "O vírus chega ao SNC por transporte axonal retrógrado e forma corpúsculos de Negri nos neurônios."
     ],
     "answerIndex": 4,
     "explanation": "**Gabarito: E**\n\n**Alternativa correta, por extenso:** O vírus penetra pela mordedura de animal infectado, ascende pelos nervos periféricos por transporte axonal até o SNC e causa encefalite com corpúsculos de Negri; uma vez sintomática, é quase sempre fatal.\n\nPeríodo de incubação variável (depende da distância da mordedura ao SNC); profilaxia pós-exposição eficaz antes dos sintomas.",
@@ -6640,7 +6640,7 @@
       "É sempre benigna e regride espontaneamente.",
       "É a causa mais comum de nefrótica na criança.",
       "Mostra glomérulos normais à microscopia óptica.",
-      "Parede capilar em \"trilho de trem\" (associada à hepatite C)."
+      "Mostra parede capilar em \"trilho de trem\" e pode associar-se à hepatite C."
     ],
     "answerIndex": 4,
     "explanation": "**Gabarito: E**\n\n**Alternativa correta, por extenso:** Caracteriza-se por proliferação mesangial e espessamento da parede capilar com aspecto em \"trilho de trem\" (duplicação da membrana basal); associa-se a hepatite C, crioglobulinemia e ativação do complemento, cursando com síndrome nefrótica ou nefrítica.\n\nPadrão misto nefrítico-nefrótico com complemento baixo; evolução frequente para DRC.",
@@ -7038,7 +7038,7 @@
     "subtopic": "cilindros",
     "stem": "Assinale a associação CORRETA entre o tipo de cilindro urinário e seu significado:",
     "options": [
-      "Cilindros hemáticos — glomerulonefrite; leucocitários — pielonefrite ou nefrite intersticial; granulosos pigmentados (\"cor de lama\") — necrose tubular aguda; graxos — síndrome nefrótica.",
+      "Cilindros hemáticos — glomerulonefrite.",
       "Cilindros hemáticos — cistite.",
       "Cilindros leucocitários — síndrome nefrótica.",
       "Cilindros graxos — necrose tubular aguda.",
@@ -7324,7 +7324,7 @@
     "subtopic": "rim terminal",
     "stem": "Na doença renal crônica terminal, independentemente da causa inicial, os rins costumam apresentar:",
     "options": [
-      "Rins pequenos e granulares (\"rim terminal\").",
+      "Redução de volume com superfície granular (\"rim terminal\").",
       "Crescentes ativos em todos os glomérulos.",
       "Abscessos múltiplos e pus na pelve.",
       "Aumento de volume com superfície lisa e brilhante.",

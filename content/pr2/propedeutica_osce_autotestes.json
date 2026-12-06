@@ -505,7 +505,7 @@
     },
     {
      "letra": "B",
-     "texto": "Deslocamento/extensão sugerem aumento do VE; o caráter sustentado sugere sobrecarga pressórica/hipertrofia."
+     "texto": "O caráter sustentado sugere hipertrofia (sobrecarga pressórica)."
     },
     {
      "letra": "C",
@@ -1245,7 +1245,7 @@
     },
     {
      "letra": "B",
-     "texto": "Em Mathieu o examinador fica voltado para os pés, com os dedos em garra; em Lemos-Torres, voltado para a cabeça."
+     "texto": "Em Mathieu o examinador fica voltado para os pés e usa os dedos em garra."
     },
     {
      "letra": "C",
@@ -1393,7 +1393,7 @@
     },
     {
      "letra": "B",
-     "texto": "Líquido livre intraperitoneal; compatível com ascite de volume moderado."
+     "texto": "Líquido livre, compatível com ascite moderada."
     },
     {
      "letra": "C",
@@ -1726,7 +1726,7 @@
     },
     {
      "letra": "B",
-     "texto": "Lesão piramidal em fase de choque; a liberação aparece depois."
+     "texto": "Lesão piramidal em fase de choque."
     },
     {
      "letra": "C",
@@ -2396,7 +2396,7 @@
     },
     {
      "letra": "C",
-     "texto": "A úlcera atinge a derme e deixa cicatriz; a erosão é epidérmica e não deixa."
+     "texto": "A úlcera atinge a derme e deixa cicatriz."
     },
     {
      "letra": "D",
@@ -2536,7 +2536,7 @@
    "alternativas": [
     {
      "letra": "A",
-     "texto": "Oblíquo superior é inervado pelo IV e reto lateral pelo VI; os demais pelo III."
+     "texto": "Oblíquo superior pelo IV, reto lateral pelo VI e os demais pelo III."
     },
     {
      "letra": "B",
@@ -3502,7 +3502,7 @@
     },
     {
      "letra": "B",
-     "texto": "O líquido está no interstício; o volume intravascular é normal ou reduzido."
+     "texto": "O volume intravascular é normal ou reduzido."
     },
     {
      "letra": "C",
