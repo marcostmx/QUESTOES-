@@ -8,7 +8,7 @@
  * corpo feminino do MakeHuman, CC0). A versão e a impressão SHA-512 ficam fixas aqui.
  *
  * Saída:
- *   public/anatomia/v1/*.glb             os modelos por camada (meshopt, carregados sob demanda)
+ *   public/anatomia/v2/*.glb             os modelos por camada (meshopt com filtros, carregados sob demanda)
  *   src/data/anatomia/catalogo.json     as peças de cada camada, na ordem do atributo _PART
  */
 import { createHash } from 'node:crypto';
@@ -24,7 +24,9 @@ import { MeshoptDecoder, MeshoptEncoder } from 'meshoptimizer';
 const PACOTE = 'abussola-med-models';
 const VERSAO = '1.2.0';
 const INTEGRIDADE = 'sha512-2CW8CITPTN1cn+uJOhBUhKZgmPG3/jlytOfp9UXND1tNt8Tvfq70oKKDVYe2jxJXbuz3RVtVdrx+Uoi4/dkABA==';
-const SAIDA = 'public/anatomia/v1';
+const SAIDA = 'public/anatomia/v2';
+/** pasta pública (troque a versão junto com SAIDA: o service worker guarda os modelos para sempre) */
+const PASTA_WEB = '/anatomia/v2/';
 const CATALOGO = 'src/data/anatomia/catalogo.json';
 
 interface PecaOrigem { key: string; label: string; pt?: string; group: string; kind: string; center: number[]; color?: string }
@@ -100,6 +102,12 @@ async function main() {
     .registerExtensions(ALL_EXTENSIONS)
     .registerDependencies({ 'meshopt.decoder': MeshoptDecoder, 'meshopt.encoder': MeshoptEncoder });
 
+  /** meshopt com filtros (normais octaédricas): ~13% menos bytes que só quantizar, mesma geometria */
+  const gravar = (doc: Document, destino: string) => {
+    doc.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({ method: EXTMeshoptCompression.EncoderMethod.FILTER });
+    return io.write(join(SAIDA, destino), doc);
+  };
+
   const camadas: Record<string, { arquivos: string[]; bytes: number; partes: object[] }> = {};
   const peca = (p: PecaOrigem) => ({ k: p.key, pt: p.pt ?? p.label, en: p.label, t: p.kind, g: p.group, cor: p.color });
 
@@ -129,7 +137,7 @@ async function main() {
         partes.push(peca(p));
       }
       const destino = `${nome}${arq.includes('extra') ? '-extra' : ''}.glb`;
-      copyFileSync(join(pkg, 'detail', arq + '.glb'), join(SAIDA, destino));
+      await gravar(doc, destino);
       bytes += statSync(join(SAIDA, destino)).size;
       saida.push(destino);
     }
@@ -145,8 +153,7 @@ async function main() {
       if (m && !nos.includes(n.getName()) && !nos.includes(m.getName())) n.setMesh(null);
     }
     await doc.transform(prune());
-    doc.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({ method: EXTMeshoptCompression.EncoderMethod.QUANTIZE });
-    await io.write(join(SAIDA, destino), doc);
+    await gravar(doc, destino);
     return statSync(join(SAIDA, destino)).size;
   };
   const bPele = await extrair(['skin'], 'pele.glb');
@@ -201,7 +208,7 @@ async function main() {
         .setIndices(novo.createAccessor().setType('SCALAR').setArray(new Uint16Array(indices)).setBuffer(buf));
       cena.addChild(novo.createNode(k).setMesh(novo.createMesh(k).addPrimitive(prim)));
     }
-    await io.write(join(SAIDA, 'tireoide.glb'), novo);
+    await gravar(novo, 'tireoide.glb');
     const b = statSync(join(SAIDA, 'tireoide.glb')).size;
     camadas.orgaos.arquivos.push('tireoide.glb');
     camadas.orgaos.bytes += b;
@@ -224,7 +231,7 @@ async function main() {
   }
 
   for (const a of ['ATTRIBUTION.md', 'detail/ATTRIBUTION.md']) copyFileSync(join(pkg, a), join(SAIDA, a.replace('detail/', 'DETALHE-')));
-  writeFileSync(CATALOGO, JSON.stringify({ origem: `${PACOTE}@${VERSAO}`, pasta: '/anatomia/v1/', camadas, feminino }) + '\n');
+  writeFileSync(CATALOGO, JSON.stringify({ origem: `${PACOTE}@${VERSAO}`, pasta: PASTA_WEB, camadas, feminino }) + '\n');
   console.log('ok →', SAIDA, CATALOGO);
 }
 

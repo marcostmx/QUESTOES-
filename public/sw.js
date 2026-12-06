@@ -9,6 +9,8 @@ const VERSION = 'estudo-pr-v1';
 /** resumo salvo pelo app para o lembrete diário (não é apagado ao trocar de versão) */
 const LEMBRETE = 'estudo-pr-lembrete';
 const SHELL = ['/'];
+/** versões antigas dos modelos da anatomia: saem do cache quando este service worker assume */
+const OBSOLETOS = ['/anatomia/v1/'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -19,6 +21,8 @@ self.addEventListener('activate', event => {
     caches
       .keys()
       .then(keys => Promise.all(keys.filter(k => k !== VERSION && k !== LEMBRETE).map(k => caches.delete(k))))
+      .then(() => caches.open(VERSION))
+      .then(c => c.keys().then(reqs => Promise.all(reqs.filter(r => OBSOLETOS.some(p => new URL(r.url).pathname.startsWith(p))).map(r => c.delete(r)))))
       .then(() => self.clients.claim()),
   );
 });
