@@ -2,11 +2,15 @@
  * Ranking semanal opcional: só entra quem ativar e escolher um apelido (nunca e-mail ou nome da conta).
  * Firestore `ranking/{semana}/alunos/{uid}` = { apelido, pontos, em }. Só o servidor lê e escreve.
  * Pontos da semana (calculados no aparelho, com teto): acertos nas questões + 10 por estação de OSCE concluída.
+ * Como a conta é feita no aparelho, o servidor limita o ritmo: os pontos sobem no máximo RITMO por minuto desde o
+ * último envio (ou desde o início da semana). Quem mandar um número inflado só sobe aos poucos; o aluno real
+ * alcança o próprio total nos envios seguintes.
  */
 import express, { type Request, type Response } from 'express';
 import { admin, usuario } from './assinatura';
 
 export const TETO_PONTOS = 4000;
+export const RITMO = 4; // pontos por minuto (um acerto a cada 15 s, sem pausa)
 const SEMANA = /^\d{4}-\d{2}-\d{2}$/;
 const PROIBIDAS = /(admin|moder|suporte|oficial|porra|caralh|merda|puta|fod[ae]|buceta|viad|bost)/i;
 
@@ -27,6 +31,18 @@ export function validarEnvio(corpo: unknown): { apelido: string; pontos: number;
   return { apelido, pontos: b.pontos, semana: b.semana };
 }
 
+/** início da semana (segunda 00:00 em Brasília) em ms */
+const inicioSemana = (semana: string) => Date.parse(`${semana}T03:00:00Z`);
+
+/** pontos que o servidor aceita gravar: nunca descem e sobem no máximo RITMO por minuto desde o último envio */
+export function pontosPermitidos(pedido: number, semana: string, atual: { pontos?: number; em?: string } | undefined, agora = Date.now()) {
+  const base = atual?.pontos ?? 0;
+  const ultimo = atual?.em ? Date.parse(atual.em) : NaN;
+  const desde = Number.isFinite(ultimo) ? ultimo : inicioSemana(semana);
+  const minutos = Math.max(0, (agora - desde) / 60_000);
+  return Math.max(base, Math.min(pedido, TETO_PONTOS, base + Math.floor(minutos * RITMO)));
+}
+
 let cache: { semana: string; em: number; top: { apelido: string; pontos: number }[]; total: number } | null = null;
 
 export function rotasRanking() {
@@ -43,9 +59,10 @@ export function rotasRanking() {
     try {
       const { db } = await admin();
       const ref = db.collection('ranking').doc(v.semana).collection('alunos').doc(u.uid);
-      const atual = (await ref.get()).data() as { pontos?: number } | undefined;
-      // pontos só sobem dentro da semana (vários aparelhos: vale o maior)
-      await ref.set({ apelido: v.apelido, pontos: Math.max(v.pontos, atual?.pontos ?? 0), em: new Date().toISOString() });
+      const atual = (await ref.get()).data() as { pontos?: number; em?: string } | undefined;
+      // pontos só sobem dentro da semana (vários aparelhos: vale o maior), no ritmo máximo permitido
+      const agora = Date.now();
+      await ref.set({ apelido: v.apelido, pontos: pontosPermitidos(v.pontos, v.semana, atual, agora), em: new Date(agora).toISOString() });
       cache = null;
       res.status(204).end();
     } catch (e) {

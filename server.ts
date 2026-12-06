@@ -17,6 +17,13 @@ import { rotasVoz } from './server/voz';
 import { configurarProxy } from './server/proxy';
 import { cabecalhosSeguranca } from './server/http';
 
+// Uma promessa rejeitada sem tratamento (ex.: a biblioteca do Firestore abre a conexão em segundo plano e
+// rejeita quando falta credencial) derrubaria a instância inteira no Node 22. Registra e segue: a própria
+// requisição já recebe o erro e responde 502.
+process.on('unhandledRejection', motivo => {
+  console.error('promessa rejeitada sem tratamento:', motivo instanceof Error ? motivo.message : motivo);
+});
+
 async function startServer() {
   const app = express();
   const PORT = Number(process.env.PORT) || 3000;

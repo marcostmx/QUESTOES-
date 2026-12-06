@@ -20,8 +20,30 @@ service cloud.firestore {
       return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
     }
 
+    // Só os campos que o app grava; um campo a mais (ex.: "plano", "admin") é recusado.
+    function profileKeys() {
+      return ['userId', 'email', 'displayName', 'photoURL', 'lastDevice'];
+    }
+
+    function studyKeys() {
+      return ['userId', 'progress', 'favorites', 'srs', 'dailyHistory', 'streak', 'rpg', 'lastDevice', 'updatedAt'];
+    }
+
+    // create: o documento inteiro; update: só o que muda (documentos antigos podem ter outros campos)
+    function onlyKeys(allowed) {
+      return resource == null
+        ? request.resource.data.keys().hasOnly(allowed)
+        : request.resource.data.diff(resource.data).affectedKeys().hasOnly(allowed);
+    }
+
+    // um documento de sincronização por versão do formato (hoje "study-v2"); impede criar documentos sem fim
+    function isValidSyncId(id) {
+      return id is string && id.matches('^study(-v[0-9]{1,3})?$');
+    }
+
     function isValidUserProfile(data, userId) {
-      return data.userId == userId &&
+      return onlyKeys(profileKeys()) &&
+             data.userId == userId &&
              (!('email' in data) || (data.email is string && data.email.size() <= 256)) &&
              (!('displayName' in data) || (data.displayName is string && data.displayName.size() <= 128)) &&
              (!('photoURL' in data) || (data.photoURL is string && data.photoURL.size() <= 1024)) &&
@@ -29,12 +51,15 @@ service cloud.firestore {
     }
 
     function isValidUserStudyData(data, userId) {
-      return data.userId == userId &&
+      return onlyKeys(studyKeys()) &&
+             data.userId == userId &&
              (!('progress' in data) || data.progress is map) &&
              (!('favorites' in data) || data.favorites is map) &&
              (!('srs' in data) || data.srs is map) &&
              (!('dailyHistory' in data) || data.dailyHistory is map) &&
              (!('streak' in data) || data.streak is map) &&
+             (!('rpg' in data) || data.rpg is map) &&
+             (!('updatedAt' in data) || data.updatedAt is number) &&
              (!('lastDevice' in data) || (data.lastDevice is string && data.lastDevice.size() <= 128));
     }
 
@@ -50,7 +75,7 @@ service cloud.firestore {
       match /sync/{docId} {
         allow get: if isOwner(userId);
         allow list: if isOwner(userId);
-        allow create: if isOwner(userId) && isValidId(docId) && isValidUserStudyData(request.resource.data, userId);
+        allow create: if isOwner(userId) && isValidSyncId(docId) && isValidUserStudyData(request.resource.data, userId);
         allow update: if isOwner(userId) && isValidUserStudyData(request.resource.data, userId);
         allow delete: if isOwner(userId);
       }

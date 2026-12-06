@@ -1,6 +1,6 @@
 import crypto from 'crypto';
 import { describe, expect, it } from 'vitest';
-import { ehAdmin, ehPremium, elegivelTeste, perfilDoToken, resumoAdmin, webhookValido } from './assinatura';
+import { ehAdmin, ehPremium, elegivelTeste, filaWebhook, perfilDoToken, resumoAdmin, webhookValido } from './assinatura';
 
 describe('assinatura Mercado Pago', () => {
   it('valida a assinatura x-signature do webhook', () => {
@@ -55,5 +55,33 @@ describe('admin', () => {
       if (antes === undefined) delete process.env.ADMIN_EMAILS;
       else process.env.ADMIN_EMAILS = antes;
     }
+  });
+});
+
+describe('fila do webhook', () => {
+  it('avisos repetidos durante a consulta viram uma única repetição no fim (o último status não se perde)', async () => {
+    const fila = filaWebhook();
+    let consultas = 0;
+    let soltar!: () => void;
+    const lenta = () => new Promise<void>(r => { consultas++; soltar = r; });
+    const primeira = fila('subscription_preapproval:abc', lenta, 0);
+    expect(await fila('subscription_preapproval:abc', lenta, 1)).toBe('juntado');
+    expect(await fila('subscription_preapproval:abc', lenta, 2)).toBe('juntado');
+    soltar();
+    await new Promise(r => setTimeout(r, 0));
+    expect(consultas).toBe(2); // repetiu uma vez, não duas
+    soltar();
+    expect(await primeira).toBe('feito');
+    expect(await fila('subscription_preapproval:abc', async () => { consultas++; }, 3)).toBe('feito');
+    expect(consultas).toBe(3);
+  });
+
+  it('limita as consultas por minuto (avisos falsos não esgotam a cota do Mercado Pago)', async () => {
+    const fila = filaWebhook(3);
+    const nada = async () => {};
+    const r = [];
+    for (let i = 0; i < 5; i++) r.push(await fila(`x:${i}`, nada, 1000));
+    expect(r).toEqual(['feito', 'feito', 'feito', 'limite', 'limite']);
+    expect(await fila('x:9', nada, 61_000)).toBe('feito'); // minuto seguinte
   });
 });
