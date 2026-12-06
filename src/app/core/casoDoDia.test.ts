@@ -49,6 +49,14 @@ describe('caso do dia', () => {
       for (const p of c.pistas) expect(p, c.estacao).not.toMatch(/^(Sra?|Dra?)\.$/);
     }
   });
+  it('as pistas não entregam a causa: o "contexto de possível deficiência de B12" da NEURO-35 fica fora, mas o achado fica', () => {
+    const e = estacoes.get('NEURO-35')!;
+    expect(e.achados).toMatch(/contexto de possível deficiência de vitamina B12/); // a estação do OSCE continua igual
+    const pistas = pistasDe(e);
+    for (const p of pistas) expect(p).not.toMatch(/B12|defici[eê]ncia|contexto/i);
+    expect(pistas.join(' ')).toMatch(/Espasticidade, hiper-reflexia e Babinski/);
+    for (const g of grupos) for (const id of g.ids) for (const p of pistasDe(estacoes.get(id)!)) expect(p, id).not.toMatch(/\bcontexto de\b/i);
+  });
   it('a última pista é o sistema', () => {
     const e = estacoes.get('CV-03')!;
     expect(pistasDe(e).at(-1)).toBe('Sistema: Cardiovascular.');
