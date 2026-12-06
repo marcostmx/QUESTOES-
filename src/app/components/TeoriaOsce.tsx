@@ -2,7 +2,7 @@
 import { useMemo } from 'react';
 import { BookOpen, Gamepad2 } from 'lucide-react';
 import { MATERIA_OSCE, sistemaDoTema, TEMA_DO_SISTEMA } from '../../osce/teoria';
-import { nomeSistema } from '../../osce/engine';
+import { nomeSistema } from '../../osce/sistemas';
 import type { Sistema } from '../../osce/maneuvers';
 import { useBank } from '../core/bank';
 import { useStudy } from '../core/store';

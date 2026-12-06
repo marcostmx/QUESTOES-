@@ -8,7 +8,7 @@ import { toDateKey } from '../core/srs';
 import { today, useStudy } from '../core/store';
 import { useSync } from '../core/sync';
 import { useOsceHistory } from '../../osce/history';
-import { nomeSistema } from '../../osce/engine';
+import { nomeSistema } from '../../osce/sistemas';
 import { activeSubjects, subjectMeta } from '../subjects';
 import { useCarreira } from '../components/carreira';
 import { Avatar } from '../components/Avatar';

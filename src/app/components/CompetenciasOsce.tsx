@@ -5,7 +5,7 @@ import indice from '../../data/osce/indice.json';
 import anamneseIndice from '../../data/osce/anamnese-indice.json';
 import type { IndiceAnamnese } from '../../osce/anamnese';
 import { calibracao, relatorio } from '../../osce/competencias';
-import { nomeSistema } from '../../osce/engine';
+import { nomeSistema } from '../../osce/sistemas';
 import { useOsceHistory } from '../../osce/history';
 import { useMediasOsce } from '../../osce/medias';
 import type { EstacaoIndice } from '../../osce/indice';

@@ -1,4 +1,5 @@
 /* Regras do simulador OSCE: o que cada comando exige, achados revelados e correção. Sem dependências de UI. */
+import type { EstacaoIndice } from './indice';
 import { byId, CHECKLIST_AUTO, doSistema, OVERRIDES, POSTURAS, type Manobra, type Postura, type Sistema } from './maneuvers';
 
 export interface Comando {
@@ -42,19 +43,7 @@ export interface Estacao {
   nivel?: string;
 }
 
-export const SISTEMAS: { id: Sistema; nome: string }[] = [
-  { id: 'abdome', nome: 'Abdome' },
-  { id: 'cardiovascular', nome: 'Cardiovascular' },
-  { id: 'respiratorio', nome: 'Respiratório' },
-  { id: 'neurologico', nome: 'Neurológico' },
-  { id: 'pele', nome: 'Ectoscopia' },
-  { id: 'cabeca-pescoco', nome: 'Cabeça, pescoço e VIII par' },
-  { id: 'dor-toracica', nome: 'Dor torácica' },
-  { id: 'abdome-agudo', nome: 'Abdome agudo' },
-  { id: 'urinario', nome: 'Sistema urinário' },
-  { id: 'pressao', nome: 'Aferição da PA' },
-];
-export const nomeSistema = (s: Sistema) => SISTEMAS.find(x => x.id === s)!.nome;
+export { SISTEMAS, nomeSistema } from './sistemas';
 
 export const LEITURA_S = 60;
 export const ESTACAO_S = 300;
@@ -535,4 +524,20 @@ export function falhas(e: Estacao, t: Tentativa, itens: Item[]): string[] {
     }
   }
   return [...tags];
+}
+
+/** Índice público das estações (src/data/osce/indice.json); fica aqui para indice.ts não puxar o motor. */
+export function gerarIndice(estacoes: Estacao[]): EstacaoIndice[] {
+  return estacoes.map(e => ({
+    id: e.id,
+    n: e.n,
+    rotulo: e.rotulo,
+    ...(e.titulo ? { titulo: e.titulo } : {}),
+    sistema: e.sistema,
+    ...(e.tipo ? { tipo: e.tipo } : {}),
+    ...(e.extra ? { extra: true } : {}),
+    ...(e.checklist ? { checklist: true } : {}),
+    ...(e.pa ? { pa: true } : {}),
+    manobras: [...new Set(e.comandos.flatMap((_, i) => manobrasDoComando(e, i)))],
+  }));
 }

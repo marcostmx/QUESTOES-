@@ -4,7 +4,7 @@ import { ArrowLeft, CheckCircle2, Coins, Crown, Gamepad2, Shield, Skull, Swords 
 import indice from '../../data/osce/indice.json';
 import { foraDoMaterial, type EstacaoIndice } from '../../osce/indice';
 import { useOsceHistory } from '../../osce/history';
-import { nomeSistema } from '../../osce/engine';
+import { nomeSistema } from '../../osce/sistemas';
 import { osceGratis } from '../core/acesso';
 import { useAssinatura } from '../core/assinatura';
 import { storage } from '../core/store';

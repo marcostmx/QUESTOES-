@@ -9,7 +9,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { AlertTriangle, ArrowRight, ChevronDown, ClipboardCheck, Gamepad2, Hand, ListChecks, MousePointerClick, RotateCcw, Route as RouteIcon, Shuffle, Timer, Users } from 'lucide-react';
 import data from '../../data/osce/indice.json';
 import { REGRAS_GERAIS } from '../../osce/colas';
-import { nomeSistema, SISTEMAS } from '../../osce/engine';
+import { nomeSistema, SISTEMAS } from '../../osce/sistemas';
 import type { EstacaoIndice as Estacao } from '../../osce/indice';
 import { melhores, useOsceHistory } from '../../osce/history';
 import { errosFrequentes, paraRefazer } from '../../osce/erros';
