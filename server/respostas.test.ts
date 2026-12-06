@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { distribuicao, validarLote } from './respostas';
+import { idsQuestoes } from './conteudo';
 
 describe('validarLote', () => {
   it('aceita lote válido e ignora repetidas', () => {
@@ -12,6 +13,16 @@ describe('validarLote', () => {
     expect(validarLote({ r: [{ id: 'a', o: 1.5 }] })).toBeNull();
     expect(validarLote({ r: Array.from({ length: 61 }, (_, i) => ({ id: `q${i}`, o: 0 })) })).toBeNull();
     expect(validarLote(null)).toBeNull();
+  });
+});
+
+describe('validarLote: só questões do banco', () => {
+  it('descarta ids inventados e mantém os reais', () => {
+    const existe = (id: string) => idsQuestoes().has(id);
+    const real = [...idsQuestoes()][0];
+    expect(real).toBeTruthy();
+    expect(validarLote({ r: [{ id: real, o: 1 }, { id: 'x', o: 1 }, { id: 'inventada-123', o: 0 }] }, existe)).toEqual([{ id: real, o: 1 }]);
+    expect(validarLote({ r: [{ id: 'x', o: 1 }] }, existe)).toEqual([]);
   });
 });
 

@@ -35,14 +35,20 @@ describe('treino em dupla', () => {
     let s = ok(aplicar(base(), 'a', { tipo: 'estacao', id: 'NEURO-F1' }));
     s = ok(aplicar(s, 'a', { tipo: 'revelar', texto: 'Força grau 4 à direita' }));
     const ex = vista(s, 'b');
-    expect(ex.itens).toHaveLength(0);
-    expect(ex.estacao && 'achados' in ex.estacao).toBe(false);
-    expect(ex.revelados).toEqual(['Força grau 4 à direita']);
+    expect(ex!.itens).toHaveLength(0);
+    expect(ex!.estacao && 'achados' in ex!.estacao).toBe(false);
+    expect(ex!.revelados).toEqual(['Força grau 4 à direita']);
     const av = vista(s, 'a');
-    expect(av.itens).toHaveLength(12);
-    expect(av.estacao && 'achados' in av.estacao).toBe(true);
+    expect(av!.itens).toHaveLength(12);
+    expect(av!.estacao && 'achados' in av!.estacao).toBe(true);
     s = ok(aplicar(s, 'a', { tipo: 'fase', fase: 'fim' }));
-    expect(vista(s, 'b').itens).toHaveLength(12);
-    expect(vista(s, 'b').nota).toBe(0);
+    expect(vista(s, 'b')!.itens).toHaveLength(12);
+    expect(vista(s, 'b')!.nota).toBe(0);
+  });
+  it('quem não é membro não vê a sala, nem depois do fim', () => {
+    let s = ok(aplicar(base(), 'a', { tipo: 'estacao', id: 'NEURO-F1' }));
+    expect(vista(s, 'intruso')).toBeNull();
+    s = ok(aplicar(s, 'a', { tipo: 'fase', fase: 'fim' }));
+    expect(vista(s, 'intruso')).toBeNull();
   });
 });

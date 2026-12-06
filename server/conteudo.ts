@@ -39,6 +39,10 @@ function banco() {
   return cache;
 }
 
+/** ids de todas as questões do banco (para recusar estatísticas de questões que não existem) */
+let ids: Set<string> | null = null;
+export const idsQuestoes = () => (ids ??= new Set([...banco().values()].flat().map(q => q.id)));
+
 export function rotasConteudo() {
   const r = express.Router();
 
