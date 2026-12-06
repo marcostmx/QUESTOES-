@@ -775,7 +775,7 @@
       ],
       "gabarito_texto": "D",
       "gabarito_oficial": null,
-      "comentario": "Prostaglandinas renais (PGE2, PGI2) são vasodilatadoras e natriuréticas; parte do efeito dos IECA (e dos diuréticos) depende delas. Ao bloqueá-las, o AINE retém sódio e água e “anula” o anti-hipertensivo; somado a diurético e IECA/BRA, pode causar lesão renal aguda (“triple whammy”). A: paracetamol ≈ sem efeito anti-inflamatório. B: mecanismo de corticoide. C: AINE + varfarina ↑ sangramento (antiagregação, lesão de mucosa e deslocamento da albumina).",
+      "comentario": "Prostaglandinas renais (PGE2, PGI2) são vasodilatadoras e natriuréticas; parte do efeito dos IECA (e dos diuréticos) depende delas. Ao bloqueá-las, o AINE retém sódio e água e “anula” o anti-hipertensivo; somado a diurético e IECA/BRA, pode causar lesão renal aguda (“triple whammy”). A: paracetamol ≈ sem efeito anti-inflamatório. B: mecanismo de corticoide. C: AINE + varfarina ↑ sangramento (antiagregação, lesão de mucosa e deslocamento da albumina).\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O paracetamol tem efeito anti-inflamatório praticamente nulo, muito inferior ao do diclofenaco; é analgésico e antipirético.\n- **B)** Incorreta. Receptor citoplasmático que vai ao núcleo e se liga ao DNA é o mecanismo dos corticoides; os AINEs inibem a COX.\n- **C)** Incorreta. AINE com varfarina aumenta o risco de sangramento: antiagregação plaquetária, lesão da mucosa gástrica e deslocamento da varfarina da albumina.\n- **D)** Correta. As prostaglandinas renais (PGE2, PGI2) são vasodilatadoras e natriuréticas; ao bloqueá-las, o AINE retém sódio e água e reduz o efeito do IECA.",
       "resposta_modelo": null
     },
     {
@@ -812,7 +812,7 @@
       ],
       "gabarito_texto": "D",
       "gabarito_oficial": null,
-      "comentario": "Por exclusão: ibuprofeno, cetoprofeno e naproxeno são derivados do ácido propiônico, não seletivos. A nimesulida é a única com preferência pela COX-2.\n\n⚠️ ATENÇÃO: Tecnicamente a nimesulida é preferencial, não seletiva como os coxibes (celecoxibe, etoricoxibe). Se as alternativas trouxerem um coxibe, ele é a resposta mais precisa.",
+      "comentario": "Por exclusão: ibuprofeno, cetoprofeno e naproxeno são derivados do ácido propiônico, não seletivos. A nimesulida é a única com preferência pela COX-2.\n\n⚠️ ATENÇÃO: Tecnicamente a nimesulida é preferencial, não seletiva como os coxibes (celecoxibe, etoricoxibe). Se as alternativas trouxerem um coxibe, ele é a resposta mais precisa.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O ibuprofeno é derivado do ácido propiônico e inibe COX-1 e COX-2 sem seletividade.\n- **B)** Incorreta. O cetoprofeno também é derivado do ácido propiônico, não seletivo.\n- **C)** Incorreta. O naproxeno é derivado do ácido propiônico, não seletivo.\n- **D)** Correta. A nimesulida é a única opção com preferência pela COX-2 (tecnicamente preferencial, não seletiva como os coxibes).",
       "resposta_modelo": null
     },
     {
@@ -849,7 +849,7 @@
       ],
       "gabarito_texto": "C",
       "gabarito_oficial": null,
-      "comentario": "Inibir a COX-1 da mucosa retira PGE2/PGI2 protetoras (muco, bicarbonato, fluxo sanguíneo, ↓ ácido) e agrava a úlcera, com risco de sangramento e perfuração. Outras contraindicações/cautelas: DRC, IC descompensada, cirrose, anticoagulação, dengue, 3º trimestre da gestação. Asma controlada não é contraindicação absoluta; a exceção é a doença respiratória exacerbada por AAS/ AINE (desvio para leucotrienos).",
+      "comentario": "Inibir a COX-1 da mucosa retira PGE2/PGI2 protetoras (muco, bicarbonato, fluxo sanguíneo, ↓ ácido) e agrava a úlcera, com risco de sangramento e perfuração. Outras contraindicações/cautelas: DRC, IC descompensada, cirrose, anticoagulação, dengue, 3º trimestre da gestação. Asma controlada não é contraindicação absoluta; a exceção é a doença respiratória exacerbada por AAS/ AINE (desvio para leucotrienos).\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Hipotireoidismo não é contraindicação aos AINEs.\n- **B)** Incorreta. Hipocalemia não contraindica AINE; o risco eletrolítico mais lembrado do AINE é a hipercalemia por redução da renina e aldosterona.\n- **C)** Correta. Inibir a COX-1 da mucosa retira as prostaglandinas protetoras (muco, bicarbonato, fluxo sanguíneo) e agrava a úlcera, com risco de sangramento e perfuração.\n- **D)** Incorreta. Asma controlada não é contraindicação absoluta; o cuidado é com a doença respiratória exacerbada por AAS/AINE.",
       "resposta_modelo": null
     },
     {
@@ -886,7 +886,7 @@
       ],
       "gabarito_texto": "C",
       "gabarito_oficial": null,
-      "comentario": "AINE inibe a COX (etapa abaixo na cascata); quem inibe a fosfolipase A2 (etapa acima, cortando também os leucotrienos) é o corticoide, via lipocortina/anexina-1. Essa troca COX ↔ PLA2 é o distrator mais repetido entre AINE e AIE.",
+      "comentario": "AINE inibe a COX (etapa abaixo na cascata); quem inibe a fosfolipase A2 (etapa acima, cortando também os leucotrienos) é o corticoide, via lipocortina/anexina-1. Essa troca COX ↔ PLA2 é o distrator mais repetido entre AINE e AIE.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Os AINEs reduzem a síntese de prostaglandinas, não a estimulam.\n- **B)** Incorreta. Quem inibe a fosfolipase A2 (cortando também os leucotrienos) é o corticoide, via lipocortina/anexina-1.\n- **C)** Correta. O AINE inibe a cicloxigenase e reduz a formação de prostaglandinas, base dos efeitos analgésico, antipirético e anti-inflamatório.\n- **D)** Incorreta. Bloqueio de canais de cálcio voltagem-dependentes é o mecanismo de anti-hipertensivos como anlodipino e verapamil, não dos AINEs.",
       "resposta_modelo": null
     },
     {
@@ -927,7 +927,7 @@
       ],
       "gabarito_texto": "C",
       "gabarito_oficial": null,
-      "comentario": "Todas verdadeiras, tiradas do Goodman & Gilman. Destaques: o efeito do AAS dura a vida da plaqueta (anucleada, não ressintetiza COX); mesmo em dose baixa ele causa dispepsia e úlcera; e todos os AINEs (inclusive coxibes) são potencialmente nefrotóxicos.",
+      "comentario": "Todas verdadeiras, tiradas do Goodman & Gilman. Destaques: o efeito do AAS dura a vida da plaqueta (anucleada, não ressintetiza COX); mesmo em dose baixa ele causa dispepsia e úlcera; e todos os AINEs (inclusive coxibes) são potencialmente nefrotóxicos.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A I é verdadeira, mas II, III e IV também são; a alternativa fica incompleta.\n- **B)** Incorreta. II e III são verdadeiras, mas faltam I e IV, também verdadeiras.\n- **C)** Correta. As quatro afirmativas são verdadeiras: inibição das prostaglandinas e mecanismos adicionais (I), efeito irreversível do AAS na plaqueta (II), racional dos coxibes (III) e nefrotoxicidade dos AINEs (IV).\n- **D)** Incorreta. A III é verdadeira, mas I, II e IV também são.\n- **E)** Incorreta. I e IV são verdadeiras, mas faltam II e III, também verdadeiras.",
       "resposta_modelo": null
     },
     {
@@ -968,7 +968,7 @@
       ],
       "gabarito_texto": "A",
       "gabarito_oficial": null,
-      "comentario": "COX → PGH2 → prostanoides (PGE2, PGI2, TXA2, PGF2α, PGD2). B: a nimesulida não é “não seletiva” (é preferencial COX-2) e não está livre de risco GI. C: GABA é mecanismo de benzodiazepínico. D: invertido — o AINE reduz as prostaglandinas que sensibilizam o nociceptor à bradicinina e à histamina (hiperalgesia); e as prostaglandinas na cefaleia causam vasodilatação, não vasoconstrição.",
+      "comentario": "COX → PGH2 → prostanoides (PGE2, PGI2, TXA2, PGF2α, PGD2). B: a nimesulida não é “não seletiva” (é preferencial COX-2) e não está livre de risco GI. C: GABA é mecanismo de benzodiazepínico. D: invertido — o AINE reduz as prostaglandinas que sensibilizam o nociceptor à bradicinina e à histamina (hiperalgesia); e as prostaglandinas na cefaleia causam vasodilatação, não vasoconstrição.\n\n**Comentário por alternativa**\n\n- **A)** Correta. A inibição da COX explica os três efeitos; a COX gera os prostanoides (prostaglandinas, prostaciclina e tromboxano).\n- **B)** Incorreta. A nimesulida não é não seletiva (é preferencial COX-2) e não está livre de risco gastrointestinal.\n- **C)** Incorreta. Ação sobre receptores GABA é mecanismo dos benzodiazepínicos, não dos AINEs.\n- **D)** Incorreta. Está invertida: o AINE reduz as prostaglandinas que sensibilizam o nociceptor, e na cefaleia as prostaglandinas causam vasodilatação, não vasoconstrição.\n- **E)** Incorreta. A alternativa A está correta.",
       "resposta_modelo": null
     },
     {
@@ -1005,7 +1005,7 @@
       ],
       "gabarito_texto": "C",
       "gabarito_oficial": null,
-      "comentario": "Em dose terapêutica, o paracetamol é conjugado (glicuronidação e sulfatação). Em superdosagem essas vias saturam, mais fármaco vai para a CYP2E1 e forma o NAPQI, normalmente neutralizado pela glutationa. Esgotada a glutationa, o NAPQI se liga a proteínas do hepatócito → necrose centrolobular. Antídoto: N-acetilcisteína (repõe glutationa). Etilistas, desnutridos e hepatopatas têm risco maior (CYP2E1 induzida, glutationa baixa).",
+      "comentario": "Em dose terapêutica, o paracetamol é conjugado (glicuronidação e sulfatação). Em superdosagem essas vias saturam, mais fármaco vai para a CYP2E1 e forma o NAPQI, normalmente neutralizado pela glutationa. Esgotada a glutationa, o NAPQI se liga a proteínas do hepatócito → necrose centrolobular. Antídoto: N-acetilcisteína (repõe glutationa). Etilistas, desnutridos e hepatopatas têm risco maior (CYP2E1 induzida, glutationa baixa).\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O paracetamol tem atividade anti-inflamatória praticamente nula; é analgésico e antipirético.\n- **B)** Incorreta. O paracetamol não é inibidor seletivo da COX-2; age sobretudo no SNC, com efeito periférico fraco.\n- **C)** Correta. O NAPQI, formado pela CYP2E1, é neutralizado pela glutationa; esgotada a glutationa, ele se liga a proteínas do hepatócito e causa necrose centrolobular.\n- **D)** Incorreta. A hepatotoxicidade é justamente o principal risco do paracetamol em doses altas (antídoto: N-acetilcisteína).",
       "resposta_modelo": null
     },
     {
@@ -1046,7 +1046,7 @@
       ],
       "gabarito_texto": "D",
       "gabarito_oficial": null,
-      "comentario": "Paracetamol (NAPQI) é a principal causa de insuficiência hepática aguda por fármaco em vários países. A nimesulida também é hepatotóxica (retirada em alguns países), mas é o paracetamol que a questão quer. Dipirona → agranulocitose; ibuprofeno/ diclofenaco → TGI, rim, CV.",
+      "comentario": "Paracetamol (NAPQI) é a principal causa de insuficiência hepática aguda por fármaco em vários países. A nimesulida também é hepatotóxica (retirada em alguns países), mas é o paracetamol que a questão quer. Dipirona → agranulocitose; ibuprofeno/ diclofenaco → TGI, rim, CV.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O ibuprofeno tem toxicidade sobretudo gastrointestinal, renal e cardiovascular, não hepatite fulminante.\n- **B)** Incorreta. O efeito adverso grave marcante da dipirona é a agranulocitose.\n- **C)** Incorreta. A nimesulida também é hepatotóxica, mas o fármaco classicamente associado à hepatite fulminante é o paracetamol.\n- **D)** Correta. O metabólito NAPQI do paracetamol é a principal causa de insuficiência hepática aguda por fármaco em vários países.\n- **E)** Incorreta. O diclofenaco tem risco principalmente gastrointestinal, renal e cardiovascular.",
       "resposta_modelo": null
     },
     {
@@ -1083,7 +1083,7 @@
       ],
       "gabarito_texto": "C",
       "gabarito_oficial": "D",
-      "comentario": "I: verdadeira — o AINE impede a sensibilização do nociceptor pelas PGs. III: verdadeira — desmame para o eixo HHA se recuperar. IV: verdadeira — escopolamina (N-butil) é antimuscarínico antiespasmódico (M3). II é falsa pelo detalhe “relacionados com a dose”: a lesão renal aguda hemodinâmica depende da dose e do estado volêmico, mas a síndrome nefrótica por AINE (nefrite intersticial com doença de lesão mínima) é idiossincrática, imunomediada, não dose-dependente (Goodman & Gilman; Katzung). Logo: I, III e IV.\n\n⚠️ ATENÇÃO: A monitoria marca D (todas). Se o professor considerar II verdadeiro, ele está lendo a frase pela metade (a contraindicação na úlcera e a LRA são verdadeiras). Pela literatura, a resposta correta é C. Repare também na conduta do caso: prednisona “se necessário” para dismenorreia está errada; o tratamento de 1ª linha é AINE (ibuprofeno, naproxeno, ácido mefenâmico), que reduz a PGF2α uterina.",
+      "comentario": "I: verdadeira — o AINE impede a sensibilização do nociceptor pelas PGs. III: verdadeira — desmame para o eixo HHA se recuperar. IV: verdadeira — escopolamina (N-butil) é antimuscarínico antiespasmódico (M3). II é falsa pelo detalhe “relacionados com a dose”: a lesão renal aguda hemodinâmica depende da dose e do estado volêmico, mas a síndrome nefrótica por AINE (nefrite intersticial com doença de lesão mínima) é idiossincrática, imunomediada, não dose-dependente (Goodman & Gilman; Katzung). Logo: I, III e IV.\n\n⚠️ ATENÇÃO: A monitoria marca D (todas). Se o professor considerar II verdadeiro, ele está lendo a frase pela metade (a contraindicação na úlcera e a LRA são verdadeiras). Pela literatura, a resposta correta é C. Repare também na conduta do caso: prednisona “se necessário” para dismenorreia está errada; o tratamento de 1ª linha é AINE (ibuprofeno, naproxeno, ácido mefenâmico), que reduz a PGF2α uterina.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Inclui a II, falsa pelo detalhe \"relacionados com a dose\": a síndrome nefrótica por AINE é idiossincrática, imunomediada; e deixa de fora a IV, verdadeira.\n- **B)** Incorreta. A II é falsa (a síndrome nefrótica por AINE não depende da dose) e faltam a I e a III, verdadeiras.\n- **C)** Correta. I (inibição periférica das prostaglandinas), III (desmame do corticoide para recuperar o eixo HHA) e IV (escopolamina antimuscarínica antiespasmódica) são verdadeiras; é o gabarito pela literatura, adotado no app.\n- **D)** Incorreta. É o gabarito oficial, mas a II é falsa pela literatura: a síndrome nefrótica por AINE é idiossincrática, não relacionada à dose.",
       "resposta_modelo": null
     },
     {
@@ -1214,7 +1214,7 @@
       ],
       "gabarito_texto": "D",
       "gabarito_oficial": null,
-      "comentario": "Corticoide → receptor intracelular → núcleo → transativação da lipocortina (anexina-1), que inibe a PLA2 → menos ácido araquidônico → ↓ prostaglandinas e ↓ leucotrienos. Em paralelo, transrepressão do NF-κB/AP-1 → ↓ citocinas (IL-1, IL-6, TNF- α) e ↓ expressão da COX-2. A: desvio para leucotrienos é o que ocorre com AAS/AINE na asma sensível. C: é o contrário (reprimem a COX-2). E: corticoide não é agonista β2 (mas potencializa a resposta β2 ao aumentar a expressão do receptor).",
+      "comentario": "Corticoide → receptor intracelular → núcleo → transativação da lipocortina (anexina-1), que inibe a PLA2 → menos ácido araquidônico → ↓ prostaglandinas e ↓ leucotrienos. Em paralelo, transrepressão do NF-κB/AP-1 → ↓ citocinas (IL-1, IL-6, TNF- α) e ↓ expressão da COX-2. A: desvio para leucotrienos é o que ocorre com AAS/AINE na asma sensível. C: é o contrário (reprimem a COX-2). E: corticoide não é agonista β2 (mas potencializa a resposta β2 ao aumentar a expressão do receptor).\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Desvio do ácido araquidônico para leucotrienos ocorre com AAS/AINE na asma sensível; o corticoide reduz os leucotrienos.\n- **B)** Incorreta. O corticoide reduz a produção de leucotrienos e causa eosinopenia, não ativa eosinófilos.\n- **C)** Incorreta. É o contrário: o corticoide reprime a expressão da COX-2.\n- **D)** Correta. O corticoide induz a lipocortina (anexina-1), que inibe a fosfolipase A2 e reduz prostaglandinas e leucotrienos.\n- **E)** Incorreta. Corticoide não é agonista β2; apenas potencializa a resposta β2 ao aumentar a expressão do receptor.",
       "resposta_modelo": null
     },
     {
@@ -1247,7 +1247,7 @@
       ],
       "gabarito_texto": "C",
       "gabarito_oficial": null,
-      "comentario": "A frase começa certa (indução da lipocortina) e termina errada: a lipocortina inibe a PLA2 e, portanto, reduz a liberação de ácido araquidônico. Essa inversão “aumento da PLA2” já caiu em quatro provas diferentes. A e B são verdadeiras.",
+      "comentario": "A frase começa certa (indução da lipocortina) e termina errada: a lipocortina inibe a PLA2 e, portanto, reduz a liberação de ácido araquidônico. Essa inversão “aumento da PLA2” já caiu em quatro provas diferentes. A e B são verdadeiras.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A afirmativa é verdadeira: o corticoide reduz a síntese das citocinas pró-inflamatórias, o que contribui para a imunossupressão.\n- **B)** Incorreta. A afirmativa é verdadeira: corticoide associado a AINE aumenta o risco de úlcera e de complicações gastrointestinais.\n- **C)** Correta. É a afirmativa falsa pedida: a lipocortina inibe a fosfolipase A2 e reduz a liberação de ácido araquidônico, não aumenta.",
       "resposta_modelo": null
     },
     {
@@ -1312,7 +1312,7 @@
       ],
       "gabarito_texto": "E",
       "gabarito_oficial": null,
-      "comentario": "Cada item tem uma peça trocada. I: asma (inflamação crônica) se controla com corticoide inalatório, não AINE (AINE pode até piorar a asma sensível a AAS). II: para a banca, corticoides são a base da inflamação crônica/imune — os efeitos adversos citados são verdadeiros, mas a primeira frase invalida o item. III: dexametasona não é AINE e AINE inibe a COX. IV: diclofenaco e ibuprofeno não são AIEs.",
+      "comentario": "Cada item tem uma peça trocada. I: asma (inflamação crônica) se controla com corticoide inalatório, não AINE (AINE pode até piorar a asma sensível a AAS). II: para a banca, corticoides são a base da inflamação crônica/imune — os efeitos adversos citados são verdadeiros, mas a primeira frase invalida o item. III: dexametasona não é AINE e AINE inibe a COX. IV: diclofenaco e ibuprofeno não são AIEs.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A II também é falsa: os glicocorticoides são a base do tratamento da inflamação crônica e imunomediada, não principalmente da aguda.\n- **B)** Incorreta. A I é falsa (asma se controla com corticoide inalatório, não com AINE) e a IV também (diclofenaco e ibuprofeno não são AIEs).\n- **C)** Incorreta. II, III e IV são falsas: a III chama dexametasona de AINE e diz que o AINE estimula a COX; a IV chama diclofenaco e ibuprofeno de AIEs.\n- **D)** Incorreta. I e III são falsas: asma não se trata com AINE, e o AINE inibe (não estimula) a COX.\n- **E)** Correta. Cada item tem uma peça trocada: AINE na asma (I), corticoide \"para inflamação aguda\" (II), dexametasona como AINE que estimula a COX (III) e AINEs chamados de AIEs (IV).",
       "resposta_modelo": null
     },
     {
@@ -1377,7 +1377,7 @@
       ],
       "gabarito_texto": "B",
       "gabarito_oficial": null,
-      "comentario": "O corticoide exógeno faz feedback negativo sobre CRH e ACTH; com meses de uso, a suprarrenal atrofia. A retirada abrupta deixa o paciente sem cortisol → insuficiência adrenal aguda (hipotensão, hipoglicemia, hiponatremia, choque) e síndrome de retirada. O desmame dá tempo ao eixo de se recuperar. (Tecnicamente o desmame evita as consequências da supressão já instalada — é isso que a alternativa quer dizer.)",
+      "comentario": "O corticoide exógeno faz feedback negativo sobre CRH e ACTH; com meses de uso, a suprarrenal atrofia. A retirada abrupta deixa o paciente sem cortisol → insuficiência adrenal aguda (hipotensão, hipoglicemia, hiponatremia, choque) e síndrome de retirada. O desmame dá tempo ao eixo de se recuperar. (Tecnicamente o desmame evita as consequências da supressão já instalada — é isso que a alternativa quer dizer.)\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Hipertensão é efeito do uso do corticoide, não da retirada; o desmame não visa evitá-la.\n- **B)** Correta. O corticoide exógeno suprime CRH e ACTH; a retirada abrupta deixa a suprarrenal atrofiada sem produzir cortisol, com risco de insuficiência adrenal aguda.\n- **C)** Incorreta. Crise colinérgica decorre de excesso de acetilcolina (ex.: inibidores da colinesterase), sem relação com corticoide.\n- **D)** Incorreta. Hipoglicemia pode surgir na insuficiência adrenal, mas o que o desmame evita é a consequência da supressão do eixo HHA; \"hipoglicemia reativa\" é outro conceito.\n- **E)** Incorreta. Desidratação osmótica não é a complicação da retirada do corticoide.",
       "resposta_modelo": null
     },
     {
@@ -1418,7 +1418,7 @@
       ],
       "gabarito_texto": "A",
       "gabarito_oficial": null,
-      "comentario": "Efeito anti-inflamatório e imunossupressor: ↓ citocinas, ↓ ativação e proliferação de linfócitos T, ↓ migração de leucócitos, linfopenia e eosinopenia. C e E são o oposto. B não é o motivo (e a perda de cálcio é efeito adverso, contribuindo para osteoporose).",
+      "comentario": "Efeito anti-inflamatório e imunossupressor: ↓ citocinas, ↓ ativação e proliferação de linfócitos T, ↓ migração de leucócitos, linfopenia e eosinopenia. C e E são o oposto. B não é o motivo (e a perda de cálcio é efeito adverso, contribuindo para osteoporose).\n\n**Comentário por alternativa**\n\n- **A)** Correta. O corticoide é anti-inflamatório e imunossupressor: reduz citocinas, ativação de linfócitos T e migração de leucócitos, controlando a atividade autoimune do lúpus.\n- **B)** Incorreta. Esse não é o motivo do uso; a perda de cálcio é efeito adverso do corticoide e contribui para osteoporose.\n- **C)** Incorreta. É o oposto: o corticoide suprime o sistema imune.\n- **D)** Incorreta. Prevenir reações alérgicas imediatas não é a indicação no lúpus em atividade.\n- **E)** Incorreta. É o oposto: o corticoide reduz a síntese de prostaglandinas.",
       "resposta_modelo": null
     },
     {
@@ -1455,7 +1455,7 @@
       ],
       "gabarito_texto": "D",
       "gabarito_oficial": null,
-      "comentario": "A dexametasona tem potência anti-inflamatória ~25–30× a do cortisol e atividade mineralocorticoide praticamente nula → I e III falsos. II é especulação sem base no texto (a metilprednisolona também foi usada e estudada; não foi “desestimulada” por reter sal). IV é a única verdade.",
+      "comentario": "A dexametasona tem potência anti-inflamatória ~25–30× a do cortisol e atividade mineralocorticoide praticamente nula → I e III falsos. II é especulação sem base no texto (a metilprednisolona também foi usada e estudada; não foi “desestimulada” por reter sal). IV é a única verdade.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A I é falsa: a dexametasona tem atividade mineralocorticoide praticamente nula, então esse não foi critério de escolha.\n- **B)** Incorreta. A III é falsa (a dexametasona tem menos, não mais, atividade mineralocorticoide) e a II não tem base no texto.\n- **C)** Incorreta. I e II são falsas; só a IV está correta.\n- **D)** Correta. A dexametasona é um glicocorticoide potente com efeito mineralocorticoide praticamente nulo; I, II e III são falsas.",
       "resposta_modelo": null
     },
     {
@@ -1492,7 +1492,7 @@
       ],
       "gabarito_texto": "C",
       "gabarito_oficial": null,
-      "comentario": "I e III: verdadeiras. II: corticoides reduzem a liberação de histamina (estabilizam/reduzem mastócitos e basófilos na mucosa). IV: a lipocortina inibe a fosfolipase A2, não as COX. A versão de 2023 inverte os itens (“aumento das citocinas”, “reduzem a histamina”), mas o gabarito continua C — sempre leia o verbo de cada item.",
+      "comentario": "I e III: verdadeiras. II: corticoides reduzem a liberação de histamina (estabilizam/reduzem mastócitos e basófilos na mucosa). IV: a lipocortina inibe a fosfolipase A2, não as COX. A versão de 2023 inverte os itens (“aumento das citocinas”, “reduzem a histamina”), mas o gabarito continua C — sempre leia o verbo de cada item.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A II é falsa: os corticoides reduzem a liberação de histamina (diminuem mastócitos e basófilos na mucosa).\n- **B)** Incorreta. A IV é falsa: a lipocortina inibe a fosfolipase A2, não as cicloxigenases.\n- **C)** Correta. I e III são verdadeiras: o corticoide reduz a ativação de células inflamatórias e a produção de citocinas; II e IV são falsas.\n- **D)** Incorreta. I e III estão corretas.",
       "resposta_modelo": null
     },
     {
@@ -1529,7 +1529,7 @@
       ],
       "gabarito_texto": "B",
       "gabarito_oficial": null,
-      "comentario": "III é a pegadinha de farmacocinética: indutores enzimáticos (CYP3A4) aceleram o metabolismo do corticoide → menos efeito (risco de perder o controle da asma, não de toxicidade). Inibidores (ritonavir, cetoconazol) é que aumentam os níveis e podem causar Cushing iatrogênico, até com corticoide inalatório.",
+      "comentario": "III é a pegadinha de farmacocinética: indutores enzimáticos (CYP3A4) aceleram o metabolismo do corticoide → menos efeito (risco de perder o controle da asma, não de toxicidade). Inibidores (ritonavir, cetoconazol) é que aumentam os níveis e podem causar Cushing iatrogênico, até com corticoide inalatório.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A I é verdadeira, mas a II também é.\n- **B)** Correta. I e II são verdadeiras; a III é falsa porque indutores enzimáticos aceleram o metabolismo do corticoide e reduzem seu efeito, em vez de exacerbá-lo.\n- **C)** Incorreta. A III é falsa: carbamazepina, fenitoína e rifampicina induzem a CYP3A4 e diminuem o efeito do corticoide.\n- **D)** Incorreta. Inclui a III, falsa (indutores reduzem, não aumentam, a ação do corticoide), e deixa de fora a I.",
       "resposta_modelo": null
     },
     {
@@ -1566,7 +1566,7 @@
       ],
       "gabarito_texto": "A",
       "gabarito_oficial": null,
-      "comentario": "IV é falsa: a espironolactona é antagonista do receptor mineralocorticoide (diurético poupador de K⁺) — esteroide na estrutura, mas não anti-inflamatório glicocorticoide. I, II e III são frases-modelo.",
+      "comentario": "IV é falsa: a espironolactona é antagonista do receptor mineralocorticoide (diurético poupador de K⁺) — esteroide na estrutura, mas não anti-inflamatório glicocorticoide. I, II e III são frases-modelo.\n\n**Comentário por alternativa**\n\n- **A)** Correta. I, II e III são verdadeiras; a IV é falsa porque a espironolactona é antagonista mineralocorticoide, não anti-inflamatório glicocorticoide.\n- **B)** Incorreta. A IV é justamente a falsa: espironolactona é diurético antagonista da aldosterona.\n- **C)** Incorreta. A IV é falsa (espironolactona não é glicocorticoide).\n- **D)** Incorreta. II e III são verdadeiras, mas a I também é: a betametasona inibe a fosfolipase A2 via lipocortina.",
       "resposta_modelo": null
     },
     {
@@ -1643,7 +1643,7 @@
       ],
       "gabarito_texto": "B",
       "gabarito_oficial": null,
-      "comentario": "I: anfetamina libera NA das vesículas e bloqueia a recaptação → α1 (HAS, palidez por vasoconstrição cutânea, midríase), β1 (taquicardia), hipertermia. II: adrenalina = principal agonista adrenérgico circulante. III: correto (β1 seletivo). IV: pegadinha mais repetida de adrenérgica — vasodilatação significa redução da resistência vascular periférica.",
+      "comentario": "I: anfetamina libera NA das vesículas e bloqueia a recaptação → α1 (HAS, palidez por vasoconstrição cutânea, midríase), β1 (taquicardia), hipertermia. II: adrenalina = principal agonista adrenérgico circulante. III: correto (β1 seletivo). IV: pegadinha mais repetida de adrenérgica — vasodilatação significa redução da resistência vascular periférica.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A IV é falsa: a prazosina causa vasodilatação e, portanto, reduz a resistência periférica.\n- **B)** Correta. I (efeitos simpaticomiméticos da anfetamina), II (adrenalina como principal agonista adrenérgico) e III (atenolol β1 seletivo) são verdadeiras; a IV é falsa.\n- **C)** Incorreta. Inclui a IV, falsa (vasodilatação reduz a resistência periférica), e deixa de fora a I, verdadeira.\n- **D)** Incorreta. I e III são verdadeiras, mas a II também é.\n- **E)** Incorreta. A II é verdadeira, mas I e III também são.",
       "resposta_modelo": null
     },
     {
@@ -1680,7 +1680,7 @@
       ],
       "gabarito_texto": "C",
       "gabarito_oficial": null,
-      "comentario": "A: simpaticomiméticos causam hipertensão. B: dois erros — as ações das catecolaminas no β1 são positivas (o β-bloqueador é que tem efeito cronotrópico/inotrópico negativo) e o atenolol não aumenta a resistência periférica como mecanismo. D: vasodilatação ↓ resistência periférica.",
+      "comentario": "A: simpaticomiméticos causam hipertensão. B: dois erros — as ações das catecolaminas no β1 são positivas (o β-bloqueador é que tem efeito cronotrópico/inotrópico negativo) e o atenolol não aumenta a resistência periférica como mecanismo. D: vasodilatação ↓ resistência periférica.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Simpaticomiméticos causam hipertensão, não hipotensão.\n- **B)** Incorreta. As ações das catecolaminas no β1 são cronotrópica e inotrópica positivas, e o efeito do atenolol não é aumentar a resistência periférica.\n- **C)** Correta. A adrenalina é o principal agonista adrenérgico circulante e tem efeito simpaticomimético.\n- **D)** Incorreta. A prazosina causa vasodilatação, o que reduz (não aumenta) a resistência periférica.",
       "resposta_modelo": null
     },
     {
@@ -1739,7 +1739,7 @@
       ],
       "gabarito_texto": "B",
       "gabarito_oficial": null,
-      "comentario": "Pós-IAM, o β-bloqueador ↓ FC, contratilidade e consumo de O₂, ↓ arritmias e remodelamento → ↓ mortalidade. A: são β1 seletivos (cardiosseletivos); propranolol, nadolol, timolol são não seletivos. C: não seletivos bloqueiam β2 brônquico → broncoespasmo; são contraindicados na asma. D: salbutamol é agonista β2 de curta ação.",
+      "comentario": "Pós-IAM, o β-bloqueador ↓ FC, contratilidade e consumo de O₂, ↓ arritmias e remodelamento → ↓ mortalidade. A: são β1 seletivos (cardiosseletivos); propranolol, nadolol, timolol são não seletivos. C: não seletivos bloqueiam β2 brônquico → broncoespasmo; são contraindicados na asma. D: salbutamol é agonista β2 de curta ação.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Metoprolol, atenolol e nebivolol são β1 seletivos (cardiosseletivos); não seletivos são propranolol, nadolol e timolol.\n- **B)** Correta. Após o infarto, o β-bloqueador reduz frequência cardíaca, contratilidade, consumo de O₂, arritmias e remodelamento, diminuindo a mortalidade.\n- **C)** Incorreta. Bloqueadores β não seletivos bloqueiam o β2 brônquico e podem causar broncoespasmo; são contraindicados na asma.\n- **D)** Incorreta. O salbutamol é agonista β2 de curta ação, não antagonista.",
       "resposta_modelo": null
     },
     {
@@ -1823,7 +1823,7 @@
       ],
       "gabarito_texto": "C",
       "gabarito_oficial": null,
-      "comentario": "Noradrenalina = agonista α1 > β1 (pouco β2): vasoconstrição restaura a resistência perdida na sepse (vasodilatação) e o β1 mantém o débito. É o vasopressor de 1ª escolha no choque séptico após volume. A: “bloqueia” → é agonista. B: não é a escolha inicial (adrenalina entra como 2ª droga). D: troca simpaticomimético por simpaticolítico.",
+      "comentario": "Noradrenalina = agonista α1 > β1 (pouco β2): vasoconstrição restaura a resistência perdida na sepse (vasodilatação) e o β1 mantém o débito. É o vasopressor de 1ª escolha no choque séptico após volume. A: “bloqueia” → é agonista. B: não é a escolha inicial (adrenalina entra como 2ª droga). D: troca simpaticomimético por simpaticolítico.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A noradrenalina é agonista (não bloqueia) e a localização está trocada: α1 nos vasos, β1 no coração.\n- **B)** Incorreta. A noradrenalina é o vasopressor de 1ª escolha no choque séptico; a adrenalina entra como segunda droga.\n- **C)** Correta. A noradrenalina ativa α1 vascular (vasoconstrição, restaurando a resistência perdida na sepse) e β1 cardíaco (mantém o débito).\n- **D)** Incorreta. Troca simpaticomimético por simpaticolítico: agentes simpaticolíticos α reduzem a pressão.",
       "resposta_modelo": null
     },
     {
@@ -1905,7 +1905,7 @@
       ],
       "gabarito_texto": "D (30)",
       "gabarito_oficial": null,
-      "comentario": "Todas verdadeiras: 2 + 4 + 8 + 16 = 30. Revise os conceitos: adrenalina + anestésico local (α1); anfetamina = simpaticomimético indireto; MAO-B degrada preferencialmente dopamina (selegilina, rasagilina no Parkinson), MAO-A degrada serotonina e NA (antidepressivos); clonidina = agonista α2 central → ↓ tônus simpático (rebote hipertensivo se suspensa abruptamente).",
+      "comentario": "Todas verdadeiras: 2 + 4 + 8 + 16 = 30. Revise os conceitos: adrenalina + anestésico local (α1); anfetamina = simpaticomimético indireto; MAO-B degrada preferencialmente dopamina (selegilina, rasagilina no Parkinson), MAO-A degrada serotonina e NA (antidepressivos); clonidina = agonista α2 central → ↓ tônus simpático (rebote hipertensivo se suspensa abruptamente).\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. 18 (2 + 16) deixa de fora as proposições 4 e 8, também verdadeiras.\n- **B)** Incorreta. 12 (4 + 8) deixa de fora as proposições 2 e 16, também verdadeiras.\n- **C)** Incorreta. 14 (2 + 4 + 8) deixa de fora a proposição 16, verdadeira: clonidina causa bradicardia, boca seca e sedação.\n- **D)** Correta. As quatro proposições são verdadeiras: 2 + 4 + 8 + 16 = 30.\n- **E)** Incorreta. 26 (2 + 8 + 16) deixa de fora a proposição 4, verdadeira: a anfetamina libera catecolaminas e bloqueia a recaptação.",
       "resposta_modelo": null
     },
     {
@@ -1942,7 +1942,7 @@
       ],
       "gabarito_texto": "D",
       "gabarito_oficial": null,
-      "comentario": "α1 = Gq → PLC-β → IP3 (libera Ca²⁺ do retículo) + DAG (ativa PKC) → ↑ Ca²⁺ citosólico → calmodulina → MLCK → contração (vasoconstrição, midríase pelo músculo radial, contração do colo vesical/próstata). B: α1 não é Gi (Gi é o α2). C: α1 não é Gs e o coração é β1. E: mistura Gq com adenilil ciclase (via de Gs) — e o tônus brônquico relevante é β2 (relaxa) e M3 (contrai).",
+      "comentario": "α1 = Gq → PLC-β → IP3 (libera Ca²⁺ do retículo) + DAG (ativa PKC) → ↑ Ca²⁺ citosólico → calmodulina → MLCK → contração (vasoconstrição, midríase pelo músculo radial, contração do colo vesical/próstata). B: α1 não é Gi (Gi é o α2). C: α1 não é Gs e o coração é β1. E: mistura Gq com adenilil ciclase (via de Gs) — e o tônus brônquico relevante é β2 (relaxa) e M3 (contrai).\n\n**Comentário por alternativa**\n\n- **B)** Incorreta. O α1 não é acoplado a Gi/o (esse é o α2) e sua ativação causa vasoconstrição, não vasodilatação.\n- **C)** Incorreta. O α1 não é acoplado a Gs, e o receptor que aumenta a frequência cardíaca é o β1.\n- **D)** Correta. O α1 é acoplado a Gq/11: PLC-β gera IP3 (libera Ca²⁺ do retículo) e DAG (ativa PKC); o aumento de Ca²⁺ citosólico contrai o músculo liso vascular.\n- **E)** Incorreta. Mistura Gq com adenilil ciclase (via da Gs), e o tônus brônquico relevante é dado por β2 (relaxa) e M3 (contrai).",
       "resposta_modelo": null
     },
     {
@@ -2024,7 +2024,7 @@
       ],
       "gabarito_texto": "E",
       "gabarito_oficial": null,
-      "comentario": "I: β-bloqueadores — asma (β2) e bradiarritmias/bloqueios (β1 nos nodos). II: propranolol mascara e prolonga hipoglicemias. III: falso — α1-bloqueadores fazem venodilatação e arteriolodilatação → reduzem pré e pós-carga (por isso causam hipotensão ortostática de 1ª dose).",
+      "comentario": "I: β-bloqueadores — asma (β2) e bradiarritmias/bloqueios (β1 nos nodos). II: propranolol mascara e prolonga hipoglicemias. III: falso — α1-bloqueadores fazem venodilatação e arteriolodilatação → reduzem pré e pós-carga (por isso causam hipotensão ortostática de 1ª dose).\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A I é verdadeira, mas a II também é: o propranolol mascara e prolonga a hipoglicemia em quem usa insulina.\n- **B)** Incorreta. A II é verdadeira, mas a I também é: β-bloqueadores devem ser evitados na asma (β2) e nas disfunções do nó sinusal e AV (β1).\n- **C)** Incorreta. A III é falsa: α1-bloqueadores dilatam veias e arteríolas e reduzem pré e pós-carga.\n- **D)** Incorreta. Inclui a III, falsa (α-bloqueador reduz a pré-carga), e deixa de fora a I, verdadeira.\n- **E)** Correta. I e II são verdadeiras; a III é falsa porque o α-bloqueio causa venodilatação e reduz a pré-carga (daí a hipotensão ortostática de 1ª dose).",
       "resposta_modelo": null
     },
     {
@@ -2061,7 +2061,7 @@
       ],
       "gabarito_texto": "D",
       "gabarito_oficial": null,
-      "comentario": "A fentolamina é bloqueador α1 + α2 competitivo (a própria alternativa C diz isso) — D se contradiz ao chamá-la de β-bloqueador. Mecanismo da crise: a tiramina normalmente é destruída pela MAO intestinal e hepática; com IMAO, entra intacta e desloca grandes estoques de NA dos terminais simpáticos → α1 → crise hipertensiva (“reação do queijo”).\n\n⚠️ ATENÇÃO: B também é imprecisa: a tiramina age sobretudo liberando noradrenalina dos terminais nervosos simpáticos, não “pelas suprarrenais”. A banca a considerou verdadeira; a incorreta pedida é D.",
+      "comentario": "A fentolamina é bloqueador α1 + α2 competitivo (a própria alternativa C diz isso) — D se contradiz ao chamá-la de β-bloqueador. Mecanismo da crise: a tiramina normalmente é destruída pela MAO intestinal e hepática; com IMAO, entra intacta e desloca grandes estoques de NA dos terminais simpáticos → α1 → crise hipertensiva (“reação do queijo”).\n\n⚠️ ATENÇÃO: B também é imprecisa: a tiramina age sobretudo liberando noradrenalina dos terminais nervosos simpáticos, não “pelas suprarrenais”. A banca a considerou verdadeira; a incorreta pedida é D.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A afirmativa é verdadeira: o IMAO inibe a degradação das monoaminas e foi usado como antidepressivo.\n- **B)** Incorreta. A banca considerou a afirmativa verdadeira, embora imprecisa: a tiramina libera sobretudo noradrenalina dos terminais simpáticos, não das suprarrenais.\n- **C)** Incorreta. A afirmativa é verdadeira: a fentolamina bloqueia competitivamente os receptores α1 e α2.\n- **D)** Correta. É a afirmativa falsa pedida: a fentolamina é bloqueador α-adrenérgico, não β-bloqueador (a própria alternativa C diz isso).",
       "resposta_modelo": null
     },
     {
@@ -2098,7 +2098,7 @@
       ],
       "gabarito_texto": "C",
       "gabarito_oficial": null,
-      "comentario": "IV é falsa por um detalhe: o receptor brônquico é o β2 — o propranolol causa broncoconstrição porque é não seletivo e bloqueia β2. I (descongestionantes α: fenilefrina, nafazolina, oximetazolina — atenção ao rebote), II (Gq) e III estão corretas.",
+      "comentario": "IV é falsa por um detalhe: o receptor brônquico é o β2 — o propranolol causa broncoconstrição porque é não seletivo e bloqueia β2. I (descongestionantes α: fenilefrina, nafazolina, oximetazolina — atenção ao rebote), II (Gq) e III estão corretas.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Inclui a IV, falsa: o receptor brônquico é o β2; o propranolol causa broncoconstrição porque é não seletivo e bloqueia β2.\n- **B)** Incorreta. I e II são verdadeiras, mas a III também é: a prazosina reduz a resistência vascular periférica.\n- **C)** Correta. I (vasoconstrição α na mucosa nasal), II (via Gq/IP3 e cálcio) e III (prazosina como anti-hipertensivo) são verdadeiras; a IV erra o receptor (β1 em vez de β2).\n- **D)** Incorreta. A IV é falsa: a broncoconstrição do propranolol vem do bloqueio β2, não β1.",
       "resposta_modelo": null
     },
     {
@@ -2135,7 +2135,7 @@
       ],
       "gabarito_texto": "D",
       "gabarito_oficial": null,
-      "comentario": "MAO-A → serotonina e noradrenalina (e tiramina) → alvo dos IMAO antidepressivos. MAO-B → dopamina → selegilina/rasagilina no Parkinson. Além disso, IMAO não é 1ª escolha para depressão em nenhum caso (ISRS são).",
+      "comentario": "MAO-A → serotonina e noradrenalina (e tiramina) → alvo dos IMAO antidepressivos. MAO-B → dopamina → selegilina/rasagilina no Parkinson. Além disso, IMAO não é 1ª escolha para depressão em nenhum caso (ISRS são).\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A afirmativa é verdadeira: com IMAO, a tiramina dos alimentos escapa da degradação e pode causar crise hipertensiva.\n- **B)** Incorreta. A afirmativa é verdadeira: há IMAOs irreversíveis e reversíveis.\n- **C)** Incorreta. A afirmativa é verdadeira: sedação, ganho de peso e hipotensão ortostática são efeitos adversos dos IMAOs.\n- **D)** Correta. É a afirmativa falsa: quem degrada preferencialmente serotonina e noradrenalina é a MAO-A; a MAO-B degrada dopamina, e IMAO não é primeira escolha na depressão.",
       "resposta_modelo": null
     },
     {
@@ -2172,7 +2172,7 @@
       ],
       "gabarito_texto": "B",
       "gabarito_oficial": null,
-      "comentario": "Bloqueio β2 brônquico → broncoconstrição (absoluta para não seletivos; cardiosseletivos com cautela). A: ação principal é cardíaca (↓ FC, ↓ contratilidade, ↓ renina). C: ↓ FC é o efeito mais visível. D: oposto de B.",
+      "comentario": "Bloqueio β2 brônquico → broncoconstrição (absoluta para não seletivos; cardiosseletivos com cautela). A: ação principal é cardíaca (↓ FC, ↓ contratilidade, ↓ renina). C: ↓ FC é o efeito mais visível. D: oposto de B.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A ação principal dos β-bloqueadores é cardíaca (↓ frequência, ↓ contratilidade, ↓ renina), não a vasodilatação periférica.\n- **B)** Correta. O bloqueio β2 brônquico causa broncoconstrição; não seletivos são contraindicados na asma e cardiosseletivos exigem cautela.\n- **C)** Incorreta. A redução da frequência cardíaca é justamente o efeito mais visível dos β-bloqueadores.\n- **D)** Incorreta. É o oposto da B: há risco de broncoconstrição em asmáticos.",
       "resposta_modelo": null
     },
     {
@@ -2213,7 +2213,7 @@
       ],
       "gabarito_texto": "A",
       "gabarito_oficial": null,
-      "comentario": "α1 (Gq) → vasoconstrição → ↑ PA. C: α2 pré-sináptico (Gi) é autorreceptor — reduz a liberação de NA (feedback negativo). D: FC é β1. E: β2 causa broncodilatação.",
+      "comentario": "α1 (Gq) → vasoconstrição → ↑ PA. C: α2 pré-sináptico (Gi) é autorreceptor — reduz a liberação de NA (feedback negativo). D: FC é β1. E: β2 causa broncodilatação.\n\n**Comentário por alternativa**\n\n- **A)** Correta. O α1 (Gq) causa vasoconstrição e eleva a pressão arterial.\n- **B)** Incorreta. A estimulação α1 contrai os vasos e aumenta, não reduz, a pressão arterial.\n- **C)** Incorreta. O α2 pré-sináptico (Gi) é autorreceptor: reduz a liberação de noradrenalina.\n- **D)** Incorreta. O aumento da frequência cardíaca é mediado pelo β1.\n- **E)** Incorreta. O β2 causa broncodilatação.",
       "resposta_modelo": null
     },
     {
@@ -2250,7 +2250,7 @@
       ],
       "gabarito_texto": "A",
       "gabarito_oficial": null,
-      "comentario": "ACh ativa receptores colinérgicos — muscarínicos (órgãos efetores parassimpáticos e glândulas sudoríparas) e nicotínicos (gânglios, medula adrenal, placa motora). NA ativa adrenérgicos. Simpático ↑ PA.",
+      "comentario": "ACh ativa receptores colinérgicos — muscarínicos (órgãos efetores parassimpáticos e glândulas sudoríparas) e nicotínicos (gânglios, medula adrenal, placa motora). NA ativa adrenérgicos. Simpático ↑ PA.\n\n**Comentário por alternativa**\n\n- **A)** Correta. A acetilcolina ativa receptores colinérgicos muscarínicos (e também nicotínicos).\n- **B)** Incorreta. Receptores adrenérgicos são ativados por noradrenalina e adrenalina, não pela acetilcolina.\n- **C)** Incorreta. A noradrenalina ativa receptores adrenérgicos, não muscarínicos.\n- **D)** Incorreta. A ativação simpática eleva a pressão arterial.",
       "resposta_modelo": null
     },
     {
@@ -2311,7 +2311,7 @@
       ],
       "gabarito_texto": "A e C são verdadeiras · marque C",
       "gabarito_oficial": "C",
-      "comentario": "C: o formoterol é LABA com início rápido (minutos) e ~12 h de duração — por isso pode ser usado como resgate associado ao corticoide inalatório (budesonida-formoterol); o salmeterol é LABA de início lento. A também está correta: β1 → ↑ FC e contratilidade; β2 → broncodilatação; β3 → lipólise. B: falsa — ipratrópio é antagonista M3 (bloqueia a via Gq); não aumenta AMPc. D: falsa — o salbutamol é de curta ação (SABA, 4–6 h).\n\n⚠️ ATENÇÃO: A questão tem duas alternativas verdadeiras (A e C); seria passível de anulação. O gabarito oficial é C, que é a que responde ao caso (fármacos da asma). Na prova, marque C.",
+      "comentario": "C: o formoterol é LABA com início rápido (minutos) e ~12 h de duração — por isso pode ser usado como resgate associado ao corticoide inalatório (budesonida-formoterol); o salmeterol é LABA de início lento. A também está correta: β1 → ↑ FC e contratilidade; β2 → broncodilatação; β3 → lipólise. B: falsa — ipratrópio é antagonista M3 (bloqueia a via Gq); não aumenta AMPc. D: falsa — o salbutamol é de curta ação (SABA, 4–6 h).\n\n⚠️ ATENÇÃO: A questão tem duas alternativas verdadeiras (A e C); seria passível de anulação. O gabarito oficial é C, que é a que responde ao caso (fármacos da asma). Na prova, marque C.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A frase está correta (β1, β2 e β3), mas o gabarito adotado é C: a questão tem duas verdadeiras e C é a que responde ao caso de asma.\n- **B)** Incorreta. O ipratrópio é antagonista M3 (bloqueia a via Gq); não aumenta o AMPc.\n- **C)** Correta. O formoterol é LABA de início rápido (minutos) e duração de ~12 h, por isso pode ser usado como resgate associado ao corticoide inalatório.\n- **D)** Incorreta. O salbutamol é de curta ação (SABA, 4–6 h), não LABA.",
       "resposta_modelo": null
     },
     {
@@ -2352,7 +2352,7 @@
       ],
       "gabarito_texto": "D",
       "gabarito_oficial": null,
-      "comentario": "Duas vias diferentes que convergem na broncodilatação: ipratrópio bloqueia M3 (retira o tônus vagal broncoconstritor e reduz secreção) e fenoterol ativa β2 (Gs → ↑AMPc → relaxamento). A associação é sinérgica na crise — não redundante (C e E falsas).",
+      "comentario": "Duas vias diferentes que convergem na broncodilatação: ipratrópio bloqueia M3 (retira o tônus vagal broncoconstritor e reduz secreção) e fenoterol ativa β2 (Gs → ↑AMPc → relaxamento). A associação é sinérgica na crise — não redundante (C e E falsas).\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O ipratrópio não é mucolítico (é antimuscarínico) e o fenoterol é agonista β2, não α.\n- **B)** Incorreta. Os dois broncodilatam por vias diferentes, e nenhum ativa receptores muscarínicos: o ipratrópio os bloqueia.\n- **C)** Incorreta. Os mecanismos são diferentes e complementares; a associação é sinérgica.\n- **D)** Correta. O ipratrópio bloqueia M3 (retira o tônus vagal broncoconstritor) e o fenoterol ativa β2 (↑ AMPc, relaxamento).\n- **E)** Incorreta. Só o fenoterol é agonista β2; o ipratrópio é antagonista muscarínico.",
       "resposta_modelo": null
     },
     {
@@ -2430,7 +2430,7 @@
       ],
       "gabarito_texto": "A",
       "gabarito_oficial": "sem gabarito no arquivo",
-      "comentario": "Os cisteinil-leucotrienos (LTC4/D4/E4) agem no receptor CysLT1 (Gq) → broncoconstrição, edema e muco; o montelucaste é antagonista desse receptor. B: troca montelucaste por zileutona (inibidor da 5-LOX). C: corticoide não inibe a COX diretamente (age via PLA2/genes). D: zileutona não é agonista — e ninguém usaria agonista de leucotrieno na asma.\n\n⚠️ ATENÇÃO: O arquivo não traz o gabarito desta questão; a resposta A foi definida pelo conteúdo (é a única sem erro conceitual).",
+      "comentario": "Os cisteinil-leucotrienos (LTC4/D4/E4) agem no receptor CysLT1 (Gq) → broncoconstrição, edema e muco; o montelucaste é antagonista desse receptor. B: troca montelucaste por zileutona (inibidor da 5-LOX). C: corticoide não inibe a COX diretamente (age via PLA2/genes). D: zileutona não é agonista — e ninguém usaria agonista de leucotrieno na asma.\n\n⚠️ ATENÇÃO: O arquivo não traz o gabarito desta questão; a resposta A foi definida pelo conteúdo (é a única sem erro conceitual).\n\n**Comentário por alternativa**\n\n- **A)** Correta. Os cisteinil-leucotrienos agem no receptor CysLT1 (Gq) e causam broncoconstrição, edema e muco; o antagonista (montelucaste) bloqueia esse efeito.\n- **B)** Incorreta. Troca montelucaste por zileutona: o inibidor da 5-lipoxigenase é a zileutona; o montelucaste antagoniza o receptor.\n- **C)** Incorreta. O corticoide não inibe a COX diretamente; age por via genômica (lipocortina/PLA2, ↓ citocinas).\n- **D)** Incorreta. A zileutona não é agonista de leucotrienos, e ninguém usaria agonista de leucotrieno na asma.",
       "resposta_modelo": null
     },
     {
@@ -2503,7 +2503,7 @@
       ],
       "gabarito_texto": "A",
       "gabarito_oficial": null,
-      "comentario": "Excesso de agonista muscarínico absorvido sistemicamente: M3 endotelial → NO → vasodilatação (com hipotensão), além de bradicardia (M2), broncoconstrição e broncorreia, sialorreia, sudorese, ↑ peristaltismo. B, C e D são efeitos anticolinérgicos — o oposto. No olho, a pilocarpina causa miose e contrai o músculo ciliar, abrindo a drenagem do humor aquoso.",
+      "comentario": "Excesso de agonista muscarínico absorvido sistemicamente: M3 endotelial → NO → vasodilatação (com hipotensão), além de bradicardia (M2), broncoconstrição e broncorreia, sialorreia, sudorese, ↑ peristaltismo. B, C e D são efeitos anticolinérgicos — o oposto. No olho, a pilocarpina causa miose e contrai o músculo ciliar, abrindo a drenagem do humor aquoso.\n\n**Comentário por alternativa**\n\n- **A)** Correta. Absorvida em excesso, a pilocarpina age no M3 endotelial, que libera NO e causa vasodilatação (com hipotensão).\n- **B)** Incorreta. Agonista muscarínico aumenta a motilidade gastrointestinal; reduzi-la é efeito anticolinérgico.\n- **C)** Incorreta. A pilocarpina causa miose, não midríase.\n- **D)** Incorreta. O efeito muscarínico nos brônquios é broncoconstrição e broncorreia.",
       "resposta_modelo": null
     },
     {
@@ -2544,7 +2544,7 @@
       ],
       "gabarito_texto": "B",
       "gabarito_oficial": null,
-      "comentario": "Mais ACh na fenda = efeitos muscarínicos exagerados (DUMBELS): diarreia, micção, miose, bradicardia, broncoespasmo/ broncorreia, êmese, lacrimejamento, salivação e sudorese — e, no músculo, fraqueza por despolarização persistente (crise colinérgica). As outras alternativas são efeitos anticolinérgicos.",
+      "comentario": "Mais ACh na fenda = efeitos muscarínicos exagerados (DUMBELS): diarreia, micção, miose, bradicardia, broncoespasmo/ broncorreia, êmese, lacrimejamento, salivação e sudorese — e, no músculo, fraqueza por despolarização persistente (crise colinérgica). As outras alternativas são efeitos anticolinérgicos.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. O excesso de acetilcolina causa broncoconstrição e broncorreia.\n- **B)** Correta. Mais ACh na fenda exagera os efeitos muscarínicos (DUMBELS), entre eles a diarreia.\n- **C)** Incorreta. O excesso colinérgico causa miose.\n- **D)** Incorreta. O efeito muscarínico cardíaco (M2) é bradicardia.\n- **E)** Incorreta. O excesso colinérgico causa salivação; xerostomia é efeito anticolinérgico.",
       "resposta_modelo": null
     },
     {
@@ -2585,7 +2585,7 @@
       ],
       "gabarito_texto": "E",
       "gabarito_oficial": "marcação não legível no arquivo",
-      "comentario": "II: a pralidoxima (oxima) remove o grupo fosfato e reativa a AChE, se dada antes do “envelhecimento” da ligação. III: pilocarpina = agonista muscarínico direto (glaucoma, xerostomia de Sjögren/pós-radioterapia). IV: frase do Goodman & Gilman — despolarização mantida inativa os canais de Na⁺ da placa → bloqueio de fase I. I: a toxina botulínica cliva proteínas SNARE (tipo A cliva SNAP-25) e bloqueia a exocitose de ACh → paralisia flácida.\n\n⚠️ ATENÇÃO: O arquivo do Forms mostra a nota 10/10, mas não a alternativa marcada. A resposta E foi definida pelo conteúdo. No item I, o parêntese está impreciso: a SNAP-25 é uma t-SNARE (a v-SNARE é a sinaptobrevina, clivada pelos tipos B, D, F e G). Se a banca quiser uma “pegadinha” nessa questão, ela estaria aí — e a resposta seria C.",
+      "comentario": "II: a pralidoxima (oxima) remove o grupo fosfato e reativa a AChE, se dada antes do “envelhecimento” da ligação. III: pilocarpina = agonista muscarínico direto (glaucoma, xerostomia de Sjögren/pós-radioterapia). IV: frase do Goodman & Gilman — despolarização mantida inativa os canais de Na⁺ da placa → bloqueio de fase I. I: a toxina botulínica cliva proteínas SNARE (tipo A cliva SNAP-25) e bloqueia a exocitose de ACh → paralisia flácida.\n\n⚠️ ATENÇÃO: O arquivo do Forms mostra a nota 10/10, mas não a alternativa marcada. A resposta E foi definida pelo conteúdo. No item I, o parêntese está impreciso: a SNAP-25 é uma t-SNARE (a v-SNARE é a sinaptobrevina, clivada pelos tipos B, D, F e G). Se a banca quiser uma “pegadinha” nessa questão, ela estaria aí — e a resposta seria C.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Deixa de fora a II, verdadeira: a pralidoxima reativa a AChE inibida por organofosforado se dada antes do envelhecimento.\n- **B)** Incorreta. Deixa de fora a IV, verdadeira: agonistas nicotínicos em excesso causam bloqueio despolarizante.\n- **C)** Incorreta. Deixa de fora a I, que o gabarito considera verdadeira (a toxina botulínica cliva SNAREs e bloqueia a exocitose de ACh), apesar do parêntese impreciso.\n- **D)** Incorreta. Deixa de fora I e III, verdadeiras.\n- **E)** Correta. Pelo conteúdo, as quatro são verdadeiras: toxina botulínica bloqueia a exocitose de ACh, pralidoxima reativa a AChE, pilocarpina é agonista muscarínico sialagogo e agonistas nicotínicos causam bloqueio despolarizante.",
       "resposta_modelo": null
     },
     {
@@ -2626,7 +2626,7 @@
       ],
       "gabarito_texto": "A (F, F, V, V)",
       "gabarito_oficial": null,
-      "comentario": "1º F: tudo certo, exceto “estimular salivação” — a atropina é antissialagogo (reduz secreções; por isso é usada na medicação pré- anestésica). 2º F: oxibutinina, tolterodina, solifenacina relaxam o detrusor → reduzem urgência e podem reter urina; não “induzem esvaziamento”. 3º V: frase do G&G. 4º V: carga anticolinérgica em idosos → confusão, delirium, quedas, retenção, constipação.",
+      "comentario": "1º F: tudo certo, exceto “estimular salivação” — a atropina é antissialagogo (reduz secreções; por isso é usada na medicação pré- anestésica). 2º F: oxibutinina, tolterodina, solifenacina relaxam o detrusor → reduzem urgência e podem reter urina; não “induzem esvaziamento”. 3º V: frase do G&G. 4º V: carga anticolinérgica em idosos → confusão, delirium, quedas, retenção, constipação.\n\n**Comentário por alternativa**\n\n- **A)** Correta. 1º F (a atropina reduz, não estimula, a salivação), 2º F (antimuscarínicos relaxam o detrusor e podem reter urina, não induzem esvaziamento), 3º V e 4º V.\n- **B)** Incorreta. O 3º item é verdadeiro: a toxicidade ganglionar com hipotensão ortostática pode ser tratada com inibidor da AChE e simpaticomimético.\n- **C)** Incorreta. O 1º e o 2º itens são falsos: atropina é antissialagogo e antimuscarínicos não induzem esvaziamento vesical.\n- **D)** Incorreta. O 1º é falso (atropina reduz secreções) e o 3º é verdadeiro.\n- **E)** Incorreta. O 1º item é falso: a atropina reduz a salivação e a secreção de muco.",
       "resposta_modelo": null
     },
     {
@@ -2667,7 +2667,7 @@
       ],
       "gabarito_texto": "D",
       "gabarito_oficial": null,
-      "comentario": "II: o raciocínio está certo até o final — bloquear o esfíncter da íris (M3) deixa o músculo radial (α1) predominar → midríase; bloquear o músculo ciliar → cicloplegia (visão turva para perto). I: glândulas são as mais sensíveis à atropina (doses baixas já secam). III: ipratrópio/tiotrópio (M3) na DPOC. IV: atropina na bradicardia sinusal sintomática.",
+      "comentario": "II: o raciocínio está certo até o final — bloquear o esfíncter da íris (M3) deixa o músculo radial (α1) predominar → midríase; bloquear o músculo ciliar → cicloplegia (visão turva para perto). I: glândulas são as mais sensíveis à atropina (doses baixas já secam). III: ipratrópio/tiotrópio (M3) na DPOC. IV: atropina na bradicardia sinusal sintomática.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Inclui a II, falsa (antimuscarínicos causam midríase, não miose), e deixa de fora a III.\n- **B)** Incorreta. A II é falsa: bloquear o esfíncter da íris deixa o músculo radial predominar e causa midríase.\n- **C)** Incorreta. I e IV são verdadeiras, mas a III também é: o ipratrópio é usado na DPOC.\n- **D)** Correta. I (glândulas sensíveis à atropina), III (ipratrópio na DPOC) e IV (taquicardia por bloqueio M2 no nó sinusal) são verdadeiras; a II erra ao dizer miose.\n- **E)** Incorreta. Inclui a II, falsa (o efeito é midríase), e deixa de fora a I.",
       "resposta_modelo": null
     },
     {
@@ -2708,7 +2708,7 @@
       ],
       "gabarito_texto": "D",
       "gabarito_oficial": null,
-      "comentario": "III é falsa: o betanecol (agonista muscarínico resistente à AChE, com ação preferencial em TGI e bexiga) estimula o peristaltismo — é usado no íleo pós-operatório e na retenção urinária não obstrutiva. Contraindicado se houver obstrução mecânica.",
+      "comentario": "III é falsa: o betanecol (agonista muscarínico resistente à AChE, com ação preferencial em TGI e bexiga) estimula o peristaltismo — é usado no íleo pós-operatório e na retenção urinária não obstrutiva. Contraindicado se houver obstrução mecânica.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. I e IV são verdadeiras, mas a II também é: o betanecol trata a retenção urinária não obstrutiva.\n- **B)** Incorreta. A II é verdadeira, mas I e IV também são.\n- **C)** Incorreta. Inclui a III, falsa: o betanecol estimula o peristaltismo.\n- **D)** Correta. I, II e IV são verdadeiras; a III é falsa porque o betanecol estimula (não inibe) o peristaltismo.\n- **E)** Incorreta. Inclui a III, falsa (betanecol estimula o peristaltismo), e deixa de fora a I.",
       "resposta_modelo": null
     },
     {
@@ -2749,7 +2749,7 @@
       ],
       "gabarito_texto": "B",
       "gabarito_oficial": null,
-      "comentario": "III é falsa: a colina acetiltransferase (ChAT) sintetiza ACh (colina + acetil-CoA); quem degrada é a acetilcolinesterase. Sequência: potencial de ação → abertura de canais de Ca²⁺ voltagem-dependentes → Ca²⁺ dispara a fusão mediada por SNAREs (v-SNARE sinaptobrevina/VAMP; t-SNAREs sintaxina e SNAP-25) → exocitose. A toxina botulínica cliva essas proteínas.",
+      "comentario": "III é falsa: a colina acetiltransferase (ChAT) sintetiza ACh (colina + acetil-CoA); quem degrada é a acetilcolinesterase. Sequência: potencial de ação → abertura de canais de Ca²⁺ voltagem-dependentes → Ca²⁺ dispara a fusão mediada por SNAREs (v-SNARE sinaptobrevina/VAMP; t-SNAREs sintaxina e SNAP-25) → exocitose. A toxina botulínica cliva essas proteínas.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Inclui a III, falsa (a ChAT sintetiza a ACh), e deixa de fora a II.\n- **B)** Correta. I (SNAREs na fusão), II (bloqueio pela toxina botulínica) e IV (exocitose com a despolarização) são verdadeiras; a III é falsa porque quem degrada a ACh é a acetilcolinesterase.\n- **C)** Incorreta. A II é verdadeira, mas I e IV também são.\n- **D)** Incorreta. Inclui a III, falsa: a colina acetiltransferase sintetiza a ACh.\n- **E)** Incorreta. I e IV são verdadeiras, mas a II também é.",
       "resposta_modelo": null
     },
     {
@@ -2790,7 +2790,7 @@
       ],
       "gabarito_texto": "A",
       "gabarito_oficial": null,
-      "comentario": "IV lista efeitos anticolinérgicos; a fisostigmina causa o oposto (bradicardia, sialorreia, miose, broncoconstrição). II e III corretas. A lógica histórica: a tubocurarina compete com a ACh no receptor nicotínico; aumentar a ACh (anticolinesterásico) desloca o equilíbrio e reverte o bloqueio — o mesmo raciocínio da miastenia.\n\n⚠️ ATENÇÃO: O item I foi aceito pelo gabarito, mas a terminologia é ruim: a tubocurarina é antagonista competitivo do receptor nicotínico muscular (que é um canal catiônico de Na⁺/K⁺), não um “bloqueador de canal de sódio” como os anestésicos locais. A ideia (impede a despolarização da placa) está certa.",
+      "comentario": "IV lista efeitos anticolinérgicos; a fisostigmina causa o oposto (bradicardia, sialorreia, miose, broncoconstrição). II e III corretas. A lógica histórica: a tubocurarina compete com a ACh no receptor nicotínico; aumentar a ACh (anticolinesterásico) desloca o equilíbrio e reverte o bloqueio — o mesmo raciocínio da miastenia.\n\n⚠️ ATENÇÃO: O item I foi aceito pelo gabarito, mas a terminologia é ruim: a tubocurarina é antagonista competitivo do receptor nicotínico muscular (que é um canal catiônico de Na⁺/K⁺), não um “bloqueador de canal de sódio” como os anestésicos locais. A ideia (impede a despolarização da placa) está certa.\n\n**Comentário por alternativa**\n\n- **A)** Correta. I (aceita pelo gabarito: a tubocurarina impede a despolarização da placa), II e III são verdadeiras; a IV lista efeitos anticolinérgicos, o oposto da fisostigmina.\n- **B)** Incorreta. II e III são verdadeiras, mas o gabarito também aceita a I.\n- **C)** Incorreta. A IV é falsa: a fisostigmina causa bradicardia, sialorreia, miose e broncoconstrição.\n- **D)** Incorreta. A IV é falsa (efeitos anticolinérgicos) e faltam I e II.\n- **E)** Incorreta. I e II estão certas para o gabarito, mas falta a III: a pralidoxima reativa a AChE.",
       "resposta_modelo": null
     },
     {
@@ -2831,7 +2831,7 @@
       ],
       "gabarito_texto": "E",
       "gabarito_oficial": "E na monitoria · “A–D–E–G–I–K” no PR2 Fármaco 1 (errado)",
-      "comentario": "Inibição da AChE → excesso de ACh em todos os receptores: muscarínicos (miose, salivação, broncorreia e broncoespasmo, bradicardia, hipotensão, diarreia, micção, sudorese); nicotínicos (fasciculações → fraqueza → paralisia, inclusive respiratória); SNC (desorientação, convulsão, coma, depressão respiratória central). Morte por insuficiência respiratória. Tratamento: suporte ventilatório, atropina em doses repetidas até secar a broncorreia (muscarínico) + pralidoxima (reativa AChE) + benzodiazepínico se convulsão.\n\n⚠️ ATENÇÃO: O gabarito do arquivo “PR2 Fármaco 1” marca A–D–E–G–I–K, que inclui taquicardia, broncodilatação e um item K inexistente — está errado. A monitoria (gabarito E) e a farmacologia confirmam A–D–E–F–H–J.",
+      "comentario": "Inibição da AChE → excesso de ACh em todos os receptores: muscarínicos (miose, salivação, broncorreia e broncoespasmo, bradicardia, hipotensão, diarreia, micção, sudorese); nicotínicos (fasciculações → fraqueza → paralisia, inclusive respiratória); SNC (desorientação, convulsão, coma, depressão respiratória central). Morte por insuficiência respiratória. Tratamento: suporte ventilatório, atropina em doses repetidas até secar a broncorreia (muscarínico) + pralidoxima (reativa AChE) + benzodiazepínico se convulsão.\n\n⚠️ ATENÇÃO: O gabarito do arquivo “PR2 Fármaco 1” marca A–D–E–G–I–K, que inclui taquicardia, broncodilatação e um item K inexistente — está errado. A monitoria (gabarito E) e a farmacologia confirmam A–D–E–F–H–J.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Inclui boca seca, taquicardia e broncodilatação, que são efeitos anticolinérgicos, não da intoxicação por inibidor da AChE.\n- **B)** Incorreta. Midríase e broncodilatação são anticolinérgicas, e o item K não existe na lista.\n- **C)** Incorreta. Boca seca é efeito anticolinérgico, e o item K não existe na lista.\n- **D)** Incorreta. Midríase e boca seca são anticolinérgicas; a intoxicação causa miose e salivação.\n- **E)** Correta. Excesso de ACh: miose, salivação, hipotensão e bradicardia (muscarínicos), desorientação (SNC) e insuficiência respiratória.",
       "resposta_modelo": null
     },
     {
@@ -2913,7 +2913,7 @@
       ],
       "gabarito_texto": "D",
       "gabarito_oficial": null,
-      "comentario": "II é a falsa: a pilocarpina é agonista muscarínico direto (quem inibe a AChE são neostigmina, fisostigmina, piridostigmina). III descreve corretamente os efeitos da inibição parassimpática (o “fármaco colinérgico” do enunciado deve ser lido como fármaco que age no sistema colinérgico — um anticolinérgico). IV: N-butilescopolamina é amônio quaternário, não cruza a BHE, age no M3 do músculo liso visceral.\n\n⚠️ ATENÇÃO: Leitura estrita do item III: um fármaco colinérgico não inibe o parassimpático — quem faz isso é um anticolinérgico. Se o professor ler assim, III seria falso e a resposta seria “I e IV”, que não está entre as alternativas. Por isso D é a única opção possível, e os efeitos que o item lista estão corretos.",
+      "comentario": "II é a falsa: a pilocarpina é agonista muscarínico direto (quem inibe a AChE são neostigmina, fisostigmina, piridostigmina). III descreve corretamente os efeitos da inibição parassimpática (o “fármaco colinérgico” do enunciado deve ser lido como fármaco que age no sistema colinérgico — um anticolinérgico). IV: N-butilescopolamina é amônio quaternário, não cruza a BHE, age no M3 do músculo liso visceral.\n\n⚠️ ATENÇÃO: Leitura estrita do item III: um fármaco colinérgico não inibe o parassimpático — quem faz isso é um anticolinérgico. Se o professor ler assim, III seria falso e a resposta seria “I e IV”, que não está entre as alternativas. Por isso D é a única opção possível, e os efeitos que o item lista estão corretos.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. A I é verdadeira, mas III e IV também são.\n- **B)** Incorreta. A II é falsa: a pilocarpina é agonista muscarínico direto e não inibe a AChE.\n- **C)** Incorreta. A II é falsa: a pilocarpina não é agonista indireto.\n- **D)** Correta. I, III e IV são verdadeiras (a III descreve corretamente os efeitos da inibição parassimpática); a II é falsa porque a pilocarpina é agonista muscarínico direto.",
       "resposta_modelo": null
     },
     {
@@ -2950,7 +2950,7 @@
       ],
       "gabarito_texto": "A",
       "gabarito_oficial": null,
-      "comentario": "II e III estão invertidos: nicotínicos = ionotrópicos (canal catiônico, resposta em milissegundos — placa motora, gânglios); muscarínicos = metabotrópicos (GPCR: M1/M3/M5 Gq; M2/M4 Gi). IV: metabotrópicos agem por proteína G e segundos mensageiros (a ação sobre canais é indireta, ex.: βγ abrindo K⁺ no M2).",
+      "comentario": "II e III estão invertidos: nicotínicos = ionotrópicos (canal catiônico, resposta em milissegundos — placa motora, gânglios); muscarínicos = metabotrópicos (GPCR: M1/M3/M5 Gq; M2/M4 Gi). IV: metabotrópicos agem por proteína G e segundos mensageiros (a ação sobre canais é indireta, ex.: βγ abrindo K⁺ no M2).\n\n**Comentário por alternativa**\n\n- **A)** Correta. Os neurotransmissores do SNA agem em receptores de membrana da célula efetora; II, III e IV estão erradas.\n- **B)** Incorreta. II e III estão invertidas: nicotínicos são ionotrópicos e muscarínicos são metabotrópicos.\n- **C)** Incorreta. Receptores metabotrópicos agem via proteína G e segundos mensageiros, não abrindo canais diretamente.\n- **D)** Incorreta. II, III e IV são falsas.",
       "resposta_modelo": null
     },
     {
@@ -2987,7 +2987,7 @@
       ],
       "gabarito_texto": "C",
       "gabarito_oficial": null,
-      "comentario": "Inibidores centrais da AChE (donepezila, rivastigmina, galantamina) aumentam a ACh disponível nas sinapses corticais remanescentes. As demais pioram o déficit colinérgico — por isso anticolinérgicos são evitados em idosos com demência.",
+      "comentario": "Inibidores centrais da AChE (donepezila, rivastigmina, galantamina) aumentam a ACh disponível nas sinapses corticais remanescentes. As demais pioram o déficit colinérgico — por isso anticolinérgicos são evitados em idosos com demência.\n\n**Comentário por alternativa**\n\n- **A)** Incorreta. Inibir receptores colinérgicos agravaria o déficit colinérgico.\n- **B)** Incorreta. Inibir a liberação de ACh também pioraria o déficit.\n- **C)** Correta. Inibidores centrais da AChE (donepezila, rivastigmina, galantamina) aumentam a ACh disponível nas sinapses corticais remanescentes.\n- **D)** Incorreta. Ativar a acetilcolinesterase degradaria mais ACh e pioraria o quadro.",
       "resposta_modelo": null
     },
     {
@@ -3024,7 +3024,7 @@
       ],
       "gabarito_texto": "A",
       "gabarito_oficial": null,
-      "comentario": "Quadro colinérgico (DUMBELS + convulsão + insuficiência respiratória) em ambiente rural = organofosforado/carbamato. B: o simpático daria midríase, boca seca, taquicardia. C e D pioram o quadro — o tratamento é atropina + pralidoxima + suporte.",
+      "comentario": "Quadro colinérgico (DUMBELS + convulsão + insuficiência respiratória) em ambiente rural = organofosforado/carbamato. B: o simpático daria midríase, boca seca, taquicardia. C e D pioram o quadro — o tratamento é atropina + pralidoxima + suporte.\n\n**Comentário por alternativa**\n\n- **A)** Correta. Quadro colinérgico (diarreia, micção, miose, salivação, convulsão e insuficiência respiratória) em ambiente rural sugere organofosforado.\n- **B)** Incorreta. A ativação simpática daria midríase, boca seca e taquicardia, o oposto do quadro.\n- **C)** Incorreta. Anticolinesterásico aumentaria ainda mais a ACh e pioraria o quadro; o tratamento é atropina e pralidoxima.\n- **D)** Incorreta. Agonista colinérgico agravaria os sintomas.",
       "resposta_modelo": null
     },
     {
