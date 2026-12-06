@@ -169,23 +169,6 @@
    "comentario": "Perda de 5/60 = 8,3% → moderada (leve ≤ 5%; moderada 5–10%; grave > 10%). Na⁺ > 150 → hipertônica (isotônica 130–150; hipotônica < 130). Enchimento > 3 s → hipoperfusão."
   },
   {
-   "id": "PROPE-PF-ECT-05",
-   "materia": "Propedêutica (SOP IV)",
-   "prova": "PR2",
-   "tema": "Ectoscopia e pele",
-   "subtema": "desidratação · sinais",
-   "origem": "inédita",
-   "fonte": "SOP IV Guia PR2 · 01 Ectoscopia (aula Prof. Renato + Porto caps. 10–11) · temas recorrentes nas provas · 4 Hidratação (lista dissertativa)",
-   "imagem": null,
-   "gabarito_oficial": null,
-   "tipo": "discursiva",
-   "enunciado": "Um adulto jovem apresenta episódios frequentes de diarreia aquosa e vômitos há três dias. Cite no mínimo cinco sinais clínicos que você poderia observar no exame físico que indicassem desidratação.",
-   "alternativas": [],
-   "gabarito": null,
-   "resposta_modelo": "Quaisquer cinco: **sede**; **perda abrupta de peso**; **mucosas secas**, sem brilho; **pele seca**, com elasticidade e **turgor diminuídos (sinal da prega positivo)**; **olhos fundos** (enoftalmia) e hipotônicos; **enchimento capilar lentificado** (> 2–3 s); taquicardia e hipotensão; **oligúria**; alteração do estado geral e da consciência (excitação psíquica ou abatimento); na criança, fontanelas deprimidas.",
-   "comentario": null
-  },
-  {
    "id": "PROPE-PF-ECT-06",
    "materia": "Propedêutica (SOP IV)",
    "prova": "PR2",
@@ -526,23 +509,6 @@
    ],
    "gabarito_texto": "D",
    "comentario": "Turgor **diminuído** na desidratação. A cor da mucosa fala do sangue (descorada = anemia); a **umidade** fala da hidratação."
-  },
-  {
-   "id": "PROPE-PF-ECT-15",
-   "materia": "Propedêutica (SOP IV)",
-   "prova": "PR2",
-   "tema": "Ectoscopia e pele",
-   "subtema": "fotodermatite de contato",
-   "origem": "inédita",
-   "fonte": "SOP IV Guia PR2 · 01 Ectoscopia (aula Prof. Renato + Porto caps. 10–11) · temas recorrentes nas provas · Complemento das provas antigas (fotodermatite)",
-   "imagem": null,
-   "gabarito_oficial": null,
-   "tipo": "discursiva",
-   "enunciado": "Paciente refere lesões e reação na pele após exposição ao sol depois de manipular limão. Cite cinco sinais que você poderia identificar no exame físico de uma fotodermatite de contato.",
-   "alternativas": [],
-   "gabarito": null,
-   "resposta_modelo": "Quaisquer cinco: **eritema** e **edema** restritos à área exposta ao sol; **limites nítidos**, poupando as áreas cobertas; **vesículas e bolhas** na fase aguda; **crostas e escoriações** depois; **descamação e liquenificação** na fase crônica; **hiperpigmentação residual** (fitofotodermatose); ardor/prurido local.",
-   "comentario": null
   }
  ]
 }

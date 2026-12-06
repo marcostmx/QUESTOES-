@@ -1,17 +1,18 @@
-/* Termos de uso e Política de privacidade (LGPD). Preencher RESPONSAVEL antes de vender. */
+/* Termos de uso e Política de privacidade (LGPD). */
 import { PageHeader } from '../ui';
 import { href } from '../router';
 
-/** Dados do controlador: preencher com nome/razão social, CPF/CNPJ e e-mail de contato. */
-export const RESPONSAVEL = { nome: '[razão social]', documento: 'CNPJ [preencher]', contato: '[e-mail de contato]' };
-const ATUALIZADO = '28/11/2026';
+/** Controlador dos dados: pessoa física (sem CPF publicado) e o e-mail do Bulha, que é também o canal de privacidade. */
+export const RESPONSAVEL = { nome: 'Marcos Vinicius De Amorim Torres', contato: 'marcostmx@outlook.com' };
+const ATUALIZADO = '06/12/2026';
+const Contato = () => <a className="font-medium text-accent underline" href={`mailto:${RESPONSAVEL.contato}`}>{RESPONSAVEL.contato}</a>;
 
 const H = ({ children }: { children: string }) => <h2 className="mt-7 mb-2 text-[17px] font-semibold text-ink">{children}</h2>;
 
 function Termos() {
   return (
     <>
-      <p>Estes termos regulam o uso do Bulha (o "app"), oferecido por {RESPONSAVEL.nome}, {RESPONSAVEL.documento}. Ao usar o app você concorda com eles.</p>
+      <p>Estes termos regulam o uso do Bulha (o "app"), oferecido por {RESPONSAVEL.nome} (pessoa física). Ao usar o app você concorda com eles.</p>
       <H>1. O que é o app</H>
       <p>Plataforma educacional para estudantes de Medicina, com simulador de OSCE, casos clínicos simulados e questões. O conteúdo é de estudo: não é orientação médica, não substitui aulas, professores, diretrizes oficiais nem a conduta clínica real.</p>
       <H>2. Conta</H>
@@ -27,7 +28,7 @@ function Termos() {
       <H>7. Responsabilidade</H>
       <p>O app é ferramenta de estudo. Não nos responsabilizamos por decisões clínicas tomadas com base nele nem por resultados de provas.</p>
       <H>8. Mudanças e contato</H>
-      <p>Estes termos podem mudar; a data da última atualização fica no topo. Contato: {RESPONSAVEL.contato}. Foro do domicílio do consumidor.</p>
+      <p>Estes termos podem mudar; a data da última atualização fica no topo. Contato: <Contato />. Foro do domicílio do consumidor.</p>
     </>
   );
 }
@@ -35,13 +36,17 @@ function Termos() {
 function Privacidade() {
   return (
     <>
-      <p>Esta política explica como o Bulha trata seus dados pessoais, conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018). Controlador: {RESPONSAVEL.nome}, {RESPONSAVEL.documento}, contato {RESPONSAVEL.contato}.</p>
+      <p>Esta política explica como o Bulha trata seus dados pessoais, conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018). Controlador: {RESPONSAVEL.nome} (pessoa física), contato <Contato />. Como agente de tratamento de pequeno porte, não há encarregado (DPO) nomeado (Resolução CD/ANPD nº 2/2022); esse e-mail é o canal para qualquer assunto sobre seus dados.</p>
       <H>1. Dados que coletamos</H>
       <ul className="list-disc pl-5">
         <li><b>Conta:</b> nome, e-mail e foto da sua conta Google, quando você entra.</li>
         <li><b>Estudo:</b> respostas, progresso, revisões, estações e casos realizados, para sincronizar entre aparelhos e montar a trilha.</li>
         <li><b>Assinatura:</b> status, data da próxima cobrança e identificador da assinatura no Mercado Pago. <b>Não recebemos nem guardamos dados do cartão</b>: o pagamento é processado pelo Mercado Pago.</li>
         <li><b>Médias anônimas:</b> ao concluir uma estação de OSCE logado, somamos sua nota por competência a um total geral (só somas e contagens por sistema, sem identificar você nem a estação), para mostrar a média dos alunos.</li>
+        <li><b>Estatística das questões:</b> a alternativa da sua primeira resposta a cada questão entra numa contagem anônima (sem conta nem identificação), para mostrar quantos colegas marcaram cada alternativa.</li>
+        <li><b>Ranking semanal (opcional):</b> só se você ativar, guardamos o apelido que escolher e seus pontos da semana, ligados à sua conta. Os colegas veem só o apelido e os pontos. Você pode sair a qualquer momento.</li>
+        <li><b>Treino em dupla:</b> o colega da sala vê seu primeiro nome. A sala expira em 4 horas.</li>
+        <li><b>Reportar erro:</b> o texto que você escrever e o identificador da sua conta (se estiver logado), sem e-mail nem IP.</li>
         <li><b>Neste aparelho:</b> preferências e cópia local do progresso (armazenamento do navegador), para o app funcionar offline.</li>
       </ul>
       <H>2. Para que usamos</H>
@@ -51,7 +56,7 @@ function Privacidade() {
       <H>4. Por quanto tempo</H>
       <p>Enquanto sua conta existir. Depois de pedido de exclusão, apagamos os dados de estudo; registros de pagamento ficam pelo prazo exigido em lei.</p>
       <H>5. Seus direitos</H>
-      <p>Confirmar o tratamento, acessar, corrigir, levar seus dados a outro serviço, pedir anonimização ou exclusão e revogar o consentimento. Peça pelo contato {RESPONSAVEL.contato}; respondemos em até 15 dias. Você também pode reclamar à ANPD.</p>
+      <p>Confirmar o tratamento, acessar, corrigir, levar seus dados a outro serviço, pedir anonimização ou exclusão e revogar o consentimento. Peça pelo e-mail <Contato />; respondemos em até 15 dias. Você também pode reclamar à ANPD.</p>
       <H>6. Segurança</H>
       <p>Acesso autenticado, comunicação criptografada (HTTPS) e regras que impedem um usuário de ler os dados de outro.</p>
     </>

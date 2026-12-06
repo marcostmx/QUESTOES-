@@ -1525,20 +1525,6 @@
     "ref": "PROPE-PF-CP-07"
   },
   {
-    "id": "pro-e685d8cc",
-    "subject": "propedeutica",
-    "exam": "PR2",
-    "format": "open",
-    "kind": "discursiva",
-    "topic": "Cabeça, pescoço e linfonodos",
-    "subtopic": "palpação linfonodal",
-    "stem": "Descreva como se realiza a palpação dos linfonodos cervicais e quais características devem ser descritas.",
-    "explanation": "**Técnica**: boa luz, região despida, comparando os dois lados; examinador preferencialmente atrás do paciente, cabeça levemente inclinada para o lado examinado (relaxa os músculos); polpas do indicador, médio e anelar, em movimentos circulares, trazendo os tecidos contra uma estrutura rígida (mandíbula, ECM). Seguir sempre a mesma sequência: occipital → retroauricular → pré-auricular → submandibular → submentoniana → cervical anterior → cervical posterior → supraclavicular.\n\n**Descrever**: localização, tamanho, consistência (borrachosa, endurecida, pétrea, flutuante), mobilidade (móvel × aderido), sensibilidade (doloroso × indolor), coalescência e sinais flogísticos/fístula.",
-    "source": "SOP IV Guia PR2 · 02 Cabeça e pescoço (aula Prof. Renato Leal + Porto caps. 12 e 15) · temas recorrentes nas provas · 11 Linfonodos (lista dissertativa)",
-    "origin": "inedita",
-    "ref": "PROPE-PF-CP-08"
-  },
-  {
     "id": "pro-25c3bcaa",
     "subject": "propedeutica",
     "exam": "PR2",
@@ -1630,7 +1616,7 @@
     "options": [
       "A enoftalmia é o achado típico da doença de Graves.",
       "O nistagmo é sempre congênito e sem significado clínico.",
-      "A enoftalmia unilateral pode ocorrer na síndrome de Horner; bilateral, na desidratação grave e na caquexia.",
+      "A enoftalmia unilateral pode ocorrer na síndrome de Horner.",
       "O estrabismo convergente decorre da paralisia do reto medial (III par).",
       "A exoftalmia bilateral é típica do hipotireoidismo."
     ],
@@ -2738,20 +2724,6 @@
     "ref": "PROPE-PF-ECT-04"
   },
   {
-    "id": "pro-9ec54f5a",
-    "subject": "propedeutica",
-    "exam": "PR2",
-    "format": "open",
-    "kind": "discursiva",
-    "topic": "Ectoscopia e pele",
-    "subtopic": "desidratação · sinais",
-    "stem": "Um adulto jovem apresenta episódios frequentes de diarreia aquosa e vômitos há três dias. Cite no mínimo cinco sinais clínicos que você poderia observar no exame físico que indicassem desidratação.",
-    "explanation": "Quaisquer cinco: **sede**; **perda abrupta de peso**; **mucosas secas**, sem brilho; **pele seca**, com elasticidade e **turgor diminuídos (sinal da prega positivo)**; **olhos fundos** (enoftalmia) e hipotônicos; **enchimento capilar lentificado** (> 2–3 s); taquicardia e hipotensão; **oligúria**; alteração do estado geral e da consciência (excitação psíquica ou abatimento); na criança, fontanelas deprimidas.",
-    "source": "SOP IV Guia PR2 · 01 Ectoscopia (aula Prof. Renato + Porto caps. 10–11) · temas recorrentes nas provas · 4 Hidratação (lista dissertativa)",
-    "origin": "inedita",
-    "ref": "PROPE-PF-ECT-05"
-  },
-  {
     "id": "pro-8226f6b3",
     "subject": "propedeutica",
     "exam": "PR2",
@@ -2951,20 +2923,6 @@
     "source": "SOP IV Guia PR2 · 01 Ectoscopia (aula Prof. Renato + Porto caps. 10–11) · temas recorrentes nas provas · 14–15 Pele e Nas provas (Q7)",
     "origin": "inedita",
     "ref": "PROPE-PF-ECT-14"
-  },
-  {
-    "id": "pro-5d29b40c",
-    "subject": "propedeutica",
-    "exam": "PR2",
-    "format": "open",
-    "kind": "discursiva",
-    "topic": "Ectoscopia e pele",
-    "subtopic": "fotodermatite de contato",
-    "stem": "Paciente refere lesões e reação na pele após exposição ao sol depois de manipular limão. Cite cinco sinais que você poderia identificar no exame físico de uma fotodermatite de contato.",
-    "explanation": "Quaisquer cinco: **eritema** e **edema** restritos à área exposta ao sol; **limites nítidos**, poupando as áreas cobertas; **vesículas e bolhas** na fase aguda; **crostas e escoriações** depois; **descamação e liquenificação** na fase crônica; **hiperpigmentação residual** (fitofotodermatose); ardor/prurido local.",
-    "source": "SOP IV Guia PR2 · 01 Ectoscopia (aula Prof. Renato + Porto caps. 10–11) · temas recorrentes nas provas · Complemento das provas antigas (fotodermatite)",
-    "origin": "inedita",
-    "ref": "PROPE-PF-ECT-15"
   },
   {
     "id": "pro-943d4c00",
@@ -3224,7 +3182,7 @@
     "options": [
       "Indica icterícia leve, mais bem vista nas mucosas descoradas.",
       "Indica desidratação moderada, que deve ser avaliada pela coloração das mucosas.",
-      "Indica palidez das mucosas por redução da hemoglobina (anemia); a intensidade é graduada em cruzes.",
+      "Indica palidez das mucosas por redução da hemoglobina, como na anemia.",
       "Confirma anemia ferropriva, dispensando o hemograma.",
       "Indica poliglobulia por hipóxia crônica."
     ],
@@ -3803,7 +3761,7 @@
       "A candidíase forma placas que não se destacam à raspagem.",
       "A leucoplasia é sempre infecciosa e regride com antifúngico.",
       "A linha alba é lesão pré-maligna.",
-      "Placa branca que não se destaca à raspagem; potencialmente maligna.",
+      "A leucoplasia é placa branca que não se destaca à raspagem e é potencialmente maligna.",
       "Os grânulos de Fordyce são placas de leucoplasia."
     ],
     "answerIndex": 3,
@@ -6028,7 +5986,7 @@
       "Romberg negativo, típico de síndrome cerebelar.",
       "Romberg positivo de padrão proprioceptivo, com queda imediata para qualquer lado.",
       "Achado normal, pois todos oscilam ao fechar os olhos.",
-      "Romberg vestibular: queda para o lado lesado, após latência."
+      "Romberg positivo de padrão vestibular, com queda para o lado lesado após latência."
     ],
     "answerIndex": 4,
     "explanation": "**Gabarito: E**\n\n**Alternativa correta, por extenso:** Romberg positivo de padrão vestibular, com queda lateralizada para o lado da lesão labiríntica, após latência.\n\nProprioceptivo: queda imediata, para qualquer lado. Vestibular: após latência, sempre para o mesmo lado (o da lesão). Cerebelar: Romberg negativo.",
@@ -6658,7 +6616,7 @@
       "Marcha em pequenos passos — Parkinson.",
       "Marcha ceifante — AVC.",
       "Marcha talonante — tabes dorsalis.",
-      "Anserina (miopatia)."
+      "Marcha anserina — miopatia."
     ],
     "answerIndex": 4,
     "explanation": "**Gabarito: E**\n\n**Alternativa correta, por extenso:** Marcha anserina — miopatia (como a distrofia muscular de Duchenne).\n\nAnserina (\"de pato\"): fraqueza da cintura pélvica; o sinal de Gowers (levantar-se apoiando as mãos nas coxas) reforça a miopatia proximal.",
@@ -7582,7 +7540,7 @@
     "stem": "Ictus no 6º EIC esquerdo, lateral à LHC, com 3 polpas e impulso sustentado. Qual afirmação é correta?",
     "options": [
       "Deslocado e sustentado são sinônimos.",
-      "Deslocamento/extensão sugerem aumento do VE; o caráter sustentado sugere sobrecarga pressórica/hipertrofia.",
+      "O caráter sustentado sugere hipertrofia (sobrecarga pressórica).",
       "A palpação define a etiologia (hipertensiva).",
       "Ictus de 3 polpas é normal."
     ],
@@ -8002,7 +7960,7 @@
     "stem": "Diferença-chave entre Lemos-Torres e Mathieu:",
     "options": [
       "Lemos-Torres usa dedos em garra.",
-      "Em Mathieu o examinador fica voltado para os pés, com os dedos em garra; em Lemos-Torres, voltado para a cabeça.",
+      "Em Mathieu o examinador fica voltado para os pés e usa os dedos em garra.",
       "Mathieu é feito em decúbito ventral.",
       "Lemos-Torres dispensa coordenação respiratória."
     ],
@@ -8086,7 +8044,7 @@
     "stem": "Pesquisa de macicez móvel positiva indica:",
     "options": [
       "Ascite de grande volume obrigatoriamente.",
-      "Líquido livre intraperitoneal; compatível com ascite de volume moderado.",
+      "Líquido livre, compatível com ascite moderada.",
       "Bexigoma.",
       "Visceromegalia."
     ],
@@ -8275,7 +8233,7 @@
     "stem": "Paciente com AVC há 3 horas: hemiparesia flácida e hiporreflexia à direita, com Babinski à direita. Conclusão correta:",
     "options": [
       "Lesão de 2º neurônio, pois há flacidez.",
-      "Lesão piramidal em fase de choque; a liberação aparece depois.",
+      "Lesão piramidal em fase de choque.",
       "Exame inconclusivo até surgir espasticidade.",
       "Lesão medular, pela hiporreflexia."
     ],
@@ -8654,7 +8612,7 @@
     "options": [
       "Ambas deixam cicatriz.",
       "A erosão atinge a derme.",
-      "A úlcera atinge a derme e deixa cicatriz; a erosão é epidérmica e não deixa.",
+      "A úlcera atinge a derme e deixa cicatriz.",
       "Escoriação é úlcera traumática."
     ],
     "answerIndex": 2,
@@ -8736,7 +8694,7 @@
     "subtopic": "cabeça e pescoço",
     "stem": "“Os 4 rela 6, o resto é 3” significa que:",
     "options": [
-      "Oblíquo superior é inervado pelo IV e reto lateral pelo VI; os demais pelo III.",
+      "Oblíquo superior pelo IV, reto lateral pelo VI e os demais pelo III.",
       "Reto medial pelo IV e reto lateral pelo VI.",
       "Oblíquo inferior pelo IV.",
       "Todos os retos pelo III, inclusive o lateral."
@@ -9283,7 +9241,7 @@
     "stem": "Na síndrome nefrótica, a ausência de turgência jugular e de HAS se explica porque:",
     "options": [
       "A TFG está muito reduzida.",
-      "O líquido está no interstício; o volume intravascular é normal ou reduzido.",
+      "O volume intravascular é normal ou reduzido.",
       "Há perda de sódio na urina.",
       "Há insuficiência cardíaca associada."
     ],
@@ -10568,7 +10526,7 @@
       "Todas estão corretas"
     ],
     "answerIndex": 2,
-    "explanation": "**Gabarito: C (oficial do Forms: A e C)**\n\nAlternativa | Por quê\n\nF | a) | Hipotrofia distal, fraqueza distal, arreflexia global e cutâneo-plantar indiferente são de neurônio motor inferior/nervo periférico. O NMS daria hiper-reflexia, Babinski e espasticidade, sem atrofia precoce. Correto: \"Os achados são compatíveis com acometimento do neurônio motor inferior (neuropatia periférica)…\"\n\nF | b) | A síndrome medular daria nível sensitivo, sinais piramidais abaixo da lesão (hiper-reflexia, Babinski) e, em geral, distúrbio esfincteriano (nota do monitor: \"não preserva\"). Aqui há padrão distal, simétrico e dependente do comprimento (\"em bota\"). Correto: \"Não se trata de síndrome medular: não há nível sensitivo, sinais piramidais nem disfunção esfincteriana.\"\n\nV | c) | Polineuropatia sensitivo-motora distal e simétrica (superficial e profunda), arreflexia, hipotrofia distal, DM2 descompensado há 15 anos → neuropatia diabética.\n\nF | d) | Está invertido: o diapasão (128 Hz) testa a sensibilidade profunda (vibratória/palestesia); a ponta (estilete rombo) testa a superficial (dolorosa). Correto: \"A sensibilidade profunda pode ter sido testada com o diapasão e a superficial com estímulo pontiagudo.\"\n\nF | e) | a), b) e d) estão erradas.\n\nO que o professor cobra: o diagnóstico sindrômico (NMS × NMI × medula × nervo) a partir de reflexos, trofismo e distribuição, e qual instrumento testa cada sensibilidade.\n\nAtenção — divergência: o Forms registra A e C como corretas (o aluno marcou assim na cópia p.85 e as notas do monitor só invalidam b e d). Porto/Robbins: arreflexia + hipotrofia distal = NMI, logo A é falsa. A versão 2021.1 da mesma questão (04.09) tem gabarito oficial só C, e o guia também dá C. Na prova, marque só C. Se a questão vier idêntica ao Forms e \"múltipla escolha\", saiba que a chave antiga incluía A.\n\nOnde estudar: Guia, seção 04 (p. 61) — NMS × NMI; (p. 63) — cutaneoplantar e arreflexia; (p. 65–66) — sensibilidade (diapasão × estilete) e polineuropatia; seção 05 (p. 73–77) — polineuropatia\n\n**Gabarito oficial:** Gabarito oficial (Forms) = A e C, contestado · resposta pela literatura = C · no Forms não havia letras (letras pela ordem original)",
+    "explanation": "**Gabarito: C (oficial do Forms: A e C)**\n\nAlternativa | Por quê\n\nF | a) | Hipotrofia distal, fraqueza distal, arreflexia global e cutâneo-plantar indiferente são de neurônio motor inferior/nervo periférico. O NMS daria hiper-reflexia, Babinski e espasticidade, sem atrofia precoce. Correto: \"Os achados são compatíveis com acometimento do neurônio motor inferior (neuropatia periférica)…\"\n\nF | b) | A síndrome medular daria nível sensitivo, sinais piramidais abaixo da lesão (hiper-reflexia, Babinski) e, em geral, distúrbio esfincteriano (nota do monitor: \"não preserva\"). Aqui há padrão distal, simétrico e dependente do comprimento (\"em bota\"). Correto: \"Não se trata de síndrome medular: não há nível sensitivo, sinais piramidais nem disfunção esfincteriana.\"\n\nV | c) | Polineuropatia sensitivo-motora distal e simétrica (superficial e profunda), arreflexia, hipotrofia distal, DM2 descompensado há 15 anos → neuropatia diabética.\n\nF | d) | Está invertido: o diapasão (128 Hz) testa a sensibilidade profunda (vibratória/palestesia); a ponta (estilete rombo) testa a superficial (dolorosa). Correto: \"A sensibilidade profunda pode ter sido testada com o diapasão e a superficial com estímulo pontiagudo.\"\n\nF | e) | a), b) e d) estão erradas.\n\nO que o professor cobra: o diagnóstico sindrômico (NMS × NMI × medula × nervo) a partir de reflexos, trofismo e distribuição, e qual instrumento testa cada sensibilidade.\n\n⚠️ ATENÇÃO — divergência: o Forms registra A e C como corretas (o aluno marcou assim na cópia p.85 e as notas do monitor só invalidam b e d). Porto/Robbins: arreflexia + hipotrofia distal = NMI, logo A é falsa. A versão 2021.1 da mesma questão (04.09) tem gabarito oficial só C, e o guia também dá C. Na prova, marque só C. Se a questão vier idêntica ao Forms e \"múltipla escolha\", saiba que a chave antiga incluía A.\n\nOnde estudar: Guia, seção 04 (p. 61) — NMS × NMI; (p. 63) — cutaneoplantar e arreflexia; (p. 65–66) — sensibilidade (diapasão × estilete) e polineuropatia; seção 05 (p. 73–77) — polineuropatia\n\n**Gabarito oficial:** Gabarito oficial (Forms) = A e C, contestado · resposta pela literatura = C · no Forms não havia letras (letras pela ordem original)",
     "source": "Propedêutica PR2 (Forms) Q12 · Monitoria 2022.2 Q4 · pr1pr2_a p.11 · big.pdf p.35/85/38",
     "origin": "prova",
     "ref": "SOP-04.08"

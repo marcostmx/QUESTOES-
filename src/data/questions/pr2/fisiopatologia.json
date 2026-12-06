@@ -419,7 +419,7 @@
     "subtopic": "Crohn · complicações",
     "stem": "Paciente de 25 anos com doença de Crohn ileal de longa data apresenta diarreia gordurosa, anemia macrocítica e cálculos biliares. A explicação fisiopatológica é:",
     "options": [
-      "Má absorção de B12 e de sais biliares.",
+      "A doença do íleo terminal causa má absorção de B12 e de sais biliares.",
       "Os cálculos são de bilirrubinato por hemólise.",
       "A doença causa aumento da absorção de gorduras e de B12.",
       "O acometimento do estômago impede a secreção de fator intrínseco.",
@@ -444,7 +444,7 @@
       "É síndrome do intestino irritável, sem alteração histológica.",
       "É doença de Crohn com granulomas.",
       "É intolerância à lactose, com lesão grave das vilosidades.",
-      "Doença celíaca (glúten; HLA-DQ2/DQ8).",
+      "É doença celíaca, desencadeada pelo glúten e associada ao HLA-DQ2/DQ8.",
       "É giardíase, que nunca causa atrofia de vilosidades."
     ],
     "answerIndex": 3,
@@ -684,7 +684,7 @@
     "stem": "Sobre a doença hepática alcoólica, assinale a correta:",
     "options": [
       "O álcool não interfere no metabolismo dos lipídeos hepáticos.",
-      "Esteatose, hepatite alcoólica e cirrose.",
+      "Compreende três formas que se sobrepõem: esteatose, hepatite alcoólica e cirrose.",
       "A esteatose alcoólica é irreversível desde as primeiras semanas.",
       "A hepatite alcoólica cursa com fígado reduzido, nodular e indolor.",
       "Os corpúsculos de Mallory-Denk são típicos da hepatite A."
@@ -1577,7 +1577,7 @@
     "options": [
       "É sempre causado por vírus.",
       "Causa fígado reduzido e nodular.",
-      "Piogênico ou amebiano.",
+      "Pode ser piogênico ou amebiano.",
       "O abscesso amebiano chega ao fígado por via linfática a partir do pulmão.",
       "Não causa febre."
     ],
@@ -2827,7 +2827,7 @@
     "stem": "Sobre o padrão de sangramento nos distúrbios da hemostasia, assinale a correta:",
     "options": [
       "As petéquias são típicas da hemofilia A.",
-      "Plaquetário: mucosas e petéquias; fatores: hematomas e hemartroses.",
+      "Defeitos plaquetários causam petéquias; defeitos de fatores, hematomas e hemartroses.",
       "A hemartrose é o sangramento característico da púrpura trombocitopênica imune.",
       "Na trombocitopenia o TTPa está sempre prolongado.",
       "O tempo de protrombina avalia a função plaquetária."
@@ -3521,7 +3521,7 @@
     "stem": "Assinale a associação CORRETA entre a alteração do esfregaço e sua causa:",
     "options": [
       "Drepanócitos — talassemia minor sempre.",
-      "Esquizócitos (hemácias fragmentadas) — anemias hemolíticas microangiopáticas; drepanócitos — anemia falciforme; corpúsculos de Howell-Jolly — asplenia; dacriócitos (em lágrima) — mielofibrose.",
+      "Esquizócitos (hemácias fragmentadas) — anemias hemolíticas microangiopáticas.",
       "Dacriócitos — deficiência de G6PD.",
       "Corpúsculos de Howell-Jolly — esferocitose com baço normal.",
       "Esquizócitos — anemia ferropriva leve."
@@ -3542,7 +3542,7 @@
     "subtopic": "Coombs",
     "stem": "Sobre os testes de antiglobulina (Coombs), assinale a correta:",
     "options": [
-      "O Coombs direto detecta anticorpos ou complemento ligados à superfície das hemácias do paciente (anemia hemolítica autoimune, doença hemolítica do recém-nascido); o indireto detecta anticorpos livres no soro (provas pré-transfusionais e pré-natal).",
+      "O Coombs direto detecta anticorpos ou complemento ligados às hemácias do paciente.",
       "O Coombs indireto é usado para diagnosticar talassemia.",
       "O Coombs direto detecta anticorpos livres no soro.",
       "O Coombs é positivo na esferocitose hereditária.",
@@ -4297,7 +4297,7 @@
     "stem": "Estudante de 19 anos, morador de alojamento universitário, apresenta febre alta, cefaleia intensa, vômitos, rigidez de nuca e confusão há 18 horas. O líquor é turvo, com 2.800 células/mm³ (predomínio de neutrófilos), proteína elevada e glicose muito baixa. Assinale a alternativa correta:",
     "options": [
       "A glicose baixa no líquor é explicada por hipoglicemia sistêmica, sem relação com a infecção meníngea.",
-      "Meningite bacteriana aguda (piogênica).",
+      "O quadro é de meningite bacteriana aguda (piogênica), com exsudato neutrofílico.",
       "O predomínio de neutrófilos indica meningite tuberculosa crônica.",
       "O agente chega ao SNC exclusivamente por extensão direta de uma sinusite, nunca por via hematogênica.",
       "O quadro é de meningite viral (asséptica), caracterizada por líquor turvo com neutrófilos e glicose baixa."
@@ -4375,30 +4375,16 @@
     "ref": "FISIO-PF-SNC-10"
   },
   {
-    "id": "fis-a7edad95",
-    "subject": "fisiopatologia",
-    "exam": "PR2",
-    "format": "open",
-    "kind": "discursiva",
-    "topic": "Fisio do sistema nervoso",
-    "subtopic": "Alzheimer × Parkinson",
-    "stem": "Diferencie os aspectos fisiopatológicos da doença de Alzheimer e da doença de Parkinson (0,5 ponto).",
-    "explanation": "**Alzheimer**: neurodegeneração cortical (hipocampo, córtex associativo), com **placas neuríticas de β-amiloide** (extracelulares, derivadas da APP) e **emaranhados neurofibrilares de tau hiperfosforilada** (intracelulares); perda de neurônios colinérgicos e atrofia cortical com dilatação ventricular. Clínica: demência progressiva começando pela memória recente.\n\n**Parkinson**: perda de **neurônios dopaminérgicos da substância negra** (parte compacta), com **corpúsculos de Lewy** (α-sinucleína); a falta de dopamina no estriado desequilibra a via nigroestriatal. Clínica: tremor de repouso, rigidez em roda denteada, bradicinesia e instabilidade postural.",
-    "source": "Resumo FISIOPATOLOGIA - PR2 (Drive), Sistema Nervoso Central · Robbins cap. SNC · temas recorrentes nas provas do Prof. Fernando · doenças neurodegenerativas",
-    "origin": "inedita",
-    "ref": "FISIO-PF-SNC-11"
-  },
-  {
     "id": "fis-74c96211",
     "subject": "fisiopatologia",
     "exam": "PR2",
     "format": "open",
     "kind": "discursiva",
     "topic": "Fisio do sistema nervoso",
-    "subtopic": "tipos de edema e HIC",
-    "stem": "Explique as diferenças fisiopatológicas entre os tipos de edema cerebral e cite as principais causas de aumento da pressão intracraniana e os tipos de herniação.",
-    "explanation": "**Vasogênico**: ruptura da barreira hematoencefálica e ↑ permeabilidade → líquido no espaço **extracelular** (tumor, abscesso, inflamação, trauma).\n**Citotóxico**: falência da Na⁺/K⁺-ATPase por falta de ATP → Na⁺ e água **dentro das células** (isquemia, hipóxia).\n**Osmótico**: plasma hipo-osmolar (hiponatremia) → água entra nas células com BHE íntegra.\n**Intersticial (hidrocefálico)**: líquor transuda para a substância branca periventricular na hidrocefalia.\n\n**Causas de HIC**: edema, massas (tumor, abscesso, hematomas), hemorragias, hidrocefalia, meningite.\n\n**Herniações**: **subfalcina** (giro do cíngulo sob a foice; compressão da ACA); **transtentorial/uncal** (úncus sob o tentório; compressão do III par — midríase ipsilateral — e da ACP; hemorragias de Duret no tronco); **tonsilar** (amígdalas cerebelares no forame magno; compressão do bulbo, parada cardiorrespiratória).",
-    "source": "Resumo FISIOPATOLOGIA - PR2 (Drive), Sistema Nervoso Central · Robbins cap. SNC · temas recorrentes nas provas do Prof. Fernando · edema cerebral, HIC, herniações",
+    "subtopic": "tipos de edema cerebral",
+    "stem": "Explique as diferenças fisiopatológicas entre os tipos de edema cerebral, indicando em que compartimento o líquido se acumula em cada um e uma causa típica.",
+    "explanation": "**Vasogênico**: ruptura da barreira hematoencefálica e ↑ permeabilidade → líquido no espaço **extracelular** (tumor, abscesso, inflamação, trauma).\n**Citotóxico**: falência da Na⁺/K⁺-ATPase por falta de ATP → Na⁺ e água **dentro das células** (isquemia, hipóxia).\n**Osmótico**: plasma hipo-osmolar (hiponatremia) → água entra nas células com BHE íntegra.\n**Intersticial (hidrocefálico)**: líquor transuda para a substância branca periventricular na hidrocefalia.",
+    "source": "Resumo FISIOPATOLOGIA - PR2 (Drive), Sistema Nervoso Central · Robbins cap. SNC · temas recorrentes nas provas do Prof. Fernando · edema cerebral",
     "origin": "inedita",
     "ref": "FISIO-PF-SNC-12"
   },
@@ -4592,7 +4578,7 @@
       "A hidrocefalia comunicante decorre de obstrução do aqueduto de Sylvius.",
       "Na criança, após o fechamento das suturas, ocorre macrocrania progressiva.",
       "Na hidrocefalia ex vacuo há aumento da pressão intracraniana por excesso de produção de líquor.",
-      "Acúmulo de líquor nos ventrículos; obstrutiva quando há bloqueio interno."
+      "É o acúmulo de líquor nos ventrículos, obstrutiva quando há bloqueio no sistema ventricular."
     ],
     "answerIndex": 4,
     "explanation": "**Gabarito: E**\n\n**Alternativa correta, por extenso:** É o acúmulo de líquor no sistema ventricular; na forma não comunicante (obstrutiva) há bloqueio do fluxo dentro do sistema ventricular, como na estenose do aqueduto cerebral.\n\nComunicante: falha na reabsorção (granulações aracnóideas, ex.: após meningite/HSA). Ex vacuo: dilatação compensatória por perda de parênquima (atrofia), sem HIC. Macrocrania ocorre **antes** do fechamento das suturas.",
@@ -5078,7 +5064,7 @@
     "subtopic": "meningite · agentes por idade",
     "stem": "Sobre os agentes da meningite bacteriana conforme a faixa etária, assinale a correta:",
     "options": [
-      "No recém-nascido predominam estreptococo do grupo B, Escherichia coli e Listeria; em adolescentes e adultos jovens, o meningococo; em adultos e idosos, o pneumococo (e Listeria nos idosos).",
+      "No recém-nascido predominam estreptococo do grupo B, Escherichia coli e Listeria.",
       "Haemophilus influenzae continua sendo o principal agente em todas as idades, apesar da vacinação.",
       "O meningococo é raro em adultos jovens.",
       "No recém-nascido, o principal agente é o pneumococo.",
@@ -5147,7 +5133,7 @@
       "Os príons são destruídos facilmente pela esterilização convencional.",
       "É causada por um vírus RNA envelopado e responde a antivirais.",
       "Evolui lentamente ao longo de décadas, como o Alzheimer.",
-      "Príons; demência rápida com mioclonias.",
+      "É causada por príons e cursa com demência rapidamente progressiva e mioclonias.",
       "Causa placas de β-amiloide idênticas às do Alzheimer."
     ],
     "answerIndex": 3,
@@ -5170,7 +5156,7 @@
       "Lesão medular com nível sensitivo.",
       "Infecção direta da medula pelo Campylobacter.",
       "Bloqueio pós-sináptico do receptor de acetilcolina.",
-      "Guillain-Barré (mimetismo molecular)."
+      "Lesão autoimune dos nervos periféricos por mimetismo molecular (Guillain-Barré)."
     ],
     "answerIndex": 4,
     "explanation": "**Gabarito: E**\n\n**Alternativa correta, por extenso:** Polirradiculoneuropatia desmielinizante inflamatória aguda (síndrome de Guillain-Barré), autoimune, por mimetismo molecular entre antígenos do agente e componentes da mielina/nervo periférico.\n\nRisco: insuficiência respiratória. Líquor: dissociação proteíno-citológica (proteína alta, células normais).",
@@ -5325,20 +5311,6 @@
     "ref": "FISIO-PF-SNC3-21"
   },
   {
-    "id": "fis-df25aad8",
-    "subject": "fisiopatologia",
-    "exam": "PR2",
-    "format": "open",
-    "kind": "discursiva",
-    "topic": "Fisio do sistema nervoso",
-    "subtopic": "lesão neuronal · histopatologia",
-    "stem": "Descreva as características histopatológicas das lesões no sistema nervoso central, citando as reações dos neurônios, astrócitos, micróglia e oligodendrócitos.",
-    "explanation": "- **Neurônios**: lesão aguda irreversível (hipóxia/isquemia) → **neurônio vermelho** (12–24 h): retração do corpo celular, picnose nuclear, perda da substância de Nissl, citoplasma intensamente eosinofílico. Lesão axonal → cromatólise central e esferoides axonais. Doenças degenerativas → inclusões (emaranhados de tau, corpúsculos de Lewy).\n- **Astrócitos**: **gliose** reativa — hipertrofia e hiperplasia, com aumento da GFAP; principal indicador histológico de lesão do SNC; forma a cicatriz glial. Edema astrocitário na hipóxia.\n- **Micróglia**: células derivadas da medula óssea; ativam-se, proliferam, formam **nódulos microgliais** (encefalites virais) e fagocitam restos (neuronofagia).\n- **Oligodendrócitos**: produzem a mielina; sua lesão causa **desmielinização** (esclerose múltipla, leucoencefalopatia multifocal progressiva).\n- **Epêndima**: lesão leva a granulações ependimárias.",
-    "source": "Robbins & Cotran, Patologia, cap. Sistema Nervoso Central · Silbernagl, Fisiopatologia: texto e atlas · resumo FISIOPATOLOGIA - PR2 (Prof. Fernando Vanraj) · lesão celular no SNC",
-    "origin": "inedita",
-    "ref": "FISIO-PF-SNC3-22"
-  },
-  {
     "id": "fis-0173cc11",
     "subject": "fisiopatologia",
     "exam": "PR2",
@@ -5373,7 +5345,7 @@
       "A obstrução do aqueduto causa hidrocefalia comunicante.",
       "É produzido pelas granulações aracnóideas e absorvido pelos plexos coroides.",
       "Circula do quarto ventrículo para os ventrículos laterais.",
-      "Produzido nos plexos coroides e absorvido nas granulações aracnóideas.",
+      "É produzido pelos plexos coroides e absorvido pelas granulações aracnóideas.",
       "O aqueduto cerebral liga os ventrículos laterais ao terceiro ventrículo."
     ],
     "answerIndex": 3,
@@ -5506,7 +5478,7 @@
       "Causa meningite bacteriana purulenta.",
       "Os corpúsculos de Negri são típicos do Alzheimer.",
       "O período de incubação é sempre de poucas horas.",
-      "Ascende por transporte axonal; corpúsculos de Negri."
+      "O vírus chega ao SNC por transporte axonal retrógrado e forma corpúsculos de Negri nos neurônios."
     ],
     "answerIndex": 4,
     "explanation": "**Gabarito: E**\n\n**Alternativa correta, por extenso:** O vírus penetra pela mordedura de animal infectado, ascende pelos nervos periféricos por transporte axonal até o SNC e causa encefalite com corpúsculos de Negri; uma vez sintomática, é quase sempre fatal.\n\nPeríodo de incubação variável (depende da distância da mordedura ao SNC); profilaxia pós-exposição eficaz antes dos sintomas.",
@@ -6668,7 +6640,7 @@
       "É sempre benigna e regride espontaneamente.",
       "É a causa mais comum de nefrótica na criança.",
       "Mostra glomérulos normais à microscopia óptica.",
-      "Parede capilar em \"trilho de trem\" (associada à hepatite C)."
+      "Mostra parede capilar em \"trilho de trem\" e pode associar-se à hepatite C."
     ],
     "answerIndex": 4,
     "explanation": "**Gabarito: E**\n\n**Alternativa correta, por extenso:** Caracteriza-se por proliferação mesangial e espessamento da parede capilar com aspecto em \"trilho de trem\" (duplicação da membrana basal); associa-se a hepatite C, crioglobulinemia e ativação do complemento, cursando com síndrome nefrótica ou nefrítica.\n\nPadrão misto nefrítico-nefrótico com complemento baixo; evolução frequente para DRC.",
@@ -7066,7 +7038,7 @@
     "subtopic": "cilindros",
     "stem": "Assinale a associação CORRETA entre o tipo de cilindro urinário e seu significado:",
     "options": [
-      "Cilindros hemáticos — glomerulonefrite; leucocitários — pielonefrite ou nefrite intersticial; granulosos pigmentados (\"cor de lama\") — necrose tubular aguda; graxos — síndrome nefrótica.",
+      "Cilindros hemáticos — glomerulonefrite.",
       "Cilindros hemáticos — cistite.",
       "Cilindros leucocitários — síndrome nefrótica.",
       "Cilindros graxos — necrose tubular aguda.",
@@ -7352,7 +7324,7 @@
     "subtopic": "rim terminal",
     "stem": "Na doença renal crônica terminal, independentemente da causa inicial, os rins costumam apresentar:",
     "options": [
-      "Rins pequenos e granulares (\"rim terminal\").",
+      "Redução de volume com superfície granular (\"rim terminal\").",
       "Crescentes ativos em todos os glomérulos.",
       "Abscessos múltiplos e pus na pelve.",
       "Aumento de volume com superfície lisa e brilhante.",
@@ -7497,7 +7469,7 @@
       "Leucemia De Células Pilosas"
     ],
     "answerIndex": 3,
-    "explanation": "**Gabarito: D**\n\nMeia-idade, fadiga, esplenomegalia, leucocitose com granulócitos em todos os estágios de maturação e cromossomo Filadélfia t(9;22) = **leucemia mieloide crônica**. O Filadélfia é o marcador clássico e quase patognomônico da LMC.\n\n**O que o professor quer avaliar:** a associação direta Filadélfia t(9;22) → LMC, sem confundir com os distratores.\n\n**Gabarito oficial:** Na foto da prova a marcação aparece sobre a C (\"Leucemia Linfoblástica Crônica\", entidade não reconhecida); o compilado considera erro de marcação — conferir com o professor.",
+    "explanation": "**Gabarito: D**\n\nMeia-idade, fadiga, esplenomegalia, leucocitose com granulócitos em todos os estágios de maturação e cromossomo Filadélfia t(9;22) = **leucemia mieloide crônica**. O Filadélfia é o marcador clássico e quase patognomônico da LMC.\n\n**O que o professor quer avaliar:** a associação direta Filadélfia t(9;22) → LMC, sem confundir com os distratores.\n\n⚠️ ATENÇÃO: Na foto da prova a marcação aparece sobre a C, “Leucemia Linfoblástica Crônica” — entidade que não existe na classificação da OMS das neoplasias hematológicas (as leucemias crônicas são a mieloide crônica e a linfocítica crônica). Com cromossomo Filadélfia e granulócitos em todos os estágios de maturação, a resposta é D (Robbins, Patologia Básica; classificação da OMS). Tudo indica erro de marcação; se cair igual, marque D.\n\n**Comentário por alternativa**\n\n- **A)** Falsa. A LLA é aguda, com predomínio de blastos linfoides; não dá leucocitose com granulócitos em todos os estágios de maturação.\n- **B)** Falsa. A LMA tem predomínio de blastos mieloides, sem a sequência completa de maturação granulocítica.\n- **C)** Falsa. “Leucemia linfoblástica crônica” não existe; a leucemia crônica linfoide é a linfocítica crônica (linfócitos B maduros), sem cromossomo Filadélfia.\n- **D)** Correta (gabarito). Cromossomo Filadélfia t(9;22), esplenomegalia e leucocitose com granulócitos em todas as fases de maturação = LMC.\n- **E)** Falsa. A leucemia de células pilosas cursa com pancitopenia e esplenomegalia, com linfócitos B de projeções “pilosas”, não com leucocitose granulocítica.\n\n**Gabarito oficial:** Na foto da prova a marcação aparece sobre a C (\"Leucemia Linfoblástica Crônica\", entidade não reconhecida); o compilado considera erro de marcação — conferir com o professor.",
     "source": "Prova SOP IV 26.1 (banco) · Compilado comentado, Bloco 8 Q7",
     "origin": "prova",
     "ref": "COMP-B8-Q7"
@@ -7541,7 +7513,7 @@
       "A atrofia glandular impede a apoptose das células epiteliais, levando inevitavelmente à formação de adenocarcinoma."
     ],
     "answerIndex": 0,
-    "explanation": "**Gabarito: A**\n\nCascata de Correa: gastrite crônica → atrofia → metaplasia intestinal → displasia → adenocarcinoma. O motor é a inflamação crônica persistente, que aumenta a renovação celular e acumula alterações genéticas ao longo dos anos — e não integração do DNA bacteriano nem proliferação de células já neoplásicas.\n\n**O que o professor quer avaliar:** a carcinogênese gástrica por H. pylori no nível mecanístico.\n\n**Gabarito oficial:** Há um pequeno traço de caneta também sobre a C na foto da prova; o compilado adota a A, que corresponde à cascata de Correa.",
+    "explanation": "**Gabarito: A**\n\nCascata de Correa: gastrite crônica → atrofia → metaplasia intestinal → displasia → adenocarcinoma. O motor é a inflamação crônica persistente, que aumenta a renovação celular e acumula alterações genéticas ao longo dos anos — e não integração do DNA bacteriano nem proliferação de células já neoplásicas.\n\n**O que o professor quer avaliar:** a carcinogênese gástrica por H. pylori no nível mecanístico.\n\n⚠️ ATENÇÃO: Há um pequeno traço de caneta também sobre a C na foto da prova. A C não se sustenta: a hipocloridria da gastrite atrófica favorece o crescimento bacteriano e a formação de compostos N-nitrosos, e não existe “aumento da absorção de nutrientes pela mucosa gástrica” como motor de proliferação. A resposta é A, a cascata de Correa (Robbins, Patologia Básica).\n\n**Comentário por alternativa**\n\n- **A)** Correta (gabarito). A inflamação crônica aumenta a renovação celular e o dano oxidativo, e as alterações genéticas se acumulam ao longo da cascata de Correa.\n- **B)** Falsa. O H. pylori não integra DNA ao genoma humano; a carcinogênese é indireta, pela inflamação crônica.\n- **C)** Falsa. A redução da secreção ácida favorece crescimento bacteriano e compostos N-nitrosos; a mucosa gástrica não tem papel de absorção de nutrientes que leve à proliferação.\n- **D)** Falsa. A metaplasia intestinal é uma adaptação do epitélio à agressão crônica, não um clone de células neoplásicas preexistentes.\n- **E)** Falsa. A atrofia não impede a apoptose, e a progressão para adenocarcinoma não é inevitável: a maioria dos portadores não desenvolve câncer.\n\n**Gabarito oficial:** Há um pequeno traço de caneta também sobre a C na foto da prova; o compilado adota a A, que corresponde à cascata de Correa.",
     "source": "Prova SOP IV 26.1 (banco) · Compilado comentado, Bloco 9 Q9",
     "origin": "prova",
     "ref": "COMP-B9-Q9"
