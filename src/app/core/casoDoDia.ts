@@ -54,6 +54,9 @@ export const dataDoNumero = (n: number) => new Date(Date.parse(INICIO + 'T00:00:
 /** frases do enunciado que são instruções ao aluno, não dados do paciente */
 const INSTRUCAO = /\b(voc[eê]|sua tarefa|o objetivo|objetivo [eé]|demonstr|ser[aá] demonstrado|examinadora? (informa|solicita|prop[oõ]e)|avaliadora? solicita|a esta[cç][aã]o (exige|busca)|a equipe deseja|colega que representa)/i;
 
+/** trecho dos achados que traz a causa suspeita ("contexto de ..."), não um achado do exame */
+const CONTEXTO = /^contexto\b/i;
+
 /** quebra em frases sem separar "Sr. Fulano", "Dra. Fulana" */
 const frases = (t: string) =>
   t.replace(/\s+/g, ' ').trim().split(/(?<=[.!?])(?<!\b(?:Sra?|Srta|Dra?)\.)\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ“"])/).map(s => s.trim()).filter(Boolean);
@@ -69,7 +72,8 @@ export function pistasDe(e: EstacaoBase): string[] {
     const de = Math.floor((i * historia.length) / alvo), ate = Math.floor(((i + 1) * historia.length) / alvo);
     blocos.push(historia.slice(de, ate).join(' '));
   }
-  const ach = e.achados.split(/;\s*|\.\s+(?=[A-ZÁÉÍÓÚ])/).map(s => s.trim().replace(/\.$/, '')).filter(Boolean);
+  // "contexto de possível deficiência de B12" é a hipótese causal da estação, não achado do exame: entregaria a resposta
+  const ach = e.achados.split(/;\s*|\.\s+(?=[A-ZÁÉÍÓÚ])/).map(s => s.trim().replace(/\.$/, '')).filter(s => s && !CONTEXTO.test(s));
   if (ach.length) {
     const meio = Math.ceil(ach.length / 2);
     blocos.push('Exame: ' + maiuscula(ach.slice(0, meio).join('; ')) + '.');

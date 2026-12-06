@@ -116,7 +116,7 @@
         },
         {
           "letra": "E",
-          "texto": "É a doença anti-membrana basal, com depósito linear de IgG."
+          "texto": "É a doença antimembrana basal, com depósito linear de IgG."
         }
       ],
       "gabarito": [
@@ -283,7 +283,7 @@
         "E"
       ],
       "gabarito_texto": "E",
-      "comentario": "**Alternativa correta, por extenso:** Doença antimembrana basal glomerular (síndrome de Goodpasture), uma glomerulonefrite rapidamente progressiva tipo I.\n\nGNRP: crescentes (proliferação do epitélio parietal e macrófagos). Tipo I: anti-MBG (linear; com pulmão = Goodpasture, anti-colágeno IV). Tipo II: imunocomplexos (granular: lúpus, pós-infecciosa, IgA). Tipo III: pauci-imune (ANCA)."
+      "comentario": "**Alternativa correta, por extenso:** Doença antimembrana basal glomerular (síndrome de Goodpasture), uma glomerulonefrite rapidamente progressiva tipo I.\n\nGNRP: crescentes (proliferação do epitélio parietal e macrófagos). Tipo I: anti-MBG (linear; com pulmão = Goodpasture, anticolágeno IV). Tipo II: imunocomplexos (granular: lúpus, pós-infecciosa, IgA). Tipo III: pauci-imune (ANCA)."
     },
     {
       "id": "FISIO-PF-URI2-08",

@@ -364,7 +364,8 @@ export class World {
     this.ro = new ResizeObserver(() => this.resize());
     this.ro.observe(canvas);
     this.resize();
-    this.loop();
+    // compila os shaders da sala em paralelo, sem travar a thread principal, antes do 1º quadro
+    void this.renderer.compileAsync(this.scene, this.camera).catch(() => {}).then(() => this.loop());
   }
 
   /* ----- postura do paciente ----- */
