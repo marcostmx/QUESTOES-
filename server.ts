@@ -14,12 +14,13 @@ import { rotasRespostas } from './server/respostas';
 import { rotasRanking } from './server/ranking';
 import { rotasCasoDoDia } from './server/casoDoDia';
 import { rotasVoz } from './server/voz';
+import { configurarProxy } from './server/proxy';
 
 async function startServer() {
   const app = express();
   const PORT = Number(process.env.PORT) || 3000;
 
-  app.set('trust proxy', true);
+  configurarProxy(app);
   // gzip/brotli não vêm do Cloud Run: comprime JSON (questões), JS e CSS aqui (≈ 5× menos dados)
   app.use(compression({ threshold: 1024 }));
   app.use(rotasAssinatura());
