@@ -4,8 +4,8 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } 
 import {
   BarChart3, Bookmark, Crown, Layers, Swords, Gamepad2, Trophy, HeartPulse, PersonStanding, CalendarClock, ClipboardList, Ellipsis, Home, Library, Moon, NotebookPen, PartyPopper, PenLine, Search, Stethoscope, Sun, SunMoon, UserRound, X,
 } from 'lucide-react';
-import { EXAMS, type ExamId, type SubjectId } from '../data/schema';
-import { useBank } from './core/bank';
+import { CURRENT_EXAM, EXAMS, type ExamId, type SubjectId } from '../data/schema';
+import { loadExam, useBank } from './core/bank';
 import { isDue } from './core/srs';
 import { isOpenError } from './core/study';
 import { preferences, today, usePrefs, useStudy } from './core/store';
@@ -413,9 +413,14 @@ function GoalCelebration() {
 
 export default function App() {
   useTheme();
-  useBank(); // começa a baixar as questões em segundo plano
   useEffect(startSync, []);
   const route = useRoute();
+  const { exam } = usePrefs();
+  const naVitrine = route.parts[0] === 'conheca';
+  // começa a baixar as questões em segundo plano (menos na página de vendas: o visitante ainda não usa o banco)
+  useEffect(() => {
+    if (!naVitrine) void loadExam(exam ?? CURRENT_EXAM);
+  }, [naVitrine, exam]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

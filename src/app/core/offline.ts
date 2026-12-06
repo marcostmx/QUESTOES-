@@ -14,12 +14,22 @@ const economia = () => {
   return !!c && (c.saveData === true || /(^|-)2g|3g/.test(c.effectiveType ?? ''));
 };
 
+/** na página de vendas não baixa o banco nem as imagens: espera a pessoa entrar no app */
+const noApp = () =>
+  new Promise<void>(r => {
+    const vitrine = () => /^#\/?conheca/.test(location.hash);
+    if (!vitrine()) return r();
+    const ver = () => !vitrine() && (window.removeEventListener('hashchange', ver), r());
+    window.addEventListener('hashchange', ver);
+  });
+
 export function setupOffline() {
   if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return;
   window.addEventListener('load', () => {
     navigator.serviceWorker
       .register('/sw.js')
       .then(() => navigator.serviceWorker.ready)
+      .then(noApp)
       .then(() => loadExam(CURRENT_EXAM))
       .then(() => ocioso())
       .then(() => (economia() ? [] : loadAllExams()))
